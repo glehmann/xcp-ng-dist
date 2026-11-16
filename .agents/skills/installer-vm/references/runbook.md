@@ -96,6 +96,29 @@ uv run xcraft vm screenshot /var/tmp/console.png
 - The first boot does more than the next ones, like xapi's first-boot setup: check it after each new installation.
 - Check the console with screenshots: xsconsole on tty1, with nothing drawn over it.
 
+## Snapshots and rollbacks
+
+For a rollback test, `--answer system-snapshot.name=installed` snapshots the root and the EFI partition before the
+first boot. xcp-ng-config ships the helpers, which `/usr/libexec/xcp-ng/README` documents:
+
+```sh
+uv run xcraft vm ssh /usr/libexec/xcp-ng/system-snapshot baseline   # a snapshot of the running host
+uv run xcraft vm ssh /usr/libexec/xcp-ng/system-restore baseline    # restores it, then reboots
+```
+
+After a restore, check that the changes of the system and of the EFI partition are gone, that those of `/var/log`
+remain, and that the snapshot can be restored again. A snapshot taken before the first boot runs the first-boot setup
+again, and lacks what was configured after it, like the SSH key of `vm ssh-copy-id`.
+
+The firmware keeps its boot order: to boot an attached ISO again, like for a rescue, pick the DVD in its menu. When a
+broken GRUB configuration of the host leaves a GRUB prompt, boot the ISO from it:
+
+```text
+set root=(cd0)
+set prefix=(cd0)/EFI/BOOT
+configfile /EFI/BOOT/grub.cfg
+```
+
 ## Driving the installer's UI
 
 Only when the UI itself is under test:
