@@ -75,8 +75,8 @@ guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-temp
 
 # host-installer
 host-installer.build = 1
-host-installer.key = "906f1b8b71429acacab078739fb50b6af161716c26f3a17f962513ed8077ae24"
-host-installer.evr = "11.2.0-1.1.12"
+host-installer.key = "72569b4342649d34ae9412764568cabadaa3cb84d6902ceeacc88e1a68c7e14f"
+host-installer.evr = "11.2.0-1.1.13"
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
