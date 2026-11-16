@@ -1,11 +1,15 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.9%{?dist}
+Release:        2.10%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
 License:        GPL-2.0-or-later
 URL:            https://github.com/xcp-ng-rpms/xcp-ng-config
+Source2:        system-snapshot
+Source3:        system-snapshots.txt
+
+Requires: bash btrfs-progs coreutils findutils tar util-linux systemd
 
 Obsoletes:      xcp-ng-release < 8.99.0-0.8.ydi.17
 # the presets of systemd, moved from xcp-ng-release-presets
@@ -106,6 +110,9 @@ install -D -m 644 update-issue -t %{buildroot}/sbin
 install -D -m 644 iscsi-bfs-dhcp.service move-kernel-messages.service syslog.target update-issue.service \
     xs-fcoe.service -t %{buildroot}%{_unitdir}
 cd -
+install -D -m700 %{SOURCE2} %{buildroot}%{_libexecdir}/xcp-ng/system-snapshot
+install -D -m700 %{SOURCE2} %{buildroot}%{_libexecdir}/xcp-ng/system-restore
+install -m644 %{SOURCE3} %{buildroot}%{_libexecdir}/xcp-ng/README
 
 # Prevent spawning gettys on tty1 and tty2
 # Not getty@tty1 and getty@tty2, whose masks a full preset-all removes: the presets disable getty@.service instead.
@@ -252,6 +259,10 @@ fi
 
 
 %files
+%dir %{_libexecdir}/xcp-ng
+%{_libexecdir}/xcp-ng/system-snapshot
+%{_libexecdir}/xcp-ng/system-restore
+%{_libexecdir}/xcp-ng/README
 %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/00-custom.conf
 %config %{_sysconfdir}/ssh/sshd_config.d/30-xcpng.conf
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
@@ -296,6 +307,9 @@ fi
 
 
 %changelog
+* Tue Dec 08 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.10
+- Package the system snapshot helpers
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.9
 - Move the presets from xcp-ng-release-presets, with disable * after those of systemd
 - Drop the masks of stunnel.service, sshd.socket, nbd-server.service, systemd-sysupdate, iptables.service and
