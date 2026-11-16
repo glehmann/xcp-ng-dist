@@ -264,8 +264,8 @@ vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
-xapi.build = 5
-xapi.key = "bdefa00c0c4507e65dc8d911c5299de992e176c0d81d10353e632f6edfd6ebb9"
+xapi.build = 6
+xapi.key = "0a8afc1f5cc94fd7afcd70b6c81fad3e2452f05ea9f1b55e0997818d6dad671d"
 xapi.evr = "26.19.0-2.9"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -321,17 +321,15 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 7
-xcp-featured.key = "e77dc1d82b635e1eb839e098bca3679eea4bd5d739cf14d4206a6c9f53f92160"
+xcp-featured.build = 8
+xcp-featured.key = "b4d7c9b92d581d6404159ca696315e9bfd9b14636ef915ccbf0cfe53e9691eaa"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
-xcp-ng-config.build = 2
-xcp-ng-config.key = "c02c1c573fac625a03a80f42d9c7084973d00f8e7278bfe147194e4a2599168e"
-xcp-ng-config.accepts = "95ace7be4293f9a84274edc09a252a9998d41580769cd0bebdc5d4a27303b77b"
-xcp-ng-config.reused = "identical"
-xcp-ng-config.evr = "0-3.1"
+xcp-ng-config.build = 1
+xcp-ng-config.key = "2dc851b09e6fac090e9bbed30ba9d545a82afb8a2da099a6daf9d1cde556c07d"
+xcp-ng-config.evr = "0-3.2"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
