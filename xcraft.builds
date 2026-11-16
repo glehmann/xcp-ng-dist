@@ -54,9 +54,10 @@ edk2.evr = "202608-1.1"
 
 # grub
 grub.build = 1
-grub.key = "648cc920dfd8912fa538e4ad810887e537e25a0b56c184937ec7aaaa6a70aea9"
-grub.evr = "2:2.12-17.3.3"
+grub.key = "01bd552f0f06e25b0460829dba31392be71fd9860fe167567e565c3cf2fbb11b"
+grub.evr = "2:2.12-17.3.4"
 grub.previous."2:2.12-17.3.2" = 5
+grub.previous."2:2.12-17.3.3" = 1
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
 
@@ -74,9 +75,10 @@ guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-temp
 
 # host-installer
 host-installer.build = 1
-host-installer.key = "8654b3e26f9ba1afaeadeb5d1da5bc5d0780d89aedea8adbf3bcad9329034ec9"
-host-installer.evr = "11.2.0-1.1.14"
+host-installer.key = "a59b5114ae37850ffeba4f00beb41d0d5c3db3ee8b0797c11dc7dd99f95c8ed6"
+host-installer.evr = "11.2.0-1.1.15"
 host-installer.previous."11.2.0-1.1.13" = 4
+host-installer.previous."11.2.0-1.1.14" = 1
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
@@ -281,6 +283,8 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 # xapi
 xapi.build = 1
 xapi.key = "0786c3714a63c082c3e1e2841beac05c856b5380d2e2518f70c7d7a8dfd30249"
+xapi.accepts = "c033990ca6726dbc8d9344f63805e30b884ab79e3239c0907c929b72709cd84f"
+xapi.reused = "identical"
 xapi.evr = "26.19.0-2.12"
 xapi.previous."26.19.0-2.11" = 2
 xapi.requires."forkexecd" = ["glibc"]
@@ -348,9 +352,10 @@ xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
 xcp-ng-config.build = 1
-xcp-ng-config.key = "c27a14956f34a2136d2fb5b5d30e03244c89715d7d8e915b3d3c1eb79e701980"
-xcp-ng-config.evr = "0-3.2"
+xcp-ng-config.key = "5d4a78584bf614eb04fcd6d26f264086c5525b4586e761b7bcaee0e919db9290"
+xcp-ng-config.evr = "0-3.3"
 xcp-ng-config.previous."0-3.1" = 2
+xcp-ng-config.previous."0-3.2" = 1
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
