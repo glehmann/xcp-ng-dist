@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.2%{?dist}
+Release:        2.3%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -8,6 +8,11 @@ License:        GPL-2.0-or-later
 URL:            https://github.com/xcp-ng-rpms/xcp-ng-config
 
 Obsoletes:      xcp-ng-release < 8.99.0-0.8.ydi.17
+
+# the keys signing the packages and the metadata of the repositories of the stages, ours and the upstream ones,
+# signed again: the release key, of the releases, and the CI key, of the stages before them
+Source0:        RPM-GPG-KEY-xcpng-release
+Source1:        RPM-GPG-KEY-xcpng-ci
 
 # the directory of the repository of the architecture: x86_64_v2's, as $basearch is x86_64 there
 %ifarch aarch64
@@ -50,20 +55,34 @@ cat > %{buildroot}%{_sysconfdir}/systemd/journald.conf.d/90-custom.conf <<'EOF'
 # This file is reserved for user customisation, preserved on upgrade
 EOF
 
+install -d -m 755 %{buildroot}%{_sysconfdir}/pki/rpm-gpg
+install -m 644 %{SOURCE0} %{SOURCE1} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
+
 # Add xcp-ng repo.  The [repo-id] has to match XAPI updater.py plugin.
+# The releases, of the release bucket, enabled; the stages before them, of the main bucket, disabled, for the testers
+# to enable one, like 8.3's: testing, then ci, then incoming, of each push of master
 install -d -m 755 %{buildroot}%{_sysconfdir}/yum.repos.d
-cat > %{buildroot}%{_sysconfdir}/yum.repos.d/xcp-ng.repo <<'EOF'
-# This file will be overwritten on upgrade, do not modify
-[xcp-ng-base]
-name=XCP-ng 9 proto
-baseurl=https://91.98.220.14/repos/9.0/incoming/latest/base/%{repo_arch}/
+echo '# This file will be overwritten on upgrade, do not modify' > %{buildroot}%{_sysconfdir}/yum.repos.d/xcp-ng.repo
+for stage in base testing ci incoming; do
+    case $stage in
+        base) url=https://91.98.220.14:8444/repos/9.0/release enabled=1 key=release ;;
+        *) url=https://91.98.220.14/repos/9.0/$stage enabled=0 key=ci ;;
+    esac
+    cat >> %{buildroot}%{_sysconfdir}/yum.repos.d/xcp-ng.repo <<EOF
+
+[xcp-ng-$stage]
+name=XCP-ng 9 proto $stage
+baseurl=$url/latest/base/%{repo_arch}/
+enabled=$enabled
 priority=1
 failovermethod=priority
 skip_if_unavailable=False
-# not checked until all the packages are signed; the installer imports the key of the ISO, like that of CI
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-xcpng file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10 file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10-EPEL-AltArch file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-10
-gpgcheck=0
+# all its packages, the upstream ones too, and its metadata, signed by the key of the stage
+gpgkey=file://%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-$key
+gpgcheck=1
+repo_gpgcheck=1
 EOF
+done
 
 # Permit ssh root login
 install -d -m 700 %{buildroot}%{_sysconfdir}/ssh/sshd_config.d
@@ -91,10 +110,16 @@ ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
 %{_sysconfdir}/systemd/system/nbd-server.service
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
 %{_sysconfdir}/yum.repos.d/
+%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-release
+%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-ci
 %{_prefix}/lib/systemd/
 /var/log/journal/
 
 %changelog
+* Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.3
+- The repositories of all the stages: the releases, of the release bucket, enabled, and testing, ci and incoming
+  disabled, each checked with the key of its stage, the release key or the CI key, its packages and metadata
+
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.2
 - Mask nbd-server.service, which fails at boot without exports: xapi serves NBD with xapi-nbd
 
