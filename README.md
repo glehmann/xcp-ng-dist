@@ -25,8 +25,8 @@ and the current development-session handoff.
 ## Signing uploads
 
 The build workflow signs builds and compiler caches with the test key whose public fingerprint is in
-`remote.main.build_keys` in `xcraft.toml`. GitHub Actions stores its armored private key in `SIGNING_PRIVATE_KEY` and its
-fingerprint in the repository variable `SIGNING_KEY_FINGERPRINT`. The workflow imports the key into a temporary GPG
+`remote.main.trusted_keys` in `xcraft.toml`. GitHub Actions stores its armored private key in `SIGNING_PRIVATE_KEY` and
+its fingerprint in the repository variable `SIGNING_KEY_FINGERPRINT`. The workflow imports the key into a temporary GPG
 keyring after building, signs uploads with `--key` to the `--to main` bucket, then removes the keyring. Sources are
 fetched explicitly before uploads. Pull-request jobs do not import the key or push artifacts.
 

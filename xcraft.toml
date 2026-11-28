@@ -95,13 +95,16 @@ url = "https://91.98.220.14"
 s3_endpoint = "https://91.98.220.14"
 bucket = "xcraft"
 region = "garage"
-build_keys = ["F7685175612B78858C4211D861ECBE94C30BC7B5"]
+# the key of a developer reads main and writes dev: one login for both, see xcraft login
+credentials = "xcp-ng"
+trusted_keys = ["F7685175612B78858C4211D861ECBE94C30BC7B5"]
 
 [remote.dev]
 url = "https://91.98.220.14:8443"
 s3_endpoint = "https://91.98.220.14:8443"
 bucket = "xcraft-dev"
 region = "garage"
+credentials = "xcp-ng"
 
 # the builds of the embargo branches, read through S3 only, with the credentials of its key xcraft-private-ci, signed
 # by the CI key too, so that they are copied as they are to the main bucket at the end of the embargo, by those of
@@ -110,7 +113,7 @@ region = "garage"
 s3_endpoint = "https://91.98.220.14"
 bucket = "xcraft-private"
 region = "garage"
-build_keys = ["F7685175612B78858C4211D861ECBE94C30BC7B5"]
+trusted_keys = ["F7685175612B78858C4211D861ECBE94C30BC7B5"]
 
 # the releases: the builds and upstream packages of the main bucket signed again by the release key, read by the hosts
 # on their own port, written with the credentials of its key xcraft-release, see promote.yml
@@ -119,7 +122,7 @@ url = "https://91.98.220.14:8444"
 s3_endpoint = "https://91.98.220.14:8444"
 bucket = "xcraft-release"
 region = "garage"
-build_keys = ["FB08CC1BB13BB307AA0C29D1795E71DDEFECD8FD"]
+trusted_keys = ["FB08CC1BB13BB307AA0C29D1795E71DDEFECD8FD"]
 
 [publish]
 release = "9.0"
