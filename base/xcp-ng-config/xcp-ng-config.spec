@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.4%{?dist}
+Release:        2.5%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -101,6 +101,16 @@ install -d -m 755 %{buildroot}%{_sysconfdir}/systemd/system
 ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/iptables.service
 ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
 
+# a terminal the host does not know, like kitty's xterm-kitty or ghostty's xterm-ghostty, taken for xterm-256color,
+# which they all emulate, rather than a dumb one for less, systemctl or vim
+install -d -m 755 %{buildroot}%{_sysconfdir}/profile.d
+cat > %{buildroot}%{_sysconfdir}/profile.d/xcp-ng-term.sh <<'EOF'
+# This file will be overwritten on upgrade, do not modify
+if [ -n "$TERM" ] && command -v tput >/dev/null && ! tput -T "$TERM" longname >/dev/null 2>&1; then
+    export TERM=xterm-256color
+fi
+EOF
+
 %files
 %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/00-custom.conf
 %config %{_sysconfdir}/ssh/sshd_config.d/30-xcpng.conf
@@ -111,12 +121,16 @@ ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.serv
 %{_sysconfdir}/systemd/system/nbd-server.service
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
 %{_sysconfdir}/yum.repos.d/
+%{_sysconfdir}/profile.d/xcp-ng-term.sh
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-release
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-ci
 %{_prefix}/lib/systemd/
 /var/log/journal/
 
 %changelog
+* Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.5
+- Take a terminal the host does not know, like kitty's or ghostty's, for xterm-256color, rather than a dumb one
+
 * Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.4
 - Mask the units by relative symlinks to /dev/null, which rpmbuild does not warn about
 

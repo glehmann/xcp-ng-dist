@@ -322,8 +322,8 @@ xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
 xcp-ng-config.build = 1
-xcp-ng-config.key = "1b867f39968d5a238d49dd04f28ab670d862e99416acee0df890ee6b43b605b3"
-xcp-ng-config.evr = "0-2.4"
+xcp-ng-config.key = "3b0ab1144045f99a9d83e068b8b0df917538395dec65d06488a37949d5170df0"
+xcp-ng-config.evr = "0-2.5"
 
 # xcp-ng-deps
 xcp-ng-deps.build = 1
