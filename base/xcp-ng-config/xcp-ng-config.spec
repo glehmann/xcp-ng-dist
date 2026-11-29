@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.3%{?dist}
+Release:        2.4%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -25,18 +25,19 @@ Source1:        RPM-GPG-KEY-xcpng-ci
 XCP-ng configuration files
 
 %install
+# the units masked by symlinks to /dev/null, relative ones, which rpmbuild does not warn about, unlike absolute ones
 # mask stunnel.service, we use only stunnel@xapi.service
 install -d -m755 %{buildroot}%{_sysconfdir}/systemd/system
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/stunnel.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/stunnel.service
 
 # mask sshd.socket, we use only sshd.service: having both enabled makes them
 # conflict, which prevents ssh from being reliably available at boot when
 # configured in xapi
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/sshd.socket
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/sshd.socket
 
 # mask nbd-server.service: xapi requires nbd for nbd-client, and serves NBD itself, with xapi-nbd; the server of
 # nbd, enabled as no preset disables it, fails at boot without exports
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/nbd-server.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/nbd-server.service
 
 # enable persistent systemd journal
 install -d -m755 %{buildroot}/var/log/journal
@@ -97,8 +98,8 @@ EOF
 
 # Mask services installed by iptables-services
 install -d -m 755 %{buildroot}%{_sysconfdir}/systemd/system
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/iptables.service
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/iptables.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
 
 %files
 %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/00-custom.conf
@@ -116,6 +117,9 @@ ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
 /var/log/journal/
 
 %changelog
+* Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.4
+- Mask the units by relative symlinks to /dev/null, which rpmbuild does not warn about
+
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.3
 - The repositories of all the stages: the releases, of the release bucket, enabled, and testing, ci and incoming
   disabled, each checked with the key of its stage, the release key or the CI key, its packages and metadata
