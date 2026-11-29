@@ -41,8 +41,9 @@
 %global _python_bytecompile_errors_terminate_build 0
 
 # the time and host of the build in the kernel, as uname -v shows them, and in the headers of kheaders.ko: the date of
-# the changelog, and no random name of a container, for the builds of the same sources to make the same files
-%global kbuild_env export KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -u -d @$SOURCE_DATE_EPOCH)" KBUILD_BUILD_HOST=xcp-ng
+# the changelog, and no random name of a container, for the builds of the same sources to make the same files; and no
+# random hash seed, whose order of the sets of variants gen_header.py writes in the msm headers
+%global kbuild_env export KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -u -d @$SOURCE_DATE_EPOCH)" KBUILD_BUILD_HOST=xcp-ng PYTHONHASHSEED=0
 
 # %%define lp_devel_dir %%{_usrsrc}/kernel-%%{version}-%%{release}
 #
@@ -53,7 +54,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 9%{dist}
+Release: 10%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -228,6 +229,9 @@ Provides: python3-perf
 
 %prep
 %autosetup -p1 -n %{name} -C
+# the year of the copyright in the msm headers that of the changelog, not of the build
+sed -i 's/datetime\.date\.today()\.year/datetime.datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), datetime.timezone.utc).year/' \
+    drivers/gpu/drm/msm/registers/gen_header.py
 %{?_cov_prepare}
 
 %build
@@ -520,6 +524,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-10
+- Build the same msm headers for the same sources: no random hash seed, which ordered the usage tables of a6xx.xml.h,
+  and the year of the changelog in their copyright, not that of the build
+
 * Tue Nov 24 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-9
 - Build for aarch64 too, with its configuration: that of x86_64 for the options they share, and UEK's for those of arm64
 - The kexec of Xen and its cpu_policy hypercalls, in the patches, on x86 only, where they are
