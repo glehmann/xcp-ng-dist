@@ -1,14 +1,16 @@
 name: Promote
 
-# the stages after incoming, ci, testing and release, each published from the commit of its branch, stage/<stage>: a
-# promotion moves the branch, by a fast-forward to the commit of the previous stage, like incoming's, master's, or a
+# the stages after incoming, ci, testing and release, of each version, each published from the commit of its branch,
+# stage/<release>/<stage>, like stage/9.0/testing, which must be of that version, its [publish] release: a promotion
+# moves the branch, by a fast-forward to the commit of the previous stage, like incoming's, its version branch's, or a
 # maintenance branch's, which built and pushed all its builds and ISOs. Nothing is built: publish --fetch-only fails
 # rather than build what the main bucket misses. ci and testing go to the main bucket, signed by the CI key; release to
 # the release bucket, its builds those of the main bucket signed again by the release key, and its ISOs made for it,
-# natively, in the release environment, which only stage/release deploys to. Who promotes is who may push the branch.
+# natively, in the release environment, which only stage/*/release deploys to. Who promotes is who may push the
+# branch.
 on:
   push:
-    branches: ["stage/*"]
+    branches: ["stage/*/*"]
 
 permissions: {}
 
@@ -19,7 +21,7 @@ jobs:
   # the ISOs of the release, with the packages signed by the release key: made natively, as the programs of their
   # packages run to make them, and pushed to the release bucket, for the publication to take them
   isos:
-    if: vars.XCRAFT_ROLE == 'public' && github.ref_name == 'stage/release'
+    if: vars.XCRAFT_ROLE == 'public' && endsWith(github.ref_name, '/release')
     strategy:
       fail-fast: false
       matrix:
@@ -43,6 +45,17 @@ jobs:
           persist-credentials: false
           # master and the maintenance branches, whose first-parent chains tell whose the commit is
           fetch-depth: 0
+      # of the version of the branch
+      - &release
+        name: Check the version
+        run: |
+          release=${GITHUB_REF_NAME#stage/} && release=${release%/*}
+          published=$(python3 -c 'import tomllib as t
+          print(t.load(open("xcraft.toml", "rb"))["publish"]["release"])')
+          if [ "$published" != "$release" ]; then
+            echo "::error::$GITHUB_REF_NAME is of $release, but its commit of $published"
+            exit 1
+          fi
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
           version: "0.10.x"
@@ -83,21 +96,22 @@ jobs:
     # once the ISOs of a release are pushed; the other stages have those pushed by the build of the commit
     if: >-
       !cancelled() && vars.XCRAFT_ROLE == 'public'
-      && (needs.isos.result == 'success' || (needs.isos.result == 'skipped' && github.ref_name != 'stage/release'))
+      && (needs.isos.result == 'success' || (needs.isos.result == 'skipped' && !endsWith(github.ref_name, '/release')))
     runs-on: ubuntu-latest
-    environment: ${{ github.ref_name == 'stage/release' && 'release' || 'main' }}
+    environment: ${{ endsWith(github.ref_name, '/release') && 'release' || 'main' }}
     # in the order of the pushes of the branch
     concurrency:
       group: promote-${{ github.ref }}
     env:
       SIGNING_KEY_FINGERPRINT: ${{ vars.SIGNING_KEY_FINGERPRINT }}
       XCRAFT_KEY: ${{ vars.SIGNING_KEY_FINGERPRINT }}
-      TO: ${{ github.ref_name == 'stage/release' && 'release' || 'main' }}
+      TO: ${{ endsWith(github.ref_name, '/release') && 'release' || 'main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
+      - *release
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
           version: "0.10.x"
@@ -122,7 +136,7 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
-          xcraft publish --locked --fetch-only --to "$TO" --stage "${GITHUB_REF_NAME#stage/}" \
+          xcraft publish --locked --fetch-only --to "$TO" --stage "${GITHUB_REF_NAME##*/}" \
             --key "$SIGNING_KEY_FINGERPRINT"
       - name: Clean up signing
         if: always()
