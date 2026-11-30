@@ -28,8 +28,11 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      # numbered against its version branch, the main branch of its xcraft.toml, as the public repository has it
       - run: |
-          git fetch --no-tags "$PUBLIC_REPOSITORY" +master:refs/remotes/origin/master
+          main=$(python3 -c 'import tomllib as t
+          print(t.load(open("xcraft.toml", "rb")).get("main_branch", "master"))')
+          git fetch --no-tags "$PUBLIC_REPOSITORY" "+$main:refs/remotes/origin/$main"
           printf 'XCRAFT_MAINTENANCE=%s\n' "$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
