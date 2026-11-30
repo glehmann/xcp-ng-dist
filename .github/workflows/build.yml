@@ -1,16 +1,18 @@
 name: Build
 
-# the builds of all the packages of master, natively on each architecture, pushed to the remote storage with their
-# sources and compiler caches, for the other builders and the developers to fetch rather than build them again, then
-# published in the incoming stage, all the architectures in one snapshot; the other branches are built by their pull
-# requests only, of forks too, see pull-request.yml. The maintenance branches too, numbered against themselves, their
-# builds pushed for the promotion of their commits to the stages, see promote.yml, but not published. The repository
-# variable XCRAFT_ROLE tells which branches a repository builds: public, the public one, master and the maintenance
-# branches; private, the private one of the embargoes, its embargo branches only, to its private bucket, never master,
-# which it has for the developers only, see master-sync.yml; without it, nothing
+# the builds of all the packages of the version branches, master, the next version, and those of the older ones, like
+# 9.0, natively on each architecture, pushed to the remote storage with their sources and compiler caches, for the
+# other builders and the developers to fetch rather than build them again, then published in the incoming stage of
+# their version, all the architectures in one snapshot; the other branches are built by their pull requests only, of
+# forks too, see pull-request.yml. The maintenance branches too, numbered against themselves, their builds pushed for
+# the promotion of their commits to the stages, see promote.yml, but not published. The version branches are those
+# without a slash, the maintenance ones have one. The repository variable XCRAFT_ROLE tells which branches a
+# repository builds: public, the public one, the version and the maintenance branches; private, the private one of the
+# embargoes, its embargo branches only, to its private bucket, never the version branches, which it has for the
+# developers only, see master-sync.yml; without it, nothing
 on:
   push:
-    branches: [master, "maint/**", "embargo/**"]
+    branches: [master, "[0-9]+.[0-9]+", "maint/**", "embargo/**"]
 
 permissions: {}
 
@@ -30,7 +32,7 @@ jobs:
       || (vars.XCRAFT_ROLE == 'private' && startsWith(github.ref_name, 'embargo/'))
     runs-on: ${{ matrix.runner }}
     # the CI key and the credentials of the bucket, in its environment, which only the branches built deploy to: a
-    # branch changing this workflow cannot get them; main, of master and the maintenance branches, or private, of the
+    # branch changing this workflow cannot get them; main, of the version and maintenance branches, or private, of the
     # embargo branches, with the CI key too, the builds copied as they are once the embargo ends
     environment: ${{ startsWith(github.ref_name, 'embargo/') && 'private' || 'main' }}
     # one push at a time on each architecture: the latest one has the latest builds
@@ -48,14 +50,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          # the previous commit, which the build IDs of the main branch are checked against; all of them for a
-          # maintenance branch, whose commits are told from master's by their first-parent chains
-          fetch-depth: ${{ github.ref_name == 'master' && 2 || 0 }}
+          # the previous commit, which the build IDs of a version branch are checked against; all of them for a
+          # maintenance branch, whose commits are told from its version branch's by their first-parent chains
+          fetch-depth: ${{ !contains(github.ref_name, '/') && 2 || 0 }}
       - name: Number against the maintenance branch
-        if: github.ref_name != 'master'
+        if: contains(github.ref_name, '/')
         run: |
-          # master as the public repository has it, current, whatever the private one has
-          git fetch --no-tags "$PUBLIC_REPOSITORY" +master:refs/remotes/origin/master
+          # its version branch, the main branch of its xcraft.toml, as the public repository has it, current, whatever
+          # the private one has
+          main=$(python3 -c 'import tomllib as t
+          print(t.load(open("xcraft.toml", "rb")).get("main_branch", "master"))')
+          git fetch --no-tags "$PUBLIC_REPOSITORY" "+$main:refs/remotes/origin/$main"
           printf 'XCRAFT_MAINTENANCE=%s\n' "$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       # the private bucket, read with credentials, which the embargo branches fetch their builds from; the pushes
       # have their own, which write it
@@ -138,11 +143,12 @@ jobs:
 
   # the snapshot of all the architectures, once each pushed its builds and its ISOs: published from one of them, which
   # fetches nothing but the ISOs, the storage copying the builds; a publication replaces all the architectures of the
-  # stage
+  # stage, of the version of the branch, its [publish] release
   publish:
     needs: build
-    # master's only: the commits of the maintenance branches are published by their promotion, see promote.yml
-    if: github.ref_name == 'master'
+    # the version branches' only: the commits of the maintenance branches are published by their promotion, see
+    # promote.yml
+    if: ${{ !contains(github.ref_name, '/') }}
     runs-on: ubuntu-latest
     environment: main
     # in the order of the pushes, the latest one last

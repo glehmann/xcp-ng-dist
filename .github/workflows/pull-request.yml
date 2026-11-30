@@ -68,19 +68,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          # the merge with master and master, which the build IDs of the main branch are checked against; all of them
-          # for a maintenance branch, whose commits are told from master's by their first-parent chains
-          fetch-depth: ${{ github.base_ref == 'master' && 2 || 0 }}
-      # the master the merge commit was made from, its first parent, as the main branch xcraft looks for, which the
-      # checkout of a pull request does not have: without it, all the builds would be final ones; or the maintenance
-      # branch, numbered against, with master as the public repository has it
+          # the merge with its version branch and that branch, which the build IDs of the main branch are checked
+          # against; all of them for a maintenance branch, whose commits are told from its version branch's by their
+          # first-parent chains
+          fetch-depth: ${{ !contains(github.base_ref, '/') && 2 || 0 }}
+      # the version branch the merge commit was made from, its first parent, as the main branch xcraft looks for, which
+      # the checkout of a pull request does not have: without it, all the builds would be final ones; or the
+      # maintenance branch, numbered against, with its version branch, the main branch of its xcraft.toml, as the public
+      # repository has it
       - env:
           BASE_REF: ${{ github.base_ref }}
           PUBLIC_REPOSITORY: ${{ vars.XCRAFT_PUBLIC_REPOSITORY || format('{0}/{1}', github.server_url, github.repository) }}
         run: |
           git update-ref "refs/remotes/origin/$BASE_REF" HEAD^1
-          if [ "$BASE_REF" != master ]; then
-            git fetch --no-tags "$PUBLIC_REPOSITORY" +master:refs/remotes/origin/master
+          if [ "${BASE_REF#*/}" != "$BASE_REF" ]; then
+            main=$(python3 -c 'import tomllib as t
+          print(t.load(open("xcraft.toml", "rb")).get("main_branch", "master"))')
+            git fetch --no-tags "$PUBLIC_REPOSITORY" "+$main:refs/remotes/origin/$main"
             printf 'XCRAFT_MAINTENANCE=%s\n' "$BASE_REF" >> "$GITHUB_ENV"
           fi
       # the private bucket, read with credentials, which the embargo branches fetch their builds from
@@ -149,7 +153,7 @@ jobs:
             rm -rf "$GNUPGHOME"
           fi
 
-  # the snapshot of all the architectures, from their development builds, and master's builds for the others, copied
+  # the snapshot of all the architectures, from their development builds, and the target's builds for the others, copied
   # from the main bucket; a publication replaces all the architectures of the stage
   publish:
     needs: build
@@ -174,7 +178,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - if: env.PUBLISH == 'true'
-        run: git update-ref refs/remotes/origin/master HEAD^1
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git update-ref "refs/remotes/origin/$BASE_REF" HEAD^1
       - if: env.PUBLISH == 'true'
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
@@ -241,9 +247,9 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_SECRET_ACCESS_KEY }}
         run: |
           xcraft publish --locked --to dev --stage "$STAGE" --dev "$XCRAFT_DEV" --summary "$RUNNER_TEMP/stage.md"
-      # what the pull request changes in the packages of the snapshot of each architecture, compared with master,
+      # what the pull request changes in the packages of the snapshot of each architecture, compared with its target,
       # without building: for the comment, which goes without them if it fails
-      - name: Compare the packages with master
+      - name: Compare the packages with the target
         if: env.PUBLISH == 'true'
         continue-on-error: true
         run: |
@@ -258,6 +264,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.number }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
           marker="<!-- xcraft stage -->"
           body="$(
@@ -265,7 +272,7 @@ jobs:
             cat "$RUNNER_TEMP/stage.md"
             for arch in x86_64_v2 aarch64; do
               if [ -s "$RUNNER_TEMP/contents-$arch.md" ]; then
-                printf '\n#### The packages of %s, compared with master\n\n' "$arch"
+                printf '\n#### The packages of %s, compared with %s\n\n' "$arch" "$BASE_REF"
                 cat "$RUNNER_TEMP/contents-$arch.md"
               fi
             done
