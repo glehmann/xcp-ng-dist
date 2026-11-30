@@ -18,15 +18,12 @@ embargo_branches = ["embargo/*"]
 ccache_size = { kernel = "20G" }
 logo = "https://xcp-ng.org/assets/img/mainlogo.png"
 
+# the macros of XCP-ng, of the package installing them, for the builds without xcraft
+macro_files = ["base/xcp-ng-release/macros.dist"]
+
 [macros]
-dist = "%{?autorev}.xcpng8.99"
-xcpng = "9"
-xenserver = "9"
 # the binary packages compressed by as many threads as CPUs, rather than one: the same packages, whatever their number
 _binary_payload = "w19T.zstdio"
-# the release without the number of the build of %autorev: the same for the builds of the same sources, for what
-# they embed, like the version of grub
-source_release = '%{lua:local r, a = rpm.expand("%{release}"), rpm.expand("%{?autorev}"); local i = a ~= "" and r:find(a, 1, true); print(i and r:sub(1, i - 1) .. r:sub(i + #a) or r)}'
 # the same files for the same sources, whatever the release, so that xcraft can keep the build a rebuild reproduces:
 # no release in the build IDs and the names of the debug files and sources, which only matter for several versions
 # installed side by side, and no package note, which only names the package of a crashing binary without the rpm

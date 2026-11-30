@@ -1,13 +1,11 @@
-# XCP-ng: TO BE UPDATED FOR EACH NEW RELEASE
-# TODO: use data from branding file instead
-%define PRODUCT_VERSION 8.99.0
-%define PRODUCT_VERSION_TEXT 8.99
+# XCP-ng: the version of XCP-ng, and its other macros, of the file this package installs, see macros.dist: updated
+# there for each new release
+%{load:%{_sourcedir}/macros.dist}
+%define PRODUCT_VERSION %{xcpng_version}.0
+%define PRODUCT_VERSION_TEXT %{xcpng_version}
 %define PRODUCT_VERSION_TEXT_SHORT %{PRODUCT_VERSION_TEXT}
 %define PLATFORM_VERSION 3.4.0
-%define BUILD_NUMBER 8.99.0
-%define xcpng_major 9
-# XCP-ng: macro tested by some spec files inherited from XenServer
-%define xenserver_major 9
+%define BUILD_NUMBER %{PRODUCT_VERSION}
 
 # This package is special since the package version needs to
 # match the product version. When making a change to the source
@@ -23,8 +21,8 @@
 %define _unitdir /usr/lib/systemd/system
 
 Name:           xcp-ng-release
-Version:        8.99.0
-Release:        12%{?autorev}
+Version:        %{PRODUCT_VERSION}
+Release:        13%{?autorev}
 Summary:        XCP-ng release file
 Group:          System Environment/Base
 License:        GPLv2
@@ -66,6 +64,7 @@ Source0:        https://github.com/xcp-ng/xcp-ng-release/archive/v%{version}/xcp
 Source700:      macros.x86_64_v2
 Source701:      https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10-EPEL-AltArch
 Source702:      https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10
+Source703:      macros.dist
 
 # XCP-ng Patches generated during maintenance period with `git format-patch --no-numbered --no-signature v8.3.0`
 Patch1001: 0001-fix-curl-resolve-TLS-issue-caused-by-restrictive-con.patch
@@ -152,21 +151,8 @@ touch -r %{buildroot}%{_sysconfdir}/issue.net %{buildroot}%{_sysconfdir}/issue
 rm %{buildroot}%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-{CentOS-7,CentOS-Debug-7,EPEL-7}
 install -m 644 %{SOURCE701} %{SOURCE702} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
-# set up the dist tag macros
-install -d -m 755 %{buildroot}%{_sysconfdir}/rpm
-cat >> %{buildroot}%{_sysconfdir}/rpm/macros.dist << EOF
-# dist macros.
-
-%%centos_ver %{base_release_version}
-%%centos %{base_release_version}
-%%rhel %{base_release_version}
-%%almalinux_ver %{base_release_version}
-%%almalinux %{base_release_version}
-%%dist %%{?autorev}.xcpng%{PRODUCT_VERSION_TEXT_SHORT}
-%%el%{base_release_version} 1
-%%xenserver %{xenserver_major}
-%%xcpng %{xcpng_major}
-EOF
+# the macros of XCP-ng, which xcraft builds with too
+install -D -m 644 %{SOURCE703} %{buildroot}%{_sysconfdir}/rpm/macros.dist
 
 # These variables should be set in the build environment to change rpm names
 mkdir -p %{buildroot}%{_sysconfdir}/rpm
@@ -581,6 +567,10 @@ systemctl preset-all --preset-mode=enable-only || :
 
 # Keep this changelog through future updates
 %changelog
+* Mon Nov 30 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-13
+- The RPM macros of XCP-ng from macros.dist, which xcraft builds with too, with the version of XCP-ng, which this
+  package takes as its own, and %%source_release, for the builds without xcraft
+
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-12
 - xs-fcoe configured by the fcoe-utils of EL10, in /etc/fcoe/config, rather than /etc/sysconfig/fcoe, which it no
   longer ships, and without failing on the drivers the kernel lacks, like qedf
