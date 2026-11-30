@@ -1,0 +1,17 @@
+# The RPM macros of XCP-ng, installed as /etc/rpm/macros.dist: for its hosts, for the builds without xcraft, whose
+# build roots install this package, and for those of xcraft, which reads this file, see macro_files in xcraft.toml.
+# The version of XCP-ng, which this package takes as its own
+%xcpng_version 8.99
+%xcpng 9
+%xenserver 9
+%dist %{?autorev}.xcpng%{xcpng_version}
+# those of AlmaLinux, whose release this package replaces
+%centos_ver 10
+%centos 10
+%rhel 10
+%almalinux_ver 10
+%almalinux 10
+%el10 1
+# the release without the number of the build of %autorev: the same for the builds of the same sources, for what
+# they embed, like the version of grub
+%source_release %{lua:local r, a = rpm.expand("%{release}"), rpm.expand("%{?autorev}"); local i = a ~= "" and r:find(a, 1, true); print(i and r:sub(1, i - 1) .. r:sub(i + #a) or r)}
