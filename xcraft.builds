@@ -331,7 +331,7 @@ xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
-xcp-ng-config.build = 1
+xcp-ng-config.build = 2
 xcp-ng-config.key = "49944e06083ffe3817ec0c3353cf7afec0003dbd6e03eb0a80572d6e01ada3cb"
 xcp-ng-config.evr = "0-2.5"
 
