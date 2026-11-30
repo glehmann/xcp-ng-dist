@@ -1,9 +1,10 @@
 name: Master sync
 
-# master of the private repository of the embargoes, fast-forwarded to the public one's, for the developers to start
-# and rebase their embargo branches: never built there, see build.yml, whose CI fetches the public master itself. A
-# deploy key, the only one a ruleset lets update master, pushes it: the token of the workflow cannot push the changes
-# of the workflows. It fails, rather than force, when master went elsewhere.
+# the version branches of the private repository of the embargoes, master and those of the older versions, like 9.0,
+# fast-forwarded to the public one's, for the developers to start and rebase their embargo branches: never built
+# there, see build.yml, whose CI fetches the public version branch itself. A deploy key, the only one a ruleset lets
+# update them, pushes them: the token of the workflow cannot push the changes of the workflows. It fails, rather than
+# force, when one went elsewhere.
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -27,10 +28,14 @@ jobs:
           PUBLIC_REPOSITORY: ${{ vars.XCRAFT_PUBLIC_REPOSITORY }}
           MASTER_SYNC_KEY: ${{ secrets.MASTER_SYNC_KEY }}
         run: |
-          git fetch --no-tags "$PUBLIC_REPOSITORY" master
-          git merge --ff-only FETCH_HEAD
           key="$RUNNER_TEMP/master-sync-key"
           (umask 077 && printf '%s\n' "$MASTER_SYNC_KEY" > "$key")
           trap 'rm -f "$key"' EXIT
-          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes" \
-            git push "git@github.com:$GITHUB_REPOSITORY.git" HEAD:master
+          # the version branches are named after their versions, without a slash
+          for branch in $(git ls-remote --heads "$PUBLIC_REPOSITORY" | sed -n 's#.*\trefs/heads/##p' \
+              | grep -E '^(master|[0-9]+\.[0-9]+)$'); do
+            git fetch --no-tags "$PUBLIC_REPOSITORY" "$branch"
+            # without --force: git refuses what is not a fast-forward
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes" \
+              git push "git@github.com:$GITHUB_REPOSITORY.git" "FETCH_HEAD:refs/heads/$branch"
+          done
