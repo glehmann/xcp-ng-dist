@@ -1,0 +1,25 @@
+From: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+Subject: [PATCH] Sort the Makefiles of the sources, for reproducible builds
+
+find lists the Makefiles of the source directories in the order of the
+directory entries, which depends on the filesystem: the sources, and so the
+objects, were linked in another order on another machine, which made another
+binary.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -20,7 +20,7 @@
+ 
+ # List of all the source files.  It gets filled by including Makefile's from subdirectories
+ SRC :=
+-include $(shell find ./src -type f -name "Makefile")
++include $(sort $(shell find ./src -type f -name "Makefile"))
+ 
+ # List of all the object files, generated from the list of sorce files
+ OBJS := $(patsubst %.cpp, %.o, \
