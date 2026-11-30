@@ -5,12 +5,13 @@
 Name: xen-crashdump-analyser
 Summary: Xen crashdump analyser
 Version: 2.6.3
-Release: %{?xsrel}.1%{?dist}
+Release: %{?xsrel}.2%{?dist}
 # the crash dumps of Xen on x86, with x86 assembly
 ExclusiveArch: %{x86_64}
 License: GPL
 Group: Applications/System
 Source0: xen-crashdump-analyser-2.6.3.tar.gz
+Patch0: 0001-Sort-the-Makefiles-of-the-sources-for-reproducible-builds.patch
 BuildRequires: gcc-c++
 %{?_cov_buildrequires}
 
@@ -42,6 +43,9 @@ instructions, examples and more.
 %{?_cov_results_package}
 
 %changelog
+* Mon Nov 30 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.6.3-1.2
+- Sort the Makefiles of the sources, for the same binary whatever the filesystem
+
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.6.3-1.1
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 - Remove the clean section, which rpm no longer runs
