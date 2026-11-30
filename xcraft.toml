@@ -137,9 +137,9 @@ extra = [
 
 # the publications of CI, at each push of master: its latest snapshot is the last one only, without the older versions,
 # so that a revert removes the packages it reverts; its dated snapshots, with their builds, a starting point for a fix,
-# kept 7 days for now, rather than 90, to free the disk of the test storage
+# kept 2 days for now, rather than 90, to free the disk of the test storage
 [publish.stages.incoming]
-snapshot_days = 7
+snapshot_days = 2
 
 # the stages a commit is promoted to, after incoming, by its branch, stage/<stage>, see promote.yml: ci, once tested,
 # exact, for a withdrawn package to go; testing, for the testers, who can go back a version for 30 days
