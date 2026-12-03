@@ -1,7 +1,7 @@
-From 9b620017cb9e27ff9d6e58b8e78aa89de15a19fb Mon Sep 17 00:00:00 2001
+From 941f35d29f5a7a221385e914f3325c74350eede1 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Mon, 8 Dec 2025 17:46:47 +0100
-Subject: [PATCH 5/6] updater: let build_repo_list return repo objects not just
+Subject: [PATCH 6/7] updater: let build_repo_list return repo objects not just
  names
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>

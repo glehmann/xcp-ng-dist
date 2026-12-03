@@ -1,7 +1,7 @@
-From 52acdcc7a34db75669cc8d02e936579da344bc8f Mon Sep 17 00:00:00 2001
+From e52850a4a314a64ecbdfffa3f39311600dede0e2 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Mon, 8 Dec 2025 16:45:02 +0100
-Subject: [PATCH 4/6] Switch all plugins to python3 for consistency
+Subject: [PATCH 5/7] Switch all plugins to python3 for consistency
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
 ---
@@ -38,7 +38,7 @@ index 158d72c..90747b0 100755
  
  import json
 diff --git a/SOURCES/etc/xapi.d/plugins/lsblk.py b/SOURCES/etc/xapi.d/plugins/lsblk.py
-index 169e8e9..8a35104 100755
+index 542c9ba..64deef2 100755
 --- a/SOURCES/etc/xapi.d/plugins/lsblk.py
 +++ b/SOURCES/etc/xapi.d/plugins/lsblk.py
 @@ -1,4 +1,4 @@
@@ -78,7 +78,7 @@ index 4374c17..97b6046 100755
  
  import json
 diff --git a/SOURCES/etc/xapi.d/plugins/sdncontroller.py b/SOURCES/etc/xapi.d/plugins/sdncontroller.py
-index 6efe672..513a0f9 100755
+index bd0756e..76abbe4 100755
 --- a/SOURCES/etc/xapi.d/plugins/sdncontroller.py
 +++ b/SOURCES/etc/xapi.d/plugins/sdncontroller.py
 @@ -1,4 +1,4 @@
@@ -88,7 +88,7 @@ index 6efe672..513a0f9 100755
  import json
  import re
 diff --git a/SOURCES/etc/xapi.d/plugins/service.py b/SOURCES/etc/xapi.d/plugins/service.py
-index 904412a..bfe00fa 100755
+index 2f4bf22..3aa68da 100755
 --- a/SOURCES/etc/xapi.d/plugins/service.py
 +++ b/SOURCES/etc/xapi.d/plugins/service.py
 @@ -1,4 +1,4 @@

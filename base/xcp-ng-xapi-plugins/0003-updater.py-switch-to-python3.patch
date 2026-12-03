@@ -1,14 +1,15 @@
-From 76720b56a8c953bb9f3228dbd8219ede0a4b096e Mon Sep 17 00:00:00 2001
+From b03ec1bfb9ba2b680db97c3e389ea3b1dbaa5254 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Mon, 8 Dec 2025 16:37:59 +0100
-Subject: [PATCH 2/6] updater.py: switch to python3
+Subject: [PATCH 3/7] updater.py: switch to python3
 
 Despite the unversioned "python" shebang, the code was indeed py2-specific.
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
 ---
  SOURCES/etc/xapi.d/plugins/updater.py | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ tests/test_updater.py                 | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/SOURCES/etc/xapi.d/plugins/updater.py b/SOURCES/etc/xapi.d/plugins/updater.py
 index 1140207..b296bb7 100755
@@ -43,6 +44,28 @@ index 1140207..b296bb7 100755
      if CONFIGURATION_FILE not in config.read(CONFIGURATION_FILE):
          raise Exception('could not read file %s' % CONFIGURATION_FILE)
  
+diff --git a/tests/test_updater.py b/tests/test_updater.py
+index d24137c..8768ceb 100644
+--- a/tests/test_updater.py
++++ b/tests/test_updater.py
+@@ -376,7 +376,7 @@ class MockedUpdaterConfigParser(ConfigParser):
+ 
+ CONFIG_PROXIES = '{"repo_yum": "http://user:password@proxy.example.com:3128", "repo_yum_2": "_none_", "repo_yum_3": "_none_"}' # noqa: E501
+ 
+-@mock.patch('ConfigParser.ConfigParser', new_callable=lambda: MockedUpdaterConfigParser)
++@mock.patch('configparser.ConfigParser', new_callable=lambda: MockedUpdaterConfigParser)
+ class TestGetProxies:
+     def test_get_proxies(self, ConfigParser, fs):
+         res = get_proxies(None, None)
+@@ -392,7 +392,7 @@ class TestGetProxies:
+             assert e.value.params[0] == '-1'
+             assert e.value.params[1] == 'Error!'
+ 
+-@mock.patch('ConfigParser.ConfigParser', new_callable=lambda: MockedUpdaterConfigParser)
++@mock.patch('configparser.ConfigParser', new_callable=lambda: MockedUpdaterConfigParser)
+ class TestSetProxies:
+     def test_set_proxies(self, ConfigParser, fs):
+         fs.create_dir('/etc/yum.repos.d')
 -- 
 2.47.3
 

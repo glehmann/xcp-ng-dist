@@ -363,9 +363,8 @@ xcp-ng-release.requires."xcp-ng-release-config" = ["bash", "python3"]
 
 # xcp-ng-xapi-plugins
 xcp-ng-xapi-plugins.build = 1
-xcp-ng-xapi-plugins.key = "0bbdd9618683300af83e1b5a20d7cc5830ee443f63c9585a4862f18c68b8a9dc"
-xcp-ng-xapi-plugins.accepts = "bf0044bec200271935f3d5159680a9ffafcde4278bfca0d27dcc497c8e99bdde"
-xcp-ng-xapi-plugins.evr = "1.17.0-1.1"
+xcp-ng-xapi-plugins.key = "0ed6434024bb1025270ccb2b6bfb72fab60e804c6f9b2840392cda7aef4e2cd3"
+xcp-ng-xapi-plugins.evr = "1.18.0-1.1"
 xcp-ng-xapi-plugins.requires."xcp-ng-xapi-plugins" = ["python3"]
 
 # xcp-python-libs

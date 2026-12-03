@@ -1,7 +1,7 @@
-From b7bc8bd81cc32f6a15403ddffbfea0c0cf1c8445 Mon Sep 17 00:00:00 2001
+From 333cb8b000825c7a6a2741ec88f4d57e197f1f40 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Mon, 8 Dec 2025 16:44:01 +0100
-Subject: [PATCH 3/6] Remove shebang from lib
+Subject: [PATCH 4/7] Remove shebang from lib
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
 ---
@@ -9,7 +9,7 @@ Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
  1 file changed, 1 deletion(-)
 
 diff --git a/SOURCES/etc/xapi.d/plugins/xcpngutils/__init__.py b/SOURCES/etc/xapi.d/plugins/xcpngutils/__init__.py
-index 6da69b9..fc5e47e 100644
+index c518509..324c794 100644
 --- a/SOURCES/etc/xapi.d/plugins/xcpngutils/__init__.py
 +++ b/SOURCES/etc/xapi.d/plugins/xcpngutils/__init__.py
 @@ -1,4 +1,3 @@

@@ -1,7 +1,9 @@
-From cb0a80111a29b4dbe1af91f499230cb43d4b5707 Mon Sep 17 00:00:00 2001
+From 9b048dd9d186598b5d7b8458c504c0616827353a Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Mon, 8 Dec 2025 18:39:00 +0100
-Subject: [PATCH 6/6] WIP: Q&D port from yum to dnf
+Subject: [PATCH 7/7] WIP: Q&D port from yum to dnf
+
+Switches CI to Almalinux 10.0 for python dnf module.
 
 APIs have vastly changed.
 
@@ -19,9 +21,23 @@ of patches.
 * the run_command('yum') was replaced by 'dnf' but untested, it should
   anyway probably be replaced by the suitable library call
 ---
+ .github/workflows/main.yml            |  2 +-
  SOURCES/etc/xapi.d/plugins/updater.py | 42 +++++++++++++--------------
- 1 file changed, 20 insertions(+), 22 deletions(-)
+ 2 files changed, 21 insertions(+), 23 deletions(-)
 
+diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+index 44409dd..541087a 100644
+--- a/.github/workflows/main.yml
++++ b/.github/workflows/main.yml
+@@ -6,7 +6,7 @@ on:
+ 
+ jobs:
+   pytest:
+-    runs-on: ubuntu-24.04
++    runs-on: ghcr.io/almalinux/10-base:10.0
+     steps:
+     - name: checkout
+       uses: actions/checkout@v6
 diff --git a/SOURCES/etc/xapi.d/plugins/updater.py b/SOURCES/etc/xapi.d/plugins/updater.py
 index 418f9a0..e058dba 100755
 --- a/SOURCES/etc/xapi.d/plugins/updater.py
