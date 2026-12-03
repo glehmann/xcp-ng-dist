@@ -9,10 +9,9 @@ biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
 blktap.build = 1
-blktap.key = "c8d2650c2944a50003999306b10194ede9be225d847df5dfb903c23e58376053"
-blktap.accepts = "a80b1894d466a331bd84633a4e010730dfd4967e191a4896edf28de1e4d7b69c"
-blktap.evr = "4.0.8-1.5"
-blktap.requires."blktap" = ["bash", "glibc", "libaio", "libuuid", "openssl-libs", "xen-libs", "zlib-ng-compat"]
+blktap.key = "8e4b2c557221b638122da890af8c6faa019f5fc2efa07cfd5abe704bb2a14f3d"
+blktap.evr = "1:3.55.5-12.4.1"
+blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
 blktap.requires."vhd-util-standalone" = ["glibc", "libuuid", "openssl-libs"]
 
@@ -206,15 +205,11 @@ qemu.requires."qemu" = ["glib2", "glibc", "libaio", "libgcc", "libjpeg-turbo", "
 
 # sm
 sm.build = 1
-sm.key = "01ba9386c798c07de238d6e127c89fad715193a177cc72f0da1377f2548b2728"
-sm.accepts = "c1385eaa8b1b7a23582997973ac203043c4fd8fbf37174e9bbb89581658ed063"
-sm.evr = "4.1.12-1.3"
-sm.requires."python3-sm-compat" = ["sm"]
-sm.requires."python3-sm-libs" = ["python3"]
-sm.requires."python3-sm-test-plugins" = ["python3"]
-sm.requires."sm" = ["bash", "python3", "python3-sm-compat", "python3-sm-libs", "sm-compat", "sm-debugtools", "sm-fairlock"]
-sm.requires."sm-debugtools" = ["glibc"]
+sm.key = "5ff8f1429175be0d4f091d496edbb14688c699a3d6a8ea81c7059672c3aacaa4"
+sm.evr = "1:3.2.12-25.3.1"
+sm.requires."sm" = ["bash", "glibc", "libgomp", "python3", "sm-fairlock"]
 sm.requires."sm-fairlock" = ["glibc", "python3"]
+sm.requires."sm-test-plugins" = ["python3"]
 
 # ssmtp
 ssmtp.build = 1
@@ -265,7 +260,7 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "9dbe860aa25af219418af9f3d9623c3a6c404258cc6e8188e5488d2b9020d1dd"
+xapi.key = "8cc5e91e4e40ed7280589bb66a22b2b51274d8708f9250e6ee8aafd4fae73dfe"
 xapi.evr = "26.19.0-2.6"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -322,8 +317,9 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 2
-xcp-featured.key = "8ef716a3535be286ee07536f1bc19aedee0efb184d14ac5a0e4b615257958470"
+xcp-featured.build = 1
+xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
+xcp-featured.accepts = "c6477dc76ad68082b9616348deb6ec8a4b18249b690b639f1aca816e440d83fe"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 

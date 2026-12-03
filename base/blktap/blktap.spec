@@ -1,14 +1,31 @@
-%global package_speccommit 22717df73a3c1a3fad92fc1fc268b37bc45b4eeb
-%global package_srccommit v4.0.8
+%global package_speccommit c08977eaa0c6049d0fb43efefc0c33519070b80e
+%global usver 3.55.5
+%global xsver 12
+%global xsrel %{xsver}%{?xscount}%{?xshash}
+%global package_srccommit v3.55.5
 
 Summary: blktap user space utilities
 Name: blktap
-Version: 4.0.8
-Release: 1%{?xsrel}.5%{?dist}
-License: BSD
+# XCP-ng: 3.55 after XenServer 9's 4.0, which we had
+Epoch: 1
+Version: 3.55.5
+Release: %{?xsrel}.4.1%{?dist}
+License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
-Source0: blktap-4.0.8.tar.gz
+Source0: blktap-3.55.5.tar.gz
+Patch0: ca-404370__enable_nbd_client_only_after_completing_handshake.patch
+Patch1: cp_54256_log_eopnotsupp
+Patch2: ca-408175__distinguish_logging_for_long_nbd_operations.patch
+Patch3: CP-308382_fix_sign_conversion_in_coalesce
+Patch4: fix_coalesced_size_conversion_in_vhd-util-coalesce.patch
+Patch5: ca-416464__return_blkif_rsp_eopnotsupp_for_eopnotsupp.patch
+Patch6: prevent_segfault_of_vhd-util_scan_on_vhd_with_corrupt_footer.patch
+Patch7: ca-431091__msync_cbt_log_before_munmap.patch
+Patch8: ca-429650__validate_guest_blkif_request_segment_bounds.patch
+Patch9: ca-429650__bound_nr_segments_by_seg_capacity_and_right-size_buffer-1.patch
+Patch10: ca-429650__add_unit_tests_for_blkif_request_segment_validation-1.patch
+Patch11: xsa521.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{release}-buildroot
 Obsoletes: xen-blktap < 4
@@ -18,6 +35,7 @@ BuildRequires: openssl-devel >= 3.0.0
 BuildRequires: gcc
 BuildRequires: binutils
 BuildRequires: liblsan-static
+BuildRequires: glib2-devel, gnutls-devel, libzstd-devel
 %{?_cov_buildrequires}
 Requires(post): systemd
 Requires(post): /sbin/ldconfig
@@ -27,15 +45,118 @@ Requires(postun): /sbin/ldconfig
 Requires: crontabs
 Requires: logrotate
 
-Conflicts: sm < 4.0.0
+Conflicts: sm < 3.0.1
 
 Provides: blktap(nbd) = 2.0
 
-# # XCP-ng patches
-# # Required by XOSTOR. Upstream PR: https://github.com/xapi-project/blktap/pull/378
-# Patch1001: 0001-Add-an-option-to-never-resolve-parent-path-when-vhd-.patch
-# # Required by sm (qcow2). Upstream PR: https://github.com/xapi-project/blktap/pull/417
-# Patch1002: 0002-Add-an-option-to-use-backup-footer-when-vhd-util-que.patch
+# XCP-ng patches
+# git format-patch XS-v3.55.5-12..v3.55.5-qcow2 --no-signature --no-numbered --zero-commit
+# Required by sm (qcow2). Upstream PR: https://github.com/xapi-project/blktap/pull/417
+Patch1001: 0001-Add-an-option-to-use-backup-footer-when-vhd-util-que.patch
+Patch1002: 0002-tapdisk-deduplicate-double-assignment-code.patch
+Patch1003: 0003-blktap-fix-a-typo-in-libaio-backend.h-header.patch
+Patch1004: 0004-tapdisk-document-final-param-in-__tapdisk_xenblkif_r.patch
+Patch1005: 0005-tapdisk-use-tapdisk_vbd_for_each_blkif-abstraction.patch
+Patch1006: 0006-blkif-Avoid-use-after-free-on-BLKIF_OP_WRITE_BARRIER.patch
+Patch1007: 0007-tapdisk-vbd-remove-double-assignment-of-error-variab.patch
+Patch1008: 0008-tapdisk-replace-flag-number-by-its-name.patch
+Patch1009: 0009-tapdisk-set-generic-TAPDISK_MESSAGE_MAX-limit-inside.patch
+Patch1010: 0010-tapdisk-remove-unused-file-tapdisk-diff.c.patch
+Patch1011: 0011-blkif-add-a-comment-on-memory-barrier-usage.patch
+Patch1012: 0012-tapback-Synchronise-usage-with-code.patch
+Patch1013: 0013-tap-ctl-fix-comments-of-tap_ctl_info-function.patch
+Patch1014: 0014-tapdisk-fix-hardcoded-array-size-with-a-macro.patch
+Patch1015: 0015-tapdisk-Replace-structure-name-in-sizeof.patch
+Patch1016: 0016-tapdisk-check-if-RD-macros-are-defined-in-ring.h-sin.patch
+Patch1017: 0017-tapdisk-Fix-a-typo-in-util.h-header.patch
+Patch1018: 0018-tapdisk-rename-field-pool-to-pool_name.patch
+Patch1019: 0019-td-req-remove-unused-field-gref.patch
+Patch1020: 0020-td-req-rename-tapreq-as-req.patch
+Patch1021: 0021-td-req-remove-old-code.patch
+Patch1022: 0022-td-req-fix-typo-in-a-comment.patch
+Patch1023: 0023-tapdisk-fix-warnings-about-discard-qualifiers.patch
+Patch1024: 0024-Update-definitions-to-use-ANSI-style.patch
+Patch1025: 0025-libqcow2-manage-libqcow2-sources-import.patch
+Patch1026: 0026-libqcow2-import-vanilla-sources-from-qemu-9.1.1.patch
+Patch1027: 0027-libqcow2-build-qcow2-library-for-tapdisk.patch
+Patch1028: 0028-libqcow2-fix-support-for-old-components-gcc-glibc-gl.patch
+Patch1029: 0029-tapdisk-protect-td_vbd_t-structure.patch
+Patch1030: 0030-tapdisk-protect-td_blktap_t-structure.patch
+Patch1031: 0031-tapdisk-protect-td_xenblkif-structure.patch
+Patch1032: 0032-tapdisk-protect-scheduler-structure.patch
+Patch1033: 0033-mocka-fix-scheduler-tests-according-mutex-protection.patch
+Patch1034: 0034-tapdisk-protect-td_nbdserver-structures.patch
+Patch1035: 0035-libqcow2-prepare-proper-cleanup-of-libqcow2-on-close.patch
+Patch1036: 0036-libqcow2-fix-use-after-free-in-qemu_deinit_main_loop.patch
+Patch1037: 0037-libqcow2-mask-signals-used-by-tapdisk.patch
+Patch1038: 0038-tapdisk-replace-signals-handling-by-signalfd.patch
+Patch1039: 0039-qcow2-driver-support-qcow2-images-in-tapdisk.patch
+Patch1040: 0040-qcow2-only-check-overlap-which-can-be-done-in-consta.patch
+Patch1041: 0041-qcow2-grow-up-caches-size.patch
+Patch1042: 0042-tapdisk-vbd-wake-up-scheduler-to-force-check-ring.patch
+Patch1043: 0043-tapdisk-blkif-never-lose-a-ring-check-request.patch
+Patch1044: 0044-tapdisk-blkif-check-the-ring-every-8-seconds.patch
+Patch1045: 0045-libqcow2-fix-use-after-free-of-commit_top_bs-in-comm.patch
+Patch1046: 0046-tapdisk-support-new-commit-command.patch
+Patch1047: 0047-qcow2-support-commit-command.patch
+Patch1048: 0048-tapdisk-support-new-query-command.patch
+Patch1049: 0049-qcow2-support-query-command.patch
+Patch1050: 0050-tapdisk-support-new-cancel-command.patch
+Patch1051: 0051-qcow2-support-cancel-command.patch
+Patch1052: 0052-feat-pass-error-details-up-to-tap-ctl-9.patch
+Patch1053: 0053-fix-skip-cbtlog-disks-in-commit-related-operations.patch
+Patch1054: 0054-qcow2-fix-lost-wakeups-in-the-commit-query-and-cance.patch
+Patch1055: 0055-qcow2-Handle-all-job-states-in-cancel.patch
+Patch1056: 0056-qcow2-join-thread-and-clean-on-failed-open.patch
+Patch1057: 0057-qcow2-fix-use-after-free-of-s-bh-when-a-commit-races.patch
+Patch1058: 0058-qcow2-stop-a-commit-job-from-outliving-driver-close.patch
+Patch1059: 0059-qcow2-cancel-also-a-created-and-not-yet-running-job.patch
+Patch1060: 0060-tapdisk-vbd-fix-image-lookup-when-there-is-no-image.patch
+Patch1061: 0061-qcow2-force-thread-naming.patch
+Patch1062: 0062-tapdisk-remove-unused-atomicio-source-files.patch
+Patch1063: 0063-vhd-check-the-length-at-the-limit-to-throw-ENAMETOOL.patch
+Patch1064: 0064-lvm-vhd-use-safe_strncpy-when-needed.patch
+Patch1065: 0065-qcow2-fix-qemu-img-lib-dependency.patch
+Patch1066: 0066-tapdisk-add-missing-dependencies.patch
+Patch1067: 0067-include-prepare-for-multi-queue-support.patch
+Patch1068: 0068-include-prepare-for-discard-support.patch
+Patch1069: 0069-include-prepare-for-persistent-grant-support.patch
+Patch1070: 0070-include-prepare-for-indirect-descriptor-support.patch
+Patch1071: 0071-tapdisk-narrow-blkif-locking-to-the-buffer-cache-whe.patch
+Patch1072: 0072-tapdisk-nbdserver-Fix-the-handshake-error-path.patch
+Patch1073: 0073-tapdisk-nbdserver-unregister-handshake-event-uncondi.patch
+Patch1074: 0074-tapdisk-nbdserver-free-nbd-client-on-handshake-error.patch
+Patch1075: 0075-tapdisk-nbdserver-remove-useless-handshake-fd.patch
+Patch1076: 0076-mockatests-migrate-deprecated-expect_value-to-typed-.patch
+Patch1077: 0077-mockatests-migrate-deprecated-check_expected-to-type.patch
+Patch1078: 0078-mockatests-migrate-deprecated-assert_in_range-will_r.patch
+Patch1079: 0079-mockatests-wrap-both-mknod-and-__xmknod.patch
+Patch1080: 0080-tapdisk-wait-for-the-NBD-requests-in-flight-before-c.patch
+Patch1081: 0081-tapdisk-nbdserver-fixes-the-error-check-of-posix_mem.patch
+Patch1082: 0082-tapdisk-nbdserver-reuse-the-data-buffer-of-the-reque.patch
+Patch1083: 0083-tapdisk-do-not-re-arm-the-request-event-while-pollin.patch
+Patch1084: 0084-tapdisk-Do-not-take-requests-off-a-dead-ring.patch
+Patch1085: 0085-tapdisk-Disable-events-check-of-a-dead-ring.patch
+Patch1086: 0086-tapback-Retry-the-ring-connection-when-tapdisk-refus.patch
+Patch1087: 0087-tapdisk-Refuse-to-connect-a-ring-while-a-dead-ring-o.patch
+Patch1088: 0088-tapdisk-keep-CBT-log-secondary-at-right-position.patch
+Patch1089: 0089-CP-35551-stop-tapback-failing-to-start-without-blkta.patch
+Patch1090: 0090-CP-35551-stop-tap-ctl-list-looking-for-sysfs-minors.patch
+Patch1091: 0091-CP-35551-remove-blktap-device-handling.patch
+Patch1092: 0092-CP-35551-create-files-to-replace-block-device-minor-.patch
+Patch1093: 0093-CA-420659-don-t-fail-on-unknown-options-in-NBD.patch
+Patch1094: 0094-CA-429314-nbd-split-the-request-type-field-into-flag.patch
+Patch1095: 0095-CA-429314-nbdserver-fix-NBD_CMD_BLOCK_STATUS-replies.patch
+Patch1096: 0096-CA-409648-fix-some-resource-leaks.patch
+Patch1097: 0097-CA-414626-initialize-cpumon-even-if-lowmem-initializ.patch
+Patch1098: 0098-CA-395093-ensure-physical-device-path-is-read-if-xen.patch
+Patch1099: 0099-CA-428978-tap-ctl-list-don-t-query-each-tapdisk-for-.patch
+Patch1100: 0100-CA-428978-tap-ctl-add-a-fast-path-to-list-a-single-m.patch
+Patch1101: 0101-CA-428978-tapback-use-tap_ctl_list_minor-to-find-the.patch
+Patch1102: 0102-CA-431565-libaio-backend-io_setup-returns-errno-it-d.patch
+Patch1103: 0103-CA-431565-libaio-backend-release-the-aio-context-whe.patch
+Patch1104: 0104-CA-431566-tapdisk-don-t-free-AIO-queues-that-were-ne.patch
+Patch1105: 0105-qcow2-support-NBD-block-status.patch
 
 # cmocka doesn't play nice with LTO
 %global _lto_cflags %{nil}
@@ -56,7 +177,7 @@ program to perform tap devices I/O, and a number of image drivers.
 
 %package devel
 Summary: BlkTap Development Headers and Libraries
-Requires: blktap = %{version}
+Requires: blktap = %{epoch}:%{version}
 Group: Development/Libraries
 
 %description devel
@@ -78,8 +199,8 @@ sh autogen.sh
 
 %check
 make clean
-# XCP-ng: without the results in a package: their times and paths made the builds of the same sources differ
 make %{?_smp_mflags} check GCOV=true || (find mockatests -name \*.log -print -exec cat {} \; && false)
+#./collect-test-results.sh %{buildroot}/testresults
 
 %install
 rm -rf %{buildroot}
@@ -103,6 +224,7 @@ rm -f %{buildroot}%{_libdir}/*.a
 %{_bindir}/vhd-index
 %{_bindir}/tapback
 %{_bindir}/cpumond
+%{_bindir}/qemu-img
 %{_sbindir}/cbt-util
 %{_sbindir}/lvm-util
 %{_sbindir}/tap-ctl
@@ -148,8 +270,6 @@ fi
 # versions of blktap did not have ldconfig in their postun script.
 %posttrans -p /sbin/ldconfig
 
-%{?_cov_results_package}
-
 %package -n vhd-util-standalone
 Group:   System/Hypervisor
 Summary: Standalone vhd-util binary
@@ -165,59 +285,163 @@ without requiring other libraries
 %{_libdir}/libblockcrypto.so.*
 
 %changelog
-* Wed Nov 25 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.0.8-1.5
-- Built again, as aarch64 has no build of the previous release to reuse
-
-* Mon Nov 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.0.8-1.4
-- Do not package the test results, whose times and paths made the builds of the same sources differ
+* Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.55.5-12.4.1
+- Merge 3.55.5-12.4 of xcp-ng-rpms, its v3.55.5-9.0, as the bitbake prototype has it: on par with 8.3
+- Epoch 1, for the hosts to upgrade from 4.0.8, also in the requirement of blktap-devel
+- Require crontabs and logrotate, for the cron and logrotate scripts
+- Build and run the tests in parallel
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 
-* Sun Nov 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.0.8-1.3
-- Build and run the tests in parallel
+* Fri Nov 27 2026 Damien Thenot <damien.thenot@vates.tech> - 3.55.5-12.4
+- Adapt spec to build on XCP-ng 9.0
+- Add patches to drop blktap2 dependency:
+  - 0089-CP-35551-stop-tapback-failing-to-start-without-blkta.patch
+  - 0090-CP-35551-stop-tap-ctl-list-looking-for-sysfs-minors.patch
+  - 0091-CP-35551-remove-blktap-device-handling.patch
+  - 0092-CP-35551-create-files-to-replace-block-device-minor-.patch
+- Add a patch to fix handshake issue with qemu-dm NBD client:
+  - Add 0093-CA-420659-don-t-fail-on-unknown-options-in-NBD.patch
+- Add patches to fix NBD block status replies:
+  - 0094-CA-429314-nbd-split-the-request-type-field-into-flag.patch
+  - 0095-CA-429314-nbdserver-fix-NBD_CMD_BLOCK_STATUS-replies.patch
+- Add various fixes coming from v.4.0.14:
+  - 0096-CA-409648-fix-some-resource-leaks.patch
+  - 0097-CA-414626-initialize-cpumon-even-if-lowmem-initializ.patch
+  - 0098-CA-395093-ensure-physical-device-path-is-read-if-xen.patch
+  - 0099-CA-428978-tap-ctl-list-don-t-query-each-tapdisk-for-.patch
+  - 0100-CA-428978-tap-ctl-add-a-fast-path-to-list-a-single-m.patch
+  - 0101-CA-428978-tapback-use-tap_ctl_list_minor-to-find-the.patch
+  - 0102-CA-431565-libaio-backend-io_setup-returns-errno-it-d.patch
+  - 0103-CA-431565-libaio-backend-release-the-aio-context-whe.patch
+  - 0104-CA-431566-tapdisk-don-t-free-AIO-queues-that-were-ne.patch
+- Add a patch to support NBD block status in the qcow2 driver:
+  - 0105-qcow2-support-NBD-block-status.patch
 
-* Thu Nov 12 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.0.8-1.2
-- Require crontabs and logrotate, for the cron and logrotate scripts
+* Thu Nov 13 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.4
+- Fix NBD server memory allocation check
+- Fix dead ring management (requests ordering, events, reconnect)
+- Performance: Pool allocate NBD server's memory requests
+- Performance: avoid re-arming request event while polling
+- Fix CBT log and secondary position in VDI chain
 
-* Fri Jun 26 2026 Yann Dirson <yann.dirson@vates.tech> - 4.0.8-1
-- Sync with 4.0.8-1
-- Disable application of unported XCP-ng patches for now
+* Fri Oct 23 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.3
+- Wait for the NBD requests in flight before closing an image
+
+* Fri Oct 16 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.2
+- Narrow blkif locking for better performance
+- Clean-up unused atomicio files
+- Fix GCC stringop-truncation warnings
+- Fix tapdisk and libqcow2 dependencies
+- Fix NBD server handshake crash
+- Fix mockatests on modern mocka library
+- Prepare tapdisk to welcome new blkif features
+
+* Wed Oct 14 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.1
+- Sync with 3.55.5-12
+- Drop patch 0060-Ensure-passed-ring-page-order-is-valid.patch, upstream now
 - *** Upstream changelog ***
-  * Wed Feb 4 2026 Lunfan Zhang <lunfan.zhang@cloud.com> - 4.0.8-1
-  - revert "CP-311026: advertise flush cache as no-op to blktap"
+  * Wed Sep 30 2026 Alex Brett <alex.brett@citrix.com> - 3.55.5-12
+  - CA-432084: fix for XSA-521 CVE-2026-102701
 
-  * Wed Jan 28 2026 Mark Syms <mark.syms@citrix.com> - 4.0.7-1
-  - CP-311026: advertise flush cache as no-op to blktap
+* Mon Oct 05 2026 Damien Thenot <damien.thenot@vates.tech> - 3.55.5-11.3
+Add patches:
+  - 0061-tapdisk-vbd-fix-image-lookup-when-there-is-no-image.patch
+  - 0062-qcow2-force-thread-naming.patch
+
+* Mon Oct 05 2026 Damien Thenot <damien.thenot@vates.tech> - 3.55.5-11.2
+- Add patch 0060-Ensure-passed-ring-page-order-is-valid.patch
+
+* Fri Sep 11 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-11.1
+- Sync with 3.55.5-10 and 3.55.5-11
+- Drop patch 0047-Validate-guest-blkif-request-segment-bounds.patch, upstream now
+- Drop patch 0048-Bound-nr_segments-by-seg-capacity-and-right-size-buf.patch, upstream now
+- Fix a tapdisk crash trigger by an error on cancel commit job
+- Fix a race condition that miss a ring check request
+- Grow up qcow2 caches for better performance
+- Disable linear overlap checks for better performance
+- *** Upstream changelog ***
+  * Thu Aug 27 2026 Mark Syms <mark.syms@citrix.com> - 3.55.5-11
+  - CA-429650: fixes for XSI-513
+  * Wed Aug 26 2026 Mark Syms <mark.syms@citrix.com> - 3.55.5-10
+  - CA-431091: msync CBT log mapping before unmapping it
+
+* Wed Aug 26 2026 Damien Thenot <damien.thenot@vates.tech> - 3.55.5-9.5
+- Fix a possible out of bound access with blkif sectors
+- Use the correct segments limit for blktap requests
+
+* Mon Aug 24 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-9.4
+- Filter cbtlog disk in coalesce commands to avoid ENOTSUPP error and un-coalescable VDIs.
+
+* Fri Jul 03 2026 Mathieu Labourier <mathieu.labourier@vates.tech> - 3.55.5-9.3
+- Pass error details up to tap-ctl.
+  * The error printed by tap-ctl is now clearer and parsable for tools like SM.
+  * Also adds details relative to the tapdisk error that caused the issue (if any).
+
+* Thu Jun 18 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-9.2
+- Avoid concurrent access on vbd requests.
+- Fix deadlock on NBD export.
+- Fix use-after-free on VDI close.
+
+* Wed May 20 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-9.1
+- Sync with 3.55.5-9
+- Drop patch 0002-Prevent-segfault-of-vhd-util-scan-on-VHD-with-corrup.patch, upstream now
+- *** Upstream changelog ***
+  * Thu Apr 09 2026 Mark Syms <mark.syms@citrix.com> - 3.55.5-9
+  - Remove old, obsolete, udev rule override.
+  * Wed Jan 28 2026 Mark Syms <mark.syms@citrix.com> - 3.55.5-8
   - Prevent segfault of vhd-util scan on VHD with corrupt footer
-
-  * Thu Nov 13 2025 Mark Syms <mark.syms@citrix.com> - 4.0.6-1
-  - Use libc API for xattr
-  - Use memory barriers defined by xen headers
-  - CA-420659: don't fail on unknown options in NBD
-
-  * Thu Aug 28 2025 Mark Syms <mark.syms@cloud.com> - 4.0.5-1
+  * Thu Aug 28 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-7
   - CA-416464: return BLKIF_RSP_EOPNOTSUPP for EOPNOTSUPP
 
-  * Mon Aug 11 2025 Mark Syms <mark.syms@cloud.com> - 4.0.4-1
-  - Fix coalesced size conversion in vhd-util-coalesce
-  - CA-414626: initialize cpumon even if lowmem initialization failed
-  - CA-400404: remove low memory mode
+* Thu Apr 30 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-6.7
+- Fix tapdisk crash and prevent infinite coalesce
 
-  * Tue Jun 24 2025 Mark Syms <mark.syms@cloud.com> - 4.0.3-1
-  - CA-412802: drop redundant udev rule override
-  - CP-308276: vhd_batmap_header_offset only returns 0 thus is void.
+* Fri Apr 24 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-6.6
+- Add GPLv2 to the RPM license list as libqcow2 use this license
+
+* Thu Apr 09 2026 Philippe Coval <philippe.coval@vates.tech> - 3.55.5-6.5
+- Fix scriptlet to use udev rule aligned to mdadm
+
+* Tue Apr 07 2026 Damien Thenot <damien.thenot@vates.tech> - 3.55.5-6.4
+- Release of QCOW2 support
+
+* Thu Feb 26 2026 Mathieu Labourier <mathieu.labourier@vates.tech> - 3.55.5.6.3
+- Prevent segfault of vhd-util scan on VHD with corrupt footer
+
+* Fri Feb 13 2026 Philippe Coval <philippe.coval@vates.tech> - 3.55.5-6.2
+- Rebuild with openssl-3
+
+* Mon Sep 08 2025 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-6.1
+- Sync with 3.55.5-6
+- Revert openssl 3 dependency from XS specfile (no change compared to previous XCP-ng release)
+- Drop patch 0002-CP-308382-fix-sign-conversion-in-coalesce.patch, upstream now
+- Drop patch 0003-Fix-coalesced-size-conversion-in-vhd-util-coalesce.patch, upstream now
+- *** Upstream changelog ***
+  * Thu Jul 31 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-6
+  - Fix coalesced size conversion in vhd-util-coalesce (CP-308382)
+  * Mon Jun 23 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-5
+  - Backport fix for CA-408175
   - CP-308382: fix sign conversion in coalesce
+  * Mon Apr 07 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-4
+  - CP-54256: log when reporting EOPNOTSUPP
+  * Fri Feb 21 2025 Deli Zhang <deli.zhang@cloud.com> - 3.55.5-3
+  - CP-50273: Move CCM dependency to OpenSSL 3
 
-  * Tue Apr 29 2025 Mark Syms <mark.syms@cloud.com> - 4.0.2-1
-  - Fix several Coverity detected errors
+* Thu Jul 31 2025 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.55.5-2.3
+- Fix a bad integer conversion that interrupts valid coalesce calls on large VDIs
+- Add 0002-CP-308382-fix-sign-conversion-in-coalesce.patch
+- Add 0003-Fix-coalesced-size-conversion-in-vhd-util-coalesce.patch
 
-  * Tue Apr 15 2025 Mark Syms <mark.syms@cloud.com> - 4.0.1-1
-  - CP-54256: log errors when reporting EOPNOTSUP
-  - CA-408175: distinguish logging for long NBD operations
+* Fri Jul 04 2025 Yann Dirson <yann.dirson@vates.tech> - 3.55.5-2.2
+- Drop useless autogen build-dep
 
-  * Tue Jan 21 2025 Mark Syms <mark.syms@cloud.com> - 4.0.0-1
-  - CP-35551: remove use of kernel blkatp2 driver
+* Fri Mar 28 2025 Samuel Verschelde <stormi-xcp@ylix.fr> - 3.55.5-2.1
+- Sync with 3.55.5-2
+- Drop patch "Add an option to never resolve parent path when vhd-util query is
+called" already included in upstream v3.55.5
+- *** Upstream changelog ***
+  * Tue Feb 11 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-2
   - CA-404370: enable NBD client only after completing handshake
-
   * Mon Jan 06 2025 Mark Syms <mark.syms@cloud.com> - 3.55.5-1
   - Add an option to never resolve parent path when vhd-util query is called
 

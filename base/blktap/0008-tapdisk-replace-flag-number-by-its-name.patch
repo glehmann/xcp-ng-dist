@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Tue, 21 Jan 2025 10:34:16 +0100
+Subject: [PATCH] tapdisk: replace flag number by its name
+
+No functional change expected.
+
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ drivers/tapdisk-disktype.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/tapdisk-disktype.h b/drivers/tapdisk-disktype.h
+index 2490cce4..bb6a8d34 100644
+--- a/drivers/tapdisk-disktype.h
++++ b/drivers/tapdisk-disktype.h
+@@ -61,7 +61,7 @@ extern const disk_info_t     *tapdisk_disk_types[];
+ extern const struct tap_disk *tapdisk_disk_drivers[];
+ 
+ /* one single controller for all instances of disk type */
+-#define DISK_TYPE_SINGLE_CONTROLLER (1<<0)
++/*#define DISK_TYPE_SINGLE_CONTROLLER (1<<0) - Deprecated */
+ 
+ /* filter driver without physical image data */
+ #define DISK_TYPE_FILTER            (1<<1)
