@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.6%{?dist}
+Release: 2%{?xsrel}.7%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -196,10 +196,7 @@ BuildRequires: systemd
 %{?systemd_requires}
 # XCP-ng: we don't use the sysprep plugin/API (it also requires the XS guest agent)
 #Requires: genisoimage
-# XCP-ng: oxenstored comes with xen-oxenstored, required by xen-dom0-tools
-%if 0%{?xenserver} >= 9 && ! 0%{?xcpng}
 Requires: oxenstored >= 0.0.2
-%endif
 Requires: kpatch
 
 # XCP-ng: add missing requires towards nbd
@@ -1486,6 +1483,9 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.7
+- Require oxenstored again, now a package of its own, which obsoletes xen-oxenstored
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.6
 - Merge 26.19.0-2.3 of xcp-ng-rpms, with our changes up to 26.19.0-2.5
 

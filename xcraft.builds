@@ -177,6 +177,13 @@ openvswitch.requires."openvswitch-test" = ["python3", "python3-openvswitch"]
 openvswitch.requires."python3-openvswitch" = ["glibc", "openvswitch", "python3"]
 openvswitch.aarch64.requires."openvswitch" = ["bash", "glibc", "libatomic", "libcap-ng", "openssl-libs", "python3", "unbound-libs"]
 
+# oxenstored
+oxenstored.build = 1
+oxenstored.key = "c75b4d01f0890401d4eef9489c6d6298ce6d590e66d39f92e5abc024e0005d53"
+oxenstored.evr = "26.0.0-3.2.1"
+oxenstored.requires."oxenstored" = ["glibc", "libgcc", "xen-libs"]
+oxenstored.provides."oxenstored" = ["/usr/sbin/oxenstored"]
+
 # python-bitarray
 python-bitarray.build = 1
 python-bitarray.key = "b2e30e9de03cabd6acaf98be99911bd97d328eec65cb666d0402476cb494b1d1"
@@ -260,8 +267,8 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "8cc5e91e4e40ed7280589bb66a22b2b51274d8708f9250e6ee8aafd4fae73dfe"
-xapi.evr = "26.19.0-2.6"
+xapi.key = "d781a39490bee6f3c288a5780b89b87b11fc03fb2d059c6595c2fc90633e9495"
+xapi.evr = "26.19.0-2.7"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."message-switch" = ["glibc", "libev", "openssl-libs"]
@@ -317,9 +324,8 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 1
-xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
-xcp-featured.accepts = "c6477dc76ad68082b9616348deb6ec8a4b18249b690b639f1aca816e440d83fe"
+xcp-featured.build = 2
+xcp-featured.key = "ce5c87e33b3cbd896d83f6ff37c65fce415e79ed8984494b0b90a4f24904e9cb"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
