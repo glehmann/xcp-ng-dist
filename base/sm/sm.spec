@@ -1,15 +1,66 @@
-%global package_speccommit 961596c641e84de8fa5ed2f98768b4c7cbeb4b30
-%global package_srccommit v4.1.12
+%global package_speccommit 8afb29c13696d0517ac2ff1064e5d5b040bc9aa9
+%global usver 3.2.12
+%global xsver 25
+%global xsrel %{xsver}%{?xscount}%{?xshash}
+%global package_srccommit v3.2.12
 
 # -*- rpm-spec -*-
 
 Summary: sm - XCP storage managers
 Name:    sm
-Version: 4.1.12
-Release: 1%{?xsrel}.3%{?dist}
+# XCP-ng: 3.2 after XenServer 9's 4.1, which we had
+Epoch:   1
+Version: 3.2.12
+Release: %{?xsrel}.3.1%{?dist}
 License: LGPL
 URL:  https://github.com/xapi-project/sm
-Source0: sm-4.1.12.tar.gz
+Source0: sm-3.2.12.tar.gz
+Patch0: ca-403593__dont_log_the_session_ref.patch
+Patch1: ca-405381_mpathcount_info_does_not_automatically_refresh_in_xencenter_after_disabling_and_enabling_multipath.patch
+Patch2: cp-50026_ensure_mpathcount_runs_after_multipath_deactivate.patch
+Patch3: CP-53692-SR-attach-calls-mpathcount-async.patch
+Patch4: ca_409231_report_intellicache_stats_with_nbd
+Patch5: CA-395221_use_systemd_target_for_gc_enable
+Patch6: CA-413209_remove_dangling_reference_to_rawhba
+Patch7: ca-414438_defend_against_unexpected_vdi_name_description_contents.patch
+Patch8: cp-51633__tidy_up_intellicache_code.patch
+Patch9: cp-51843__advertise_sr_caching_on_lvhdoiscsi_and_hba.patch
+Patch10: cp-51843__add_unit_tests_for_setup_cache.patch
+Patch11: cp-51843__remove_unused_params.patch
+Patch12: cp-51843__add_unit_tests_for_remove_cache.patch
+Patch13: cp-51843__disable_read-caching_on_block.patch
+Patch14: ca_407343_do_not_remove_vhd_parent_in_leaf_gc
+Patch15: CA-408452_remove_vhd_parent_if_it_does_not_have_one
+Patch16: revert-2979937bbb7
+Patch17: CA-408105_add_logging_to__finishInterruptedCoalesceLeaf
+Patch18: ca_411163_verify_pv_scsi_ids
+Patch19: ca-413899_rescan_lvs_when_activating
+Patch20: remove_gc_no_space_flag_when_not_applicable
+Patch21: improve_messages_vdi_type_missing
+Patch22: cp-309718_lc_moving_average
+Patch23: ensure_vdi_is_active_before_relink.patch
+Patch24: CP-311969-skip-introduce-and-clean-metadata-for-VDIs.patch
+Patch25: CP-312848__idempotent_tapdisk-pause_pause.patch
+Patch26: CA-416486_leaf_coalesce_wait_for_GC
+Patch27: 0001-CA-420307-Construct-synthetic-page-data-as-byte-arra.patch
+Patch28: CA-418775_ensure_size_consistent_for_resize
+Patch29: ca-421013_ensure_cbt_refresh_on_supporter
+Patch30: CA-420515_handle_errors_in_foreground
+Patch31: ca-419706_update_print_calls
+Patch32: CA-425974_resolve_device_names_correctly
+Patch33: update_hbasr_unittests
+Patch34: fix_pfx_sr_probe
+Patch35: CA-423293_decode_error_string
+Patch36: CP-311724_optimise_tapdisk_from_minor
+Patch37: CP-313057_improve_failure_path_speed
+Patch38: add_udev_rules_for_purestorage_-_best_practices.patch
+Patch39: update_pure_storage_udev_1.patch
+Patch40: update_pure_storage_udev_2.patch
+Patch41: CA-425972_log_sg_readcap_errors
+Patch42: CA-428978_handle_missing_fd_dir
+Patch43: CP-308587_update_netapp_multipath
+Patch44: CA-413325_log_what_lvs_shows_on_failure
+Patch45: CA-427749_Improve_SM_cleanup
 
 %define __python python3
 
@@ -18,7 +69,8 @@ BuildRequires: python3-devel
 BuildRequires: python3-pylint
 BuildRequires: python3-coverage
 BuildRequires: python3-bitarray
-# XCP-ng: used by dubious unit tests
+BuildRequires: python3-typing-extensions
+# XCP-ng: used by unit tests calling systemctl (e.g. via _kickGC)
 BuildRequires: /usr/bin/systemctl
 
 # XCP-ng: gcc must be explicitly required in our build system
@@ -27,10 +79,9 @@ BuildRequires: gcc
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
-Requires: sm-fairlock = %{version}-%{release}
-
-%if 0%{xcpng}
-# Use upstream packages, see later if it useful to follow XS forks
+Requires: sm-fairlock = %{epoch}:%{version}-%{release}
+%if 0%{?xcpng}
+# XCP-ng: use upstream packages, see later if it is useful to follow XS forks
 Requires: device-mapper-multipath
 Requires(post): device-mapper-multipath
 Requires: lvm2
@@ -39,34 +90,242 @@ Requires: xenserver-multipath
 Requires(post): xenserver-multipath
 Requires: xenserver-lvm2 >= 2.02.180-11.xs+2.0.2
 %endif
-
 Obsoletes: lvm2-sm-config <= 7:2.02.180-15.xs8
 Requires: python3-bitarray
-Requires: sm-debugtools = %{version}-%{release}
-Requires: python%{python3_pkgversion}-sm-libs = %{version}-%{release}
-Requires: sm-compat = %{version}-%{release}
-Requires: python%{python3_pkgversion}-sm-compat = %{version}-%{release}
-# For cgclassify command
-Requires: libcgroup-tools
 Requires(post): xs-presets >= 1.3
 Requires(preun): xs-presets >= 1.3
 Requires(postun): xs-presets >= 1.3
 Conflicts: kernel < 4.19.19-5.0.0
-Conflicts: blktap < 4.0.0
+Conflicts: blktap < 3.55.3
 Requires: sg3_utils
+# XCP-ng: for the logrotate configuration
 Requires: logrotate
+Requires: libcgroup-tools
+Requires: python3-typing-extensions
 
 Obsoletes: sm-additional-drivers
 
 # XCP-ng patches
 # Generated from our sm repository
-# git format-patch v3.2.12-xcpng..3.2.12-8.3 --no-signature --no-numbered
-#TODO
-
-# https://github.com/xapi-project/sm/pull/802
-# xcraft patchset: git@github.com:xcp-ng/sm.git install-relative-symlinks v4.1.12..8b4fe3c59796
-Patch1000: 0001-Install-relative-symlinks.patch
-# end of xcraft patchset
+# git format-patch v3.2.12-25-xcpng..3.2.12-9.0-devel --no-signature --no-numbered --grep='^chore(ci):' --invert-grep
+Patch1001: 0001-Update-xs-sm.service-s-description-for-XCP-ng.patch
+Patch1002: 0002-feat-drivers-add-CephFS-and-GlusterFS-drivers.patch
+Patch1003: 0003-feat-drivers-add-XFS-driver.patch
+Patch1004: 0004-feat-drivers-add-ZFS-driver-to-avoid-losing-VDI-meta.patch
+Patch1005: 0005-feat-drivers-add-LinstorSR-driver.patch
+Patch1006: 0006-feat-tests-add-unit-tests-concerning-ZFS-close-xcp-n.patch
+Patch1007: 0007-Added-SM-Driver-for-MooseFS.patch
+Patch1008: 0008-Avoid-usage-of-umount-in-ISOSR-when-legacy_mode-is-u.patch
+Patch1009: 0009-MooseFS-SR-uses-now-UUID-subdirs-for-each-SR.patch
+Patch1010: 0010-Fix-is_open-call-for-many-drivers-25.patch
+Patch1011: 0011-Remove-SR_CACHING-capability-for-many-SR-types-24.patch
+Patch1012: 0012-Fix-code-coverage-regarding-MooseFSSR-and-ZFSSR-29.patch
+Patch1013: 0013-py3-simple-changes-from-futurize-on-XCP-ng-drivers.patch
+Patch1014: 0014-py3-futurize-fix-of-xmlrpc-calls-for-CephFS-GlusterF.patch
+Patch1015: 0015-py3-use-of-integer-division-operator.patch
+Patch1016: 0016-test_on_slave-allow-to-work-with-SR-using-absolute-P.patch
+Patch1017: 0017-py3-switch-interpreter-to-python3.patch
+Patch1018: 0018-Support-recent-version-of-coverage-tool.patch
+Patch1019: 0019-feat-LinstorSR-import-all-8.2-changes.patch
+Patch1020: 0020-feat-LinstorSR-is-now-compatible-with-python-3.patch
+Patch1021: 0021-Remove-SR_PROBE-from-ZFS-capabilities-36.patch
+Patch1022: 0022-Repair-coverage-to-be-compatible-with-8.3-test-env.patch
+Patch1023: 0023-Support-IPv6-in-Ceph-Driver.patch
+Patch1024: 0024-lvutil-use-wipefs-not-dd-to-clear-existing-signature.patch
+Patch1025: 0025-feat-LargeBlock-introduce-largeblocksr-51.patch
+Patch1026: 0026-feat-LVHDSR-add-a-way-to-modify-config-of-LVMs-60.patch
+Patch1027: 0027-reflect-upstream-changes-in-our-tests.patch
+Patch1028: 0028-Synchronization-with-8.2-LINSTOR-before-a-stable-rel.patch
+Patch1029: 0029-fix-LinstorSR-sync-fork-load-daemon-with-http-nbd-tr.patch
+Patch1030: 0030-fix-LinstorSR-simplify-_kick_gc-code-using-systemd-s.patch
+Patch1031: 0031-fix-LinstorSR-imitate-the-CA-400106-change.patch
+Patch1032: 0032-fix-linstorvhdutil-coalesce-helper-returns-the-secto.patch
+Patch1033: 0033-Prevent-wrong-mypy-error-regarding-_linstor-member-n.patch
+Patch1034: 0034-Fix-many-invalid-escape-sequences.patch
+Patch1035: 0035-Fix-many-invalid-escape-sequences-on-regexes.patch
+Patch1036: 0036-Fix-override-of-FileSR.attach.patch
+Patch1037: 0037-Fix-override-of-BaseISCSISR.detach.patch
+Patch1038: 0038-Fix-override-of-VDI.delete-in-many-subclasses.patch
+Patch1039: 0039-Fix-override-of-VDI._do_snapshot.patch
+Patch1040: 0040-Fix-override-of-VDI.load-in-LVHDVDI-cleanup.py.patch
+Patch1041: 0041-Use-a-specific-var-for-NFS-options-in-ISOSR.attach.patch
+Patch1042: 0042-Modernize-Lock-class-using-staticmethod-decorator.patch
+Patch1043: 0043-Modernize-GC-using-staticmethod-decorator.patch
+Patch1044: 0044-Modernize-RefCounter-using-staticmethod-decorator.patch
+Patch1045: 0045-Simplify-FakeSMBSR-implementation-remove-member-vars.patch
+Patch1046: 0046-Use-for-session-instead-of-for-e.patch
+Patch1047: 0047-Fix-util.SRtoXML-calls-in-many-drivers.patch
+Patch1048: 0048-Replace-Dict-variable-with-info-in-LVHDSR.patch
+Patch1049: 0049-Prevent-mypy-errors-when-a-variable-type-is-changed-.patch
+Patch1050: 0050-Prevent-bad-mypy-error-in-TestMultiLUNISCSISR-using-.patch
+Patch1051: 0051-Count-correctly-IQN-sessions-during-ISCSISR-attach.patch
+Patch1052: 0052-Use-importlib-instead-of-imp-which-is-deprecated-in-.patch
+Patch1053: 0053-Replace-deprecated-calls-to-distutils.spawn.find_exe.patch
+Patch1054: 0054-Replace-deprecated-calls-to-distutils.util.strtobool.patch
+Patch1055: 0055-Fix-_locked_load-calls-compatibility-with-python-3.1.patch
+Patch1056: 0056-Use-static-analysis-tool-mypy.patch
+Patch1057: 0057-Add-mypy-stubs.patch
+Patch1058: 0058-Use-override-everywhere.patch
+Patch1059: 0059-Makefile-fix-don-t-execute-precheck-during-installat.patch
+Patch1060: 0060-Fix-LVHDSR.load-set-other_conf-in-cond-branch-to-pre.patch
+Patch1061: 0061-fix-cleanup.py-protect-LinstorSR-init-against-race-c.patch
+Patch1062: 0062-Fix-filter-to-reject-other-device-types-77.patch
+Patch1063: 0063-fix-cleanup.py-resize-on-a-primary-host-82.patch
+Patch1064: 0064-chore-.github-workflows-use-ubuntu-24.04.patch
+Patch1065: 0065-Fix-warns-reported-by-new-github-workflow.patch
+Patch1066: 0066-Improve-LinstorSR.py-to-handle-thick-SR-creation-85.patch
+Patch1067: 0067-Fix-LINSTOR-satellite-LS_KEEP_RES-regex.patch
+Patch1068: 0068-fix-LinstorSR-Correctly-reference-a-variable-excepti.patch
+Patch1069: 0069-Fix-GC-hidden-attribute-in-case-of-SIGTERM-signal-87.patch
+Patch1070: 0070-fix-LinstorSR-robustify-DB-umount-call.patch
+Patch1071: 0071-feat-Linstor-rewrite-linstorhostcall-logic.patch
+Patch1072: 0072-feat-linstor-Add-new-debug-log-in-linstorhostcall-67.patch
+Patch1073: 0073-fix-linstor-subsequent-fixes-for-linstorhostcall.patch
+Patch1074: 0074-Fix-tests-of-CP-51843-add-unit-tests-for-setup_cache.patch
+Patch1075: 0075-feat-LinstorSR-improve-DB-volume-robustness.patch
+Patch1076: 0076-fix-linstorvolumemanager-robustify-usable-size-gette.patch
+Patch1077: 0077-fix-linstorvhdutil-don-t-log-when-get_hosts_attached.patch
+Patch1078: 0078-refactor-linstorvhdutil-simplify-linstorhostcall.patch
+Patch1079: 0079-fix-linstorvhdutil-call-local-method-when-possible-i.patch
+Patch1080: 0080-fix-linstorvhdutil.py-remove-useless-param-on-call_r.patch
+Patch1081: 0081-chore-pylintrc-get-rid-of-E1120-errors-for-LINSTOR-u.patch
+Patch1082: 0082-fix-linstorvhdutil-support-missing-session-97.patch
+Patch1083: 0083-Remove-useless-loadLocked-param-on-vdi-methods-98.patch
+Patch1084: 0084-fix-largeblock-redo-VG-activation-using-custom-confi.patch
+Patch1085: 0085-Stop-SMGC-service-on-SR-detach-to-prevent-orphaned-s.patch
+Patch1086: 0086-fix-linstorvolumemanager-create-local-DB-path-when-r.patch
+Patch1087: 0087-feat-linstorvolumemanager-raise-when-empty-device-pa.patch
+Patch1088: 0088-fix-linstorvolumemanager-prevent-ops-on-version-mism.patch
+Patch1089: 0089-fix-linstor-handle-deleted-volumes-during-UUID-updat.patch
+Patch1090: 0090-fix-linstor-don-t-raise-if-volume-cannot-be-deleted-.patch
+Patch1091: 0091-fix-linstor-print-DRBDs-open-during-chain-check-in-R.patch
+Patch1092: 0092-Use-serial-instead-of-SCSI-ID-for-USB-devices-107.patch
+Patch1093: 0093-fix-linstorvolumemanager-fix-typo-106.patch
+Patch1094: 0094-fix-linstorvolumemanager-don-t-allow-InUse-volumes-t.patch
+Patch1095: 0095-feat-linstor-simplify-get_controller_uri-using-ss-co.patch
+Patch1096: 0096-fix-linstor-ignore-unknown-res-to-get-volume-info-12.patch
+Patch1097: 0097-feat-linstor-parallelize-SR.scan-cleanup-vhd-util-ca.patch
+Patch1098: 0098-fix-cleanup-properly-handle-FileSR-exception-for-sla.patch
+Patch1099: 0099-Ensure-DRBD-sync-before-resizing-volumes-in-thick-co.patch
+Patch1100: 0100-fix-LVMSR-deactivate-unused-LVM-snap-base-before-del.patch
+Patch1101: 0101-fix-SR-add-missing-mypy-annotations.patch
+Patch1102: 0102-refactor-vhdutil-move-LOCK_TYPE_SR-from-vhdutil.py-t.patch
+Patch1103: 0103-refactor-sm-move-all-VDI-types-in-a-new-module-vdity.patch
+Patch1104: 0104-refactor-sm-move-all-vhdutil.FILE_EXTN-helpers-in-vd.patch
+Patch1105: 0105-feat-VdiType-add-an-helper-to-test-cow-images.patch
+Patch1106: 0106-refactor-cleanup.py-rename-DB_VHD_PARENT-to-DB_VDI_P.patch
+Patch1107: 0107-refactor-cleanup.py-rename-DB_VHD_BLOCKS-to-DB_VDI_B.patch
+Patch1108: 0108-refactor-cleanup.py-rename-getVHDBlocks-to-getVDIBlo.patch
+Patch1109: 0109-refactor-cleanup.py-rename-_sizeVHD-and-getter-to-_s.patch
+Patch1110: 0110-fix-cleanup.py-always-use-vdi_type-to-display-info.patch
+Patch1111: 0111-refactor-cleanup.py-rename-vhdSize-to-coalescedSize-.patch
+Patch1112: 0112-refactor-cleanup.py-use-allocated_size-var-for-getAl.patch
+Patch1113: 0113-refactor-cleanup.py-rename-coalesceVHD-helpers-to-co.patch
+Patch1114: 0114-Remove-dead-code-in-VDI.py-VDIMetadataSize-class.patch
+Patch1115: 0115-fix-EXTSR-change-ext3-doc-references-to-ext4.patch
+Patch1116: 0116-refactor-LVHDSR-rename-to-LVMSR.patch
+Patch1117: 0117-refactor-LVHDo-SR-rename-to-LVMo-SR.patch
+Patch1118: 0118-fix-on_slave.py-is_open-must-use-lvm-SR-type-due-to-.patch
+Patch1119: 0119-refactor-constants.py-move-VG_LOCATION-VG_PREFIX-and.patch
+Patch1120: 0120-fix-test_blktap2.py-replace-phy-VDI-with-raw-VDI.patch
+Patch1121: 0121-feat-cleanup.py-always-print-type-in-VDI.__str__.patch
+Patch1122: 0122-Add-CowUtil-class.patch
+Patch1123: 0123-fix-linstor-handle-correctly-type-with-multi-cow-uti.patch
+Patch1124: 0124-Support-image-format-param-during-VDI-creation.patch
+Patch1125: 0125-Always-store-image-format-in-sm-config.patch
+Patch1126: 0126-fix-linstorvolumemanager-report-unexpected-DRBD-devi.patch
+Patch1127: 0127-feat-SR-add-QCOW2-image-format-backend-not-implement.patch
+Patch1128: 0128-feat-LinstorSR-prohibit-QCOW2.patch
+Patch1129: 0129-feat-SR-add-a-supported-image-format-list-defined-by.patch
+Patch1130: 0130-refactor-FileSR-remove-PARAM_XXX-constants.patch
+Patch1131: 0131-refactor-vhdutil-rename-_convertAllocatedSizeToBytes.patch
+Patch1132: 0132-refactor-FileSR-rename-_find_path_with_retries.patch
+Patch1133: 0133-refactor-lvmcowutil-use-a-func-to-get-resize-journal.patch
+Patch1134: 0134-refactor-linstor-use-a-volume-size-var-in-compute_vo.patch
+Patch1135: 0135-refactor-FileSR-simplify-VDI.load-code-from-path.patch
+Patch1136: 0136-feat-qcow2-Add-QCOW2-support.patch
+Patch1137: 0137-feat-qcow2-Add-coalesce-with-call-to-tapdisk.patch
+Patch1138: 0138-feat-qcow2-Add-qcow2helper.patch
+Patch1139: 0139-fix-MooseFSSR-type-hint-fix.patch
+Patch1140: 0140-feat-qcow2-Remove-limitation-on-blocksize.patch
+Patch1141: 0141-fix-coalesce-Big-vhd-blocks-cause-exception.patch
+Patch1142: 0142-feat-qcow2_helper-support-extended_l2-feature.patch
+Patch1143: 0143-fix-qcow2-fix-mirror-for-migration.patch
+Patch1144: 0144-fix-qcow2-Use-measure-to-compute-overhead-in-qcow2.patch
+Patch1145: 0145-fix-qcow2-Make-getDefaultPreallocationSizeVirt-retur.patch
+Patch1146: 0146-Add-missing-image-format-attr-on-snap-VDIs-113.patch
+Patch1147: 0147-Fix-vdi_type-and-image_format-for-udevSR.patch
+Patch1148: 0148-Fix-cbtlog-on-FileSR.patch
+Patch1149: 0149-fix-qcow2-Set-the-max-size-to-be-under-16TiB.patch
+Patch1150: 0150-fix-LVMSR-activate-chain-for-QCOW2-resize.patch
+Patch1151: 0151-Fix-qcow2util-fix-exception-handling-in-coalesceOnli.patch
+Patch1152: 0152-feat-use-preferred-image-formats-as-a-list.patch
+Patch1153: 0153-fix-cleanup-online-coalesce-would-crash.patch
+Patch1154: 0154-fix-linstor-add-backward-compatibility-for-getInfo.patch
+Patch1155: 0155-fix-linstor-add-backward-compatibility-for-manager-p.patch
+Patch1156: 0156-fix-LVMSR-scan-with-cbt_metadata.patch
+Patch1157: 0157-feat-qcow2-live-leaf-coalesce.patch
+Patch1158: 0158-fix-qcow2-online-coalesce-on-LVMSR.patch
+Patch1159: 0159-fix-cleanup-fix-for-live-leaf-coalesce.patch
+Patch1160: 0160-fix-LVMSR-added-a-missing-call-to-_setType.patch
+Patch1161: 0161-fix-linstor-don-t-load-VDIs-during-VDI.deactivate-ca.patch
+Patch1162: 0162-fix-linstor-ensure-journaler-is-created-in-a-lock-co.patch
+Patch1163: 0163-feat-linstor-use-client-when-possible-to-construct-j.patch
+Patch1164: 0164-fix-cleanup-check-earlier-for-chain-attached-on-seve.patch
+Patch1165: 0165-fix-linstor-abort-GC-for-slave-if-VHD-chain-is-open-.patch
+Patch1166: 0166-refactor-merge-timeout-and-timeout_call-functions-13.patch
+Patch1167: 0167-fix-qcow2-verify-and-limit-raw-snapshot-size-147.patch
+Patch1168: 0168-fix-qcow2-read-FileSR-allocated-size-only-when-neede.patch
+Patch1169: 0169-fix-linstor-use-quotes-on-linstor-type-annotations-1.patch
+Patch1170: 0170-fix-RAWVDI-define-vdi_type-for-RAWVDI-151.patch
+Patch1171: 0171-Add-IO-import-in-sm_typing-152.patch
+Patch1172: 0172-fix-display-image-format-as-its-string-value-in-erro.patch
+Patch1173: 0173-fix-LVMSR-set-QCOW2-chain-RW-from-the-master-on-vdi_.patch
+Patch1174: 0174-fix-blktap2-retry-host-key-tag-removal-on-XAPI-HTTP-.patch
+Patch1175: 0175-fix-ISCSi-fix-race-condition-on-ISCSI-operations-131.patch
+Patch1176: 0176-fix-linstor-explicitly-notifies-a-missing-res-def-15.patch
+Patch1177: 0177-fix-linstor-handle-RAW-type-in-compute_volume_size-1.patch
+Patch1178: 0178-fix-linstor-deal-with-missing-group-during-SR-creati.patch
+Patch1179: 0179-fix-qcow2util-removed-some-dead-code-153.patch
+Patch1180: 0180-fix-leaf-would-not-be-paused-for-undo-with-QCOW2-162.patch
+Patch1181: 0181-fix-do-not-make-base-copy-RO-for-QCOW2-162.patch
+Patch1182: 0182-feat-linstor-backup-DB-on-major-ops-and-regularly-on.patch
+Patch1183: 0183-fix-qcow2-reduce-QCowUtil-verbosity-165.patch
+Patch1184: 0184-fix-LVMSR-correct-CBT-log-deletion-on-slave-164.patch
+Patch1185: 0185-fix-sm-robustify-XAPI-session-usage-129.patch
+Patch1186: 0186-fix-cleanup-handle-interrupted-QCOW2-leaf-coalesce-1.patch
+Patch1187: 0187-fix-qcow2util-handle-abort-in-online-coalesce-167.patch
+Patch1188: 0188-feat-linstor-handle-ENODATA-errors-with-linstor-VDIs.patch
+Patch1189: 0189-LVMSR-convert-refvdi-returned-by-get_snapshot_of-to-.patch
+Patch1190: 0190-doc-linstor-fix-wrong-comments-on-_call_local_method.patch
+Patch1191: 0191-fix-linstor-wrong-handling-of-timeout-on-LINSTOR-HA-.patch
+Patch1192: 0192-fix-linstor-health-check-helper-broken-due-to-API-ch.patch
+Patch1193: 0193-fix-ZFSSR-add-missing-capabilities-in-ZFS-SR-driver-.patch
+Patch1194: 0194-fix-linstor-improve-ss-command-speed-184.patch
+Patch1195: 0195-fix-LVMSR-isMaster-wasn-t-always-set-173.patch
+Patch1196: 0196-fix-linstor-don-t-remove-diskless-resource-if-it-s-s.patch
+Patch1197: 0197-fix-LVMSR-don-t-undo-journals-on-nop-loads-194.patch
+Patch1198: 0198-fix-cleanup-catch-exception-to-clean-up-the-running-.patch
+Patch1199: 0199-fix-FileSR-relink-CBT-chain-when-deleting-a-cbt_meta.patch
+Patch1200: 0200-fix-linstor-check-and-getParent-from-linstor-manager.patch
+Patch1201: 0201-fix-linstor-raise-when-node-of-interface-is-not-foun.patch
+Patch1202: 0202-resetvdis.py-get-static-list-of-sm_config-items-188.patch
+Patch1203: 0203-feat-linstor-set-a-max_workers-for-linstor-scan-185.patch
+Patch1204: 0204-fix-qcow2util-handle-undefined-before-job-started-17.patch
+Patch1205: 0205-feat-qcow2util-Support-Qcow2-subclusters-170.patch
+Patch1206: 0206-fix-linstor-retry-build-volumes-on-manager-instantia.patch
+Patch1207: 0207-fix-FileSR-fix-the-error-message-of-reset_leaf-205.patch
+Patch1208: 0208-CP-35551-Remove-params-from-attach-respopnse-leaving.patch
+Patch1209: 0209-CP-35551-Handle-new-return-from-tap-ctl-allocate.patch
+Patch1210: 0210-CP-35551-tapdisk-pause-check-for-nbd-socket-path.patch
+Patch1211: 0211-CA-376860-remove-kernel-driver-memory-pools.patch
+Patch1212: 0212-CA-407566-adjust-systemd-dependencies.patch
+Patch1213: 0213-Prevent-fairlock-from-being-stopped-before-xapi.patch
+Patch1214: 0214-scripts-Use-python3-explicitly.patch
+Patch1215: 0215-srmetadata-fix-syntax-warning-of-unneeded-return.patch
+Patch1216: 0216-srmetadata-remove-unused-variable.patch
+Patch1217: 0217-fix-Makefile-install-relative-symlinks-in-opt-xensou.patch
+Patch1218: 0218-fix-EXTSR-ignore-an-existing-EXT-signature-on-lvcrea.patch
 
 %description
 This package contains storage backends used in XCP
@@ -81,7 +340,10 @@ make -C misc/fairlock
 %install
 make -C misc/fairlock install DESTDIR=%{buildroot}
 make install DESTDIR=%{buildroot}
-mkdir -p %{buildroot}%{_datadir}/%{name}/
+
+%pre
+# Remove sm-multipath on install or upgrade, to ensure it goes
+[ ! -x /sbin/chkconfig ] || chkconfig --del sm-multipath || :
 
 %post
 %systemd_post make-dummy-sr.service
@@ -97,26 +359,33 @@ mkdir -p %{buildroot}%{_datadir}/%{name}/
 # On upgrade, migrate from the old statefile to the new statefile so that
 # storage is not reinitialized.
 if [ $1 -gt 1 ] ; then
-    grep -q ^success "%{_sysconfdir}/firstboot.d/state/10-prepare-storage" 2>/dev/null && touch /var/lib/misc/ran-storage-init || :
+    grep -q ^success /etc/firstboot.d/state/10-prepare-storage 2>/dev/null && touch /var/lib/misc/ran-storage-init || :
 fi
 
-rm -f "%{_sysconfdir}/lvm/cache/.cache"
-touch "%{_sysconfdir}/lvm/cache/.cache"
+rm -f /etc/lvm/cache/.cache
+touch /etc/lvm/cache/.cache
+
+# We try to be "update-alternatives" ready.
+# If a file exists and it is not a symlink we back it up
+if [ -e /etc/multipath.conf -a ! -h /etc/multipath.conf ]; then
+   mv -f /etc/multipath.conf /etc/multipath.conf.$(date +%F_%T)
+fi
+update-alternatives --install /etc/multipath.conf multipath.conf /etc/multipath.xenserver/multipath.conf 90
 
 systemctl enable sr_health_check.timer
 systemctl start sr_health_check.timer
 
-# # XCP-ng: enable linstor-monitor by default.
-# # However it won't start without linstor-controller.service
-# systemctl enable linstor-monitor.service
+# XCP-ng: enable linstor-monitor by default.
+# However it won't start without linstor-controller.service
+systemctl enable linstor-monitor.service
 
-# # XCP-ng: We must reload the multipathd configuration without restarting the service to prevent
-# # the opening of /dev/drbdXXXX volumes. Otherwise if multipathd opens a DRBD volume,
-# # it blocks its access to other hosts.
-# # This command is also important if our multipath conf is modified for other drivers.
-# if [ $1 -gt 1 ]; then
-#     multipathd reconfigure
-# fi
+# XCP-ng: We must reload the multipathd configuration without restarting the service to prevent
+# the opening of /dev/drbdXXXX volumes. Otherwise if multipathd opens a DRBD volume,
+# it blocks its access to other hosts.
+# This command is also important if our multipath conf is modified for other drivers.
+if [ $1 -gt 1 ]; then
+    multipathd reconfigure
+fi
 
 %preun
 %systemd_preun make-dummy-sr.service
@@ -128,9 +397,15 @@ systemctl start sr_health_check.timer
 %systemd_preun mpathcount.socket
 %systemd_preun sr_health_check.timer
 %systemd_preun sr_health_check.service
+# Remove sm-multipath on upgrade or uninstall, to ensure it goes
+[ ! -x /sbin/chkconfig ] || chkconfig --del sm-multipath || :
+# only remove in case of erase (but not at upgrade)
+if [ $1 -eq 0 ] ; then
+    update-alternatives --remove multipath.conf /etc/multipath.xenserver/multipath.conf
+fi
 
-# # XCP-ng
-# %systemd_preun linstor-monitor.service
+# XCP-ng
+%systemd_preun linstor-monitor.service
 
 exit 0
 
@@ -143,8 +418,8 @@ exit 0
 %systemd_postun sr_health_check.timer
 %systemd_postun sr_health_check.service
 
-# # XCP-ng
-# %systemd_postun linstor-monitor.service
+# XCP-ng
+%systemd_postun linstor-monitor.service
 
 %check
 # XCP-ng: the tests, without their results in a package: their times made the builds of the same sources differ
@@ -152,21 +427,110 @@ tests/run_python_unittests.sh
 
 %files
 %defattr(-,root,root,-)
-%{_libexecdir}/sm
-%exclude %{_libexecdir}/sm/debug
-%{_sysconfdir}/udev/scripts/xs-mpath-scsidev.sh
-%{_sysconfdir}/xapi.d/plugins/coalesce-leaf
-%{_sysconfdir}/xapi.d/plugins/lvhd-thin
-%{_sysconfdir}/xapi.d/plugins/nfs-on-slave
-%{_sysconfdir}/xapi.d/plugins/on-slave
-%{_sysconfdir}/xapi.d/plugins/tapdisk-pause
-%{_sysconfdir}/xapi.d/plugins/testing-hooks
-%{_sysconfdir}/xapi.d/plugins/intellicache-clean
-%{_sysconfdir}/xapi.d/plugins/trim
-%{_sysconfdir}/xapi.d/xapi-pre-shutdown/*
-%{_sysconfdir}/xensource/master.d/02-vhdcleanup
-%{_bindir}/blktap2
-%{_bindir}/tapdisk-cache-stats
+/etc/udev/scripts/xs-mpath-scsidev.sh
+/etc/xapi.d/plugins/coalesce-leaf
+/etc/xapi.d/plugins/lvhd-thin
+/etc/xapi.d/plugins/nfs-on-slave
+/etc/xapi.d/plugins/on-slave
+/etc/xapi.d/plugins/on-master
+/etc/xapi.d/plugins/tapdisk-pause
+/etc/xapi.d/plugins/testing-hooks
+/etc/xapi.d/plugins/intellicache-clean
+/etc/xapi.d/plugins/trim
+/etc/xapi.d/xapi-pre-shutdown/*
+/etc/xensource/master.d/02-vhdcleanup
+/opt/xensource/bin/blktap2
+/opt/xensource/bin/tapdisk-cache-stats
+/opt/xensource/debug/tp
+/opt/xensource/libexec/check-device-sharing
+/opt/xensource/libexec/dcopy
+/opt/xensource/libexec/local-device-change
+/opt/xensource/libexec/make-dummy-sr
+/opt/xensource/libexec/usb_change
+/opt/xensource/libexec/kickpipe
+/opt/xensource/libexec/set-iscsi-initiator
+/opt/xensource/libexec/storage-init
+/opt/xensource/sm/DummySR
+/opt/xensource/sm/DummySR.py
+/opt/xensource/sm/EXTSR
+/opt/xensource/sm/EXTSR.py
+/opt/xensource/sm/FileSR
+/opt/xensource/sm/FileSR.py
+/opt/xensource/sm/HBASR
+/opt/xensource/sm/HBASR.py
+/opt/xensource/sm/ISCSISR
+/opt/xensource/sm/RawISCSISR.py
+/opt/xensource/sm/BaseISCSI.py
+/opt/xensource/sm/ISOSR
+/opt/xensource/sm/ISOSR.py
+/opt/xensource/sm/LUNperVDI.py
+/opt/xensource/sm/LVMSR.py
+/opt/xensource/sm/LVMoHBASR.py
+/opt/xensource/sm/LVMoISCSISR.py
+/opt/xensource/sm/LVMoFCoESR.py
+/opt/xensource/sm/LVMSR
+/opt/xensource/sm/LVMoHBASR
+/opt/xensource/sm/LVMoISCSISR
+/opt/xensource/sm/LVMoFCoESR
+/opt/xensource/sm/NFSSR
+/opt/xensource/sm/NFSSR.py
+/opt/xensource/sm/SMBSR
+/opt/xensource/sm/SMBSR.py
+/opt/xensource/sm/SHMSR.py
+/opt/xensource/sm/SR.py
+/opt/xensource/sm/SRCommand.py
+/opt/xensource/sm/VDI.py
+/opt/xensource/sm/XE_SR_ERRORCODES.xml
+/opt/xensource/sm/blktap2.py
+/opt/xensource/sm/cleanup.py
+/opt/xensource/sm/cowutil.py
+/opt/xensource/sm/devscan.py
+/opt/xensource/sm/fjournaler.py
+/opt/xensource/sm/flock.py
+/opt/xensource/sm/ipc.py
+/opt/xensource/sm/iscsilib.py
+/opt/xensource/sm/fcoelib.py
+/opt/xensource/sm/journaler.py
+/opt/xensource/sm/lcache.py
+/opt/xensource/sm/lock.py
+/opt/xensource/sm/lock_queue.py
+/opt/xensource/sm/lvmcowutil.py
+/opt/xensource/sm/lvmanager.py
+/opt/xensource/sm/lvmcache.py
+/opt/xensource/sm/lvutil.py
+/opt/xensource/sm/metadata.py
+/opt/xensource/sm/srmetadata.py
+/opt/xensource/sm/mpath_cli.py
+/opt/xensource/sm/mpath_dmp.py
+/opt/xensource/sm/mpath_null.py
+/opt/xensource/sm/mpathcount.py
+/opt/xensource/sm/mpathutil.py
+/opt/xensource/sm/nfs.py
+/opt/xensource/sm/refcounter.py
+/opt/xensource/sm/resetvdis.py
+/opt/xensource/sm/scsiutil.py
+/opt/xensource/sm/scsi_host_rescan.py
+/opt/xensource/sm/sysdevice.py
+/opt/xensource/sm/udevSR
+/opt/xensource/sm/udevSR.py
+/opt/xensource/sm/util.py
+/opt/xensource/sm/cifutils.py
+/opt/xensource/sm/verifyVDIsOnSR.py
+/opt/xensource/sm/vhdutil.py
+/opt/xensource/sm/qcow2util.py
+/opt/xensource/sm/vditype.py
+/opt/xensource/sm/trim_util.py
+/opt/xensource/sm/xs_errors.py
+/opt/xensource/sm/wwid_conf.py
+/opt/xensource/sm/pluginutil.py
+/opt/xensource/sm/constants.py
+/opt/xensource/sm/cbtutil.py
+/opt/xensource/sm/multipath-root-setup
+/opt/xensource/sm/sr_health_check.py
+%dir /opt/xensource/sm/plugins
+/opt/xensource/sm/plugins/__init__.py*
+/sbin/mpathutil
+/etc/rc.d/init.d/sm-multipath
 %{_unitdir}/make-dummy-sr.service
 %{_unitdir}/xs-sm.service
 %{_unitdir}/sm-mpath-root.service
@@ -178,58 +542,56 @@ tests/run_python_unittests.sh
 %{_unitdir}/sr_health_check.timer
 %{_unitdir}/sr_health_check.service
 %{_unitdir}/SMGC@.service
-%config %{_sysconfdir}/udev/rules.d/65-multipath.rules
-%config %{_sysconfdir}/udev/rules.d/55-xs-mpath-scsidev.rules
-%config %{_sysconfdir}/udev/rules.d/58-xapi.rules
-%dir %{_sysconfdir}/multipath/conf.d
-%config(noreplace) %{_sysconfdir}/multipath/conf.d/custom.conf
-%config %{_sysconfdir}/logrotate.d/SMlog
-%config %{_sysconfdir}/udev/rules.d/57-usb.rules
-%config %{_sysconfdir}/udev/rules.d/99-purestorage.rules
+%config /etc/udev/rules.d/65-multipath.rules
+%config /etc/udev/rules.d/55-xs-mpath-scsidev.rules
+%config /etc/udev/rules.d/58-xapi.rules
+%config /etc/multipath.xenserver/multipath.conf
+%dir /etc/multipath/conf.d
+%config(noreplace) /etc/multipath/conf.d/custom.conf
+%config /etc/udev/rules.d/69-dm-lvm-metad.rules
+%config /etc/logrotate.d/SMlog
+%config /etc/udev/rules.d/57-usb.rules
+%config /etc/udev/rules.d/99-purestorage.rules
 %doc CONTRIB LICENSE MAINTAINERS README.md
-# # XCP-ng
-# /etc/systemd/system/drbd-reactor.service.d/override.conf
-# /etc/systemd/system/linstor-satellite.service.d/override.conf
-# /etc/systemd/system/var-lib-linstor.service
-# /etc/xapi.d/plugins/linstor-manager
-# /opt/xensource/bin/linstor-kv-tool
-# /opt/xensource/libexec/fork-log-daemon
-# /opt/xensource/libexec/linstor-monitord
-# /opt/xensource/libexec/safe-umount
-# /opt/xensource/sm/CephFSSR
-# /opt/xensource/sm/CephFSSR.py
-# /opt/xensource/sm/GlusterFSSR
-# /opt/xensource/sm/GlusterFSSR.py
-# /opt/xensource/sm/linstorjournaler.py
-# /opt/xensource/sm/LinstorSR
-# /opt/xensource/sm/LinstorSR.py
-# /opt/xensource/sm/linstorvhdutil.py
-# /opt/xensource/sm/linstorvolumemanager.py
-# /opt/xensource/sm/MooseFSSR
-# /opt/xensource/sm/MooseFSSR.py
-# /opt/xensource/sm/XFSSR
-# /opt/xensource/sm/XFSSR.py
-# /opt/xensource/sm/ZFSSR
-# /opt/xensource/sm/ZFSSR.py
-# /opt/xensource/sm/LargeBlockSR
-# /opt/xensource/sm/LargeBlockSR.py
-# %{_unitdir}/linstor-monitor.service
-# %{python3_sitelib}/__pycache__/sm_typing*pyc
-# %{python3_sitelib}/sm_typing.py
+# XCP-ng
+/etc/systemd/system/drbd-reactor.service.d/override.conf
+/etc/systemd/system/linstor-satellite.service.d/override.conf
+/etc/systemd/system/var-lib-linstor.service
+/etc/xapi.d/plugins/linstor-manager
+/opt/xensource/bin/linstor-kv-tool
+/opt/xensource/libexec/fork-log-daemon
+/opt/xensource/libexec/linstor-monitord
+/opt/xensource/libexec/safe-umount
+/opt/xensource/libexec/qcow2_helper
+/opt/xensource/sm/CephFSSR
+/opt/xensource/sm/CephFSSR.py
+/opt/xensource/sm/GlusterFSSR
+/opt/xensource/sm/GlusterFSSR.py
+/opt/xensource/sm/linstorjournaler.py
+/opt/xensource/sm/LinstorSR
+/opt/xensource/sm/LinstorSR.py
+/opt/xensource/sm/linstorcowutil.py
+/opt/xensource/sm/linstorvolumemanager.py
+/opt/xensource/sm/MooseFSSR
+/opt/xensource/sm/MooseFSSR.py
+/opt/xensource/sm/XFSSR
+/opt/xensource/sm/XFSSR.py
+/opt/xensource/sm/ZFSSR
+/opt/xensource/sm/ZFSSR.py
+/opt/xensource/sm/LargeBlockSR
+/opt/xensource/sm/LargeBlockSR.py
+%{_unitdir}/linstor-monitor.service
+%{python3_sitelib}/__pycache__/sm_typing*pyc
+%{python3_sitelib}/sm_typing.py
 
-%package -n python%{python3_pkgversion}-sm-test-plugins
-Provides: sm-test-plugins = %{version}-%{release}
+%package test-plugins
 Summary:  System test fake key lookup plugin
-BuildArch: noarch
 
-%description -n python%{python3_pkgversion}-sm-test-plugins
+%description test-plugins
 The package contains a fake key lookup plugin for system tests
 
-%files -n python%{python3_pkgversion}-sm-test-plugins
-/opt/xensource/sm/plugins
-%{_libexecdir}/sm/keymanagerutil
-%{python3_sitelib}/sm/plugins/keymanagerutil.py
-%{python3_sitelib}/sm/plugins/__pycache__/keymanagerutil.*
+%files test-plugins
+/opt/xensource/sm/plugins/keymanagerutil.py*
 
 %package fairlock
 Summary: Fair locking subsystem
@@ -250,189 +612,308 @@ Manager and some other packages
 ## so this is safe.
 if [ $1 -gt 1 ];
 then
-    /usr/bin/systemctl list-units fairlock@* --all --no-legend | /usr/bin/cut -d' ' -f1 | while read service;
+    # echo "Workaround for late reload of unit file on package upgrade (RHBZ/#1614751)"
+    %{_bindir}/systemctl daemon-reload > /dev/null 2>&1 || :
+
+    /usr/bin/systemctl list-units fairlock@* --all --no-legend --plain | /usr/bin/cut -d' ' -f1 | while read service;
     do
         /usr/bin/systemctl stop "$service"
     done
 fi
 
-%package debugtools
-Summary: SM utilities for debug and testing
-
-%description debugtools
-Utilities for debug and testing purposes
-
-%files debugtools
-%{_libexecdir}/sm/debug
-
-
-%package -n python%{python3_pkgversion}-sm-libs
-Summary: SM core libraries
-BuildArch: noarch
-# sm-core-libs is currently at v1.1.3-1. These need updating if we end up
-# putting out another release of it before this gets merged.
-Provides: python%{python3_pkgversion}-sm-core-libs = 1.1.3-1
-Obsoletes: python%{python3_pkgversion}-sm-core-libs < 1.1.3-2
-
-%description -n python%{python3_pkgversion}-sm-libs
-This package contains common core libraries for SM.
-
-It obsoletes and replaces the old sm-core-libs package.
-
-%files -n python%{python3_pkgversion}-sm-libs
-%exclude %{python3_sitelib}/sm/plugins/keymanagerutil.py
-%exclude %{python3_sitelib}/sm/plugins/__pycache__/keymanagerutil.*
-%{python3_sitelib}/sm
-%{_datadir}/sm
-
-%package -n python%{python3_pkgversion}-sm-compat
-Summary: SM compatibility files for older callers
-BuildArch: noarch
-Requires: sm = %{version}-%{release}
-
-%description -n python%{python3_pkgversion}-sm-compat
-This package contains compatibility wrappers left behind for older
-callers which expect to find python files in /opt/xensource
-
-
-%files -n python%{python3_pkgversion}-sm-compat
-/opt/xensource/sm
-/opt/xensource/bin/blktap2
-/opt/xensource/bin/tapdisk-cache-stats
-/opt/xensource/libexec/check-device-sharing
-/opt/xensource/libexec/local-device-change
-/opt/xensource/libexec/make-dummy-sr
-/opt/xensource/libexec/usb_change
-/opt/xensource/libexec/kickpipe
-/opt/xensource/libexec/set-iscsi-initiator
-/opt/xensource/libexec/storage-init
-%exclude /opt/xensource/sm/plugins
-
-%package compat
-Summary: SM compatibility files for older callers
-
-%description compat
-This package contains arch-specific compatibility wrappers left
-behind for older callers which expect to find libraries and binaries
-in /opt/xensource
-
-%files compat
-/opt/xensource/debug/tp
-/opt/xensource/libexec/dcopy
-
 %changelog
-* Mon Nov 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.1.12-1.3
+* Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.2.12-25.3.1
+- Merge 3.2.12-25.3 of xcp-ng-rpms, its sm-3.2.12-9.0, as the bitbake prototype has it: on par with 8.3
+- Epoch 1, for the hosts to upgrade from 4.1.12, also in the requirement of sm-fairlock
+- Require logrotate, for the logrotate configuration
 - Do not package the test results, whose times made the builds of the same sources differ
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 
-* Thu Nov 12 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.1.12-1.2
-- Require logrotate, for the logrotate configuration
+* Mon Nov 30 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-25.3
+- Adapt SPEC to build on XCP-ng 9.0
+- Refresh XS patches CA-408452, CA-408105 and CA-420515 so that they apply
+  without fuzz, which rpmbuild on AlmaLinux 10 rejects
+- Ad patches:
+  - 0207-fix-FileSR-fix-the-error-message-of-reset_leaf-205.patch
+  - 0208-CP-35551-Remove-params-from-attach-respopnse-leaving.patch
+  - 0209-CP-35551-Handle-new-return-from-tap-ctl-allocate.patch
+  - 0210-CP-35551-tapdisk-pause-check-for-nbd-socket-path.patch
+  - 0211-CA-376860-remove-kernel-driver-memory-pools.patch
+  - 0212-CA-407566-adjust-systemd-dependencies.patch
+  - 0213-Prevent-fairlock-from-being-stopped-before-xapi.patch
+  - 0214-scripts-Use-python3-explicitly.patch
+  - 0215-srmetadata-fix-syntax-warning-of-unneeded-return.patch
+  - 0216-srmetadata-remove-unused-variable.patch
+  - 0217-fix-Makefile-install-relative-symlinks-in-opt-xensou.patch
+  - 0218-fix-EXTSR-ignore-an-existing-EXT-signature-on-lvcrea.patch
 
-* Tue May 05 2026 Yann Dirson <yann.dirson@vates.tech> - 4.1.12-1.1
-- Rebase on 4.1.12-1
-- Adjust deps for Almalinux 9
-- Skipped all XCP-ng patches for now, drop BuildRequires: python-mock
-- Dropped obsolete dependency on python3-future
-- New patch: install relative symlinks
-- HACK include systemctl in BuildRequires, some unit tests to strange things
-- TEMP HACK remove dependency on device-mapper-multipath, which needs work
-- TEMP HACK depend on lvm2 not xenserver-lvm2, which needs work
-- TODO: XCP-ng patches were not ported yet to 4.x, XCP-ng-specific files commented out
+* Fri Nov 13 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-25.3
+- Add new patches:
+  - 0194-fix-linstor-improve-ss-command-speed-184.patch
+  - 0195-fix-LVMSR-isMaster-wasn-t-always-set-173.patch
+  - 0196-fix-linstor-don-t-remove-diskless-resource-if-it-s-s.patch
+  - 0197-fix-LVMSR-don-t-undo-journals-on-nop-loads-194.patch
+  - 0198-fix-cleanup-catch-exception-to-clean-up-the-running-.patch
+  - 0199-fix-FileSR-relink-CBT-chain-when-deleting-a-cbt_meta.patch
+  - 0200-fix-linstor-check-and-getParent-from-linstor-manager.patch
+  - 0201-fix-linstor-raise-when-node-of-interface-is-not-foun.patch
+  - 0202-resetvdis.py-get-static-list-of-sm_config-items-188.patch
+  - 0203-feat-linstor-set-a-max_workers-for-linstor-scan-185.patch
+  - 0204-fix-qcow2util-handle-undefined-before-job-started-17.patch
+  - 0205-feat-qcow2util-Support-Qcow2-subclusters-170.patch
+  - 0206-fix-linstor-retry-build-volumes-on-manager-instantia.patch
+
+* Fri Oct 16 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-25.2
+- Add new patches:
+  - 0190-doc-linstor-fix-wrong-comments-on-_call_local_method.patch
+  - 0191-fix-linstor-wrong-handling-of-timeout-on-LINSTOR-HA-.patch
+  - 0192-fix-linstor-health-check-helper-broken-due-to-API-ch.patch
+  - 0193-fix-ZFSSR-add-missing-capabilities-in-ZFS-SR-driver-.patch
+
+* Fri Sep 25 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-25.1
+- Rebase on 3.2.12-25
+- Sync patches with our latest 3.2.12-8.3 branch
+- Add python3-typing-extensions as requirement to import `Literal` helper
+- Add new patches:
+  - 0174-fix-blktap2-retry-host-key-tag-removal-on-XAPI-HTTP-.patch
+  - 0175-fix-ISCSi-fix-race-condition-on-ISCSI-operations-131.patch
+  - 0176-fix-linstor-explicitly-notifies-a-missing-res-def-15.patch
+  - 0177-fix-linstor-handle-RAW-type-in-compute_volume_size-1.patch
+  - 0178-fix-linstor-deal-with-missing-group-during-SR-creati.patch
+  - 0179-fix-qcow2util-removed-some-dead-code-153.patch
+  - 0180-fix-leaf-would-not-be-paused-for-undo-with-QCOW2-162.patch
+  - 0181-fix-do-not-make-base-copy-RO-for-QCOW2-162.patch
+  - 0182-feat-linstor-backup-DB-on-major-ops-and-regularly-on.patch
+  - 0183-fix-qcow2-reduce-QCowUtil-verbosity-165.patch
+  - 0184-fix-LVMSR-correct-CBT-log-deletion-on-slave-164.patch
+  - 0185-fix-sm-robustify-XAPI-session-usage-129.patch
+  - 0186-fix-cleanup-handle-interrupted-QCOW2-leaf-coalesce-1.patch
+  - 0187-fix-qcow2util-handle-abort-in-online-coalesce-167.patch
+  - 0188-feat-linstor-handle-ENODATA-errors-with-linstor-VDIs.patch
+  - 0189-LVMSR-convert-refvdi-returned-by-get_snapshot_of-to-.patch
 - *** Upstream changelog ***
-  * Mon Jan 26 2026 Mark Syms <mark.syms@citrix.com> - 4.1.12-1
-  - Revert: use VHD header to fetch block size
+  * Wed Jun 24 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-25
+  - CA-428978: handle missing fd dir in proc
+  * Wed Jun 10 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-24
+  - CP-313057: try to fail faster if an SR filesystem is unavailable
 
-  * Thu Jan 22 2026 Mark Syms  <mark.syms@citrix.com> - 4.1.11-1
-  - Fix tests
+* Mon Aug 24 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-23.5
+- Add new patches:
+  - 0167-fix-display-image-format-as-its-string-value-in-erro.patch
+  - 0168-fix-LVMSR-set-QCOW2-chain-RW-from-the-master-on-vdi_.patch
 
-  * Thu Jan 22 2026 Mark Syms <mark.syms@citrix.com> - 4.1.10-1
-  - CA-420307: Construct synthetic page data as byte arrays
-  - fix(cleanup): ensure VDI is active before relink
-  - CA-411988 Fix TypeError in LVHDoHBASR.load() with dynamic module loading
-  - CA-418775: ensure getsize and sg_readcap agree on resize
-  - CA-420515: log errors when in foreground
-  - CA-419706: update print calls
-  - CA-416486: leaf coalesce wait for GC
-  - LVHDSR: convert refvdi retured by get_snapshot_of to vdi_uuid
-  - check that the snapshot_of field is not 'OpaqueRef:' format
-  - use VHD header to fetch block size
+* Thu Aug 13 2026 Alexandre Sollier <alexandre.sollier@vates.tech> - 3.2.12-23.4
+- Add new patches:
+  - 0165-fix-RAWVDI-define-vdi_type-for-RAWVDI-151.patch
+  - 0166-Add-IO-import-in-sm_typing-152.patch
+- Removed patches:
+  - 0153-feat-qcow2_helper-Added-a-scan-command-to-qcow2_help.patch
+- Updated patches:
+  - 0154-fix-cleanup-fix-for-live-leaf-coalesce.patch
 
-  * Mon Dec 15 2025 Mark Syms <mark.syms@citrix.com> - 4.1.9-1
-  - CA-421013: ensure cbt log removed on supporter after disable
+* Tue Aug 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 3.2.12-23.3
+- Rebuild against OpenSSL 3.0
 
-  * Mon Dec 08 2025 Mark Syms <mark.syms@citrix.com> - 4.1.8-1
-  - CP-310443: Drop legacy mpathutil tool
-  - CA-413899: Rescan LVs whilst activating
-  - remove flag gc_no_space from SR sm-config
+* Mon Aug 03 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-23.2
+- Add 0164-fix-linstor-use-quotes-on-linstor-type-annotations-1.patch
+
+* Mon Jul 13 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-23.1
+- Rebase on 3.2.12-23
+- Sync patches with our latest 3.2.12-8.3 branch
+- Add new patches:
+  - 0151-feat-qcow2-live-leaf-coalesce.patch
+  - 0152-fix-qcow2-online-coalesce-on-LVMSR.patch
+  - 0153-feat-qcow2_helper-Added-a-scan-command-to-qcow2_help.patch
+  - 0154-fix-cleanup-fix-for-live-leaf-coalesce.patch
+  - 0155-fix-LVMSR-added-a-missing-call-to-_setType.patch
+  - 0156-fix-linstor-don-t-load-VDIs-during-VDI.deactivate-ca.patch
+  - 0157-fix-linstor-ensure-journaler-is-created-in-a-lock-co.patch
+  - 0158-feat-linstor-use-client-when-possible-to-construct-j.patch
+  - 0159-fix-cleanup-check-earlier-for-chain-attached-on-seve.patch
+  - 0160-fix-linstor-abort-GC-for-slave-if-VHD-chain-is-open-.patch
+  - 0161-refactor-merge-timeout-and-timeout_call-functions-13.patch
+  - 0162-fix-qcow2-verify-and-limit-raw-snapshot-size-147.patch
+  - 0163-fix-qcow2-read-FileSR-allocated-size-only-when-neede.patch
+- Removed patches:
+  - 0101-feat-linstor-backup-on-major-ops-and-regularly-on-ch.patch
+- *** Upstream changelog ***
+  * Fri May 29 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-23
+  - CA-427749 Improve SM cleanup to remove additional keys
+  - CP-312848: allow tapdisk-pause.Pause to be idempotent when safe
+  * Tue May 19 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-22
+  - CP-312772: add SR probe support for scini devices
+
+* Tue May 26 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-21.1
+- Rebase on 3.2.12-21
+- Remove patches merged upstream:
+  - 0095-fix-cleanup-ensure-VDI-is-active-before-relink-119.patch
+- Add new patches:
+  - 0101-feat-linstor-backup-on-major-ops-and-regularly-on-ch.patch
+  - 0102-fix-SR-add-missing-mypy-annotations.patch
+  - 0130-feat-SR-add-a-supported-image-format-list-defined-by.patch
+- *** Upstream changelog ***
+  * Tue Apr 07 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-21
+  - CA-425972: log sg_readcap errors
+  - CA-425974: resolve device names correctly
+  * Tue Mar 31 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-20
+  - CP-311969: skip introduce and clean metadata for VDIs missing in Xapi and SR
+  * Wed Mar 04 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-19
+  - CA-424060 Fix sm-fairlock post-install script
+  - CP-311724: find tapdisk process from filesystem.
+  * Tue Feb 17 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-18
+  - CA-422719 Backport "ensure VDI is active before relink"
+  - CA-423293: decode stderr string before logging
+
+* Wed May 13 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.2.12-17.9
+- Fix VDIs scan with CBT that trigger 'list index out of range' exception on SMAPI code
+
+* Wed May 06 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-17.8
+- Add 0147-fix-linstor-add-backward-compatibility-for-getInfo.patch
+- Add 0148-fix-linstor-add-backward-compatibility-for-manager-p.patch
+
+* Thu Apr 30 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-17.7
+- Add 0143-fix-LVMSR-activate-chain-for-QCOW2-resize.patch
+- Add 0144-Fix-qcow2util-fix-exception-handling-in-coalesceOnli.patch
+- Add 0145-feat-use-preferred-image-formats-as-a-list.patch
+- Add 0146-fix-cleanup-online-coalesce-would-crash.patch
+
+* Fri Apr 24 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-17.6
+- Limit the max size of QCOW2 VDI to be under 16TiB for compatibility with EXTSR
+
+* Tue Apr 21 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-17.5
+- Add 0101-fix-LVMSR-deactivate-unused-LVM-snap-base-before-del.patch
+
+* Mon Apr 20 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-17.4
+- Add patch for cbtlog on FileSR
+- Add patch for udevSR not having a vdi_type
+
+* Wed Apr 15 2026 Philippe Coval <philippe.coval@vates.tech> - 3.2.12-17.3
+- fairlock: Fix upgrade warning by reloading service files
+
+* Wed Apr 08 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-17.2
+- Add QCOW2 support
+
+* Mon Feb 02 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-17.1
+- Rebase on 3.2.12-17
+- Remove patches merged upstream:
+  - 0092-metadata-improve-error-messages-when-vdi_type-is-mis.patch
+- Add new patches:
+  - 0093-fix-linstorvolumemanager-fix-typo-106.patch
+  - 0094-fix-linstorvolumemanager-don-t-allow-InUse-volumes-t.patch
+  - 0095-fix-cleanup-ensure-VDI-is-active-before-relink-119.patch
+  - 0096-feat-linstor-simplify-get_controller_uri-using-ss-co.patch
+  - 0097-fix-linstor-ignore-unknown-res-to-get-volume-info-12.patch
+  - 0098-feat-linstor-parallelize-SR.scan-cleanup-vhd-util-ca.patch
+  - 0099-fix-cleanup-properly-handle-FileSR-exception-for-sla.patch
+  - 0100-Ensure-DRBD-sync-before-resizing-volumes-in-thick-co.patch
+- *** Upstream changelog ***
+  * Fri Dec 12 2025 Mark Syms <mark.syms@citrix.com> - 3.2.12-17
+  - Backport changes from upstream.
+  - remove flag gc_no_space from SR sm-config when not applicable
   - improve error messages when vdi_type is missing
-  - CP-309718: calculate a moving average of leaf size in GC
 
-  * Thu Oct 02 2025 Mark Syms <mark.syms@citrix.com> - 4.1.7-1
+* Mon Dec 15 2025 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-16.1
+- Rebase on 3.2.12-16
+- Sync patches with our latest 3.2.12-8.3 branch
+- Add new patches:
+  - 0085-Stop-SMGC-service-on-SR-detach-to-prevent-orphaned-s.patch
+  - 0086-fix-linstorvolumemanager-create-local-DB-path-when-r.patch
+  - 0087-feat-linstorvolumemanager-raise-when-empty-device-pa.patch
+  - 0088-fix-linstorvolumemanager-prevent-ops-on-version-mism.patch
+  - 0089-fix-linstor-handle-deleted-volumes-during-UUID-updat.patch
+  - 0090-fix-linstor-don-t-raise-if-volume-cannot-be-deleted-.patch
+  - 0091-fix-linstor-print-DRBDs-open-during-chain-check-in-R.patch
+  - 0092-metadata-improve-error-messages-when-vdi_type-is-mis.patch
+  - 0093-Use-serial-instead-of-SCSI-ID-for-USB-devices-107.patch
+- *** Upstream changelog ***
+  * Fri Nov 21 2025 Mark Syms <mark.syms@citrix.com> - 3.2.12-16
+  - CA-420515: log errors in GC when running in foreground
+  - CA-419706: fix incorrect print syntax
+  - CA-421013: ensure repeated CBT enable/disable works
+  * Mon Nov 10 2025 Mark Syms <mark.syms@citrix.com> - 3.2.12-15
+  - CA-418775: ensure getsize and sg_readcap agree on resize
+  - CA-420307: encode synthetic SCSI data correctly
+  * Wed Oct 15 2025 Mark Syms <mark.syms@citrix.com> - 3.2.12-14
+  - CA-416486: leaf coalesce wait for GC
+  * Tue Sep 30 2025 Mark Syms <mark.syms@citrix.com> - 3.2.12-13
+  - CP-309718: calculate a moving average of leaf size in GC
+  * Tue Sep 09 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-12
+  - CA-414438 Defend against unexpected VDI name_description contents
+  - CA-413899: Rescan lvs when activating
+  * Mon Aug 18 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-11
   - Rebuild
 
-  * Wed Oct 01 2025 Mark Syms <mark.syms@citrix.com> - 4.1.6-1
-  - stop SMGC service on SR detach
-  - CP-308803: enable SR multipathing by default for new installs
-  - CA-417862: tolerate device not found on multipath flush
+* Tue Sep 23 2025 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-10.2
+- Add 0083-Remove-useless-loadLocked-param-on-vdi-methods-98.patch
+- Add 0084-fix-largeblock-redo-VG-activation-using-custom-confi.patch
 
-  * Tue Sep 16 2025 Tim Smith <tim.smith@cloud.com> - 4.1.5-1
-  - CA-407343: do not remove the VHD parent property after leaf coalesce
-  - CA-408452: remove vhd parent if it does not have one
-  - Revert "CA-397084 Log any user of LV at deactivate"
-  - CA-408105: add logging to _finishInterruptedCoalesceLeaf
-  - CA-411163: verify SCSI ids for SR PVs
-  - CA-405851: stop_all_gc failed to stop SMGC services
+* Tue Sep 16 2025 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-10.1
+- Rebase on 3.2.12-10
+- Sync patches with our latest 3.2.12-8.3 branch
+- Add new patches:
+  - 0064-chore-.github-workflows-use-ubuntu-24.04.patch
+  - 0065-Fix-warns-reported-by-new-github-workflow.patch
+  - 0066-Improve-LinstorSR.py-to-handle-thick-SR-creation-85.patch
+  - 0067-Fix-LINSTOR-satellite-LS_KEEP_RES-regex.patch
+  - 0068-fix-LinstorSR-Correctly-reference-a-variable-excepti.patch
+  - 0069-Fix-GC-hidden-attribute-in-case-of-SIGTERM-signal-87.patch
+  - 0070-fix-LinstorSR-robustify-DB-umount-call.patch
+  - 0071-feat-Linstor-rewrite-linstorhostcall-logic.patch
+  - 0072-feat-linstor-Add-new-debug-log-in-linstorhostcall-67.patch
+  - 0073-fix-linstor-subsequent-fixes-for-linstorhostcall.patch
+  - 0074-Fix-tests-of-CP-51843-add-unit-tests-for-setup_cache.patch
+  - 0075-feat-LinstorSR-improve-DB-volume-robustness.patch
+  - 0076-fix-linstorvolumemanager-robustify-usable-size-gette.patch
+  - 0077-fix-linstorvhdutil-don-t-log-when-get_hosts_attached.patch
+  - 0078-refactor-linstorvhdutil-simplify-linstorhostcall.patch
+  - 0079-fix-linstorvhdutil-call-local-method-when-possible-i.patch
+  - 0080-fix-linstorvhdutil.py-remove-useless-param-on-call_r.patch
+  - 0081-chore-pylintrc-get-rid-of-E1120-errors-for-LINSTOR-u.patch
+  - 0082-fix-linstorvhdutil-support-missing-session-97.patch
+- *** Upstream changelog ***
+  * Fri Jul 04 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-10
+  - CA-413209: remove dangling reference to rawhba
+  - CP-308587: update NetApp multipath as requested
+  * Wed Jun 18 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-9
+  - CA-395221: require systemd target
+  * Tue May 27 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-8
+  - CP-53692 SR attach with kicking the mpathcount pipe
+  - CA-411163: refuse to attach if we see multiple SCSI IDs for SR PVs
+  * Tue Apr 08 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-7
+  - CA-409231: Report IntelliCache stats when parent is NBD.
+  * Mon Mar 31 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-6
+  - CA-407743: do not try to add memory caching and intellicache
+  * Tue Mar 25 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-5
+  - CA-408105: add logging to failure paths
+  - CA-408452: remove VDI parent if it does not have one
+  - CP-51843:  extend IntelliCache coverage
+  * Tue Mar 04 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-4
+  - CA-407343: do not remove the parent's vhd-parent in leaf GC
+  - Revert the changes in 2979937bbb7 (CA-397084)
+  - CP-50026 Ensure mpathcount runs after multipath deactivate
 
-  * Mon Aug 18 2025 Mark Syms <mark.syms@cloud.com> - 4.1.4-1
-  - CA-412080 Add lcache to SM_LIBS
-  - CA-413209: remove dangling reference to deprecated rawhba
-  - CP-51843: advertise SR_CACHING on LVHDoISCSI and HBA
+* Fri Jul 04 2025 Yann Dirson <yann.dirson@vates.fr> - 3.2.12-3.3
+- Add missing dependency on libcgroup-tools, uses cgclassify(1)
+- Drop dependency on old and unused python3-future
+- Refresh patch not applying on Alma10 due to fuzz
 
-  * Wed Jun 25 2025 Mark Syms <mark.syms@cloud.com> - 4.1.3-1
-  - CA-411927: guard check with presence of ScsiId key
-  - CA-395221: use systemd target for gc enable
-  - CA-412336: treat inaccessible device as a soft failure
+* Tue Jun 03 2025 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-3.2
+- Prevent leaf coalesce during migration for LINSTOR (CA-400106)
+- Use GC daemon code for LINSTOR like other drivers
 
-  * Tue Jun 03 2025 Tim Smith <tim.smith@cloud.com> - 4.1.2-1
-  - CP-308219 Separate resetvdis script
-
-  * Tue May 27 2025 Tim Smith <tim.smith@cloud.com> - 4.1.1-1
-  - CP-54096 Path cleanup
-  - CA-409231 report intellicache stats with nbd
-  - CP-54434 Correction of python locations
-  - CP-54351 Further correction of python locations
-  - CP-54766 Use of /opt is now only for compatibility reasons
-
-  * Tue Apr 01 2025 Tim Smith <tim.smith@cloud.com> - 4.1.0-1
-  - Add udev rules for PureStorage
-  - Remove 69-dm-lvm-metad.rules
-  - CP-53808 Obsolete sm-core-libs with sm-libs
-  - Move SM_ERRORCODES.xml to datadir
-  - Remove excludes which are no longer required
-  - CP-53810 Move all /opt/xensource file into compat package
-
-  * Mon Jan 27 2025 Mark Syms <mark.syms@cloud.com> - 4.0.0-3
-  - CA-392489: drop cgrules patch, moved to libcgroup
-  - CA-392489: Requires libcgroup-tools
-  - CP-53410: remove use of alternatives
-
-  * Wed Jan 22 2025 Mark Syms <mark.syms@cloud.com> - 4.0.0-2
-  - Drop patching cgrules as this is moved to libcgroup
-
-  * Tue Jan 21 2025 Mark Syms <mark.syms@cloud.com> - 4.0.0-1
-  - Remove sm-multipath, now moved to host-installer
-  - Remove support for FCoE Storage Repositories
-  - CP-35551: Support tapdisk >= 4 with no kernel blktap2 device
-
-* Tue May 05 2026 Yann Dirson <yann.dirson@vates.tech> - 3.2.12-1.1
-- Rebase on 3.2.12-1, based on 3.2.12-3.1 by Ronan
-- Sync patches matching 3.2.12-3.1
+* Thu Mar 20 2025 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-3.1
+- Rebase on 3.2.12-3
+- Sync patches with our latest 3.2.12-8.3 branch
 - Remove patches merged upstream:
   - 0028-CA-398425-correctly-check-for-multiple-targets-in-iS.patch
   - 0030-fix-getAllocatedSize-is-incorrect-75.patch
   - 0047-Define-and-details-attr-on-Failure-mock.patch
   - 0064-feat-add-HPE-Nimble-multipath-configuration.patch
 - *** Upstream changelog ***
+  * Tue Feb 11 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-3
+  - CA-405381: update mpathcount while xapi is not enabled
+  * Thu Feb 06 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-2
+  - CA-403593: don't log session refs
   * Mon Jan 06 2025 Mark Syms <mark.syms@cloud.com> - 3.2.12-1
   - CA-400789: Do not exclude parentless VDIs from cacheing
   - CP-52844: allow for open session to be passed to sr_get_capability
@@ -751,7 +1232,7 @@ in /opt/xensource
 - Switch interpreter to python3 in drivers.
 - Use python36-bitarray not python3-bitarray.
 - Use python36-pylint not python3-pylint.
-- BuildRequires: python36-mock for %%check.
+- BuildRequires: python36-mock for %check.
 - *** Upstream changelog ***
 - * Fri Jan 27 2023 Mark Syms <mark.syms@citrix.com> - 3.0.3-1
 - - Include exportname in NBD data for attach
