@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.8%{?dist}
+Release: %{?xsrel}.9%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -380,13 +380,6 @@ Requires: xen-devel = %{version}
 %description libs-devel
 This package contains the Xen Hypervisor general development for all domains.
 
-%package oxenstored
-Summary: OCaml xenstore daemon
-License: LGPLv2.1
-Provides: %{_sbindir}/oxenstored
-%description oxenstored
-This package contains the OCaml xenstore daemon.
-
 %package dom0-tools
 Summary: Xen Hypervisor Domain 0 tools
 License: GPLv2 and LGPLv2 and MIT
@@ -637,6 +630,9 @@ install_xen -%{hv_rel}-d build-xen-debug
     -i %{buildroot}%{_libexecdir}/%{name}/tests \
     -o %{buildroot}%{_datadir}/xen-dom0-tests-metadata.json
 
+# XCP-ng: oxenstored comes with its own package, which obsoletes xen-oxenstored
+rm %{buildroot}%{_sbindir}/oxenstored
+
 %ifarch %{arm64}
 # dom0less is not supported on ARM in this configuration
 rm %{buildroot}%{_libexecdir}/%{name}/bin/init-dom0less
@@ -836,9 +832,6 @@ rm %{buildroot}%{_libexecdir}/%{name}/bin/init-dom0less
 %{_libdir}/libxenvchan.a
 %{_libdir}/libxenvchan.so
 %{_libdir}/pkgconfig/xenvchan.pc
-
-%files oxenstored
-%{_sbindir}/oxenstored
 
 %files dom0-tools
 %{_sysconfdir}/bash_completion.d/xl
@@ -1271,6 +1264,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.9
+- No xen-oxenstored: oxenstored comes with its own package, which obsoletes it
+
 * Tue Nov 24 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.8
 - Build for aarch64 too, with the ARM patches of Julian Vetter, which supersede common-exclude-pv_iommu-from-non-x86-builds.patch
 
