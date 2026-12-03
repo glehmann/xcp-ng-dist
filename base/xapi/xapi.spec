@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.5%{?dist}
+Release: 2%{?xsrel}.6%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -57,7 +57,7 @@ Patch1: 0001-CA-430692-RPU-host-evacuate-fails-for-VMs-restarted-.patch
 
 # XCP-ng patches
 #   - Generated from our XAPI repository: https://github.com/xcp-ng/xen-api
-#   - git format-patch --no-numbered --no-signature --histogram --zero-commit v26.19.0..v26.19.0-8.3
+#   - git format-patch --no-numbered --no-signature --histogram --zero-commit v26.19.0..v26.19.0-9.0
 # Enables our additional sm drivers
 Patch1001: 0001-xcp-ng-configure-xapi.conf-to-meet-our-needs.patch
 Patch1002: 0002-xcp-ng-renamed-xs-clipboardd-to-xcp-clipboardd.patch
@@ -1231,7 +1231,6 @@ plugins=$(/usr/bin/systemctl list-units xcp-rrdd-* --all --plain --no-legend | /
 
 %{ocaml_libdir}/xapi-open-uri/*
 %exclude %{ocaml_libdir}/xapi-open-uri/*.cmt
-%exclude %{ocaml_libdir}/xapi-open-uri/*.cmti
 
 %{ocaml_libdir}/safe-resources/*
 %exclude %{ocaml_libdir}/safe-resources/*.cmt
@@ -1239,7 +1238,6 @@ plugins=$(/usr/bin/systemctl list-units xcp-rrdd-* --all --plain --no-legend | /
 
 %{ocaml_libdir}/cohttp-posix/*
 %exclude %{ocaml_libdir}/cohttp-posix/*.cmt
-%exclude %{ocaml_libdir}/cohttp-posix/*.cmti
 
 %{ocaml_libdir}/xapi-expiry-alerts/*
 %exclude %{ocaml_libdir}/xapi-expiry-alerts/*.cmt
@@ -1247,7 +1245,6 @@ plugins=$(/usr/bin/systemctl list-units xcp-rrdd-* --all --plain --no-legend | /
 
 %{ocaml_libdir}/xapi-inventory/*
 %exclude %{ocaml_libdir}/xapi-inventory/*.cmt
-%exclude %{ocaml_libdir}/xapi-inventory/*.cmti
 
 %{ocaml_libdir}/xapi-stdext-encodings/*
 %exclude %{ocaml_libdir}/xapi-stdext-encodings/*.cmt
@@ -1446,7 +1443,6 @@ plugins=$(/usr/bin/systemctl list-units xcp-rrdd-* --all --plain --no-legend | /
 %exclude %{ocaml_libdir}/xapi-storage/*.cma
 %exclude %{ocaml_libdir}/xapi-storage/*.cmi
 %exclude %{ocaml_libdir}/xapi-storage/*.cmt
-%exclude %{ocaml_libdir}/xapi-storage/*.cmxs
 %exclude %{ocaml_libdir}/xapi-storage/*.ml
 
 %files storage-script
@@ -1490,6 +1486,13 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.6
+- Merge 26.19.0-2.3 of xcp-ng-rpms, with our changes up to 26.19.0-2.5
+
+* Wed Dec 02 2026 Andrii Sultanov <andriy.sultanov@vates.tech> - 26.19.0-2.3
+- Add e2fsprogs to xenopsd's Requires
+- Remove unused patches, drop non-existent file excludes which now trigger warnings
+
 * Wed Nov 25 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.5
 - The openvswitch unit tweaks of master, 26.19.0-2.2, rather than those openvswitch had
 
