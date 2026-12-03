@@ -402,9 +402,8 @@ xen-crashdump-analyser.requires."xen-crashdump-analyser" = ["glibc", "libgcc", "
 
 # xo-lite
 xo-lite.build = 1
-xo-lite.key = "b94b705bdcab6158600d294eccdc24af8319da3466c65cb1b2e2a913d3450126"
-xo-lite.accepts = "8a86cdd6bfd609cbe28edad5a1333ae2e5423036c029eea049ba74ce6563a76a"
-xo-lite.evr = "0.27.0-1.1"
+xo-lite.key = "b5ad1bd94cb84f8519be8ba4c3234e2d3e9c1dc4f31d0cd330930cf9e01c66c7"
+xo-lite.evr = "0.28.0-1.1"
 
 # xs-opam-repo
 xs-opam-repo.build = 1
