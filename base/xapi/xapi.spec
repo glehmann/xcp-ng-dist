@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.7%{?dist}
+Release: 2%{?xsrel}.8%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -201,6 +201,9 @@ Requires: kpatch
 
 # XCP-ng: add missing requires towards nbd
 Requires: nbd
+
+# xcp-ng-dist: for the group certusers
+Requires(pre):  shadow-utils
 
 %description core
 This package contains the xapi toolstack.
@@ -683,6 +686,9 @@ mkdir -p %{buildroot}%{_tmpfilesdir}
 # Set server certificate file gid 204 (certusers)
 sed -i -E 's#(ExecStart=.+/xapi-ssl.pem) +-1 #\1 204 #g' %{buildroot}%{_unitdir}/gencert.service
 
+# xcp-ng-dist: the log of the plugins, written by rsyslog, which XCP-ng 9 does not have, rotated when there is one
+sed -i '/{$/a\    missingok' %{buildroot}/etc/logrotate.d/xcp-rrdd-plugins
+
 rm %{buildroot}%{_bindir}/gen_lifecycle
 
 mkdir -p %{buildroot}%{_libexecdir}/xapi-storage-script/volume
@@ -738,6 +744,10 @@ mkdir -p %{buildroot}%{_sysconfdir}/xapi.pool-recommendations.d
     -u 196608 \
     swtpm_base >/dev/null 2>&1 || :
 
+
+%pre core
+# xcp-ng-dist: the group of xapi-ssl.pem, which gencert gives the gid 204, as XenServer has it
+getent group certusers >/dev/null || groupadd -r -g 204 certusers
 
 %pre -n xcp-rrdd
 getent group rrdmetrics >/dev/null || groupadd -r rrdmetrics
@@ -1483,6 +1493,10 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.8
+- Create the group certusers, of gid 204, which gencert gives xapi-ssl.pem, and the installer needs to upgrade
+- Rotate the log of rrdd-plugins only when there is one, as rsyslog, which writes it, is not installed
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.7
 - Require oxenstored again, now a package of its own, which obsoletes xen-oxenstored
 

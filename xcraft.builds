@@ -276,8 +276,8 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "2b60d463b715ecd7aaf19ad81ca354aa8723c64522d97c4f73f08f9fec60c118"
-xapi.evr = "26.19.0-2.7"
+xapi.key = "d16e441cbafb3cfcdd46aadfaaa785c622274bde91b4687b7abc5179a7547694"
+xapi.evr = "26.19.0-2.8"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."message-switch" = ["glibc", "libev", "openssl-libs"]
@@ -336,10 +336,8 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 1
-xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
-xcp-featured.accepts = "8645d656f037066faafe6e9d9375a39975a5aa7e216b39ac884e7bef5dd4fb1e"
-xcp-featured.reused = "manual"
+xcp-featured.build = 2
+xcp-featured.key = "e27f7d56e01e19e18748b226b2ebbec2ae90999c9c442e3b4abe445d5631aac2"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
