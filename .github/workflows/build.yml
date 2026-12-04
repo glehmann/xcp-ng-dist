@@ -108,6 +108,13 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: xcraft push upstream --to "$TO"
         continue-on-error: true
+      # the base image of the architecture, as its registry serves it, which the builds pull from the storage once the
+      # registry drops it
+      - env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: xcraft push image --to "$TO"
+        continue-on-error: true
       # signed once made, by the CI key
       # what the remote storage has is not built again, nor fetched, but for the builds of the others
       - run: xcraft build --locked --fetch=needed
