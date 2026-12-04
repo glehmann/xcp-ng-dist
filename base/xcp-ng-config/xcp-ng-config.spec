@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.5%{?dist}
+Release:        2.6%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -38,6 +38,12 @@ ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/sshd.socket
 # mask nbd-server.service: xapi requires nbd for nbd-client, and serves NBD itself, with xapi-nbd; the server of
 # nbd, enabled as no preset disables it, fails at boot without exports
 ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/nbd-server.service
+
+# mask systemd-sysupdate, for image-based updates: the host is updated by dnf, and it fails without transfer
+# definitions; its reboot timer would reboot the host unattended
+for unit in systemd-sysupdate.service systemd-sysupdate.timer systemd-sysupdate-reboot.service systemd-sysupdate-reboot.timer; do
+    ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/$unit
+done
 
 # enable persistent systemd journal
 install -d -m755 %{buildroot}/var/log/journal
@@ -119,6 +125,10 @@ EOF
 %{_sysconfdir}/systemd/system/stunnel.service
 %{_sysconfdir}/systemd/system/sshd.socket
 %{_sysconfdir}/systemd/system/nbd-server.service
+%{_sysconfdir}/systemd/system/systemd-sysupdate.service
+%{_sysconfdir}/systemd/system/systemd-sysupdate.timer
+%{_sysconfdir}/systemd/system/systemd-sysupdate-reboot.service
+%{_sysconfdir}/systemd/system/systemd-sysupdate-reboot.timer
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
 %{_sysconfdir}/yum.repos.d/
 %{_sysconfdir}/profile.d/xcp-ng-term.sh
@@ -128,6 +138,10 @@ EOF
 /var/log/journal/
 
 %changelog
+* Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.6
+- Mask systemd-sysupdate and systemd-sysupdate-reboot, for image-based updates, which fail without transfer
+  definitions, and could reboot the host unattended
+
 * Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.5
 - Take a terminal the host does not know, like kitty's or ghostty's, for xterm-256color, rather than a dumb one
 
