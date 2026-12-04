@@ -320,9 +320,8 @@ xcp-ng-config.evr = "0-2.5"
 
 # xcp-ng-deps
 xcp-ng-deps.build = 1
-xcp-ng-deps.key = "d17de26ed4eb694a94441e1aafd679ca74cbce5485e2da3d64b577e8974bda6f"
-xcp-ng-deps.accepts = "f099f117947fc22c3533cd959423688f43cd72e975debaf7fa57b02a420a86c8"
-xcp-ng-deps.evr = "8.99-7"
+xcp-ng-deps.key = "21efc57570c8230db1bc7daae104ce637eb2962e98dd32273e36040958ae6a24"
+xcp-ng-deps.evr = "8.99-8"
 
 # xcp-ng-generic-lib
 xcp-ng-generic-lib.build = 1

@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -54,6 +54,7 @@ Requires: screen
 Requires: strace
 Requires: systemtap-runtime
 Requires: tcpdump
+Requires: tmux
 Requires: traceroute
 Requires: unzip
 Requires: vim-minimal
@@ -199,6 +200,9 @@ fi
 %files
 
 %changelog
+* Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-8
+- Require tmux, as the bitbake prototype does
+
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-7
 - Require fcoe-utils again, from AlmaLinux 10, for xs-fcoe, which fails at boot without its configuration
 - Require kexec-tools and xen-crashdump-analyser on x86_64 only, as Xen's kexec

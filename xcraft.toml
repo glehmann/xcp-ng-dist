@@ -128,7 +128,7 @@ extra = [
     # the XFS SR
     "xfsprogs",
     # editors and general tools
-    "nano", "mc", "tmux", "vim-enhanced", "tree", "bc", "git", "bind-utils", "mtr", "telnet",
+    "nano", "mc", "vim-enhanced", "tree", "bc", "git", "bind-utils", "mtr", "telnet",
     # performance analysis, of the storage in particular
     "fio", "iperf3", "ioping", "stress-ng", "blktrace", "iowatcher", "trace-cmd", "libbpf-tools",
     "bpftool", "iotop-c", "atop", "pcp-system-tools", "lsscsi", "hdparm", "ledmon", "lshw", "numactl", "hwloc",
