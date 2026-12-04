@@ -14,17 +14,51 @@ BuildArch: noarch
 # Mandatory patches from XCP-ng 8.3
 Patch0001: 0001-Use-xcp-ng-deps-instead-of-groups.xml.patch
 
-# adjustment to Alma10
-Patch0002: 0002-Use-EFI-almalinux.patch
-Patch0003: 0003-Set-GRUB-prefix-to-locate-its-modules-on-Alma10.patch
-Patch0004: 0004-Switch-grub-config-back-to-multiboot2-to-boot-on-Alm.patch
-Patch0005: 0005-Second-dnf-install-run-for-crypto-policies.patch
+# Those get unnecessary with the use of XS' (module-less) GRUB package
+# # adjustment to Alma10
+# Patch0002: 0002-Use-EFI-almalinux.patch
+# Patch0003: 0003-Set-GRUB-prefix-to-locate-its-modules-on-Alma10.patch
+# Patch0004: 0004-Switch-grub-config-back-to-multiboot2-to-boot-on-Alm.patch
+
 # pr#278
-Patch1006: 0006-Force-switch-tty-to-UTF-8-not-ISO-8859-1.patch
-Patch1007: 0007-Parametrize-kernel-package-name-set-to-kernel-xcpng.patch
-Patch1008: 0008-Raise-rpm-verbosity-to-understand-scriptlet-errors.patch
-Patch1009: 0009-init-wait-up-to-120s-for-the-network-to-come-online.patch
-Patch1010: 0010-Install-on-aarch64-Xen-by-xen_boot-the-boot-loaders-.patch
+Patch1005: 0005-Force-switch-tty-to-UTF-8-not-ISO-8859-1.patch
+Patch1006: 0006-Parametrize-kernel-package-name-set-to-kernel-xcpng.patch
+Patch1007: 0007-Raise-rpm-verbosity-to-understand-scriptlet-errors.patch
+Patch1008: 0008-init-wait-up-to-120s-for-the-network-to-come-online.patch
+
+# Ported from 8.3
+Patch0009: 0009-installFromYum-give-more-detailed-error-messages-on-.patch
+Patch0010: 0010-Upgrade-forbid-upgrading-with-a-key-XAPI-will-reject.patch
+Patch0011: 0011-findXenSourceBackups-log-any-exception-caught.patch
+Patch0012: 0012-findXenSourceBackups-refactor-and-log-reason-for-ign.patch
+Patch0013: 0013-XenServerBackup-ignore-backups-with-inaccessible-pri.patch
+Patch0014: 0014-Keep-user-multipath-configuration-upon-upgrade.patch
+Patch0015: 0015-getPrepSequence-disassemble-pre-existing-swraid-if-n.patch
+Patch0016: 0016-logging-log-full-debug-info.patch
+Patch0017: 0017-probeDisk-fix-behavior-when-selecting-a-primary-disk.patch
+Patch0018: 0018-backend-split-determineRepositories-out-of-performIn.patch
+Patch0019: 0019-backend-call-determineRepositories-before-getPrepSeq.patch
+Patch0020: 0020-Add-helper-function-is_rootfs_uefi.patch
+Patch0021: 0021-Ignore-backup-if-boot-modes-don-t-match.patch
+Patch0022: 0022-Always-show-Supplemental-Packs-dialog-if-Driver-Disk.patch
+Patch0023: 0023-Clarify-Supplemental-Packs-dialog-in-presence-of-Dri.patch
+Patch0024: 0024-Add-support-for-globally-disabling-repo_gpgcheck.patch
+Patch0025: 0025-Add-support-for-globally-disabling-gpgcheck.patch
+Patch0026: 0026-answerfile-support-gpgcheck-override-for-each-source.patch
+Patch0027: 0027-Fix-interactive-install-to-honor-no-gpgcheck-from-co.patch
+Patch0028: 0028-Import-XCP-ng-GPG-key-to-yum-and-rpm-post-install.patch
+Patch0029: 0029-kernel-alt-support.patch
+Patch0030: 0030-Upgrade-send-users-to-XCP-ng-8.3-relnotes-for-detail.patch
+Patch0031: 0031-Remove-mention-of-Technical-Support-Representative-i.patch
+Patch0032: 0032-Add-a-netinstall-boot-option.patch
+Patch0033: 0033-Update-URL-for-netinstall-in-8.3.patch
+Patch0034: 0034-Local-SR-use-a-RadioBar-for-LVM-EXT-choice.patch
+Patch0035: 0035-Local-SR-make-EXT-the-default-and-first-option-inste.patch
+Patch0036: 0036-answerfile-change-installation-s-sr-type-default-to-.patch
+Patch0037: 0037-Add-software-RAID-support-TUI-support-and-legacy-XCP.patch
+
+# XCP-ng: arm64 and the log of the installer to con too
+Patch1010: 0010-Install-on-aarch64-the-options-of-Xen-of-arm64-the-b.patch
 Patch1011: 0011-init-log_console-con-the-log-of-the-installer-to-con.patch
 
 # xcp-ng-dist
@@ -59,11 +93,17 @@ Requires: bzip2 tar gzip rpm pigz
 # For killall
 Requires: psmisc
 
-# # IPv6
-# Requires: ndisc6
-#
+# IPv6
+Requires: ndisc6
+
+# RAID1
+Requires: mdadm
+
 # # LINSTOR
 # Requires: yum-utils
+
+# for: Forbid upgrading with a key XAPI will reject
+Requires: pyOpenSSL
 
 # For rpm installation
 Requires: dnf
@@ -76,8 +116,8 @@ Requires: dmv-utils
 %define installer_dir /opt/xensource/installer
 %define feature_flag_dir /etc/xensource/features
 
-# we cannot change the 'almalinux' branding without rebuilding at least grub and shim
-%define efi_dir /EFI/almalinux
+# for now this is XS9 branding unchanged
+%define efi_dir /EFI/xenserver
 
 %define large_block_capable_sr_type largeblock
 
@@ -249,14 +289,7 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 
 * Tue Nov 03 2026 Yann Dirson <yann.dirson@vates.tech> - 11.2.0-1.1
 - Update to v11.2.0-1 xenserver release
-  - Pick limited number of 8.3 patches for now:
-    - xcp-ng-deps not packagegroups (possibly to reconsider)
-- Add patch to use EFI/almalinux
-- Add patch for GRUB to be able to load its payloads
-- Add patch for GRUB to be able to load its modules
 - Add (temporary) patch to apply final workarounds to installed system
-- Add (temporary) patch to install crypto-policies after xcp-ng-deps (since its first
-  attempt silently fails)
 - Add patch for proper console unicode display (pr#278)
 - TEMP HACK remove dependency on device-mapper-multipath, which needs work
 - TEMP HACK depend on lvm2 not xenserver-lvm2, which needs work

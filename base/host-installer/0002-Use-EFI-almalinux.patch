@@ -1,18 +1,12 @@
-From ed9124a7bd4314b2102bb6e8dde3a2e0ad1d4f13 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Wed, 23 Jul 2025 19:36:10 +0200
-Subject: [PATCH 2/9] Use EFI/almalinux
+Subject: [PATCH] Use EFI/almalinux
 
 We don't want to rebuild the upstream GRUB packages just for a path
 change.
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
----
- Makefile                  |  2 +-
- backend.py                | 10 +++++-----
- bootloader/grub-usb.patch |  4 ++--
- upgrade.py                |  2 +-
- 4 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/Makefile b/Makefile
 index fa3f47c..235eea2 100644

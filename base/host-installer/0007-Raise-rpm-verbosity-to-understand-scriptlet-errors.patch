@@ -1,18 +1,15 @@
-From dcfb1be1c036737a6365214396a2a85215a56476 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Wed, 23 Jul 2025 09:58:53 +0200
-Subject: [PATCH 8/9] Raise rpm verbosity to understand scriptlet errors
+Subject: [PATCH] Raise rpm verbosity to understand scriptlet errors
 
 This takes up a bit of install time, but is invaluable to understand
 when something goes wrong.
 
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
----
- repository.py | 1 +
- 1 file changed, 1 insertion(+)
 
 diff --git a/repository.py b/repository.py
-index 0621419..ced5b76 100644
+index 88f9ccd..fae4a3c 100644
 --- a/repository.py
 +++ b/repository.py
 @@ -800,6 +800,7 @@ def findRepositoriesOnMedia(drivers=False):

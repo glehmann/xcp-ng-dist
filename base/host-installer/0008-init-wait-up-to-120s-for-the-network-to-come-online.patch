@@ -1,7 +1,7 @@
-From 7589fd81f8ca1c99cf00da0fefc62125aae4a132 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.tech>
 Date: Tue, 10 Nov 2026 14:16:14 +0100
-Subject: [PATCH 9/9] init: wait up to 120s for the network to come online
+Subject: [PATCH] init: wait up to 120s for the network to come online
 
 reloadNetwork() waits at most 20s for systemd-networkd-wait-online,
 then goes on (it only logs the timeout).  At init time (when the
@@ -21,9 +21,6 @@ there is already sufficient.
 
 Originally-by: Olivier Lambert <olivier.lambert@vates.tech>
 Signed-off-by: Yann Dirson <yann.dirson@vates.tech>
----
- init | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/init b/init
 index a1789f6..71d305d 100755
