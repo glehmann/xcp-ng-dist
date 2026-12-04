@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.9%{?dist}
+Release: %{?xsrel}.10%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -604,7 +604,8 @@ install_xen () { # $1=vendorversion $2=outdir
     %{__install} -p -D -m 644 xen/$2/xen.gz     %{buildroot}/boot/xen-%{version}$1.gz
     %{__install} -p -D -m 644 xen/$2/System.efi.map %{buildroot}/boot/xen-%{version}$1.map
 %else
-    %{__install} -p -D -m 644 xen/$2/xen        %{buildroot}/boot/xen-%{version}$1
+    # an EFI application too, which grub's xen_boot loads: named like that of x86, for XenServer's grub and installer
+    %{__install} -p -D -m 644 xen/$2/xen        %{buildroot}/boot/xen-%{version}$1.efi
     %{__install} -p -D -m 644 xen/$2/System.map %{buildroot}/boot/xen-%{version}$1.map
 %endif
     %{__install} -p -D -m 644 xen/$2/.config    %{buildroot}/boot/xen-%{version}$1.config
@@ -644,13 +645,8 @@ rm %{buildroot}%{_libexecdir}/%{name}/bin/init-dom0less
 %{?_cov_install}
 
 %files hypervisor
-%ifarch %{x86_64}
 /boot/%{name}-%{version}-%{hv_rel}.efi
 /boot/%{name}-%{version}-%{hv_rel}-d.efi
-%else
-/boot/%{name}-%{version}-%{hv_rel}
-/boot/%{name}-%{version}-%{hv_rel}-d
-%endif
 /boot/%{name}-%{version}-%{hv_rel}.map
 /boot/%{name}-%{version}-%{hv_rel}.config
 /boot/%{name}-%{version}-%{hv_rel}-d.map
@@ -1172,7 +1168,6 @@ rm %{buildroot}%{_libexecdir}/%{name}/bin/init-dom0less
 %doc
 
 %post hypervisor
-%ifarch %{x86_64}
 # Update the debug and release symlinks
 ln -sf %{name}-%{version}-%{hv_rel}-d.efi /boot/xen-debug.efi
 ln -sf %{name}-%{version}-%{hv_rel}.efi /boot/xen-release.efi
@@ -1193,24 +1188,6 @@ else
         ln -sf %{name}-%{version}-%{hv_rel}.efi /boot/xen.efi
     fi
 fi
-%endif
-%ifarch %{arm64}
-# the same for the image grub's xen_boot loads, not compressed: /boot/xen
-ln -sf %{name}-%{version}-%{hv_rel}-d /boot/xen-debug
-ln -sf %{name}-%{version}-%{hv_rel} /boot/xen-release
-if [ ! -e /boot/xen ]; then
-    ln -sf %{name}-%{version}-%{hv_rel} /boot/xen
-elif [ ! -L /boot/xen ]; then
-    cp -f /boot/%{name}-%{version}-%{hv_rel} /boot/xen
-else
-    path="`readlink -f /boot/xen`"
-    if [ ${path} != ${path%%-d} ]; then
-        ln -sf %{name}-%{version}-%{hv_rel}-d /boot/xen
-    else
-        ln -sf %{name}-%{version}-%{hv_rel} /boot/xen
-    fi
-fi
-%endif
 
 if [ -e %{_sysconfdir}/sysconfig/kernel ] && ! grep -q '^HYPERVISOR' %{_sysconfdir}/sysconfig/kernel ; then
   cat %{_sysconfdir}/sysconfig/kernel-xen >> %{_sysconfdir}/sysconfig/kernel
@@ -1264,6 +1241,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.10
+- Install the hypervisor of aarch64 as xen-*.efi too, linked as /boot/xen.efi, as XenServer's grub and installer expect
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.9
 - No xen-oxenstored: oxenstored comes with its own package, which obsoletes it
 

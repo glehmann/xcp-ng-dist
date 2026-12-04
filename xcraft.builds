@@ -9,7 +9,7 @@ biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
 blktap.build = 1
-blktap.key = "5c47dd964a724815d8b3e658bc324864b85c71dbf8eaceb598fd1f94f3102abf"
+blktap.key = "3be5bc8f00ebad252c229e4628ac091406fbd9c2d5b391f33a1373d239ad61a9"
 blktap.evr = "1:3.55.5-12.4.1"
 blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
@@ -102,7 +102,7 @@ kernel.requires."python3-perf-xcpng" = ["elfutils-libelf", "elfutils-libs", "gli
 # kexec-tools
 kexec-tools.build = 1
 kexec-tools.key = "321814d667ac1d2dd543c17534216c63a17dacd669ce688051756336b7dc6758"
-kexec-tools.accepts = "272d184bbf0954fc757919a45f3d0cc40485d0d555caaefd02a444b484eafe02"
+kexec-tools.accepts = "b6cfd918db4c06707f56a807b8ab513267220170c1b4ec07fd53a94003cd2b2b"
 kexec-tools.evr = "0:2.0.29-8.2.1"
 kexec-tools.requires."kexec-tools" = ["bash", "glibc", "xen-dom0-libs", "zlib-ng-compat"]
 
@@ -162,7 +162,7 @@ openvswitch.aarch64.requires."openvswitch" = ["bash", "glibc", "libatomic", "lib
 
 # oxenstored
 oxenstored.build = 1
-oxenstored.key = "b13fa116ad2490f706b5498b302d95883a83b09088842cd85a669d6af81615a0"
+oxenstored.key = "703ac3e062cfde21b2d5acaa1a835f1df8214fb5ace01a10483f88e1e9d02905"
 oxenstored.evr = "26.0.0-3.2.1"
 oxenstored.requires."oxenstored" = ["glibc", "libgcc", "xen-libs"]
 oxenstored.provides."oxenstored" = ["/usr/sbin/oxenstored"]
@@ -189,7 +189,7 @@ python-opentelemetry.requires."python3-opentelemetry-semantic-conventions" = ["p
 # qemu
 qemu.build = 1
 qemu.key = "bfa1e58776c75414b5914e519a9be69c1abaef60a125f29e44b2773b77229354"
-qemu.accepts = "9b9c02381e22ab1e020c95deba4dd2225e44444522df9ae6244eed3728b62508"
+qemu.accepts = "6c3e8915a92dfded79d65489246e6e18e5b699f28d8f1f324c337ae287ad8b5e"
 qemu.evr = "0:10.1.0-1.6"
 qemu.requires."qemu" = ["glib2", "glibc", "libaio", "libgcc", "libjpeg-turbo", "libpng", "libseccomp", "libselinux", "libusb1", "pixman", "python3", "xen-dom0-libs", "xen-libs", "zlib-ng-compat"]
 
@@ -222,7 +222,7 @@ swtpm.requires."swtpm-tools" = ["bash", "glib2", "glibc", "gnutls", "json-glib",
 # varstored
 varstored.build = 1
 varstored.key = "0276d2b21c4a8a1c992b515d81a3857afce73391662031bc8a0cd85869a6c8ad"
-varstored.accepts = "f4d0ec99c9568b23660e4c62a5ead4a1b7cbb236854767afd79c7efb5ffe677e"
+varstored.accepts = "f62460a3835fdcb08ca82a224bda8502c23b4f488886766eae32fe7e386f4902"
 varstored.evr = "1.3.4-2.5"
 varstored.requires."varstored" = ["glibc", "libseccomp", "libxml2", "openssl-libs", "xen-dom0-libs", "xen-libs"]
 varstored.requires."varstored-tools" = ["glibc", "libseccomp", "libxml2", "openssl-libs"]
@@ -244,13 +244,13 @@ vmss.requires."vmss" = ["python3"]
 # vncterm
 vncterm.build = 1
 vncterm.key = "18b48f75999eeca687b92ca2192c8cef677d3d3620cee58b33d536d20e94f2ba"
-vncterm.accepts = "e2dd98153ee296cbe70664bc928fa181f918132dae93d82c1ee9081b98609086"
+vncterm.accepts = "a2bb53e0a9d67d2d639778e16d2bcb57bdf90f9cb944479c933c8efb351f7a08"
 vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "0a3440f0d7dd5b57f7a5d8c10cac6d37e4c3539ea38289a4244f9a5688ee3e6a"
+xapi.key = "b782fa9861f2cb282a1e20e4e221405789891d4e9dd2765467c9b9ba2e93ad25"
 xapi.evr = "26.19.0-2.7"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -288,7 +288,7 @@ xapi.requires."xenopsd-xc" = ["glibc", "openssl-libs", "xen-dom0-libs", "xenopsd
 # xcp-clipboardd
 xcp-clipboardd.build = 1
 xcp-clipboardd.key = "79af7b95c8101dbe737822af31469915afa4da8c2a59c830751bf5cafba89f96"
-xcp-clipboardd.accepts = "a7257cae1a737cc39fa4ac5a28e9b08115ee197e69adafc865ab9286357a44f8"
+xcp-clipboardd.accepts = "7f392eb561a0ee64c87c135bab638877c2d05520f72f9e4145687241c58e1522"
 xcp-clipboardd.evr = "1.0.3-12"
 xcp-clipboardd.requires."xcp-clipboardd" = ["glibc", "xen-libs"]
 
@@ -309,7 +309,7 @@ xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver",
 # xcp-featured
 xcp-featured.build = 1
 xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
-xcp-featured.accepts = "d04db1b9d30d49378f4d15ba34dd62d6d3b276b76704724a08e08ecbfe7f5ec7"
+xcp-featured.accepts = "523eeb3f07abccdd7dadbbc19ab51e88d50f55818a5e94985370902ee9b64bce"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
@@ -361,8 +361,8 @@ xcp-python-libs.requires."python3-xcp-libs" = ["python3", "python3-six"]
 
 # xen
 xen.build = 1
-xen.key = "e7e4fe80f97e9d44085e26bb3d25dc3363231521321ed1efd8c59150149f9444"
-xen.evr = "4.21.2-3.9"
+xen.key = "f9247a8880c05e669ae5bd2d58d19dd110d71354dc5cbcf4118a940390f4ed9d"
+xen.evr = "4.21.2-3.10"
 xen.requires."xen-dom0-libs" = ["bzip2-libs", "e2fsprogs-libs", "glibc", "json-c", "libuuid", "libzstd", "lz4-libs", "lzo", "xen-libs", "xz-libs", "zlib-ng-compat"]
 xen.requires."xen-dom0-libs-devel" = ["pkgconf-pkg-config", "xen-dom0-libs", "xen-libs-devel"]
 xen.requires."xen-dom0-tests" = ["glibc", "xen-dom0-libs", "xen-libs"]
