@@ -52,9 +52,10 @@ edk2.evr = "202608-1.1"
 
 # grub
 grub.build = 1
-grub.key = "3b2996a3f36a73cf983899585820c3136faedecd736b6b91c25408020bdcd959"
-grub.accepts = "e7f98501a8be1188ae68a0d0d92faa59e0dc1f6f399c44e451beee0e6343c983"
-grub.evr = "1:2.12-22"
+grub.key = "79bc8b8c2fb59944922fd586e46287c4998eb0a23ca3f8fb85b2c6b4341174af"
+grub.evr = "2:2.12-17.3.1"
+grub.requires."grub" = ["grub-efi"]
+grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
 
 # guest-templates-json
 guest-templates-json.build = 1

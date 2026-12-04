@@ -15,10 +15,18 @@
 # Modules always contain just 32-bit code
 %define _libdir %{_exec_prefix}/lib
 
+# XCP-ng: the names of the architecture for grub and for EFI
+%ifarch aarch64
+%global grubefiarch arm64-efi
+%global efiarch aa64
+%global grubefibootname BOOTAA64.EFI
+%else
 %global grubefiarch %{_arch}-efi
-%global grubefiname grubx64.efi
-%global efidir xenserver
+%global efiarch x64
 %global grubefibootname BOOTX64.EFI
+%endif
+%global grubefiname grub%{efiarch}.efi
+%global efidir xenserver
 %global efibootdir BOOT
 
 %undefine _missing_build_ids_terminate_build
@@ -28,9 +36,10 @@
 %define gnulib_path gnulib
 
 Name:           grub
-Epoch:          0
+# XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
+Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3%{?dist}
+Release: %{?xsrel}.3.1%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -102,11 +111,11 @@ Group:          System Environment/Base
 # XCP-ng: grub-efi excludes not supported alma packages (so versions are not pinned)
 Provides: grub2-efi
 Provides: grub2-efi-cdboot
-Provides: grub2-efi-x64
-Provides: grub2-efi-x64-modules
+Provides: grub2-efi-%{efiarch}
+Provides: grub2-efi-%{efiarch}-modules
 
 # XCP-ng: xcp-ng-deps requires some packages not yet packaged (XCPNG-1310)
-Provides: shim-x64
+Provides: shim-%{efiarch}
 
 # XCP-ng: xcp-ng-deps requires some not needed/desired packages (contains almalinux ref)
 Provides: efi-filesystem
@@ -126,7 +135,7 @@ file systems, computer architectures and hardware devices.
 This package does not provide support for BIOS systems.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 tar -zxf %{SOURCE1}
 %{?_cov_prepare}
 
@@ -155,7 +164,9 @@ tar -zxf %{SOURCE1}
     --disable-werror
 %{?_cov_wrap} make %{?_smp_mflags}
 
-sed -e 's/@@VERSION@@/%{version}/g' -e 's/@@RELEASE@@/%{release}/g' < %{SOURCE2} > sbat.csv
+# XCP-ng: without the number of the build, the same for the same sources: the revocations of secure boot use the
+# generations of the entries, not their versions
+sed -e 's/@@VERSION@@/%{version}/g' -e 's/@@RELEASE@@/%{source_release}/g' < %{SOURCE2} > sbat.csv
 
 # The following modules are needed for UEFI booting and are included in the
 # GRUB UEFI binary.
@@ -174,7 +185,6 @@ GRUB_MODULES="\
     iso9660         $(: Load xen, kernel from ISO during installation) \
     loadenv         $(: Load an environment file, used during upgrade) \
     minicmd         $(: Provides a few basic GRUB commands) \
-    multiboot2      $(: Used for booting xen.gz) \
     normal          $(: Basic GRUB functionality) \
     part_gpt        $(: Allow reading GPT partition tables) \
     reboot          $(: Allow rebooting from GRUB) \
@@ -186,6 +196,10 @@ GRUB_MODULES="\
     tftp            $(: Allow GRUB to load files from a TFTP server when PXE booting) \
     xen_boot        $(: Used for booting xen.efi) \
 "
+%ifnarch aarch64
+# XCP-ng: x86 only
+GRUB_MODULES+=" multiboot2"    # Used for booting xen.gz
+%endif
 ./grub-mkimage -O %{grubefiarch} -o %{grubefiname} -p /EFI/%{efidir} \
         -d grub-core --sbat sbat.csv ${GRUB_MODULES}
 %if ! 0%{?xcpng}
@@ -339,6 +353,12 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
+* Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.1
+- Epoch 2, after AlmaLinux's grub 1:2.12-22, which we had
+- Build for aarch64 too: arm64-efi, grubaa64.efi and BOOTAA64.EFI, without multiboot2, x86 only
+- The release in the SBAT entry without the number of the build, the same for the same sources
+- Unpack the sources in a directory without the version, for the compiler cache across versions
+
 * Wed Dec 02 2026 Philippe Coval <philippe.coval@vates.tech> - 2.12-17.3 - WIP
 - Ship GRUB modules on the ESP for loading with Secure Boot disabled
 
