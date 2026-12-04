@@ -9,7 +9,7 @@ Name: blktap
 # XCP-ng: 3.55 after XenServer 9's 4.0, which we had
 Epoch: 1
 Version: 3.55.5
-Release: %{?xsrel}.4.1%{?dist}
+Release: %{?xsrel}.4.2%{?dist}
 License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
@@ -158,6 +158,10 @@ Patch1103: 0103-CA-431565-libaio-backend-release-the-aio-context-whe.patch
 Patch1104: 0104-CA-431566-tapdisk-don-t-free-AIO-queues-that-were-ne.patch
 Patch1105: 0105-qcow2-support-NBD-block-status.patch
 
+# xcp-ng-dist: blktap 4.0.6's, for aarch64, whose syscalls of xattr and memory barriers 3.55.5 doesn't know
+Patch2000: 2000-Use-libc-API-for-xattr.patch
+Patch2001: 2001-Use-memory-barriers-defined-by-xen-headers.patch
+
 # cmocka doesn't play nice with LTO
 %global _lto_cflags %{nil}
 
@@ -285,6 +289,9 @@ without requiring other libraries
 %{_libdir}/libblockcrypto.so.*
 
 %changelog
+* Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.55.5-12.4.2
+- Build on aarch64, with blktap 4.0.6's libc xattr functions and Xen's memory barriers
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.55.5-12.4.1
 - Merge 3.55.5-12.4 of xcp-ng-rpms, its v3.55.5-9.0, as the bitbake prototype has it: on par with 8.3
 - Epoch 1, for the hosts to upgrade from 4.0.8, also in the requirement of blktap-devel

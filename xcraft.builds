@@ -9,8 +9,8 @@ biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
 blktap.build = 1
-blktap.key = "3be5bc8f00ebad252c229e4628ac091406fbd9c2d5b391f33a1373d239ad61a9"
-blktap.evr = "1:3.55.5-12.4.1"
+blktap.key = "49771a653dd10b7052a2414c6a2ddf1467f8d7db831c3e9b0ca07a538e25db56"
+blktap.evr = "1:3.55.5-12.4.2"
 blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
 blktap.requires."vhd-util-standalone" = ["glibc", "libuuid", "openssl-libs"]
@@ -250,7 +250,7 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "b782fa9861f2cb282a1e20e4e221405789891d4e9dd2765467c9b9ba2e93ad25"
+xapi.key = "2b60d463b715ecd7aaf19ad81ca354aa8723c64522d97c4f73f08f9fec60c118"
 xapi.evr = "26.19.0-2.7"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -309,7 +309,7 @@ xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver",
 # xcp-featured
 xcp-featured.build = 1
 xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
-xcp-featured.accepts = "523eeb3f07abccdd7dadbbc19ab51e88d50f55818a5e94985370902ee9b64bce"
+xcp-featured.accepts = "8645d656f037066faafe6e9d9375a39975a5aa7e216b39ac884e7bef5dd4fb1e"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
