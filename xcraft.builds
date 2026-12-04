@@ -55,24 +55,6 @@ grub.build = 1
 grub.key = "3b2996a3f36a73cf983899585820c3136faedecd736b6b91c25408020bdcd959"
 grub.accepts = "e7f98501a8be1188ae68a0d0d92faa59e0dc1f6f399c44e451beee0e6343c983"
 grub.evr = "1:2.12-22"
-grub.requires."grub2-common" = ["bash"]
-grub.requires."grub2-efi-ia32" = ["grub2-common", "grub2-tools", "grub2-tools-minimal"]
-grub.requires."grub2-efi-ia32-cdboot" = ["grub2-common"]
-grub.requires."grub2-efi-ia32-modules" = ["bash", "grub2-common"]
-grub.requires."grub2-efi-x64" = ["grub2-common", "grub2-tools", "grub2-tools-minimal"]
-grub.requires."grub2-efi-x64-cdboot" = ["grub2-common"]
-grub.requires."grub2-efi-x64-modules" = ["grub2-common"]
-grub.requires."grub2-emu" = ["device-mapper-libs", "glibc", "grub2-tools-minimal", "libgcc"]
-grub.requires."grub2-emu-modules" = ["grub2-tools-minimal"]
-grub.requires."grub2-pc" = ["grub2-common", "grub2-pc-modules", "grub2-tools", "grub2-tools-minimal"]
-grub.requires."grub2-pc-modules" = ["grub2-common"]
-grub.requires."grub2-tools" = ["bash", "device-mapper-libs", "glibc", "grub2-common", "xz-libs"]
-grub.requires."grub2-tools-efi" = ["device-mapper-libs", "glibc", "grub2-common"]
-grub.requires."grub2-tools-extra" = ["bash", "device-mapper-libs", "freetype", "glibc", "grub2-common", "grub2-tools-minimal", "xz-libs"]
-grub.requires."grub2-tools-minimal" = ["bash", "device-mapper-libs", "fuse-libs", "glibc", "grub2-common", "xz-libs"]
-grub.aarch64.requires."grub2-efi-aa64" = ["grub2-common", "grub2-tools", "grub2-tools-minimal"]
-grub.aarch64.requires."grub2-efi-aa64-cdboot" = ["grub2-common"]
-grub.aarch64.requires."grub2-efi-aa64-modules" = ["grub2-common"]
 
 # guest-templates-json
 guest-templates-json.build = 1
