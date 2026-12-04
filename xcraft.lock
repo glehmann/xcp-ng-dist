@@ -325,6 +325,7 @@ version = 4
 "nano" = "8.1-3.el10"
 "nasm" = "2.16.01-9.el10"
 "ncurses" = "6.4-15.20240127.el10_1"
+"ndisc6" = "1.0.8-4.el10_2"
 "netcat" = "1.238-1.el10_3"
 "newt" = "0.52.24-5.el10"
 "nfs-utils" = "2.8.3-9.el10"
@@ -499,14 +500,17 @@ version = 4
 "protobuf-c" = "1.5.0-6.el10"
 "psmisc" = "23.6-8.el10"
 "publicsuffix-list" = "20240107-5.el10"
+"pyOpenSSL" = "26.3.0-1.el10_3"
 "pygobject3" = "3.46.0-7.el10"
 "pylint" = "3.3.3-1.el10_0"
 "pyparsing" = "3.1.1-7.el10"
 "pyproject-rpm-macros" = "1.23.2-1.el10"
 "python-astroid" = "3.3.8-1.el10_0"
 "python-attrs" = "23.2.0-7.el10"
+"python-cffi" = "1.16.0-7.el10"
 "python-charset-normalizer" = "3.4.2-1.el10"
 "python-coverage" = "7.3.2-5.el10_0"
+"python-cryptography" = "49.0.0-1.el10"
 "python-dateutil" = "2.9.0.post0-1.el10_0"
 "python-deprecated" = "1.2.15-1.el10_0"
 "python-dill" = "0.3.9-1.el10_0"
@@ -525,6 +529,8 @@ version = 4
 "python-pam" = "2.0.2-10.el10"
 "python-pip" = "23.3.2-11.el10_2"
 "python-platformdirs" = "4.2.2-2.el10_0"
+"python-ply" = "3.11-25.el10"
+"python-pycparser" = "2.20-16.el10"
 "python-pygments" = "2.18.0-1.el10"
 "python-pyudev" = "0.24.1-10.el10"
 "python-referencing" = "0.31.1-6.el10"
@@ -1167,6 +1173,7 @@ version = 4
 "ncurses-c++-libs" = "6.4-15.20240127.el10_1 aarch64 e696b5f0f7cf31d7e3a4f62b9d7a9506ad701eab2671bce98f000b3da92b2d74 ncurses"
 "ncurses-devel" = "6.4-15.20240127.el10_1 aarch64 4aff38d678a5486e9cfa9ae32b878384617c53cdac6429696fc1e28c1e06bab6 ncurses"
 "ncurses-libs" = "6.4-15.20240127.el10_1 aarch64 9739c005a86afd1a4d6090c9e5ea1b5f42a4c3c5c655f59e83f99a6756e94c30 ncurses"
+"ndisc6" = "1.0.8-4.el10_2 aarch64 f0621118f14afcc90f6eb4ec8f3076ab9b29997baaac936569c28b0ee3caa01e ndisc6"
 "netcat" = "1.238-1.el10_3 aarch64 b0df43ee0153518fe06d3f59817d3087701d2378c78ab52d334fd8e9b956d38d netcat"
 "newt" = "0.52.24-5.el10 aarch64 ee2f04ddd05765f9d02f3da20ab082abe8da219f93d2104a4576c178ed590258 newt"
 "nfs-utils" = "1:2.8.3-9.el10 aarch64 9bc20bfe47315accc2f4c3281c4fd6d04730656915362ff7009557beccef1aba nfs-utils"
@@ -1410,8 +1417,10 @@ version = 4
 "python3-astroid" = "3.3.8-1.el10_0 noarch 0a6ef916057e85075f9c098c4a58e2ded80814a58c478af0c1f54f6e7efaa99a python-astroid"
 "python3-attrs" = "23.2.0-7.el10 noarch 933038f53d7726dbc49700c9a4b76fb59d14a723d115d0fadb9acb69212c46e5 python-attrs"
 "python3-babel" = "2.13.1-5.el10 noarch 29a00f11f4860646d98d838e0740902d8e9a81a7eb25c729f3cc7f0bf39e2077 babel"
+"python3-cffi" = "1.16.0-7.el10 aarch64 4a99de5ba70035b2d69bba32438d6e704c88008fbecf7c55674cfbedc995b40d python-cffi"
 "python3-charset-normalizer" = "3.4.2-1.el10 noarch b84531608508ff1f8acc646e47aebace24ef8e463803a5623d684224603eb50c python-charset-normalizer"
 "python3-coverage" = "7.3.2-5.el10_0 aarch64 570da3eb7b4c8574da45a12362c7eac62eba257db67f326e42c8a75dc41a1cdf python-coverage"
+"python3-cryptography" = "49.0.0-1.el10 aarch64 4036778df29839c5d71dea23550f0d55382c2586ae6cfd8865e432be3c6f06e5 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 aarch64 0335fdd866a82a04e2e9149b61eb54f1046a764af4c0e7d21a9f08452f7be881 dbus-python"
 "python3-deprecated" = "1.2.15-1.el10_0 noarch 41a9382b517255a10eb9edc5bf09a8c1d0e3ee5411726b698e2610787ecee80c python-deprecated"
@@ -1446,7 +1455,10 @@ version = 4
 "python3-pip" = "23.3.2-11.el10_2 noarch da926fa0fa1a2ca6a4c4f00a5ff3eebc88d4f785589a68d280036ebf0a994263 python-pip"
 "python3-pip-wheel" = "23.3.2-11.el10_2 noarch 38af4bb101b0f4c095687c2234ab5fc35f0656c5fda22767489e960bed454472 python-pip"
 "python3-platformdirs" = "4.2.2-2.el10_0 noarch a2df000703daa151df42e1e16db80e5c151d28c883f54bbf839f75aa53dac37e python-platformdirs"
+"python3-ply" = "3.11-25.el10 noarch 61025082f63457b66205a4894e078296c117ab4d0878dcc3b8ab0bdc54cda23a python-ply"
 "python3-protobuf" = "3.19.6-15.el10_1 aarch64 4501d9892661503b617796d4d7054f215382a696959f6e55aaa18fca95f3f0f5 protobuf"
+"python3-pyOpenSSL" = "26.3.0-1.el10_3 noarch 49bbc828d8dd9d9ae13d8b931c6d71af23c3d73ac6de6d1d875ed70c273f08d3 pyOpenSSL"
+"python3-pycparser" = "2.20-16.el10 noarch f8f1d7d507602407a6b2fe002d833b3cd5fd8baf64f6ff3d12bfb7db4edb4fad python-pycparser"
 "python3-pygments" = "2.18.0-1.el10 noarch 0aa5135cbcd64ca51b1db4c3a093720490c54e5ce0f02ef249356855f1b9133a python-pygments"
 "python3-pylint" = "3.3.3-1.el10_0 noarch a371351ad81f70e7a75fe919af6987857cf11f7c741a98859c2cfaa6d1da780a pylint"
 "python3-pyparsing" = "3.1.1-7.el10 noarch bddd7ddda39e05a7ce9430b7407eaf7f832f9145aaa1380acfafb31b927fc904 pyparsing"
@@ -2157,6 +2169,7 @@ version = 4
 "ncurses-c++-libs" = "6.4-15.20240127.el10_1 x86_64_v2 cb04918aeefb87f67386853b8704f6b81a77e5e87073fc1da288570123af2787 ncurses"
 "ncurses-devel" = "6.4-15.20240127.el10_1 x86_64_v2 ab4504bb5b8585a3c8cc61d07430036541c37f69cfd0ad935aec2102e1d18d61 ncurses"
 "ncurses-libs" = "6.4-15.20240127.el10_1 x86_64_v2 3d42ba3d71cb3144e5400e3a6ab9320cea057828d0e3010631dbe1f07f3a37b3 ncurses"
+"ndisc6" = "1.0.8-4.el10_2.alma_altarch x86_64_v2 32b9183a307de686f319e795f57d540b7899a9c8fe376d93b4d05680840f0d89 ndisc6"
 "netcat" = "1.238-1.el10_3.alma_altarch x86_64_v2 018fc0456066f8c2e75a9a1f64dc1022d091196411a9015e77ed5b391cf13f14 netcat"
 "newt" = "0.52.24-5.el10 x86_64_v2 6b02cdd0b0a7e6b1720f88bc781aed12c0c067d686e41f764794e67aecad1bf9 newt"
 "nfs-utils" = "1:2.8.3-9.el10 x86_64_v2 a30537b44e0dfa9ddcfb3a1a349499486ab4014d120f6ce87bd9ca95555006d2 nfs-utils"
@@ -2419,8 +2432,10 @@ version = 4
 "python3-astroid" = "3.3.8-1.el10_0.alma_altarch noarch 4ebfdd7ae20f097f01f19fa9ba3fe49da505388258a83dcceb2ec5a3e03234fb python-astroid"
 "python3-attrs" = "23.2.0-7.el10 noarch 933038f53d7726dbc49700c9a4b76fb59d14a723d115d0fadb9acb69212c46e5 python-attrs"
 "python3-babel" = "2.13.1-5.el10 noarch 29a00f11f4860646d98d838e0740902d8e9a81a7eb25c729f3cc7f0bf39e2077 babel"
+"python3-cffi" = "1.16.0-7.el10 x86_64_v2 51879dadbf8008fbdd0cdee067a7031d6a4f8147d5fc543384b1e4fe482cf51c python-cffi"
 "python3-charset-normalizer" = "3.4.2-1.el10 noarch b84531608508ff1f8acc646e47aebace24ef8e463803a5623d684224603eb50c python-charset-normalizer"
 "python3-coverage" = "7.3.2-5.el10_0.alma_altarch x86_64_v2 141b0dbd12f9ea1f570566922859cd1c3cdbbbecb005b0ba46ecfa518ec75870 python-coverage"
+"python3-cryptography" = "49.0.0-1.el10 x86_64_v2 0058ea037fac198fe705d33b998beb24522e62b6e5e7b265baa0c491947efee2 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 x86_64_v2 08b7bedeb61cbd8fadc25ecadaa14a4010daf84e20ad1a8216ca60d1490656bb dbus-python"
 "python3-deprecated" = "1.2.15-1.el10_0.alma_altarch noarch d00a70f9840605587b64993b8fb300f49777660e8419c87d3ff525cfc024be88 python-deprecated"
@@ -2455,7 +2470,10 @@ version = 4
 "python3-pip" = "23.3.2-11.el10_2 noarch da926fa0fa1a2ca6a4c4f00a5ff3eebc88d4f785589a68d280036ebf0a994263 python-pip"
 "python3-pip-wheel" = "23.3.2-11.el10_2 noarch 38af4bb101b0f4c095687c2234ab5fc35f0656c5fda22767489e960bed454472 python-pip"
 "python3-platformdirs" = "4.2.2-2.el10_0.alma_altarch noarch 5709a7b99ffed2ee82a653a15dbf5b73ea4ad0a59728fcd06bd18577f107b345 python-platformdirs"
+"python3-ply" = "3.11-25.el10 noarch 61025082f63457b66205a4894e078296c117ab4d0878dcc3b8ab0bdc54cda23a python-ply"
 "python3-protobuf" = "3.19.6-15.el10_1 x86_64_v2 35733245df065a974ab212e48d199f2ba2105df649d179f98b9e719e1815ca42 protobuf"
+"python3-pyOpenSSL" = "26.3.0-1.el10_3.alma_altarch noarch bbbceaa1b9c7776d0d876eb5059fb38300aefd4c0f364f477aeac03189e20d65 pyOpenSSL"
+"python3-pycparser" = "2.20-16.el10 noarch f8f1d7d507602407a6b2fe002d833b3cd5fd8baf64f6ff3d12bfb7db4edb4fad python-pycparser"
 "python3-pygments" = "2.18.0-1.el10 noarch 0aa5135cbcd64ca51b1db4c3a093720490c54e5ce0f02ef249356855f1b9133a python-pygments"
 "python3-pylint" = "3.3.3-1.el10_0.alma_altarch noarch 4945e1cd54a42aa53eb894d960c44343db3f8bb4d1d24058e0763d25f15d764e pylint"
 "python3-pyparsing" = "3.1.1-7.el10 noarch bddd7ddda39e05a7ce9430b7407eaf7f832f9145aaa1380acfafb31b927fc904 pyparsing"
@@ -10444,6 +10462,7 @@ version = 4
     "ncurses",
     "ncurses-base",
     "ncurses-libs",
+    "ndisc6",
     "netcat",
     "newt",
     "nfs-utils",
@@ -10566,7 +10585,9 @@ version = 4
     "python-srpm-macros",
     "python-unversioned-command",
     "python3",
+    "python3-cffi",
     "python3-charset-normalizer",
+    "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
     "python3-deprecated",
@@ -10586,7 +10607,10 @@ version = 4
     "python3-pam",
     "python3-pcp",
     "python3-pip-wheel",
+    "python3-ply",
     "python3-protobuf",
+    "python3-pyOpenSSL",
+    "python3-pycparser",
     "python3-pyudev",
     "python3-requests",
     "python3-rpm",
@@ -11055,6 +11079,7 @@ version = 4
     "ncurses",
     "ncurses-base",
     "ncurses-libs",
+    "ndisc6",
     "netcat",
     "newt",
     "nfs-utils",
@@ -11177,7 +11202,9 @@ version = 4
     "python-srpm-macros",
     "python-unversioned-command",
     "python3",
+    "python3-cffi",
     "python3-charset-normalizer",
+    "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
     "python3-deprecated",
@@ -11197,7 +11224,10 @@ version = 4
     "python3-pam",
     "python3-pcp",
     "python3-pip-wheel",
+    "python3-ply",
     "python3-protobuf",
+    "python3-pyOpenSSL",
+    "python3-pycparser",
     "python3-pyudev",
     "python3-requests",
     "python3-rpm",

@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.7%{?xsrel}%{?dist}
+Release: 1.1.8%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -262,6 +262,11 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.8
+- Merge the bitbake prototype's branch: the patches of XCP-ng 8.3 ported, like the software RAID, and EFI/xenserver
+  again, for XenServer's grub, without the patches of AlmaLinux's grub
+- Install on aarch64 with the options of Xen of arm64, and the boot loader of aa64, rewritten for XenServer's code
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.7
 - Resolve the single-label names through DNS in the installer, like the installers before systemd-resolved, for
   the answer files
