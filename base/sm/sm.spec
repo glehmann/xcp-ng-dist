@@ -11,7 +11,7 @@ Name:    sm
 # XCP-ng: 3.2 after XenServer 9's 4.1, which we had
 Epoch:   1
 Version: 3.2.12
-Release: %{?xsrel}.3.1%{?dist}
+Release: %{?xsrel}.3.2%{?dist}
 License: LGPL
 URL:  https://github.com/xapi-project/sm
 Source0: sm-3.2.12.tar.gz
@@ -340,6 +340,8 @@ make -C misc/fairlock
 %install
 make -C misc/fairlock install DESTDIR=%{buildroot}
 make install DESTDIR=%{buildroot}
+# xcp-ng-dist: SMlog, written by rsyslog, which XCP-ng 9 does not have, rotated when there is one
+sed -i '/{$/a\    missingok' %{buildroot}/etc/logrotate.d/SMlog
 
 %pre
 # Remove sm-multipath on install or upgrade, to ensure it goes
@@ -622,6 +624,9 @@ then
 fi
 
 %changelog
+* Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.2.12-25.3.2
+- Rotate SMlog only when there is one, as rsyslog, which writes it, is not installed
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.2.12-25.3.1
 - Merge 3.2.12-25.3 of xcp-ng-rpms, its sm-3.2.12-9.0, as the bitbake prototype has it: on par with 8.3
 - Epoch 1, for the hosts to upgrade from 4.1.12, also in the requirement of sm-fairlock

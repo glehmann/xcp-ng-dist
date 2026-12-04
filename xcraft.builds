@@ -215,8 +215,8 @@ qemu.requires."qemu" = ["glib2", "glibc", "libaio", "libgcc", "libjpeg-turbo", "
 
 # sm
 sm.build = 1
-sm.key = "5ff8f1429175be0d4f091d496edbb14688c699a3d6a8ea81c7059672c3aacaa4"
-sm.evr = "1:3.2.12-25.3.1"
+sm.key = "6535d9931567acddd6ff7823cb8ecdac4add9512444dd2173be6ee40ba82c087"
+sm.evr = "1:3.2.12-25.3.2"
 sm.requires."sm" = ["bash", "glibc", "libgomp", "python3", "sm-fairlock"]
 sm.requires."sm-fairlock" = ["glibc", "python3"]
 sm.requires."sm-test-plugins" = ["python3"]
@@ -276,7 +276,7 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
 xapi.build = 1
-xapi.key = "d16e441cbafb3cfcdd46aadfaaa785c622274bde91b4687b7abc5179a7547694"
+xapi.key = "942f3b3f89b79eca84e8c20899fe1153c85c8afc3d2943077dd3b18865298bae"
 xapi.evr = "26.19.0-2.8"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -336,8 +336,10 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 2
-xcp-featured.key = "e27f7d56e01e19e18748b226b2ebbec2ae90999c9c442e3b4abe445d5631aac2"
+xcp-featured.build = 1
+xcp-featured.key = "30ed53915d523630cf7a5d040cae9bf5b82728e799c1373042736d2ee71ab889"
+xcp-featured.accepts = "b11aaf23bdb44d27486280ef080f2fd3140d846e1eac69599d74eb22ccad32ed"
+xcp-featured.reused = "identical"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
