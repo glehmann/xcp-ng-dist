@@ -10,8 +10,9 @@ Content-Transfer-Encoding: 8bit
 On arm64, grub's xen_boot loads Xen from /boot/xen.efi, like on x86 with
 XenServer's grub, but Xen there has none of the options of x86, nor the
 ranges of dom0_mem and dom0_max_vcpus, and its console is the one of the
-device tree, or of ACPI's SPCR, dtuart; dom0 has no framebuffer under Xen
-on arm64, so its console is hvc0 only. No memtest86+ entry, of x86 only,
+device tree, or of ACPI's SPCR, dtuart, with no VGA console. dom0 has no
+framebuffer of EFI under Xen on arm64, but the driver of its display, its
+console on hvc0 and tty0, like on x86. No memtest86+ entry, of x86 only,
 and the EFI boot entry is the one of the shim, or grub, of aa64.
 
 No EFI boot entry without EFI variables, like in dom0 under Xen on
@@ -20,8 +21,8 @@ removable path, \EFI\BOOT, grub's fallback copy.
 
 Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
 ---
- backend.py | 45 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 34 insertions(+), 11 deletions(-)
+ backend.py | 42 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
 diff --git a/backend.py b/backend.py
 index 87974718..b7edf370 100644
@@ -55,29 +56,19 @@ index 87974718..b7edf370 100644
      # xs_xen_shared is generally supplied to all targets (but see xs_xen_safemode). If replaces common_xen_params and
      # xen_mem_params since now the old "safe mode" is removed there is no place where one is used but not the other.
      xs_xen_shared = ["watchdog", "dom0_max_vcpus=1-%d" % (host_config['dom0-vcpus'])]
-@@ -1075,6 +1082,12 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+@@ -1075,6 +1082,11 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
  
      # Set up xen_serial_params early
      xen_serial_params = [serial.xenFmt(), "console=%s,vga" % (serial.port)] if serial else []
 +    xen_console_vga = ["console=vga"]
 +    if ARM64:
-+        # none of the options of x86, and the serial console of the device tree, or of ACPI's SPCR: dom0 has no
-+        # framebuffer under Xen on arm64
++        # none of the options of x86, and the serial console of the device tree, or of ACPI's SPCR, without VGA
 +        xs_xen_shared = ["dom0_max_vcpus=%d" % host_config['dom0-vcpus']]
 +        xen_serial_params = xen_console_vga = ["console=dtuart"]
  
      # CA-103933 - AMD PCI-X Hypertransport Tunnel IOAPIC errata
      rc, out = util.runCmd2(['lspci', '-n'], with_stdout=True)
-@@ -1091,6 +1104,8 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
-     xs_kernel_core = ["ro", "nolvm", "hpet=disable", "vga=785"]
-     kernel_console_vga = ["console=hvc0", "console=tty0"]
-     kernel_console_serial = ["console=tty0", "console=hvc0"]
-+    if ARM64:
-+        kernel_console_vga = kernel_console_serial = ["console=hvc0"]
- 
-     if "xen-pciback.hide" in host_config:
-         xs_kernel_core += [host_config["xen-pciback.hide"]]
-@@ -1111,7 +1126,7 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+@@ -1111,7 +1123,7 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
      xs_kernel_safemode += xs_kernel_core
  
      e = bootloader.MenuEntry(hypervisor="/boot/xen.efi",
@@ -86,7 +77,7 @@ index 87974718..b7edf370 100644
                               kernel="/boot/vmlinuz-%s-xen" % short_version,
                               kernel_args=' '.join(kernel_rootdisk + xs_kernel_core + kernel_console_vga + ["quiet"]),
                               initrd="/boot/initrd-%s-xen.img" % short_version, title=MY_PRODUCT_BRAND,
-@@ -1131,12 +1146,13 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+@@ -1131,12 +1143,13 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
          if boot_serial:
              boot_config.default = "xe-serial"
  
@@ -106,7 +97,7 @@ index 87974718..b7edf370 100644
  
      e = bootloader.MenuEntry(hypervisor="/boot/xen-fallback.efi",
                               hypervisor_args=' '.join(xs_xen_core + xs_xen_shared),
-@@ -1245,10 +1261,10 @@ def clearEfiBootEntries(mounts, install_type, branding):
+@@ -1245,10 +1258,10 @@ def clearEfiBootEntries(mounts, install_type, branding):
                                   "Failed to remove efi boot entry %r" % (line,))
  
  def addEfiBootEntry(mounts, disk, boot_partnum, install_type, branding):
@@ -121,7 +112,7 @@ index 87974718..b7edf370 100644
      else:
          raise RuntimeError("Failed to find EFI loader")
      rc, err = util.runCmd2(["chroot", mounts['root'], "/usr/sbin/efibootmgr", "-c",
-@@ -1257,6 +1273,13 @@ def addEfiBootEntry(mounts, disk, boot_partnum, install_type, branding):
+@@ -1257,6 +1270,13 @@ def addEfiBootEntry(mounts, disk, boot_partnum, install_type, branding):
      check_efibootmgr_err(rc, err, install_type, "Failed to add new efi boot entry")
  
  def writeBootEntries(write_boot_entry, mounts, disks, boot_partnum, install_type, branding):

@@ -94,12 +94,10 @@ def repository(tree: Path, branding: dict[str, str]) -> None:
 
 def arm_grub(text: str) -> str:
     """Return host-installer's grub.cfg, of x86, for arm64: the options of Xen there, and without memtest86+, of x86
-    only. Dom0's console is the serial one only: it has no framebuffer under Xen on arm64, and the installer runs once
-    on each console, which install all at the same time with an answer file.
+    only.
     """
     text = re.sub(r'\nmenuentry "memtest" \{[^}]*\}\n', "\n", text)
-    text = re.sub(r"(xen_hypervisor /boot/xen\.efi)[^\n]*", rf"\1 {ARM_XEN}", text)
-    return text.replace("console=hvc0 console=tty0", "console=hvc0")
+    return re.sub(r"(xen_hypervisor /boot/xen\.efi)[^\n]*", rf"\1 {ARM_XEN}", text)
 
 
 def iso_tree(tree: Path) -> None:

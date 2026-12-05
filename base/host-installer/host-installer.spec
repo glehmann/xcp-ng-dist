@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.8%{?xsrel}%{?dist}
+Release: 1.1.9%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -262,6 +262,9 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.9
+- On aarch64, dom0's console on hvc0 and tty0, like on x86, now that the kernel drives the display
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.8
 - Merge the bitbake prototype's branch: the patches of XCP-ng 8.3 ported, like the software RAID, and EFI/xenserver
   again, for XenServer's grub, without the patches of AlmaLinux's grub
