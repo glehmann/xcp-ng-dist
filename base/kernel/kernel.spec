@@ -54,7 +54,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 10%{dist}
+Release: 11%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -524,6 +524,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11
+- On aarch64, the drivers of virtio-gpu and of ASPEED's BMCs: Xen on arm64 does not give dom0 the framebuffer
+  of EFI, so dom0 had no display
+
 * Sun Nov 29 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-10
 - Build the same msm headers for the same sources: no random hash seed, which ordered the usage tables of a6xx.xml.h,
   and the year of the changelog in their copyright, not that of the build
