@@ -1,6 +1,6 @@
 name: Prune
 
-# the builds of the buckets whose packages no publication has, pushed more than 15 days ago, see xcraft prune: each
+# the builds of the buckets whose packages no publication has, pushed more than 3 days ago, see xcraft prune: each
 # week, or by hand, with --dry-run to see what would go, or another grace period
 on:
   schedule:
@@ -14,7 +14,7 @@ on:
       keep-days:
         description: Keep the builds pushed in the last days, published or not
         type: number
-        default: 15
+        default: 3
 
 permissions: {}
 
@@ -67,7 +67,7 @@ jobs:
             ${{ matrix.bucket == 'main' && secrets.AWS_SECRET_ACCESS_KEY || secrets.DEV_AWS_SECRET_ACCESS_KEY }}
           BUCKET: ${{ matrix.bucket }}
           DRY_RUN: ${{ inputs.dry-run }}
-          KEEP_DAYS: ${{ inputs.keep-days || 15 }}
+          KEEP_DAYS: ${{ inputs.keep-days || 3 }}
         run: |
           if [ "$DRY_RUN" = true ]; then set -- --dry-run; fi
           xcraft prune --to "$BUCKET" --keep-days "$KEEP_DAYS" "$@"
