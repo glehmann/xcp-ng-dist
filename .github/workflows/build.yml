@@ -117,14 +117,15 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: xcraft push image --to "$TO"
         continue-on-error: true
-      # the images xcraft built in an earlier run, of the same lock, configuration and xcraft, loaded rather than
-      # built again; or else of another one, the images still the same loaded too: an experiment, timed
+      # the images of an earlier run, of the same lock, configuration and xcraft, loaded rather than built again, or
+      # pulled, for the base images, which xcraft takes once they have the ids of their metadata; or else of another
+      # one, the images still the same loaded too
       - id: images
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ runner.temp }}/images
-          key: xcraft-images-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
-          restore-keys: xcraft-images-${{ matrix.arch }}-
+          key: xcraft-images-2-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
+          restore-keys: xcraft-images-2-${{ matrix.arch }}-
       - if: steps.images.outputs.cache-matched-key != ''
         run: time podman load -q -i "$RUNNER_TEMP/images/images.tar"
       # signed once made, by the CI key
@@ -152,15 +153,18 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: xcraft push isos --to "$TO" --key "$SIGNING_KEY_FINGERPRINT"
       # the images of the checkout, for the next runs, when the cache had none of them all: those of another one
-      # removed first
+      # removed first; the base images by their ids, those of the metadata, see container.base_image()
       - if: ${{ !cancelled() && steps.images.outputs.cache-hit != 'true' }}
         id: saved-images
         run: |
           if [ -n "$MATCHED" ]; then xcraft clean --shared; fi
           tags=$(podman images --format '{{.Repository}}:{{.Tag}}' | grep '^localhost/xcraft-' || true)
+          for f in .xcraft/cache/base/*; do
+            case "$f" in *.json) ;; *) if podman image exists "$(cat "$f")"; then tags="$tags $(cat "$f")"; fi ;; esac
+          done
           if [ -n "$tags" ]; then
             rm -rf "$RUNNER_TEMP/images" && mkdir "$RUNNER_TEMP/images"
-            # shellcheck disable=SC2086 # one tag by word
+            # shellcheck disable=SC2086 # one image by word
             time podman save -q -m -o "$RUNNER_TEMP/images/images.tar" $tags
             printf 'saved=true\n' >> "$GITHUB_OUTPUT"
           fi
@@ -170,7 +174,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ runner.temp }}/images
-          key: xcraft-images-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
+          key: xcraft-images-2-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
       - name: Clean up signing
         if: always()
         run: |
