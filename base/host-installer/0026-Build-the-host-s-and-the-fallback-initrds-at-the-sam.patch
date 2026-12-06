@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Sun, 6 Dec 2026 22:32:28 +0100
+Subject: [PATCH] Build the host's and the fallback initrds at the same time
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+dracut mostly uses one CPU, and the two runs are independent once the
+multipath configuration both read is written: 25 s and 34 s one after
+the other in a 4-vCPU VM. mkinitrd() and prepFallback() now prepare
+their run, and buildInitrds() runs both at the same time, then fails on
+the first that failed. Based on Olivier Lambert's patch of the install
+speedup experiment, xcp-ng-rpms/host-installer#29.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ backend.py | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/backend.py b/backend.py
+index 7ee3b11..1199ed4 100644
+--- a/backend.py
++++ b/backend.py
+@@ -8,6 +8,7 @@ import subprocess
+ import datetime
+ import re
+ import tempfile
++import concurrent.futures
+ 
+ import repository
+ import generalui
+@@ -204,8 +205,7 @@ def getFinalisationSequence(ans):
+                                'branding', 'net-admin-configuration', 'host-config', 'install-type'), []),
+         Task(writeXencommons, A(ans, 'control-domain-uuid', 'mounts'), []),
+         Task(configureISCSI, A(ans, 'mounts', 'primary-disk'), []),
+-        Task(mkinitrd, A(ans, 'mounts', 'primary-disk', 'primary-partnum'), []),
+-        Task(prepFallback, A(ans, 'mounts', 'primary-disk', 'primary-partnum'), []),
++        Task(buildInitrds, A(ans, 'mounts', 'primary-disk', 'primary-partnum'), []),
+         Task(installBootLoader, A(ans, 'mounts', 'primary-disk', 'primary-partnum',
+                                   'disk-label-suffix', 'bootloader-location',
+                                   'serial-console', 'boot-serial', 'host-config',), []),
+@@ -941,10 +941,8 @@ def __mkinitrd(mounts, primary_disk, partition, kernel_version):
+     except:
+         pass
+ 
+-    cmd = ['dracut', '-f', output_file, kernel_version]
+-
+-    if util.runCmd2(['chroot', mounts['root']] + cmd) != 0:
+-        raise RuntimeError("Failed to create initrd for %s.  This is often due to using an installer that is not the same version of %s as your installation source." % (kernel_version, MY_PRODUCT_BRAND))
++    return (['dracut', '-f', output_file, kernel_version],
++            "Failed to create initrd for %s.  This is often due to using an installer that is not the same version of %s as your installation source." % (kernel_version, MY_PRODUCT_BRAND))
+ 
+ def getXenVersion(rootfs_mount):
+     """ Return the xen version by interogating the package version in the chroot """
+@@ -1034,7 +1032,7 @@ def mkinitrd(mounts, primary_disk, primary_partnum):
+     partition = partitionDevice(primary_disk, primary_partnum)
+ 
+ 
+-    __mkinitrd(mounts, primary_disk, partition, xen_kernel_version)
++    return __mkinitrd(mounts, primary_disk, partition, xen_kernel_version)
+ 
+ def prepFallback(mounts, primary_disk, primary_partnum):
+     kernel_version =  getKernelVersion(mounts['root'])
+@@ -1061,9 +1059,19 @@ def prepFallback(mounts, primary_disk, primary_partnum):
+     # Generate /boot/initrd-fallback.img.
+     cmd = ['dracut', '--verbose', '--add-drivers', ' '.join(modules), '--no-hostonly']
+     cmd += ['/boot/initrd-fallback.img', kernel_version]
+-
+-    if util.runCmd2(['chroot', mounts['root']] + cmd):
+-        raise RuntimeError("Failed to generate fallback initrd")
++    return cmd, "Failed to generate fallback initrd"
++
++def buildInitrds(mounts, primary_disk, primary_partnum):
++    """ Build the host's initrd and the fallback one at the same time, as
++    dracut mostly uses one CPU, once mkinitrd() has written the multipath
++    configuration both read. """
++    runs = [mkinitrd(mounts, primary_disk, primary_partnum),
++            prepFallback(mounts, primary_disk, primary_partnum)]
++    with concurrent.futures.ThreadPoolExecutor() as executor:
++        results = list(executor.map(lambda run: util.runCmd2(['chroot', mounts['root']] + run[0]), runs))
++    for rv, (_, error) in zip(results, runs):
++        if rv:
++            raise RuntimeError(error)
+ 
+ 
+ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, serial, boot_serial, host_config, primary_disk, disk_label_suffix):
