@@ -1,0 +1,154 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Sun, 6 Dec 2026 23:42:51 +0100
+Subject: [PATCH] answerfile: fallback="false" on <bootloader>, for faster test
+ installs
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Without the fallback initrd, built with the drivers of all hosts and
+without host-only, nor its boot entries: the longest of the two dracut
+runs, ~33 s in a 4-vCPU VM, while the host's takes ~20 s. For the test
+installations, which never boot the fallback entries. By default, the
+installer builds them as before.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ answerfile.py      |  1 +
+ backend.py         | 46 ++++++++++++++++++++++++----------------------
+ doc/answerfile.txt |  8 ++++++++
+ 3 files changed, 33 insertions(+), 22 deletions(-)
+
+diff --git a/answerfile.py b/answerfile.py
+index bd53501..8976f2a 100644
+--- a/answerfile.py
++++ b/answerfile.py
+@@ -204,6 +204,7 @@ class Answerfile:
+                                                              default='mbr')
+ 
+             results['write-boot-entry'] = getBoolAttribute(nodes[0], ['write-boot-entry'], default=True)
++            results['fallback'] = getBoolAttribute(nodes[0], ['fallback'], default=True)
+ 
+             bl = getText(nodes[0])
+             if bl not in ['' , 'grub2']:
+diff --git a/backend.py b/backend.py
+index 1199ed4..7e14d16 100644
+--- a/backend.py
++++ b/backend.py
+@@ -205,10 +205,10 @@ def getFinalisationSequence(ans):
+                                'branding', 'net-admin-configuration', 'host-config', 'install-type'), []),
+         Task(writeXencommons, A(ans, 'control-domain-uuid', 'mounts'), []),
+         Task(configureISCSI, A(ans, 'mounts', 'primary-disk'), []),
+-        Task(buildInitrds, A(ans, 'mounts', 'primary-disk', 'primary-partnum'), []),
++        Task(buildInitrds, A(ans, 'mounts', 'primary-disk', 'primary-partnum', 'fallback'), []),
+         Task(installBootLoader, A(ans, 'mounts', 'primary-disk', 'primary-partnum',
+                                   'disk-label-suffix', 'bootloader-location',
+-                                  'serial-console', 'boot-serial', 'host-config',), []),
++                                  'serial-console', 'boot-serial', 'host-config', 'fallback'), []),
+         Task(postInstallAltKernel, A(ans, 'mounts', 'kernel-alt'), []),
+         Task(touchSshAuthorizedKeys, A(ans, 'mounts'), []),
+         Task(setRootPassword, A(ans, 'mounts', 'root-password'), [], args_sensitive=True),
+@@ -373,7 +373,7 @@ def performInstallation(answers, ui_package, interactive):
+     default_host_config = { 'dom0-mem': dom0_mem,
+                             'dom0-vcpus': dom0_vcpus,
+                             'xen-cpuid-masks': [] }
+-    defaults = { 'branding': {}, 'host-config': {}, 'write-boot-entry': True, 'swraid': False }
++    defaults = { 'branding': {}, 'host-config': {}, 'write-boot-entry': True, 'fallback': True, 'swraid': False }
+ 
+     # update the settings:
+     if answers['preserve-settings'] == True:
+@@ -1061,12 +1061,13 @@ def prepFallback(mounts, primary_disk, primary_partnum):
+     cmd += ['/boot/initrd-fallback.img', kernel_version]
+     return cmd, "Failed to generate fallback initrd"
+ 
+-def buildInitrds(mounts, primary_disk, primary_partnum):
+-    """ Build the host's initrd and the fallback one at the same time, as
+-    dracut mostly uses one CPU, once mkinitrd() has written the multipath
+-    configuration both read. """
+-    runs = [mkinitrd(mounts, primary_disk, primary_partnum),
+-            prepFallback(mounts, primary_disk, primary_partnum)]
++def buildInitrds(mounts, primary_disk, primary_partnum, fallback):
++    """ Build the host's initrd and, with `fallback`, the fallback one at
++    the same time, as dracut mostly uses one CPU, once mkinitrd() has
++    written the multipath configuration both read. """
++    runs = [mkinitrd(mounts, primary_disk, primary_partnum)]
++    if fallback:
++        runs.append(prepFallback(mounts, primary_disk, primary_partnum))
+     with concurrent.futures.ThreadPoolExecutor() as executor:
+         results = list(executor.map(lambda run: util.runCmd2(['chroot', mounts['root']] + run[0]), runs))
+     for rv, (_, error) in zip(results, runs):
+@@ -1074,7 +1075,7 @@ def buildInitrds(mounts, primary_disk, primary_partnum):
+             raise RuntimeError(error)
+ 
+ 
+-def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, serial, boot_serial, host_config, primary_disk, disk_label_suffix):
++def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, serial, boot_serial, host_config, primary_disk, disk_label_suffix, fallback):
+     short_version = kernelShortVersion(xen_kernel_version)
+     # xs_xen_core is supplied to all targets. Currently it only contains dom0_mem, which also
+     # lives in /etc/xensource-inventory
+@@ -1159,16 +1160,17 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+         e.entry_format = Grub2Format.LINUX
+         boot_config.append("memtest", e)
+ 
+-    e = bootloader.MenuEntry(hypervisor="/boot/xen-fallback.efi",
+-                             hypervisor_args=' '.join(xs_xen_core + xs_xen_shared),
+-                             kernel="/boot/vmlinuz-fallback",
+-                             kernel_args=' '.join(kernel_rootdisk + xs_kernel_core + kernel_console_vga),
+-                             initrd="/boot/initrd-fallback.img",
+-                             title="%s (Xen %s / Linux %s)" % (MY_PRODUCT_BRAND, xen_version, xen_kernel_version),
+-                             root=constants.rootfs_label%disk_label_suffix)
+-    e.entry_format = Grub2Format.XEN_BOOT
+-    boot_config.append("fallback", e)
+-    if serial:
++    if fallback:
++        e = bootloader.MenuEntry(hypervisor="/boot/xen-fallback.efi",
++                                 hypervisor_args=' '.join(xs_xen_core + xs_xen_shared),
++                                 kernel="/boot/vmlinuz-fallback",
++                                 kernel_args=' '.join(kernel_rootdisk + xs_kernel_core + kernel_console_vga),
++                                 initrd="/boot/initrd-fallback.img",
++                                 title="%s (Xen %s / Linux %s)" % (MY_PRODUCT_BRAND, xen_version, xen_kernel_version),
++                                 root=constants.rootfs_label%disk_label_suffix)
++        e.entry_format = Grub2Format.XEN_BOOT
++        boot_config.append("fallback", e)
++    if fallback and serial:
+         e = bootloader.MenuEntry(hypervisor="/boot/xen-fallback.efi",
+                                  hypervisor_args=' '.join(xs_xen_core + xs_xen_shared + xen_serial_params),
+                                  kernel="/boot/vmlinuz-fallback",
+@@ -1215,7 +1217,7 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+ 
+ def installBootLoader(mounts, disk, primary_partnum,
+                       disk_label_suffix, location, serial=None,
+-                      boot_serial=None, host_config=None):
++                      boot_serial=None, host_config=None, fallback=True):
+     assert(location in [constants.BOOT_LOCATION_MBR, constants.BOOT_LOCATION_PARTITION])
+ 
+     if host_config:
+@@ -1233,7 +1235,7 @@ def installBootLoader(mounts, disk, primary_partnum,
+             raise RuntimeError("Unable to determine kernel version.")
+         buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config,
+                             serial, boot_serial, host_config, disk,
+-                            disk_label_suffix)
++                            disk_label_suffix, fallback)
+         util.assertDir(os.path.dirname(fn))
+         if not os.path.exists(os.path.join(mounts['root'], 'etc/installer-use-update-grub')):
+             # Only commit the legacy bootloader config if we are NOT using grub-mkconfig
+diff --git a/doc/answerfile.txt b/doc/answerfile.txt
+index cb1829c..70dbc3c 100644
+--- a/doc/answerfile.txt
++++ b/doc/answerfile.txt
+@@ -147,6 +147,14 @@ Elements for 'installation' modes
+ 
+             Default: True
+ 
++        fallback=bool
++
++            Whether to build the fallback initrd, with the drivers of
++            all hosts, and write its boot entries. Without, for test
++            installations, which are faster. (XCP-ng)
++
++            Default: True
++
+ 
+   <network-backend>bridge|openvswitch|vswitch</network-backend>?
+ 

@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.11%{?xsrel}%{?dist}
+Release: 1.1.12%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -66,6 +66,7 @@ Patch2001: 0023-Show-the-stable-id-and-path-of-the-disks-for-the-ans.patch
 Patch2002: 0024-Do-not-show-the-status-of-the-boot-over-the-installe.patch
 Patch2003: 0025-Resolve-the-single-label-names-through-DNS-in-the-ins.patch
 Patch2004: 0026-Build-the-host-s-and-the-fallback-initrds-at-the-sam.patch
+Patch2005: 0027-answerfile-fallback-false-on-bootloader-for-faster-t.patch
 
 # This is where we get 'multipath.conf' from
 BuildRequires: device-mapper-multipath
@@ -262,6 +263,10 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.12
+- fallback="false" on <bootloader> of the answer files, without the fallback initrd nor its boot entries, for faster
+  test installations
+
 * Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.11
 - The host's and the fallback initrds built at the same time
 
