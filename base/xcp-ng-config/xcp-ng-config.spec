@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.6%{?dist}
+Release:        2.7%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -91,6 +91,11 @@ repo_gpgcheck=1
 EOF
 done
 
+# the keymap and font of the host in the initrds, rather than all of them, which AlmaLinux's 01-dist.conf asks for, so
+# that they need no rebuild when they change: dracut builds them ~5 s faster in a VM, and they are 2 MB smaller
+install -d -m 755 %{buildroot}%{_prefix}/lib/dracut/dracut.conf.d
+echo 'i18n_install_all="no"' > %{buildroot}%{_prefix}/lib/dracut/dracut.conf.d/50-xcpng.conf
+
 # Permit ssh root login
 install -d -m 700 %{buildroot}%{_sysconfdir}/ssh/sshd_config.d
 # "30" sorts before Alma 10.0's "40" and leaves room for overriding
@@ -135,9 +140,13 @@ EOF
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-release
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-ci
 %{_prefix}/lib/systemd/
+%{_prefix}/lib/dracut/dracut.conf.d/50-xcpng.conf
 /var/log/journal/
 
 %changelog
+* Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.7
+- The keymap and font of the host in the initrds, rather than all of them: dracut builds them faster
+
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.6
 - Mask systemd-sysupdate and systemd-sysupdate-reboot, for image-based updates, which fail without transfer
   definitions, and could reboot the host unattended
