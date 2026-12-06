@@ -136,6 +136,16 @@ jobs:
             echo "waiting for the build of $base"
             sleep 60
           done
+      # the images xcraft built in an earlier run, of the same lock, configuration and xcraft, loaded rather than
+      # built again; or else of another one, the images still the same loaded too: an experiment, timed
+      - id: images
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/images
+          key: xcraft-images-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
+          restore-keys: xcraft-images-${{ matrix.arch }}-
+      - if: steps.images.outputs.cache-matched-key != ''
+        run: time podman load -q -i "$RUNNER_TEMP/images/images.tar"
       # master's builds are fetched from the main bucket, the compiler caches too, never pushed
       - run: xcraft build --locked --fetch=needed
       # its development builds, signed by the PR key, for the publication: never pushed as builds
@@ -159,6 +169,26 @@ jobs:
           path: .xcraft/cache/isos/${{ matrix.arch }}
           overwrite: true
           retention-days: 1
+      # the images of the checkout, for the next runs, when the cache had none of them all: those of another one
+      # removed first
+      - if: ${{ !cancelled() && steps.images.outputs.cache-hit != 'true' }}
+        id: saved-images
+        run: |
+          if [ -n "$MATCHED" ]; then xcraft clean --shared; fi
+          tags=$(podman images --format '{{.Repository}}:{{.Tag}}' | grep '^localhost/xcraft-' || true)
+          if [ -n "$tags" ]; then
+            rm -rf "$RUNNER_TEMP/images" && mkdir "$RUNNER_TEMP/images"
+            # shellcheck disable=SC2086 # one tag by word
+            time podman save -q -m -o "$RUNNER_TEMP/images/images.tar" $tags
+            printf 'saved=true\n' >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          MATCHED: ${{ steps.images.outputs.cache-matched-key }}
+      - if: steps.saved-images.outputs.saved == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/images
+          key: xcraft-images-${{ matrix.arch }}-${{ hashFiles('xcraft.lock', 'xcraft.toml', 'uv.lock') }}
       - name: Clean up signing
         if: always()
         run: |
