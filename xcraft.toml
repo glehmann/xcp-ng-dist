@@ -182,3 +182,5 @@ packages = ["xcp-ng-deps"]
 # the answer file of test VMs, which xcraft boot --unattended serves to the installer, changed by --answer: on sda,
 # with an ext SR, DHCP, root password xcp-ng, SSH kept running
 unattended = "unattended.xml"
+# the answers of xcraft boot --unattended --fast: without the fallback initrd, nor the checks of the signatures
+fast = ["bootloader.fallback=false", ".gpgcheck=false", ".repo-gpgcheck=false"]
