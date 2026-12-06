@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.9%{?xsrel}%{?dist}
+Release: 1.1.10%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -23,7 +23,6 @@ Patch0001: 0001-Use-xcp-ng-deps-instead-of-groups.xml.patch
 # pr#278
 Patch1005: 0005-Force-switch-tty-to-UTF-8-not-ISO-8859-1.patch
 Patch1006: 0006-Parametrize-kernel-package-name-set-to-kernel-xcpng.patch
-Patch1007: 0007-Raise-rpm-verbosity-to-understand-scriptlet-errors.patch
 Patch1008: 0008-init-wait-up-to-120s-for-the-network-to-come-online.patch
 
 # Ported from 8.3
@@ -262,6 +261,9 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.10
+- Without the debug output of rpm, which made the installation 4 times slower through the console
+
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.9
 - On aarch64, dom0's console on hvc0 and tty0, like on x86, now that the kernel drives the display
 
