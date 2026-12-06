@@ -18,10 +18,8 @@ blktap.requires."vhd-util-standalone" = ["glibc", "libuuid", "openssl-libs"]
 
 # branding-xcp-ng
 branding-xcp-ng.build = 1
-branding-xcp-ng.key = "486d9a5d88b648422617604e5f1c84cf32db59895c6ef8099ae67d117945edc9"
-branding-xcp-ng.accepts = "7d9e56d585b29028bc626dfd7e361fc5c2ed87a12fe9b02612fc953241a0e84e"
-branding-xcp-ng.reused = "manual"
-branding-xcp-ng.evr = "8.99.0-3.219ab5b"
+branding-xcp-ng.key = "d50abb690535142b95dba472954a8d0aaed7d0fef6d0983ac4d100467b893d58"
+branding-xcp-ng.evr = "8.99.0-4.50287bb"
 branding-xcp-ng.requires."branding-xcp-ng" = ["python3"]
 
 # dev86
@@ -275,6 +273,8 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 # xapi
 xapi.build = 2
 xapi.key = "942f3b3f89b79eca84e8c20899fe1153c85c8afc3d2943077dd3b18865298bae"
+xapi.accepts = "d2b88ba3059d6f1fb913780e35176d2f67c7179d6c7d41f82534aadfd276d6ef"
+xapi.reused = "manual"
 xapi.evr = "26.19.0-2.8"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -365,8 +365,8 @@ xcp-ng-pv-tools.evr = "8.3-21"
 xcp-ng-pv-tools.requires."xcp-ng-pv-tools" = ["bash"]
 
 # xcp-ng-release
-xcp-ng-release.build = 1
-xcp-ng-release.key = "1aa6b39ba071535b50cb3fbfc1e1a73af61cb83566a905268ebe681b1db5830b"
+xcp-ng-release.build = 2
+xcp-ng-release.key = "09404849a0c3d850f0fbbb256b278e241c781c941b6936d348ecf688c5103744"
 xcp-ng-release.evr = "8.99.0-13"
 xcp-ng-release.requires."xcp-ng-release" = ["python3"]
 xcp-ng-release.requires."xcp-ng-release-config" = ["bash", "python3"]

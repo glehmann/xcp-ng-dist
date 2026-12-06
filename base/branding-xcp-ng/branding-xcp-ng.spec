@@ -1,7 +1,7 @@
 Name:           branding-xcp-ng
 Version:        8.99.0
 # When increasing the first number, also update the hash if needed
-Release:        3.219ab5b%{?autorev}
+Release:        4.50287bb%{?autorev}
 Summary:        XCP-ng branding
 License:        ISC
 URL:            https://github.com/xcp-ng/branding-xcp-ng
@@ -41,6 +41,9 @@ This package contains branding information for XCP-ng.
 %{_usrsrc}/branding/LICENSES
 
 %changelog
+* Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-4.50287bb
+- COPYRIGHT_YEARS up to 2026
+
 * Mon Nov 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-3.219ab5b
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 
