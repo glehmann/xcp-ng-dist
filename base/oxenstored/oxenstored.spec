@@ -4,7 +4,7 @@
 
 Name:           oxenstored
 Version: 26.0.0
-Release: 3%{?xsrel}.2.1%{?dist}
+Release: 3%{?xsrel}.2.2%{?dist}
 Summary:        oxenstored - OCaml Xenstore daemon
 License:        LGPL-2.1-only WITH OCaml-LGPL-linking-exception
 Source0: oxenstored-26.0.0.tar.gz
@@ -26,7 +26,6 @@ BuildRequires:  xen-dom0-tools
 %endif
 BuildRequires: xen-ocaml-libs
 
-Provides: oxenstored
 Requires: xen-dom0-tools
 Obsoletes: xen-oxenstored < 5.0
 
@@ -66,6 +65,10 @@ fi
 %exclude %{ocaml_dir}/doc/oxenstored/README.md
 
 %changelog
+* Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.0.0-3.2.2
+- Remove Provides: oxenstored, which rpm gives it already of its version, and
+  which met any versioned requirement
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.0.0-3.2.1
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 

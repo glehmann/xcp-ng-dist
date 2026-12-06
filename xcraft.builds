@@ -177,8 +177,8 @@ openvswitch.aarch64.requires."openvswitch" = ["bash", "glibc", "libatomic", "lib
 
 # oxenstored
 oxenstored.build = 1
-oxenstored.key = "703ac3e062cfde21b2d5acaa1a835f1df8214fb5ace01a10483f88e1e9d02905"
-oxenstored.evr = "26.0.0-3.2.1"
+oxenstored.key = "c8fd865889f87949eb4c6a976c63e8bc8695695d3625b76ca77ed24103cda5d7"
+oxenstored.evr = "26.0.0-3.2.2"
 oxenstored.requires."oxenstored" = ["glibc", "libgcc", "xen-libs"]
 oxenstored.provides."oxenstored" = ["/usr/sbin/oxenstored"]
 
