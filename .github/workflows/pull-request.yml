@@ -121,6 +121,21 @@ jobs:
           install -d -m 700 "$GNUPGHOME"
           printf '%s' "$PR_SIGNING_PRIVATE_KEY" | gpg --batch --import
           gpg --batch --list-secret-keys "$XCRAFT_KEY"
+      # the builds of the commit of its target, which the Build workflow may still be making: waited for, to fetch them
+      # rather than build them again, at another time, slightly different; once failed, cancelled, or after the
+      # timeout, the pull request builds what they miss
+      - name: Wait for the build of the target
+        timeout-minutes: 120
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(git rev-parse HEAD^1)
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$base"
+          while [ "$(gh api "$runs" --jq '[.workflow_runs[] | select(.status != "completed")] | length')" -gt 0 ]; do
+            echo "waiting for the build of $base"
+            sleep 60
+          done
       # master's builds are fetched from the main bucket, the compiler caches too, never pushed
       - run: xcraft build --locked --fetch=needed
       # its development builds, signed by the PR key, for the publication: never pushed as builds
