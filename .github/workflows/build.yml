@@ -73,6 +73,8 @@ jobs:
         with:
           version: "0.10.x"
           activate-environment: true
+          # x86_64's saved by Checks, which starts with this workflow and ends first, the key then taken
+          save-cache: ${{ matrix.arch != 'x86_64_v2' }}
       - run: uv sync --locked
       # the metadata xcraft computed in the previous runs, named after what they are computed from: the parsed specs,
       # the resolutions, the packages of the base image; without changes, neither dnf nor the build environment image
