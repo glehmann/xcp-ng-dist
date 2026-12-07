@@ -5898,6 +5898,16 @@ version = 4
     "xxhash-libs",
     "zlib-ng-compat-devel",
 ]
+"xcp-ng-plymouth-theme" = [
+    "expat",
+    "gdbm-libs",
+    "mpdecimal",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "tzdata",
+]
 "xcp-ng-pv-tools" = [
     "annobin-docs",
     "annobin-plugin-gcc",

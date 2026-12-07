@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Mon, 7 Dec 2026 14:29:32 +0100
+Subject: [PATCH] The splash of plymouth on the default boot entry, like in
+ XCP-ng 8.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The theme of xcp-ng-plymouth-theme, the logo of XCP-ng with a progress
+bar, shows only with splash on the kernel command line, which 8.3 had,
+with plymouth.ignore-serial-consoles: the serial consoles keep the
+messages of the boot.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ backend.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/backend.py b/backend.py
+index 7e14d16..c966a9b 100644
+--- a/backend.py
++++ b/backend.py
+@@ -1134,7 +1134,7 @@ def buildBootLoaderMenu(mounts, xen_version, xen_kernel_version, boot_config, se
+     e = bootloader.MenuEntry(hypervisor="/boot/xen.efi",
+                              hypervisor_args=' '.join(xs_xen_core + xs_xen_shared + xen_console_vga),
+                              kernel="/boot/vmlinuz-%s-xen" % short_version,
+-                             kernel_args=' '.join(kernel_rootdisk + xs_kernel_core + kernel_console_vga + ["quiet"]),
++                             kernel_args=' '.join(kernel_rootdisk + xs_kernel_core + kernel_console_vga + ["quiet", "splash", "plymouth.ignore-serial-consoles"]),
+                              initrd="/boot/initrd-%s-xen.img" % short_version, title=MY_PRODUCT_BRAND,
+                              root=constants.rootfs_label%disk_label_suffix)
+     e.entry_format = Grub2Format.XEN_BOOT
