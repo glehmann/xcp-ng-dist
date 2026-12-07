@@ -363,8 +363,8 @@ xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "x
 
 # xcp-ng-plymouth-theme
 xcp-ng-plymouth-theme.build = 1
-xcp-ng-plymouth-theme.key = "b6485ff83ff35980e511f821548c123138a2fb44ab59988c8df241a8fda71c32"
-xcp-ng-plymouth-theme.evr = "1.1.0-5.1"
+xcp-ng-plymouth-theme.key = "67d602908c87699e69e9e4e085ff3e2a2b6e2fa7fadc0074257168b19a419a5e"
+xcp-ng-plymouth-theme.evr = "1.1.0-5.2"
 
 # xcp-ng-pv-tools
 xcp-ng-pv-tools.build = 3

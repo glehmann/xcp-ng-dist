@@ -1,7 +1,7 @@
 Summary:        A plymouth theme for XCP-ng
 Name:           xcp-ng-plymouth-theme
 Version:        1.1.0
-Release:        5.1%{?dist}
+Release:        5.2%{?dist}
 License:        GPLv2+
 Group:          System Environment/Base
 URL:            https://github.com/xcp-ng/xcp-ng-plymouth-theme
@@ -45,6 +45,14 @@ else
     echo ShowDelay = 0 >> %{plymouthconf}
 fi
 
+# the framebuffer at once, rather than after the 8 s plymouth waits for a DRM device, which dom0 under Xen does not
+# have; not 0, which plymouthd aborts on
+if grep -q "^DeviceTimeout *=" "%{plymouthconf}"; then
+    sed -i 's/^DeviceTimeout *=.*/DeviceTimeout = 0.5/' %{plymouthconf}
+else
+    echo DeviceTimeout = 0.5 >> %{plymouthconf}
+fi
+
 %triggerpostun -- xcp-ng-plymouth-theme <= 1.0.0-2
 # Workaround broken postun that would set theme to text when the package is updated
 /usr/sbin/plymouth-set-default-theme xcp-ng
@@ -57,6 +65,10 @@ fi
 %{themedir}/progress_box.png
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1.1.0-5.2
+- The splash on the framebuffer after 0.5 s, rather than after the 8 s plymouth waits for a DRM device, which dom0
+  does not have under Xen
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1.1.0-5.1
 - For EL10: without the dependencies on fontconfig and gnu-free-sans-fonts, a workaround for EL7's plymouth-scripts,
   nor the BuildRequires on kernel-devel
