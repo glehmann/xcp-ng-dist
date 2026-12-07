@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.12%{?xsrel}%{?dist}
+Release: 1.1.13%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -67,6 +67,7 @@ Patch2002: 0024-Do-not-show-the-status-of-the-boot-over-the-installe.patch
 Patch2003: 0025-Resolve-the-single-label-names-through-DNS-in-the-ins.patch
 Patch2004: 0026-Build-the-host-s-and-the-fallback-initrds-at-the-sam.patch
 Patch2005: 0027-answerfile-fallback-false-on-bootloader-for-faster-t.patch
+Patch2006: 0028-The-splash-of-plymouth-on-the-default-boot-entry-lik.patch
 
 # This is where we get 'multipath.conf' from
 BuildRequires: device-mapper-multipath
@@ -263,6 +264,9 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.13
+- The splash of plymouth on the default boot entry, with plymouth.ignore-serial-consoles, like in XCP-ng 8.3
+
 * Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.12
 - fallback="false" on <bootloader> of the answer files, without the fallback initrd nor its boot entries, for faster
   test installations
