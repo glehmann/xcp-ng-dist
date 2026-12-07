@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Mon, 7 Dec 2026 22:30:00 +0100
+Subject: [PATCH] Run xsconsole on tty1 directly, without agetty
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+xsconsole ran as the login program of an agetty on tty1. When xapi
+refreshes the consoles and brings up the management interface, it
+hangs up the gettys with killall -HUP -r .*getty. This also killed
+xsconsole: it restarted three times at each boot, and redrew the
+console each time.
+
+The unit now runs xsconsole on tty1 directly, with -f, as agetty did.
+systemd makes tty1 its controlling terminal, with the same
+environment as in XCP-ng 8.3, and xapi's killall no longer reaches it.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ xsconsole.service | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/xsconsole.service b/xsconsole.service
+index 587f67f..0040cc4 100644
+--- a/xsconsole.service
++++ b/xsconsole.service
+@@ -5,7 +5,12 @@ Wants=xapi.service
+ 
+ [Service]
+ Type=idle
+-ExecStart=/sbin/agetty --noissue --autologin root --login-program=/usr/bin/xsconsole tty1
++ExecStart=/usr/bin/xsconsole -f
++StandardInput=tty
++StandardOutput=tty
++TTYPath=/dev/tty1
++TTYReset=yes
++TTYVHangup=yes
+ Restart=always
+ 
+ [Install]

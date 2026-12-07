@@ -5,7 +5,7 @@
 Summary: XCP-ng Host Configuration Console
 Name: xsconsole
 Version: 11.1.4
-Release: %{?xsrel}.1%{?dist}
+Release: %{?xsrel}.2%{?dist}
 License: GPL2
 Group: Administration/System
 Source0: xsconsole-11.1.4.tar.gz
@@ -46,6 +46,7 @@ Patch1009: 0010-XSFeatureNetworkReset-allow-the-user-to-perform-an-e.patch
 Patch1010: 0011-XSFeatureInterface-Reset-old-management-interface-co.patch
 # https://github.com/xapi-project/xsconsole/pull/90
 Patch1011: 0012-Retry-the-xapi-connection-instead-of-latching-it-bro.patch
+Patch1012: 0013-Run-xsconsole-on-tty1-directly-without-agetty.patch
 
 %description
 Console tool for configuring a XCP-ng installation.
@@ -82,6 +83,9 @@ Console tool for configuring a XCP-ng installation.
 %{_unitdir}/xsconsole.service
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.2
+- Run xsconsole on tty1 directly, without agetty, so that xapi's killall -HUP of the gettys no longer restarts it
+
 * Thu Nov 05 2026 Yann Dirson <yann.dirson@vates.tech> - 11.1.4-1.1
 - Sync with XS9's 11.1.4-1
 - Refreshed all patches from git-format-patch, new filenames
