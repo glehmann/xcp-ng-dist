@@ -361,6 +361,11 @@ xcp-ng-generic-lib.evr = "1.2.1-3"
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib" = ["glibc", "zlib-ng-compat"]
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "xcp-ng-generic-lib"]
 
+# xcp-ng-plymouth-theme
+xcp-ng-plymouth-theme.build = 1
+xcp-ng-plymouth-theme.key = "b6485ff83ff35980e511f821548c123138a2fb44ab59988c8df241a8fda71c32"
+xcp-ng-plymouth-theme.evr = "1.1.0-5.1"
+
 # xcp-ng-pv-tools
 xcp-ng-pv-tools.build = 3
 xcp-ng-pv-tools.key = "ec7c172e32a702d7b73703000c2ab357296f27d68301d7dee1c0c499ecdf927b"

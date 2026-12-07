@@ -1,25 +1,14 @@
 Summary:        A plymouth theme for XCP-ng
 Name:           xcp-ng-plymouth-theme
 Version:        1.1.0
-Release:        5%{?dist}
+Release:        5.1%{?dist}
 License:        GPLv2+
 Group:          System Environment/Base
 URL:            https://github.com/xcp-ng/xcp-ng-plymouth-theme
 Source0:        https://github.com/xcp-ng/xcp-ng-plymouth-theme/archive/v%{version}/xcp-ng-plymouth-theme-%{version}.tar.gz
 
-BuildRoot:      %{_tmppath}/%{name}-%{version}
 BuildArch:      noarch
 Requires:       plymouth, plymouth-plugin-script, plymouth-graphics-libs
-BuildRequires:  kernel-devel
-
-# XCP-ng: plymouth-scripts should require fontconfig but doesn't
-# As a consequence, when `/usr/libexec/plymouth/plymouth-populate-initrd` is called
-# during initrd generation, this causes many (non fatal) errors.
-# Add the dependency back here for now, despite we don't really use fonts.
-Requires:       fontconfig
-# Also require gnu-free-sans-fonts to ensure we come back to the previous list of installed packages,
-# otherwise fontconfig will pull whatever provides what it needs, for example dejavu-sans-fonts.
-Requires:       gnu-free-sans-fonts
 
 %define themedir     %{_datadir}/plymouth/themes/xcp-ng
 %define plymouthconf %{_sysconfdir}/plymouth/plymouthd.conf
@@ -28,7 +17,7 @@ Requires:       gnu-free-sans-fonts
 The %{name} package contains the XCP-ng theme for plymouth.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 
 %install
 
@@ -36,9 +25,10 @@ install -m 755 -d %{buildroot}/%{themedir}
 install -m 755 -p -D xcp-ng.plymouth xcp-ng.script -t %{buildroot}/%{themedir}
 install -m 755 -p -D background.png progress_bar.png progress_box.png -t %{buildroot}/%{themedir}
 
+# the theme of the next initrds, built right after by the installer, or at the next kernel update, rather than one more
+# dracut run here
 %post
 /usr/sbin/plymouth-set-default-theme xcp-ng
-%{regenerate_initrd_post}
 
 %postun
 if [ $1 -eq 0 ]; then
@@ -46,10 +36,6 @@ if [ $1 -eq 0 ]; then
         /usr/sbin/plymouth-set-default-theme text
     fi
 fi
-%{regenerate_initrd_postun}
-
-%posttrans
-%{regenerate_initrd_posttrans}
 
 %triggerin -- plymouth
 
@@ -71,6 +57,13 @@ fi
 %{themedir}/progress_box.png
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1.1.0-5.1
+- For EL10: without the dependencies on fontconfig and gnu-free-sans-fonts, a workaround for EL7's plymouth-scripts,
+  nor the BuildRequires on kernel-devel
+- The initrds not built again by the scriptlets, whose macros EL10 does not have: the installer builds them right
+  after, and the next kernel update on the hosts
+- Unpack the sources in a directory without the version, for the compiler cache across versions
+
 * Wed Jul 10 2024 Samuel Verschelde <stormi-xcp@ylix.fr> - 1.1.0-5
 - Fix typo in previous change: it's gnu-free-sans-fonts
 

@@ -11,6 +11,7 @@ version = 4
 "acpica-tools" = "20240322-1.el10"
 "adobe-mappings-cmap" = "20230622-5.el10"
 "adobe-mappings-pdf" = "20190401-9.el10"
+"almalinux-logos" = "100.4-1.el10_2"
 "almalinux-release" = "10.3-15.el10"
 "annobin" = "13.28-1.el10"
 "apr" = "1.7.5-3.el10"
@@ -216,9 +217,11 @@ version = 4
 "libconfig" = "1.7.3-10.el10"
 "libdatrie" = "0.2.13-11.el10"
 "libdnf" = "0.73.1-17.el10.alma.1"
+"libdrm" = "2.4.128-1.el10"
 "libeconf" = "0.6.2-4.el10"
 "libedit" = "3.1-52.20230828cvs.el10"
 "libev" = "4.33-15.el10"
+"libevdev" = "1.13.1-6.el10"
 "libevent" = "2.1.13-1.el10_2"
 "libffi" = "3.4.4-10.el10"
 "libfido2" = "1.14.0-7.el10"
@@ -491,6 +494,7 @@ version = 4
 "pigz" = "2.8-7.el10"
 "pixman" = "0.43.4-2.el10"
 "pkgconf" = "2.1.0-3.el10"
+"plymouth" = "24.004.60-17.el10.alma.2"
 "policycoreutils" = "3.11-1.el10"
 "poppler" = "24.02.0-10.el10"
 "poppler-data" = "0.4.11-9.el10"
@@ -643,6 +647,7 @@ version = 4
 "adobe-mappings-cmap-deprecated" = "20230622-5.el10 noarch 079ac0cfa475b1a1269d19172d486847e50e517ea6f20882947d8be7164aac4d adobe-mappings-cmap"
 "adobe-mappings-pdf" = "20190401-9.el10 noarch 6df62e10e4115584ac7e3bc135f61e3ddf4b82e5cda71c3f8033410584506996 adobe-mappings-pdf"
 "almalinux-gpg-keys" = "10.3-15.el10 aarch64 e378a5651e8d9cf2c23bfa6531e9c779495cb6a3759ead4bfeed6a1933442ff3 almalinux-release"
+"almalinux-logos" = "100.4-1.el10_2 aarch64 3599168011ae5177b32623ddd89c7740168fa54b05111654ee37f8355d48aab5 almalinux-logos"
 "almalinux-release" = "10.3-15.el10 aarch64 f6c19f260081aa127b226467ef4a31e5f6a7dd8cc1d777bf3d027c94b23f072d almalinux-release"
 "almalinux-repos" = "10.3-15.el10 aarch64 6983e6063887905e5ae930b5717d6be67d78a9808968ee9ff1642f82c3a88014 almalinux-release"
 "alternatives" = "1.30-2.el10 aarch64 168026a798b6cdece803762754000e56f7f96d825eb925765397f37d1b572b5f chkconfig"
@@ -981,11 +986,13 @@ version = 4
 "libdatrie" = "0.2.13-11.el10 aarch64 6082ad2ff3863f48f11668aeaec6bbe90e31732827885a6cc4cc822402497cd8 libdatrie"
 "libdhash" = "0.5.0-58.el10 aarch64 a95bcaae8e7109d46ea253010f5f448e79a647520f18b389d8d4af6a81f75103 ding-libs"
 "libdnf" = "0.73.1-17.el10.alma.1 aarch64 643fd7f489379f97378a75914f02a342eec87e700cf74d576ba5c569582ede3c libdnf"
+"libdrm" = "2.4.128-1.el10 aarch64 acdf64c9d2182969e807f1e196ad96b382c3354016bf4e4ef58cc624d55b106b libdrm"
 "libdwarves1" = "1.31-1.el10 aarch64 894ce20519d34737a73774cc13d3a29f19f814ca1a167936a7949bd54f72c375 dwarves"
 "libeconf" = "0.6.2-4.el10 aarch64 64a52f6d3897a3831cc437e506ee7533bd4baa1b6ba0409935c70e208d76f264 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 aarch64 183cc585ad539ae4788e6ebc9d9269b78fd79a1e544467c672306447d2b8e29c libedit"
 "libev" = "4.33-15.el10 aarch64 c1da3a89c81c70648345acb720996e7d621de56ea55b90afda1c2b7e0541bb5c libev"
 "libev-devel" = "4.33-15.el10 aarch64 53738027ede84c16f080d11b843baea8f997012e4f677660b1073bd6c2e783c5 libev"
+"libevdev" = "1.13.1-6.el10 aarch64 a43178f1459082c86ab0911c8c709217445f214bc391dcb2dee5756c1ee46fe8 libevdev"
 "libevent" = "2.1.13-1.el10_2 aarch64 22ef3aca098d62bce9e86ee8759a96c95f60a7a2ed61a81b9c156db3bb9d585b libevent"
 "libevent-devel" = "2.1.13-1.el10_2 aarch64 5918ff49b4a7fa05bfcf2069ba4e4067b7cdfe09999bf0483a88096fdcaea7be libevent"
 "libfdisk" = "2.40.2-24.el10_3.24 aarch64 4008519ca701c56378f46fed29941d17e21e7660a72226114d094e12e4979888 util-linux"
@@ -1397,6 +1404,11 @@ version = 4
 "pkgconf" = "2.1.0-3.el10 aarch64 78623636893f9cd51632e6856f8e6817250deab5b5add3e8c3a6848b1f8005bd pkgconf"
 "pkgconf-m4" = "2.1.0-3.el10 noarch 74cba7eb2aaa7c8bbc11f8125c01eb59b9be00fe60aa7f6b234ff448a7761824 pkgconf"
 "pkgconf-pkg-config" = "2.1.0-3.el10 aarch64 9186439fe29d864ef26ce730504556081e500b94a64cffd58d754b41423e1463 pkgconf"
+"plymouth" = "24.004.60-17.el10.alma.2 aarch64 858b4d34c8885d22f2d1ea9be081902ef8cadee0899a0da6aeaa2ab2d2abc6c5 plymouth"
+"plymouth-core-libs" = "24.004.60-17.el10.alma.2 aarch64 febfec2e47d408378494086273bba3e47d1546b3756af830a3ba598206a3c391 plymouth"
+"plymouth-graphics-libs" = "24.004.60-17.el10.alma.2 aarch64 5c2b91979a1538b90a8b9eff634bd6722c3254452c47c49d96f4ab7a188cfb78 plymouth"
+"plymouth-plugin-script" = "24.004.60-17.el10.alma.2 aarch64 47bdc0ec6dbabeffad503934a9f1485fbb41e5f301afa58fb4472b3b3db79e07 plymouth"
+"plymouth-scripts" = "24.004.60-17.el10.alma.2 aarch64 cff865cd7248d68aa3ebb976e936aee2773070df2069576ab7dc4457c480d066 plymouth"
 "policycoreutils" = "3.11-1.el10 aarch64 8d6fa914de7de7966dc6252de3a303e16e098972a0af09ad19e594a86dd3a22e policycoreutils"
 "poppler" = "24.02.0-10.el10 aarch64 9a63ef015ae3642c68e7b07edf23bbd0a75ce45a0bdcc68d183736c1154023a9 poppler"
 "poppler-data" = "0.4.11-9.el10 noarch a6048df0dca87ed697faf114059df0b717c36d72dadeeab4870e68e1b60229ea poppler-data"
@@ -1640,6 +1652,7 @@ version = 4
 "adobe-mappings-cmap-deprecated" = "20230622-5.el10 noarch 079ac0cfa475b1a1269d19172d486847e50e517ea6f20882947d8be7164aac4d adobe-mappings-cmap"
 "adobe-mappings-pdf" = "20190401-9.el10 noarch 6df62e10e4115584ac7e3bc135f61e3ddf4b82e5cda71c3f8033410584506996 adobe-mappings-pdf"
 "almalinux-gpg-keys" = "10.3-15.el10 x86_64_v2 b6d7176ea8228e71475d34ff99ce34a76e5dd3b8325814d3723cc04881955cad almalinux-release"
+"almalinux-logos" = "100.4-1.el10_2 x86_64_v2 a6a2c2e828cfc3aaa6e8ae9ba1fb25684f9e7786594e32b58eef7cc964e69bce almalinux-logos"
 "almalinux-release" = "10.3-15.el10 x86_64_v2 19702671634cdff22a9dd83cf074cbeda95e4643dd568b7876a0d20e5165f629 almalinux-release"
 "almalinux-repos" = "10.3-15.el10 x86_64_v2 4f9a21c76dd2ec660d35f9cc41c2a0f63099b0ed211661e7151fba8df1ffc127 almalinux-release"
 "alternatives" = "1.30-2.el10 x86_64_v2 598c955ec1ce6285ea0ac448d0145313f6fad770334945faf82abfd580af2ce6 chkconfig"
@@ -1976,11 +1989,13 @@ version = 4
 "libdatrie" = "0.2.13-11.el10 x86_64_v2 a49f2abd4c95c366882fc1ab5aeebcf97e17ecd9dfd1bfb5dc4d498b9e281971 libdatrie"
 "libdhash" = "0.5.0-58.el10 x86_64_v2 156222338aacca0eda8197657f6bf98082a4c96cf6284afedf97a50988b4abd7 ding-libs"
 "libdnf" = "0.73.1-17.el10.alma.1 x86_64_v2 4ffd2764a1fe3a610139edd9fe1c047d53eb39364a9121a0873d9ede7aeed9ea libdnf"
+"libdrm" = "2.4.128-1.el10 x86_64_v2 0c2abb11ef72fbd7f134ed6c18ae109d1b2ee783e266cc5492e7f34bc7fd74ba libdrm"
 "libdwarves1" = "1.31-1.el10 x86_64_v2 72f7e5ae2f6ce9b85030417eb36d03ff11969780508ff89699c84a2cbb8042c3 dwarves"
 "libeconf" = "0.6.2-4.el10 x86_64_v2 96ae8779c56863dbc6bbec93b8ccebf101cc24fa16e516ca772eabd4d27bcf96 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 x86_64_v2 42721020101064bd8106878264cf1b547128ea705f3f8bf13434d53ded854072 libedit"
 "libev" = "4.33-15.el10 x86_64_v2 8bc95ea0dc93bf1cc97ea44f18ddafced9c64ccc0d74bbb243c7cc98997f41d3 libev"
 "libev-devel" = "4.33-15.el10 x86_64_v2 fe5988fa311f7341ea6c688934521120e9aa305be4057893388951251aec4a16 libev"
+"libevdev" = "1.13.1-6.el10 x86_64_v2 4c959c03b17c89f1ec1700d5fe2b102043f595ae170adbb8f6b67ea28527e9fb libevdev"
 "libevent" = "2.1.13-1.el10_2 x86_64_v2 d53b8fbfa85ac5c4d7cffcd711c38a594a648f1cd44a415caaa18f2d63ac15c4 libevent"
 "libevent-devel" = "2.1.13-1.el10_2 x86_64_v2 47c956fdc81f080bfb31e24d4e37e925f402ba4c111bf315ad287d868542275c libevent"
 "libfdisk" = "2.40.2-24.el10_3.24 x86_64_v2 08224af76cdaf767746f3e761916596467166f9cb8a364fd5680e53d376833de util-linux"
@@ -2412,6 +2427,11 @@ version = 4
 "pkgconf" = "2.1.0-3.el10 x86_64_v2 b1a196ca310d5f594b844cc5dee70c2712a1a5277ef4807baa630a3200a476ae pkgconf"
 "pkgconf-m4" = "2.1.0-3.el10 noarch 74cba7eb2aaa7c8bbc11f8125c01eb59b9be00fe60aa7f6b234ff448a7761824 pkgconf"
 "pkgconf-pkg-config" = "2.1.0-3.el10 x86_64_v2 01cc1bd2dded7e637887d55edad8f9f0a15b499e97fed50f021380117134ce96 pkgconf"
+"plymouth" = "24.004.60-17.el10.alma.2 x86_64_v2 0bd1af06c42d45d0728f1d58e410f18275e4e809a3142a5bcf1ff21396689810 plymouth"
+"plymouth-core-libs" = "24.004.60-17.el10.alma.2 x86_64_v2 4171352c0949e0442b765a9f9ab18d9a59463331706f06bbc7197ddaf32733ce plymouth"
+"plymouth-graphics-libs" = "24.004.60-17.el10.alma.2 x86_64_v2 1c1c70db2efda064e60eea05810d4e2d8e4c29531844dbc35d208c17401d82ea plymouth"
+"plymouth-plugin-script" = "24.004.60-17.el10.alma.2 x86_64_v2 22f2f461f3c561e168900d95ae9354d6976b18468b2e69029900debfc732bdc9 plymouth"
+"plymouth-scripts" = "24.004.60-17.el10.alma.2 x86_64_v2 100558f05d8cc76e5b3311b6998794579c581d7e334767020f7363f55557f72e plymouth"
 "policycoreutils" = "3.11-1.el10 x86_64_v2 52719cf17b76157fdb390f50e52e9cca7738828e9b16ea3e0f2d3b57ace97812 policycoreutils"
 "poppler" = "24.02.0-10.el10 x86_64_v2 a9ace9d39752434ac7bc1354dc2d2e2eeef402952242e7fe5f9ee17491441ad5 poppler"
 "poppler-data" = "0.4.11-9.el10 noarch a6048df0dca87ed697faf114059df0b717c36d72dadeeab4870e68e1b60229ea poppler-data"
@@ -10093,6 +10113,7 @@ version = 4
     "Judy",
     "SDL3",
     "almalinux-gpg-keys",
+    "almalinux-logos",
     "alternatives",
     "amd-gpu-firmware",
     "amd-ucode-firmware",
@@ -10320,10 +10341,12 @@ version = 4
     "libdatrie",
     "libdhash",
     "libdnf",
+    "libdrm",
     "libeconf",
     "libedit",
     "libev",
     "libev-devel",
+    "libevdev",
     "libevent",
     "libfdisk",
     "libfdt",
@@ -10412,6 +10435,7 @@ version = 4
     "libxcb",
     "libxcrypt",
     "libxcrypt-devel",
+    "libxkbcommon",
     "libxml2",
     "libyaml",
     "libzstd",
@@ -10558,6 +10582,11 @@ version = 4
     "pkgconf",
     "pkgconf-m4",
     "pkgconf-pkg-config",
+    "plymouth",
+    "plymouth-core-libs",
+    "plymouth-graphics-libs",
+    "plymouth-plugin-script",
+    "plymouth-scripts",
     "policycoreutils",
     "popt",
     "procps-ng",
@@ -10699,6 +10728,7 @@ version = 4
     "which",
     "wireshark-cli",
     "xfsprogs",
+    "xkeyboard-config",
     "xml-common",
     "xxd",
     "xxhash-libs",
@@ -10712,6 +10742,7 @@ version = 4
     "Judy",
     "SDL3",
     "almalinux-gpg-keys",
+    "almalinux-logos",
     "alternatives",
     "amd-gpu-firmware",
     "amd-ucode-firmware",
@@ -10937,10 +10968,12 @@ version = 4
     "libdatrie",
     "libdhash",
     "libdnf",
+    "libdrm",
     "libeconf",
     "libedit",
     "libev",
     "libev-devel",
+    "libevdev",
     "libevent",
     "libfdisk",
     "libffi",
@@ -11028,6 +11061,7 @@ version = 4
     "libxcb",
     "libxcrypt",
     "libxcrypt-devel",
+    "libxkbcommon",
     "libxml2",
     "libyaml",
     "libzstd",
@@ -11175,6 +11209,11 @@ version = 4
     "pkgconf",
     "pkgconf-m4",
     "pkgconf-pkg-config",
+    "plymouth",
+    "plymouth-core-libs",
+    "plymouth-graphics-libs",
+    "plymouth-plugin-script",
+    "plymouth-scripts",
     "policycoreutils",
     "popt",
     "procps-ng",
@@ -11316,6 +11355,7 @@ version = 4
     "which",
     "wireshark-cli",
     "xfsprogs",
+    "xkeyboard-config",
     "xml-common",
     "xxd",
     "xxhash-libs",
