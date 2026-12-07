@@ -1,0 +1,93 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Mon, 7 Dec 2026 13:43:12 +0100
+Subject: [PATCH] Show xsconsole as soon as it is ready, behind the splash of
+ plymouth
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+xsconsole started once plymouth quit, when the boot reached
+multi-user.target, half a minute before xapi was available, and took
+seconds more to draw: the console showed the messages of the boot
+meanwhile. Its unit is no longer ordered after plymouth-quit-wait, so it
+starts with xapi, behind the splash, and quits plymouth itself, on tty1,
+once it is ready to draw, then sets up the consoles again, which
+systemd-vconsole-setup skipped while plymouth held them. A drop-in skips
+plymouth-quit.service while xsconsole is installed: Esc shows the
+messages of the boot.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ Makefile                     |  2 ++
+ XSConsoleTerm.py             | 12 ++++++++++++
+ plymouth-quit-xsconsole.conf |  4 ++++
+ xsconsole.service            |  2 +-
+ 4 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 plymouth-quit-xsconsole.conf
+
+diff --git a/Makefile b/Makefile
+index f54d259..4da6c7a 100644
+--- a/Makefile
++++ b/Makefile
+@@ -137,6 +137,8 @@ install-base:
+ 
+ 	mkdir -p $(PREFIX)/lib/systemd/system
+ 	$(INSTALL) -m $(LIB_MODE) xsconsole.service $(PREFIX)/lib/systemd/system
++	mkdir -p $(PREFIX)/lib/systemd/system/plymouth-quit.service.d
++	$(INSTALL) -m $(LIB_MODE) plymouth-quit-xsconsole.conf $(PREFIX)/lib/systemd/system/plymouth-quit.service.d/xsconsole.conf
+ 
+ install-oem:
+ 	mkdir -p $(LIBDIR)/xsconsole/plugins-oem
+diff --git a/XSConsoleTerm.py b/XSConsoleTerm.py
+index 2417b09..11a9210 100644
+--- a/XSConsoleTerm.py
++++ b/XSConsoleTerm.py
+@@ -83,6 +83,10 @@ class App:
+ 
+         RemoteTest.Inst().SetApp(self)
+ 
++        if '-f' in sys.argv:
++            # The console of tty1 at boot, started behind the splash of plymouth: shown now that it is ready to draw
++            self.QuitPlymouth()
++
+         # Reinstate keymap
+         if State.Inst().Keymap() is not None:
+             Data.Inst().KeymapSet(State.Inst().Keymap())
+@@ -162,6 +166,14 @@ class App:
+     def NeedsRefresh(self):
+         self.needsRefresh = True
+ 
++    @staticmethod
++    def QuitPlymouth():
++        """Quit the splash of plymouth, when it runs, then set up the consoles again, whose font, UTF-8 mode and
++        keymap systemd-vconsole-setup skipped while plymouth held them."""
++        if os.system('/usr/bin/plymouth --ping >/dev/null 2>&1') == 0:
++            os.system('/usr/bin/plymouth quit')
++            os.system('/usr/bin/systemctl restart systemd-vconsole-setup.service')
++
+     def HandleKeypress(self, inKeypress):
+         handled = True
+         Auth.Inst().KeepAlive()
+diff --git a/plymouth-quit-xsconsole.conf b/plymouth-quit-xsconsole.conf
+new file mode 100644
+index 0000000..b3f39ea
+--- /dev/null
++++ b/plymouth-quit-xsconsole.conf
+@@ -0,0 +1,4 @@
++# xsconsole quits plymouth once it is ready to draw, rather than when the boot reaches multi-user.target, half a minute
++# before: Esc shows the messages of the boot meanwhile
++[Unit]
++ConditionPathExists=!/usr/bin/xsconsole
+diff --git a/xsconsole.service b/xsconsole.service
+index 587f67f..91259e8 100644
+--- a/xsconsole.service
++++ b/xsconsole.service
+@@ -1,6 +1,6 @@
+ [Unit]
+ Description=XCP-ng Console
+-After=xapi.service plymouth-quit-wait.service move-kernel-messages.service
++After=xapi.service move-kernel-messages.service
+ Wants=xapi.service
+ 
+ [Service]
