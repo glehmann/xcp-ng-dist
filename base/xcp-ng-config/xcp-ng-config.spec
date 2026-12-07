@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.7%{?dist}
+Release:        2.8%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -56,6 +56,14 @@ cat > %{buildroot}%{_prefix}/lib/systemd/journald.conf.d/00-xcpng.conf <<'EOF'
 # allow use of 3G of the 3.3G log filesystem (default was 10%)
 SystemMaxUse=3G
 EOF
+# the status of the units at boot, which the quiet of the kernel command line of the boot entries hides but for
+# failures, like before AlmaLinux 10: the screen shows the units starting, rather than a cursor until xsconsole
+install -d -m755 %{buildroot}%{_prefix}/lib/systemd/system.conf.d
+cat > %{buildroot}%{_prefix}/lib/systemd/system.conf.d/50-xcpng.conf <<'EOF'
+[Manager]
+ShowStatus=yes
+EOF
+
 # place for users to set their own overrides
 install -d -m755 %{buildroot}%{_sysconfdir}/systemd/journald.conf.d
 cat > %{buildroot}%{_sysconfdir}/systemd/journald.conf.d/90-custom.conf <<'EOF'
@@ -144,6 +152,9 @@ EOF
 /var/log/journal/
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
+- Show the status of the units at boot, which the quiet of the boot entries hid but for failures
+
 * Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.7
 - The keymap and font of the host in the initrds, rather than all of them: dracut builds them faster
 
