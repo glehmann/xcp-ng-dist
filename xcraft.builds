@@ -83,8 +83,8 @@ host-installer.requires."host-installer-startup" = ["bash"]
 # iptables-epel
 iptables-epel.build = 2
 iptables-epel.key = "d97febffee5fb69df4ad7c499984b674d6646fa8c457b26095d6ff95b2b1604f"
-iptables-epel.accepts = "8ad97101e5aa05afa71d390ceee05384c473c51ad74f2a406acf50bf37200b1d"
-iptables-epel.reused = "manual"
+iptables-epel.accepts = "c7dffea4fe9c699bc146bd2684587a2286f085a0c3a9f1db055e8cceab930e03"
+iptables-epel.reused = "identical"
 iptables-epel.evr = "1.8.11-7.1.1"
 iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "iptables-libs"]
 iptables-epel.requires."iptables-legacy-devel" = ["iptables-legacy-libs", "pkgconf-pkg-config"]
@@ -100,8 +100,8 @@ ipxe.evr = "2.0.0-3"
 
 # kernel
 kernel.build = 1
-kernel.key = "3be11621d9198335e691beaeccea79d72f7a93dc54281b1450e174aebb99db4b"
-kernel.evr = "6.12.0-11"
+kernel.key = "b522ba33c29343817a5b55497a8aebcc4fb5d2c1050f0d0fa900d8fed125d934"
+kernel.evr = "6.12.0-12"
 kernel.requires."perf-xcpng" = ["bash", "elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "perl-interpreter", "python3-libs", "xz-libs", "zlib-ng-compat"]
 kernel.requires."python3-perf-xcpng" = ["elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "python3", "python3-libs", "xz-libs", "zlib-ng-compat"]
 

@@ -54,7 +54,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 11%{dist}
+Release: 12%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -524,6 +524,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-12
+- The devices of the framebuffers, /dev/fb*, like in 8.3's 4.19, where CONFIG_FB gave them: plymouth draws on efifb's,
+  which has no DRM driver under Xen. It changes the kABI of 65 symbols of the framebuffers, of fbcon, of the LCD class
+  and of the fbdev helpers of DRM, updated in Module.kabi
+
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11
 - On aarch64, the drivers of virtio-gpu and of ASPEED's BMCs: Xen on arm64 does not give dom0 the framebuffer
   of EFI, so dom0 had no display
