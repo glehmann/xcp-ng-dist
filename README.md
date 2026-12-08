@@ -19,8 +19,8 @@ uv run xcraft build     # all the packages, or the ones given
 
 ## Installer development
 
-Use the [installer-vm agent skill](.agents/skills/installer-vm/SKILL.md) for VM setup, console control, log retrieval,
-and the current development-session handoff.
+The [installer-vm agent skill](.agents/skills/installer-vm/SKILL.md) installs the ISO in a VM with `xcraft boot`,
+checks the installed host, drives the installer's UI and collects the logs.
 
 ## Signing uploads
 
@@ -30,10 +30,10 @@ its fingerprint in the repository variable `SIGNING_KEY_FINGERPRINT`. The workfl
 keyring after building, signs uploads with `--key` to the `--to main` bucket, then removes the keyring. Sources are
 fetched explicitly before uploads. Pull-request jobs do not import the key or push artifacts.
 
-On pushes to `master`, the x86 job also runs `xcraft publish --locked --to main --stage incoming --arch x86_64_v2`
-with the signing key. Repositories are published under `repos/9.0/incoming/latest/`, and ISOs under
-`isos/9.0/incoming/latest/`. Arm64 publishing is excluded while its build is broken. Developer publishing defaults
-to a stage named after the current OS user; `--stage` selects another name.
+On pushes to `master`, once each architecture has pushed its builds and ISOs, a job publishes all the architectures
+in one snapshot, with `xcraft publish --locked --fetch-only --to main --stage incoming` and the signing key.
+Repositories are published under `repos/9.0/incoming/latest/`, and ISOs under `isos/9.0/incoming/latest/`. Developer
+publishing defaults to a stage named after the current OS user; `--stage` selects another name.
 
 With the same test key imported into your GPG keyring and the S3 credentials configured:
 

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from xcraft.vm import Monitor, Session, type_text
+from xcraft.machines.vm import Monitor, Session, type_text
 
 
 class Header(BaseModel):

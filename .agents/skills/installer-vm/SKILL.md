@@ -1,35 +1,26 @@
 ---
 name: installer-vm
-description: Boot and control the XCP-ng installer in a disposable QEMU VM, navigate its serial UI, inspect diagnostic consoles, retrieve installation logs, and boot the installed host. Use when testing host-installer or installation ISO changes, resuming an installer VM session, or diagnosing installation failures such as package-install errors.
+description: Install XCP-ng in a disposable QEMU VM with xcraft boot, boot and check the installed host, drive the installer's UI, and collect logs. Use when testing changes of the installer, the ISO or the packages of a host, when testing an ISO built elsewhere, or when diagnosing a failed installation or boot.
 ---
 
 # Installer VM
 
-Read [the runbook](references/runbook.md) before controlling a VM. It records tested setup, command examples,
-known limitations, and a dated session handoff. Check whether the referenced temporary helper and artifacts still
-exist before using them.
+`xcraft boot` installs the ISO in a VM; `xcraft vm` controls it. Each VM is a session directory,
+`.xcraft/vm/<arch>/` by default, with its disk, UEFI variables, sockets and logs. The
+[runbook](references/runbook.md) has the commands, the checks and the pitfalls.
 
 ## Workflow
 
-1. Inspect the existing VM and its artifacts before starting another instance. Reuse its control endpoints when
-   resuming a session; the prototype launcher replaces socket paths.
-2. For a new VM, use a disposable qcow2 disk and UEFI firmware with a writable, per-VM variables file. Attach serial
-   capture before boot. Record the launch configuration and artifact paths so another session can attach.
-   Install unattended with `xcraft boot --unattended` unless the installer UI itself is under test: it is faster,
-   reproducible, and avoids navigating the UI. It installs on sda with root password `xcp-ng` and SSH kept running;
-   then boot the disk with `xcraft vm --vm-dir <session> start`. See "Unattended installation" in the runbook.
-3. Render serial output with `pyte`. Wait for expected screen contents and output stability with a timeout before
-   sending input. Use QMP screenshots when serial output does not explain the current state.
-4. Use `xcraft vm` for status, rendered console, serial input, keyboard events, screenshots, and diagnostics. Send
-   installer UI input through serial. Use QMP physical keyboard events for virtual-terminal switching and
-   commands in the diagnostic shell. Serial input may not reach that shell.
-5. On failure, collect `/tmp/install-log`, relevant journal and package-manager logs, the serial transcript, a rendered
-   screen, and a screenshot before rebooting. Use `xcraft vm logs` for host-side diagnostics. Retrieve guest files with
-   [scripts/get-log.py](scripts/get-log.py), using SSH if configured or its checksum-verified serial transfer from the
-   open diagnostic shell. See the runbook for commands and prerequisites.
-6. After successful installation, stop the VM and boot the same disk without the ISO, retaining its UEFI variables.
-   Verify the installed host actually boots before reporting installation success.
+1. **Check the existing VM** with `uv run xcraft vm status`. To install again, remove it first with
+   `uv run xcraft vm destroy`: its firmware would boot the previous installation.
+2. **Install unattended**, unless the installer's UI is under test: `uv run xcraft boot --unattended --fast`. It
+   builds the ISO of the checkout, installs it, and reports the installer's success or failure.
+3. **Boot the installed host** with `uv run xcraft vm start`, and log in with `uv run xcraft vm ssh`, as root, with the
+   password `xcp-ng`.
+4. **Check it:** the boot finished, no unit failed, and the change works. Take a screenshot to check the console.
+5. **Iterate on packages** without reinstalling: `uv run xcraft repo --vm --upgrade <pkg>...`. Reinstall to test a
+   first installation. To check that a host installed from master updates, follow "Update from master" in the runbook.
+6. **Stop the VM** when done, with `uv run xcraft vm stop`: it takes 8 GiB of memory.
 
-Report the observed installer state, collected artifact paths, any concrete failure cause, and the next unresolved
-step. Keep new session-specific details in the dated handoff section of the reference rather than treating temporary
-paths or unverified workarounds as permanent setup requirements.
+On a failure, read `install.log` of the session first, then collect the other logs before rebooting or reinstalling,
+as the runbook explains. Report what you checked, the paths of the logs, and the cause found, if any.
