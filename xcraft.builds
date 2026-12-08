@@ -75,8 +75,8 @@ guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-temp
 
 # host-installer
 host-installer.build = 1
-host-installer.key = "906f1b8b71429acacab078739fb50b6af161716c26f3a17f962513ed8077ae24"
-host-installer.evr = "11.2.0-1.1.12"
+host-installer.key = "72569b4342649d34ae9412764568cabadaa3cb84d6902ceeacc88e1a68c7e14f"
+host-installer.evr = "11.2.0-1.1.13"
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
@@ -273,7 +273,7 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 # xapi
 xapi.build = 2
 xapi.key = "942f3b3f89b79eca84e8c20899fe1153c85c8afc3d2943077dd3b18865298bae"
-xapi.accepts = "ec340c90a932358cdcfe4a795b65f63b14d91c7ccb624ca1825610b5e64187b5"
+xapi.accepts = "7d5802910fe91bf88d8a2fd8949a333bc4adb8587e4b0015301077cded8761cf"
 xapi.reused = "manual"
 xapi.evr = "26.19.0-2.8"
 xapi.requires."forkexecd" = ["glibc"]
@@ -343,8 +343,8 @@ xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
 xcp-ng-config.build = 1
-xcp-ng-config.key = "918a16126d27494ba2d3a65681f3effa31f59ada97f3a9b4b0ffe89b43047085"
-xcp-ng-config.evr = "0-2.9"
+xcp-ng-config.key = "23caff64fb2f97f85f027e3daaac82a6b641a28b62932f250c7c7d5b95429aaf"
+xcp-ng-config.evr = "0-2.10"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
