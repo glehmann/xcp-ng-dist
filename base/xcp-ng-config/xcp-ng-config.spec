@@ -108,9 +108,8 @@ install -D -m 644 iscsi-bfs-dhcp.service move-kernel-messages.service syslog.tar
 cd -
 
 # Prevent spawning gettys on tty1 and tty2
+# Not getty@tty1 and getty@tty2, whose masks a full preset-all removes: the presets disable getty@.service instead.
 mkdir -p %{buildroot}%{_sysconfdir}/systemd/system
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty1.service
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty2.service
 ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty1.service
 ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty2.service
 
@@ -296,6 +295,7 @@ fi
 - Move the configuration from xcp-ng-release-config
 - Require grep, in %%post, rather than patch
 - Mask the units by relative symlinks
+- Disable getty@.service, rather than mask getty@tty1 and getty@tty2
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures
