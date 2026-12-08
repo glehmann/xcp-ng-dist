@@ -22,7 +22,7 @@
 
 Name:           xcp-ng-release
 Version:        %{PRODUCT_VERSION}
-Release:        13%{?autorev}
+Release:        14%{?autorev}
 Summary:        XCP-ng release file
 Group:          System Environment/Base
 License:        GPLv2
@@ -69,26 +69,15 @@ Source703:      macros.dist
 # XCP-ng Patches generated during maintenance period with `git format-patch --no-numbered --no-signature v8.3.0`
 Patch1001: 0001-fix-curl-resolve-TLS-issue-caused-by-restrictive-con.patch
 Patch1002: 0002-Sync-vm.slice-with-xenserver-release-v8.4.0-12.tar.g.patch
-Patch1003: 0003-Sync-systemd-presets-with-xenserver-release-v8.4.0-1.patch
 Patch1004: 0004-fix-prompt-s-c-e-p-xcp-ng-prompt.sh-Fix-prompt-on-te.patch
 Patch1005: 0005-s-c-e-profile.d-history.sh-Add-timestamps-to-history.patch
 Patch1006: 0006-fix-prompt-s-c-e-p-xcp-ng-prompt.sh-Align-to-RPM-pat.patch
 Patch1007: 0007-Do-not-enable-arptables.service-which-has-no-configu.patch
-Patch1008: 0008-Disable-xapi-ssh-monitor-in-the-presets.patch
 Patch1009: 0009-Remove-the-shebangs-of-the-profile.d-scripts-which-t.patch
 Patch1010: 0010-Configure-xs-fcoe-with-the-fcoe-utils-of-EL10.patch
 
 %description
 XCP-ng release files
-
-%package        presets
-Summary:        XCP-ng presets file
-Group:          System Environment/Base
-Provides:       xs-presets = 1.4
-Requires(posttrans): systemd
-
-%description    presets
-XCP-ng presets file.
 
 %package        config
 Summary:        XCP-ng configuration
@@ -104,9 +93,10 @@ Requires:       logrotate
 #Requires:	xenserver-config-packages
 # XCP-ng v9: this causes a loop at runtime level
 #Requires:	python3-xcp-libs
-Requires(post): systemd xs-presets >= 1.4
-Requires(preun): systemd xs-presets >= 1.4
-Requires(postun): systemd xs-presets >= 1.4
+# not xs-presets: xcp-ng-config provides it, and is built with xcp-ng-release, so it would make a dependency loop
+Requires(post): systemd
+Requires(preun): systemd
+Requires(postun): systemd
 Requires(post): sed
 
 %description    config
@@ -137,6 +127,9 @@ install -d -m 755 %{buildroot}%{python3_sitelib}/xcp
 %py3_shebang_fix %{buildroot}/opt/xensource/libexec/fcoe_driver %{buildroot}/opt/xensource/libexec/xen-cmdline
 
 install -m 644 %{_usrsrc}/branding/EULA %{buildroot}/
+
+# the presets of systemd are in xcp-ng-config, which changes without rebuilding all the packages
+rm %{buildroot}%{_prefix}/lib/systemd/system-preset/{89,90}-default.preset
 
 # create /etc/system-release and /etc/redhat-release
 ln -s centos-release %{buildroot}%{_sysconfdir}/system-release
@@ -504,11 +497,6 @@ if [ -x /sbin/depmod ]; then /sbin/depmod -a; fi
 #    grep -qs '^OPTIONS' /etc/sysconfig/snmpd || echo 'OPTIONS="-c /etc/snmp/snmpd.xs.conf"' >>/etc/sysconfig/snmpd
 #fi
 
-%posttrans presets
-# Install or Upgrade, run when all new .service files got installed by other packages.
-# Ensure that new service files installed by existing packages get appropriate defaults.
-systemctl preset-all --preset-mode=enable-only || :
-
 %files
 %doc LICENSES
 %defattr(0644,root,root,0755)
@@ -525,7 +513,6 @@ systemctl preset-all --preset-mode=enable-only || :
 %{_docdir}/centos-release
 %{_datadir}/redhat-release
 %{_datadir}/centos-release
-%{_prefix}/lib/systemd/system-preset/90-default.preset
 /EULA
 %{python3_sitelib}/xcp/branding.py
 %{python3_sitelib}/xcp/__pycache__
@@ -533,9 +520,6 @@ systemctl preset-all --preset-mode=enable-only || :
 %ifarch x86_64_v2
 %config(noreplace) %{_sysconfdir}/rpm/macros.x86_64_v2
 %endif
-
-%files presets
-%{_prefix}/lib/systemd/system-preset/89-default.preset
 
 %files config
 %defattr(0644,root,root,0755)
@@ -567,6 +551,11 @@ systemctl preset-all --preset-mode=enable-only || :
 
 # Keep this changelog through future updates
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-14
+- Move the presets to xcp-ng-config, with xs-presets: drop the presets subpackage, its patches 0003 and 0008,
+  and the empty 90-default.preset
+- xcp-ng-release-config no longer requires xs-presets
+
 * Mon Nov 30 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-13
 - The RPM macros of XCP-ng from macros.dist, which xcraft builds with too, with the version of XCP-ng, which this
   package takes as its own, and %%source_release, for the builds without xcraft
