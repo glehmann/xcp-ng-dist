@@ -109,10 +109,10 @@ cd -
 
 # Prevent spawning gettys on tty1 and tty2
 mkdir -p %{buildroot}%{_sysconfdir}/systemd/system
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty1.service
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty2.service
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty1.service
-ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty2.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty1.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/getty@tty2.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty1.service
+ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty2.service
 
 # HACK avoid overriding system setting with a broken one
 sed -i '/^kernel.core_pattern=/ s/^/#/' %{buildroot}%{_sysconfdir}/sysctl.d/90-dom0.conf
@@ -295,6 +295,7 @@ fi
 - Don't enable iptables.service in the presets, nor disable arptables.service: disable * covers them
 - Move the configuration from xcp-ng-release-config
 - Require grep, in %%post, rather than patch
+- Mask the units by relative symlinks
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures
