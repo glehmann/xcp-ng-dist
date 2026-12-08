@@ -570,12 +570,12 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "xcraft", git = "https://github.com/glehmann/xcraft?rev=727ee72ec94b9ff6e42d89ff8715e5fc55bf6ef8" }]
+requires-dist = [{ name = "xcraft", git = "https://github.com/glehmann/xcraft?rev=465c5bcf27a7ab1149d140cb31680db726ccf5f8" }]
 
 [[package]]
 name = "xcraft"
 version = "0.1.0"
-source = { git = "https://github.com/glehmann/xcraft?rev=727ee72ec94b9ff6e42d89ff8715e5fc55bf6ef8#727ee72ec94b9ff6e42d89ff8715e5fc55bf6ef8" }
+source = { git = "https://github.com/glehmann/xcraft?rev=465c5bcf27a7ab1149d140cb31680db726ccf5f8#465c5bcf27a7ab1149d140cb31680db726ccf5f8" }
 dependencies = [
     { name = "boto3" },
     { name = "keyring" },
