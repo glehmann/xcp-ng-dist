@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.8%{?dist}
+Release:        2.9%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -8,11 +8,17 @@ License:        GPL-2.0-or-later
 URL:            https://github.com/xcp-ng-rpms/xcp-ng-config
 
 Obsoletes:      xcp-ng-release < 8.99.0-0.8.ydi.17
+# the presets of systemd, moved from xcp-ng-release-presets
+Provides:       xs-presets = 1.4
+Obsoletes:      xcp-ng-release-presets < 8.99.0-14
+Requires(posttrans): systemd
 
 # the keys signing the packages and the metadata of the repositories of the stages, ours and the upstream ones,
 # signed again: the release key, of the releases, and the CI key, of the stages before them
 Source0:        RPM-GPG-KEY-xcpng-release
 Source1:        RPM-GPG-KEY-xcpng-ci
+Source10:       89-default.preset
+Source11:       99-xcpng-default-disable.preset
 
 # the directory of the repository of the architecture: x86_64_v2's, as $basearch is x86_64 there
 %ifarch aarch64
@@ -45,6 +51,8 @@ for unit in systemd-sysupdate.service systemd-sysupdate.timer systemd-sysupdate-
     ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/$unit
 done
 
+install -D -m 644 %{SOURCE10} %{SOURCE11} -t %{buildroot}%{_prefix}/lib/systemd/system-preset
+
 # enable persistent systemd journal
 install -d -m755 %{buildroot}/var/log/journal
 
@@ -56,8 +64,8 @@ cat > %{buildroot}%{_prefix}/lib/systemd/journald.conf.d/00-xcpng.conf <<'EOF'
 # allow use of 3G of the 3.3G log filesystem (default was 10%)
 SystemMaxUse=3G
 EOF
-# the status of the units at boot, which the quiet of the kernel command line of the boot entries hides but for
-# failures, like before AlmaLinux 10: the screen shows the units starting, rather than a cursor until xsconsole
+# Show the status of the units at boot, like XCP-ng 8.3: the quiet of the kernel command line hides it but for
+# failures, and the screen showed a blinking cursor until xsconsole.
 install -d -m755 %{buildroot}%{_prefix}/lib/systemd/system.conf.d
 cat > %{buildroot}%{_prefix}/lib/systemd/system.conf.d/50-xcpng.conf <<'EOF'
 [Manager]
@@ -130,6 +138,23 @@ if [ -n "$TERM" ] && command -v tput >/dev/null && ! tput -T "$TERM" longname >/
 fi
 EOF
 
+# Apply the presets once all the packages are installed. On the first installation, apply all of them, which also
+# disables the units of the packages installed before this one. On an update, only enable units, not to disable those
+# enabled by hand.
+%post
+if [ $1 -eq 1 ]; then
+    mkdir -p %{_localstatedir}/lib/rpm-state/%{name}
+    touch %{_localstatedir}/lib/rpm-state/%{name}/first-install
+fi
+
+%posttrans
+if [ -e %{_localstatedir}/lib/rpm-state/%{name}/first-install ]; then
+    systemctl preset-all || :
+    rm -rf %{_localstatedir}/lib/rpm-state/%{name}
+else
+    systemctl preset-all --preset-mode=enable-only || :
+fi
+
 %files
 %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/00-custom.conf
 %config %{_sysconfdir}/ssh/sshd_config.d/30-xcpng.conf
@@ -152,6 +177,9 @@ EOF
 /var/log/journal/
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.9
+- Move the presets from xcp-ng-release-presets, with disable * after those of systemd
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures
 
