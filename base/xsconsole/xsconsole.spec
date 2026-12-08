@@ -47,6 +47,7 @@ Patch1010: 0011-XSFeatureInterface-Reset-old-management-interface-co.patch
 # https://github.com/xapi-project/xsconsole/pull/90
 Patch1011: 0012-Retry-the-xapi-connection-instead-of-latching-it-bro.patch
 Patch1012: 0013-Run-xsconsole-on-tty1-directly-without-agetty.patch
+Patch1013: 0014-Turn-the-status-of-the-units-off-while-xsconsole-run.patch
 
 %description
 Console tool for configuring a XCP-ng installation.
@@ -85,6 +86,7 @@ Console tool for configuring a XCP-ng installation.
 %changelog
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.2
 - Run xsconsole on tty1 directly, without agetty, so that xapi's killall -HUP of the gettys no longer restarts it
+- Turn the status of the units off while xsconsole runs, so that systemd doesn't print it over xsconsole
 
 * Thu Nov 05 2026 Yann Dirson <yann.dirson@vates.tech> - 11.1.4-1.1
 - Sync with XS9's 11.1.4-1
