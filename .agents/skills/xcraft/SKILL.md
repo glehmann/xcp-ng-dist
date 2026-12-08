@@ -87,14 +87,14 @@ uv run xcraft reuse xapi xcp-featured      # the given packages, whatever change
 ## Conflicts in xcraft.builds
 
 Don't edit it by hand, nor take one side: xcraft drops the packages of its conflicts, of git or jj, and numbers them
-again. Resolve the other files, then build the packages the commit changes, or only number them with `--ids`:
+again. Resolve the other files, then number the builds again, without building:
 
 ```sh
-uv run xcraft build <the packages the commit changes>
+uv run xcraft build --ids
 ```
 
-Then reuse as above, check that no `requires` line was lost, and that another `build` of these packages reports them
-as cached.
+Then reuse the builds that master reused, by naming the packages: `xcraft reuse <pkg>...`. Check that no `requires`
+line was lost, and that `uv run xcraft build --ids --locked` passes. Build the packages only to test them.
 
 ## Reverts
 
