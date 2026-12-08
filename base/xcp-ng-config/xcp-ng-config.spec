@@ -16,12 +16,12 @@ Requires(posttrans): systemd
 Provides:       xcp-ng-release-config = 8.99.0-14
 Obsoletes:      xcp-ng-release-config < 8.99.0-14
 BuildRequires:  systemd-rpm-macros
-Requires:       grep sed coreutils patch systemd
+Requires:       grep sed coreutils systemd
 Requires:       logrotate
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
-Requires(post): sed
+Requires(post): grep sed
 
 # the keys signing the packages and the metadata of the repositories of the stages, ours and the upstream ones,
 # signed again: the release key, of the releases, and the CI key, of the stages before them
@@ -294,6 +294,7 @@ fi
   ip6tables.service, which disable * covers
 - Don't enable iptables.service in the presets, nor disable arptables.service: disable * covers them
 - Move the configuration from xcp-ng-release-config
+- Require grep, in %%post, rather than patch
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures

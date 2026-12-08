@@ -273,7 +273,7 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 # xapi
 xapi.build = 2
 xapi.key = "942f3b3f89b79eca84e8c20899fe1153c85c8afc3d2943077dd3b18865298bae"
-xapi.accepts = "614ca6d10ee9f3ea45340cfabb5fc593207d1ef77bab07d72e3cae82f1643ef4"
+xapi.accepts = "c0981bf489352b9a9eaebbb669b54faf27e2835cc5eef139327ad08ec8a52a97"
 xapi.reused = "manual"
 xapi.evr = "26.19.0-2.8"
 xapi.requires."forkexecd" = ["glibc"]
@@ -343,7 +343,7 @@ xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
 xcp-ng-config.build = 1
-xcp-ng-config.key = "b16fb17480a6a086b5f90bce1301d19b60b95d9db8eedf0824e481c73f0c8f44"
+xcp-ng-config.key = "b2e540b9c98453b3cf5d110d5c3be29abb138f3c7e3281294320234734bfb39e"
 xcp-ng-config.evr = "0-2.9"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
