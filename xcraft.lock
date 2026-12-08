@@ -5715,6 +5715,9 @@ version = 4
     "xkeyboard-config",
     "xxhash-libs",
 ]
+"xcp-ng-config" = [
+    "systemd-rpm-macros",
+]
 "xcp-ng-generic-lib" = [
     "annobin-docs",
     "annobin-plugin-gcc",
