@@ -369,10 +369,9 @@ xcp-ng-pv-tools.requires."xcp-ng-pv-tools" = ["bash"]
 
 # xcp-ng-release
 xcp-ng-release.build = 1
-xcp-ng-release.key = "527e5ff3a14a88e5d4d3722b954aa0842051cb90a0cb6d23c8596bc172758622"
+xcp-ng-release.key = "61b32bb34559f522cc3aa2f3eab4d24bb01c9427bf07185b191d71e5f965bdd6"
 xcp-ng-release.evr = "8.99.0-14"
 xcp-ng-release.requires."xcp-ng-release" = ["python3"]
-xcp-ng-release.requires."xcp-ng-release-config" = ["bash", "python3"]
 
 # xcp-ng-xapi-plugins
 xcp-ng-xapi-plugins.build = 1
