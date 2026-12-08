@@ -11,22 +11,16 @@ on the nbd device, the application just gets stuck, does not consume
 any cpu timeslice and never terminates.
 
 Signed-off-by: Chunjie Zhu <chunjie.zhu@cloud.com>
----
- conf/example.conf.in | 2 ++
- 1 file changed, 2 insertions(+)
-
 diff --git a/conf/example.conf.in b/conf/example.conf.in
-index b37e0b25d44f..94c87293a837 100644
+index ac4f3b0b7..26abcf3d9 100644
 --- a/conf/example.conf.in
 +++ b/conf/example.conf.in
-@@ -140,6 +140,8 @@ devices {
+@@ -212,6 +212,8 @@ devices {
  	# This configuration option has an automatic default value.
- 	# filter = [ "a|.*/|" ]
+ 	# filter = [ "a|.*|" ]
  
 +	filter = [ "r|/dev/nbd|" ]
 +
  	# Configuration option devices/global_filter.
  	# Limit the block devices that are used by LVM system components.
  	# Because devices/filter may be overridden from the command line, it is
--- 
-2.27.0
