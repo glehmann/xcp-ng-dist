@@ -432,6 +432,6 @@ xs-opam-src.evr = "5.1.0-5.1"
 
 # xsconsole
 xsconsole.build = 1
-xsconsole.key = "bf34c91e454c2847ba2a7c7204d9d67712cd12eb719250e300c99fa61785cae0"
+xsconsole.key = "a663354a398ed08c7363cf377bd8af66c26f4b713adb6ae89d990291f2fdc73e"
 xsconsole.evr = "11.1.4-1.1.4"
 xsconsole.requires."xsconsole" = ["bash"]

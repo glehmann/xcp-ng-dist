@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Tue, 8 Dec 2026 16:45:00 +0100
+Subject: [PATCH] Turn the status of the units off while xsconsole runs
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+With ShowStatus on, as in XCP-ng, systemd printed the status of the
+units over xsconsole, until the boot finished. It mutes the console
+while a unit uses it, but only until the next daemon-reload, and xapi
+does one on its first boot.
+
+The unit now turns the status off when xsconsole starts, with
+SIGRTMIN+21 to systemd: this override of ShowStatus survives a
+daemon-reload. It turns the status back on when xsconsole stops, with
+SIGRTMIN+20, so the shutdown still shows it.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ xsconsole.service | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/xsconsole.service b/xsconsole.service
+index 0040cc4..308cf73 100644
+--- a/xsconsole.service
++++ b/xsconsole.service
+@@ -5,7 +5,11 @@ Wants=xapi.service
+ 
+ [Service]
+ Type=idle
++# Turn the status of the units off while xsconsole runs, so that systemd doesn't print it over xsconsole. This
++# override of ShowStatus survives a daemon-reload, unlike the muting of the console by systemd.
++ExecStartPre=-/usr/bin/kill -s RTMIN+21 1
+ ExecStart=/usr/bin/xsconsole -f
++ExecStopPost=-/usr/bin/kill -s RTMIN+20 1
+ StandardInput=tty
+ StandardOutput=tty
+ TTYPath=/dev/tty1
