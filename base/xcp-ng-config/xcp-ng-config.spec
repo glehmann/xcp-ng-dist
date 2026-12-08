@@ -137,6 +137,15 @@ cat > %{buildroot}%{_prefix}/lib/systemd/system.conf.d/50-xcpng.conf <<'EOF'
 ShowStatus=yes
 EOF
 
+# Start chronyd once the management network is up. Started before, it could not resolve its servers, nor get those
+# of DHCP: it only synchronized the clock at its next try, half a minute later, and xapi waits for it.
+install -d -m755 %{buildroot}%{_prefix}/lib/systemd/system/chronyd.service.d
+cat > %{buildroot}%{_prefix}/lib/systemd/system/chronyd.service.d/50-xcpng.conf <<'EOF'
+[Unit]
+Wants=network-online.target
+After=network-online.target
+EOF
+
 # place for users to set their own overrides
 install -d -m755 %{buildroot}%{_sysconfdir}/systemd/journald.conf.d
 cat > %{buildroot}%{_sysconfdir}/systemd/journald.conf.d/90-custom.conf <<'EOF'
@@ -296,6 +305,7 @@ fi
 - Require grep, in %%post, rather than patch
 - Mask the units by relative symlinks
 - Disable getty@.service, rather than mask getty@tty1 and getty@tty2
+- Start chronyd once the network is online
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures
