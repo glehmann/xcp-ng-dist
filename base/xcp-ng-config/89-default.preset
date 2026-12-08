@@ -125,9 +125,6 @@ disable iscsi.service
 disable iscsid.*
 disable iscsiuio.*
 disable ebtables.service
-enable iptables.service
-# EL10's iptables-nft-services ships it, without configuration
-disable arptables.service
 enable make-dummy-sr.service
 enable dom0term.service
 enable xsconsole.service

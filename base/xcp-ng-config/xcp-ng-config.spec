@@ -31,26 +31,6 @@ Source11:       99-xcpng-default-disable.preset
 XCP-ng configuration files
 
 %install
-# the units masked by symlinks to /dev/null, relative ones, which rpmbuild does not warn about, unlike absolute ones
-# mask stunnel.service, we use only stunnel@xapi.service
-install -d -m755 %{buildroot}%{_sysconfdir}/systemd/system
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/stunnel.service
-
-# mask sshd.socket, we use only sshd.service: having both enabled makes them
-# conflict, which prevents ssh from being reliably available at boot when
-# configured in xapi
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/sshd.socket
-
-# mask nbd-server.service: xapi requires nbd for nbd-client, and serves NBD itself, with xapi-nbd; the server of
-# nbd, enabled as no preset disables it, fails at boot without exports
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/nbd-server.service
-
-# mask systemd-sysupdate, for image-based updates: the host is updated by dnf, and it fails without transfer
-# definitions; its reboot timer would reboot the host unattended
-for unit in systemd-sysupdate.service systemd-sysupdate.timer systemd-sysupdate-reboot.service systemd-sysupdate-reboot.timer; do
-    ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/$unit
-done
-
 install -D -m 644 %{SOURCE10} %{SOURCE11} -t %{buildroot}%{_prefix}/lib/systemd/system-preset
 
 # enable persistent systemd journal
@@ -123,11 +103,6 @@ cat > %{buildroot}%{_sysconfdir}/ssh/sshd_config.d/00-custom.conf <<'EOF'
 # This file is reserved for user customisation, preserved on upgrade
 EOF
 
-# Mask services installed by iptables-services
-install -d -m 755 %{buildroot}%{_sysconfdir}/systemd/system
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/iptables.service
-ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/ip6tables.service
-
 # a terminal the host does not know, like kitty's xterm-kitty or ghostty's xterm-ghostty, taken for xterm-256color,
 # which they all emulate, rather than a dumb one for less, systemctl or vim
 install -d -m 755 %{buildroot}%{_sysconfdir}/profile.d
@@ -155,18 +130,10 @@ else
     systemctl preset-all --preset-mode=enable-only || :
 fi
 
+
 %files
 %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/00-custom.conf
 %config %{_sysconfdir}/ssh/sshd_config.d/30-xcpng.conf
-%{_sysconfdir}/systemd/system/iptables.service
-%{_sysconfdir}/systemd/system/ip6tables.service
-%{_sysconfdir}/systemd/system/stunnel.service
-%{_sysconfdir}/systemd/system/sshd.socket
-%{_sysconfdir}/systemd/system/nbd-server.service
-%{_sysconfdir}/systemd/system/systemd-sysupdate.service
-%{_sysconfdir}/systemd/system/systemd-sysupdate.timer
-%{_sysconfdir}/systemd/system/systemd-sysupdate-reboot.service
-%{_sysconfdir}/systemd/system/systemd-sysupdate-reboot.timer
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
 %{_sysconfdir}/yum.repos.d/
 %{_sysconfdir}/profile.d/xcp-ng-term.sh
@@ -179,6 +146,9 @@ fi
 %changelog
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.9
 - Move the presets from xcp-ng-release-presets, with disable * after those of systemd
+- Drop the masks of stunnel.service, sshd.socket, nbd-server.service, systemd-sysupdate, iptables.service and
+  ip6tables.service, which disable * covers
+- Don't enable iptables.service in the presets, nor disable arptables.service: disable * covers them
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.8
 - Show the status of the units at boot, which the quiet of the boot entries hid but for failures
