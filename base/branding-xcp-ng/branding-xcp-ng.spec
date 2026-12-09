@@ -1,7 +1,7 @@
 Name:           branding-xcp-ng
 Version:        8.99.0
 # When increasing the first number, also update the hash if needed
-Release:        2.219ab5b%{?autorev}
+Release:        3.50287bb%{?autorev}
 Summary:        XCP-ng branding
 License:        ISC
 URL:            https://github.com/xcp-ng/branding-xcp-ng
@@ -11,6 +11,10 @@ URL:            https://github.com/xcp-ng/branding-xcp-ng
 # export VER=8.3.0; git archive --format tgz master . --prefix branding-xcp-ng-$VER/ -o /path/to/SOURCES/branding-xcp-ng-$VER.tar.gz
 # Document the git hash of the commit corresponding to the tarball in the Release tag. Example: 2.d5ffe4d.
 Source0:        https://github.com/xcp-ng/branding-xcp-ng/archive/v%{version}/branding-xcp-ng-%{version}.tar.gz
+
+# patch to 50287bb
+Patch000:       0001-Update-copyright-year-to-2026.patch
+
 BuildArch:      noarch
 Requires:       python3
 
@@ -41,6 +45,10 @@ This package contains branding information for XCP-ng.
 %{_usrsrc}/branding/LICENSES
 
 %changelog
+* Web Dec 09 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99.0-3.50287bb
+- Update COPYRIGHT_YEARS up to 2026, using a patchfile to sync with sha1
+  mentioned in Release
+
 * Fri Sep 18 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99.0-2.219ab5b
 - Append autorev macro to Release
 
