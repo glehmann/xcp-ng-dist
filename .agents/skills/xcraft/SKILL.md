@@ -77,12 +77,22 @@ entry its line; `--no-bump` doesn't bump, and lists nothing then.
 ## Packages built against a changed one
 
 xcraft rebuilds the packages built against a changed package: `uv run xcraft graph <pkg> --dependents` lists them.
-When the change doesn't affect them, keep their builds, and say why in the commit message:
+It compares each rebuild with the build of master, and reuses that build by itself when they are the same, as "rebuild
+matched +b2, reusing +b2" says.
+
+While iterating, build and test only the changed packages, with what they need, not the packages built against them:
 
 ```sh
-uv run xcraft reuse --built-against xen    # those whose only change is xen, like xapi, after a fix of its internals
-uv run xcraft reuse xapi xcp-featured      # the given packages, whatever changed but their own directories
+uv run xcraft repo --vm --upgrade <pkg>...         # on the test VM
+uv run xcraft boot --unattended --fast <pkg>...    # a partial ISO: the other packages are their latest builds
 ```
+
+`xcraft iso <pkg>...` makes the same partial ISO. Then, before committing, build all the packages, those built against
+the changed ones included, with `uv run xcraft build`: xcraft checks that their rebuilds are the same.
+
+`uv run xcraft reuse <pkg>...` keeps their builds without rebuilding them, to ship a change fast, without waiting for
+that check: only when asked to, and say why in the commit message. The weekly Reproduce workflow of master builds them
+again, and fails when a rebuild differs.
 
 Order the commits of a branch so that a package changes before those built against it, like sm before xapi:
 otherwise, the commit changing sm makes xapi outdated again, and xapi builds twice. Reordering them later makes
