@@ -20,7 +20,7 @@
 
 Name:           xcp-ng-release
 Version:        %{PRODUCT_VERSION}
-Release:        14%{?autorev}
+Release:        15%{?autorev}
 Summary:        XCP-ng release file
 Group:          System Environment/Base
 License:        GPLv2
@@ -117,7 +117,9 @@ install -D -m 644 %{SOURCE703} %{buildroot}%{_sysconfdir}/rpm/macros.dist
 
 # These variables should be set in the build environment to change rpm names
 mkdir -p %{buildroot}%{_sysconfdir}/rpm
-%ifarch x86_64_v2
+# XCP-ng: on the x86_64_v2 platform, where almalinux-release defines %%x86_64_v2: xcraft builds the packages there as
+# x86_64, for which %%ifarch x86_64_v2 is false
+%if 0%{?x86_64_v2}
 install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %endif
 
@@ -442,12 +444,15 @@ if [ -x /sbin/depmod ]; then /sbin/depmod -a || :; fi
 %{python3_sitelib}/xcp/branding.py
 %{python3_sitelib}/xcp/__pycache__
 %{_sysconfdir}/depmod.d/00-xcpng-override.conf
-%ifarch x86_64_v2
+%if 0%{?x86_64_v2}
 %config(noreplace) %{_sysconfdir}/rpm/macros.x86_64_v2
 %endif
 
 # Keep this changelog through future updates
 %changelog
+* Wed Dec 09 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-15
+- Ship macros.x86_64_v2 on x86_64_v2, which xcraft builds as x86_64
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-14
 - Move the presets to xcp-ng-config, with xs-presets: drop the presets subpackage, its patches 0003 and 0008,
   and the empty 90-default.preset
