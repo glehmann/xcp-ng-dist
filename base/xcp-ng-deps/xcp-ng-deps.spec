@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -127,7 +127,7 @@ Requires: xapi-nbd
 # Requires: xapi-storage-script
 Requires: xapi-tests
 Requires: xcp-featured
-# Requires: xcp-ng-plymouth-theme
+Requires: xcp-ng-plymouth-theme
 Requires: xcp-ng-pv-tools
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
@@ -200,6 +200,9 @@ fi
 %files
 
 %changelog
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9
+- Require xcp-ng-plymouth-theme again, for the logo of XCP-ng with a progress bar at boot, like in 8.3
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-8
 - Require tmux, as the bitbake prototype does
 
