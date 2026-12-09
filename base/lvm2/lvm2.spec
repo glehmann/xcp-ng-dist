@@ -1,6 +1,6 @@
-%global package_speccommit 6abfc08cf013f49542459b2e780e409243769309
+%global package_speccommit 29f9a078fa73b6d9f1bac971e0fb5759b5d4eb5f
 %global usver 2.03.25
-%global xsver 4
+%global xsver 5
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 %global package_srccommit v2_03_25
 %global device_mapper_version 1.02.199
@@ -220,6 +220,8 @@ sed -E -i 's/(# )?obtain_device_list_from_udev = .*/obtain_device_list_from_udev
 sed -E -i 's/(# )?multipath_component_detection = .*/multipath_component_detection = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
 sed -E -i 's/(# )?allow_changes_with_duplicate_pvs = .*/allow_changes_with_duplicate_pvs = 1/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
 sed -E -i 's/(# )?types =.*$/types = \[ "scini", 16 \]/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+# Anchored: vdo_use_metadata_hints also contains "hints ="
+sed -E -i 's/^(\s*)(# )?hints = .*/\1hints = "none"/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
 
 mkdir $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master
 cp $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master/lvm.conf
@@ -638,6 +640,10 @@ An extensive functional testsuite for LVM2.
 %{?_cov_results_package}
 
 %changelog
+* Thu Oct 22 2026 Mark Syms <mark.syms@citrix.com> - 2.03.25-5
+- Add dist to coverity stream
+- CP-315397: disable LVM device hints
+
 * Mon Dec 08 2025 Mark Syms <mark.syms@citrix.com> - 2.03.25-4
 - Fix up the Coverity instrumented build
 
