@@ -20,7 +20,7 @@
 
 Name:           xcp-ng-release
 Version:        %{PRODUCT_VERSION}
-Release:        15%{?autorev}
+Release:        16%{?autorev}
 Summary:        XCP-ng release file
 Group:          System Environment/Base
 License:        GPLv2
@@ -40,6 +40,9 @@ Provides:       redhat-release = %{upstream_rel_long}
 Provides:       system-release = %{upstream_rel_long}
 Provides:       system-release(releasever) = %{base_release_version}
 Obsoletes:      almalinux-release
+# XCP-ng: which requires the exact version of almalinux-release, and has the repositories of AlmaLinux, which the
+# hosts do not use: replaced with almalinux-release, like in the build roots of xcraft
+Obsoletes:      almalinux-repos
 Obsoletes:      centos-release
 
 # Metadata for the installer to consume
@@ -450,6 +453,9 @@ if [ -x /sbin/depmod ]; then /sbin/depmod -a || :; fi
 
 # Keep this changelog through future updates
 %changelog
+* Wed Dec 09 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-16
+- Obsolete almalinux-repos, which requires the exact version of almalinux-release
+
 * Wed Dec 09 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-15
 - Ship macros.x86_64_v2 on x86_64_v2, which xcraft builds as x86_64
 
