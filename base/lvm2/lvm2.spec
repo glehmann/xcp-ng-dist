@@ -70,6 +70,9 @@ Patch8: CA-289958-Revert-vgcreate-pvcreate-vgextend-don-t-use-a-device.patch
 Patch9: CA-384527-skip-nbd-device-scan-in-lvm-utilities.patch
 Patch10: ca_404530_do_not_auto_activate_vgs
 
+# XCP-ng patches
+Patch1000: set-backup-and-archive-dirs-explicitly.patch
+
 BuildRequires: make
 BuildRequires: gcc
 %if %{enable_testsuite}
@@ -642,6 +645,7 @@ An extensive functional testsuite for LVM2.
 %changelog
 * Wed Dec 09 2026 Damien Thenot <damien.thenot@vates.tech> - 2.03.25-5.1
 - Rebase on 2.03.25-5
+- Set backup_dir and archive_dir explicitly in lvm.conf, as in XCP-ng 8.3
 - *** Upstream changelog ***
   * Thu Oct 22 2026 Mark Syms <mark.syms@citrix.com> - 2.03.25-5
   - Add dist to coverity stream

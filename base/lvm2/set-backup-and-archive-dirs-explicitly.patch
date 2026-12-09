@@ -1,0 +1,45 @@
+From 6d630e8461115c2e5261362a92bbfcefde61b0d0 Mon Sep 17 00:00:00 2001
+From: Damien Thenot <damien.thenot@vates.tech>
+Date: Wed, 9 Dec 2026 16:26:04 +0100
+Subject: [PATCH] Set backup_dir and archive_dir explicitly in lvm.conf
+
+lvm 2.02's default lvm.conf, used in XCP-ng 8.3, set backup_dir and
+archive_dir explicitly. In 2.03 they are commented out, so their
+defaults follow LVM_SYSTEM_DIR.
+
+SM runs lvm with both /etc/lvm and /etc/lvm/master, so each config gets
+its own backup dir, and a VG changed under one config and removed under
+the other leaves a stale backup file behind. Set both dirs explicitly,
+as in XCP-ng 8.3, so every config shares /etc/lvm/backup and
+/etc/lvm/archive.
+
+Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
+---
+ conf/example.conf.in | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/conf/example.conf.in b/conf/example.conf.in
+index 26abcf3..72c02b8 100644
+--- a/conf/example.conf.in
++++ b/conf/example.conf.in
+@@ -949,7 +949,7 @@ backup {
+ 	# Location of the metadata backup files.
+ 	# Remember to back up this directory regularly!
+ 	# This configuration option has an automatic default value.
+-	# backup_dir = "@DEFAULT_SYS_DIR@/@DEFAULT_BACKUP_SUBDIR@"
++	backup_dir = "@DEFAULT_SYS_DIR@/@DEFAULT_BACKUP_SUBDIR@"
+ 
+ 	# Configuration option backup/archive.
+ 	# Maintain an archive of old metadata configurations.
+@@ -961,7 +961,7 @@ backup {
+ 	# Location of the metadata archive files.
+ 	# Remember to back up this directory regularly!
+ 	# This configuration option has an automatic default value.
+-	# archive_dir = "@DEFAULT_SYS_DIR@/@DEFAULT_ARCHIVE_SUBDIR@"
++	archive_dir = "@DEFAULT_SYS_DIR@/@DEFAULT_ARCHIVE_SUBDIR@"
+ 
+ 	# Configuration option backup/retain_min.
+ 	# Minimum number of archives to keep.
+-- 
+2.54.1
+
