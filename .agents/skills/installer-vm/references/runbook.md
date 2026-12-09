@@ -50,7 +50,7 @@ For an ISO whose repository isn't signed with our keys, add `--answer .gpgcheck=
 ## Changed packages on an installed host
 
 ```sh
-sshpass -p xcp-ng uv run xcraft vm ssh-copy-id     # once per installation
+uv run xcraft vm ssh-copy-id                       # once per installation
 uv run xcraft repo --vm --upgrade <pkg>...         # development builds, upgraded on the VM
 ```
 
@@ -66,7 +66,7 @@ git switch master
 uv run xcraft vm destroy
 uv run xcraft boot --unattended --fast             # a host installed from master
 uv run xcraft vm start --background
-sshpass -p xcp-ng uv run xcraft vm ssh-copy-id
+uv run xcraft vm ssh-copy-id
 uv run xcraft vm ssh 'systemctl list-unit-files --state=enabled --no-legend' > /var/tmp/units-before.txt
 git switch <branch>
 uv run xcraft repo --vm --upgrade <pkg>...         # the packages the branch changes

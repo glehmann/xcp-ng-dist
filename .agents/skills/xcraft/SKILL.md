@@ -16,17 +16,13 @@ uv run xcraft build <pkg>...     # the packages, and what they need first
 ```
 
 - `build` updates `xcraft.builds`, the build IDs and the requirements of the packages, and `xcraft.lock`, the upstream
-  packages they build with. Both must be up to date in each commit that changes a package: build before each commit,
-  and commit both files with the change, not in a later commit of the branch.
-- A package reported as "cached" already has a build of this state. The builds of master are fetched from the remote
-  storage, not rebuilt.
+  packages they build with.
 - `build -n` shows what would be built, and how long it took; `--nocheck` skips the `%check` of the specs while
   iterating.
 - On a failure, `uv run xcraft log <pkg>` shows the build log, and `uv run xcraft shell <pkg>` opens its build
   environment, where `rpmbuild -ba SPECS/<spec>` builds it.
 - `uv run xcraft lint <pkg>` checks the spec and the binary packages with rpmlint.
-- Before pushing, check as CI does: `uv run xcraft build --ids --locked` fails when `xcraft.builds` isn't the one of the
-  commit, without building; `uv run xcraft build --locked` also fails when a build changes `xcraft.lock`.
+- CI builds with `uv run xcraft build --locked`, which fails when a build changes `xcraft.lock`.
 
 ## Iterate on a package
 
@@ -76,50 +72,15 @@ entry its line; `--no-bump` doesn't bump, and lists nothing then.
 
 ## Packages built against a changed one
 
-xcraft rebuilds the packages built against a changed package: `uv run xcraft graph <pkg> --dependents` lists them.
-It compares each rebuild with the build of master, and reuses that build by itself when they are the same, as "rebuild
-matched +b2, reusing +b2" says.
-
-While iterating, build and test only the changed packages, with what they need, not the packages built against them:
-
-```sh
-uv run xcraft repo --vm --upgrade <pkg>...         # on the test VM
-uv run xcraft boot --unattended --fast <pkg>...    # a partial ISO: the other packages are their latest builds
-```
-
-`xcraft iso <pkg>...` makes the same partial ISO. Then, before committing, build all the packages, those built against
-the changed ones included, with `uv run xcraft build`: xcraft checks that their rebuilds are the same.
-
-`uv run xcraft reuse <pkg>...` keeps their builds without rebuilding them, to ship a change fast, without waiting for
-that check: only when asked to, and say why in the commit message. The weekly Reproduce workflow of master builds them
-again, and fails when a rebuild differs.
-
-Order the commits of a branch so that a package changes before those built against it, like sm before xapi:
-otherwise, the commit changing sm makes xapi outdated again, and xapi builds twice. Reordering them later makes
-conflicts in `xcraft.builds`. `uv run xcraft graph <pkg> --dependents` lists the packages built against a package.
+- Iterate with `repo`, `iso` or `boot` on the changed packages, which don't rebuild those built against them, then run
+  `uv run xcraft build` before committing: it rebuilds them, and keeps the builds of master their rebuilds match.
+- `uv run xcraft reuse <pkg>...` keeps their builds without that check, to ship fast: only when asked, saying why in
+  the commit message.
+- Change a package before those built against it, like sm before xapi, or they build twice.
 
 ## Conflicts in xcraft.builds
 
-Don't edit it by hand, nor take one side: xcraft drops the packages of its conflicts, of git or jj, and numbers them
-again. Resolve the other files, then number the builds again, without building:
-
-```sh
-uv run xcraft build --ids
-```
-
-Then reuse the builds that master reused, by naming the packages: `xcraft reuse <pkg>...`. Check that no `requires`
-line was lost, and that `uv run xcraft build --ids --locked` passes. Build the packages only to test them.
-
-## Reverts
-
-A revert brings back the build IDs of before the change, lower than those of the reverted builds, which `--locked`
-refuses: number them again in the revert, without building.
-
-```sh
-git revert --no-commit <commit>
-uv run xcraft build --ids
-git commit
-```
+Don't edit it by hand: resolve the other files, run `uv run xcraft build --ids`, and follow its hints.
 
 ## Upstream packages
 
