@@ -1,28 +1,26 @@
-%global package_speccommit 7dd8a5c1bda08011e94ee1fa9421d8c37759399d
-%global usver 2.02.180
-%global xsver 18.3
+%global package_speccommit 29f9a078fa73b6d9f1bac971e0fb5759b5d4eb5f
+%global usver 2.03.25
+%global xsver 5
 %global xsrel %{xsver}%{?xscount}%{?xshash}
-%global package_srccommit v2_02_180
-%global device_mapper_version 1.02.149
-%global lvm2_version 2.02.180
-%global lvm2_epoch 7
+%global package_srccommit v2_03_25
+%global device_mapper_version 1.02.199
+%global lvm2_version 2.03.25
 
 %global enable_cache 1
-%global enable_cluster 0
-%global enable_cmirror 0
-%global enable_lvmetad 0
-# XCP-ng: cut the dlm build dependency.
-# We don't use the produced subpackage, and don't need dlm for anything else currently.
+%global enable_lvmdbusd 0
 %global enable_lvmlockd 0
 %global enable_lvmpolld 1
-%global enable_python 0
-%global enable_thin 1
+%global enable_thin 0
 %global enable_dmfilemapd 1
-%global enable_aio 0
+%global enable_testsuite 0
+%global enable_vdo 0
+%global enable_writecache 1
+%global enable_integrity 1
 
-%global systemd_version 189-3
+%global system_release_version 23
+%global systemd_version 247-1
 %global dracut_version 002-18
-%global util_linux_version 2.23
+%global util_linux_version 2.24
 %global bash_version 4.0
 %global corosync_version 1.99.9-1
 %global resource_agents_version 3.9.5-25
@@ -30,147 +28,66 @@
 %global libselinux_version 1.30.19-4
 %global persistent_data_version 0.7.0-0.1.rc6
 %global sanlock_version 3.3.0-1
-%global boom_version 0.9
 
-%global enable_lockd_sanlock %{enable_lvmlockd}
-%global enable_lockd_dlm %{enable_lvmlockd}
+%global enable_lockd_sanlock 0
+%global enable_lockd_dlm 0
 
-%global boom_pkgname lvm2-python-boom
-%global boom_version 0.9
-%global boom_release 14
-%global boom_summary A set of libraries and tools for managing boot loader entries
-%global boom_dir boom-%{boom_version}
+%bcond_with enable_selinux
+%bcond_with dm-event
+
+%global selinux_opt --disable-selinux
 
 #%%global scratch .bz1628529_4
 
-%if 0%{?rhel}
-  %ifnarch i686 x86_64 ppc64le s390x
-    %global enable_cluster 0
-    %global enable_cmirror 0
-    %global enable_lockd_dlm 0
-  %endif
-
-  %ifnarch x86_64 ppc64 aarch64
-    %global enable_lockd_sanlock 0
-  %endif
-%endif
-
-%ifnarch s390x s390
-    %global enable_boom 0
-%else
-    %global enable_boom 0
-%endif
-
-%if %{enable_cluster}
-  %global configure_cluster --with-cluster=internal --with-clvmd=corosync
-  %if %{enable_cmirror}
-    %global configure_cmirror --enable-cmirrord
-  %endif
-%else
-    %global configure_cluster --with-cluster=internal --with-clvmd=none
-%endif
+%global enable_cluster 0
+%global enable_cmirror 0
+%global enable_lockd_dlm 0
 
 # Do not reset Release to 1 unless both lvm2 and device-mapper
 # versions are increased together.
+#
+# NOTE: At the moment it is better to increase DM version together with lvm.
+# This siplifies life for other packagers as well.
 
 Summary: Userland logical volume management tools
 Name: lvm2
 Version: %{lvm2_version}
-Epoch: %{lvm2_epoch}
 Release: %{?xsrel}.1%{?dist}
-License: GPLv2
-Group: System Environment/Base
+License: GPL-2.0-only
 Provides: xenserver-lvm2
-URL: http://sources.redhat.com/lvm2
+URL: https://sourceware.org/lvm2
 %global archive_version %{lua: s=string.gsub(rpm.expand("%{version}"), "%.", "_"); print (s)}
-Source0: lvm2-2.02.180.tar.gz
-Source1: boom-0.9.tar.gz
-Patch0: lvm2-rhel7.patch
-Patch1: lvm2-set-default-preferred_names.patch
-Patch2: lvm2-fix-libdm-versioning-for-dm_tree_node_size_changed-symbol.patch
-Patch3: lvm2-drop-unavailable-libblkid-2_24-BLKID_SUBLKS_BADCSUM-for-signature-detection.patch
-Patch4: lvm2-default-allow-changes-with-duplicate-pvs.patch
-Patch5: lvm2-rhel7-fix-StartLimitInterval.patch
-Patch6: lvm2-rhel7-add-lvm1-and-pool-back.patch
-Patch7: lvm2-2_02_180-make-generate.patch
-Patch8: lvm2-2_02_181-post-release.patch
-Patch9: lvm2-2_02_181-lvconvert-restrict-command-matching-for-no-option-va.patch
-Patch10: lvm2-2_02_181-lvconvert-improve-text-about-splitmirrors.patch
-Patch11: lvm2-2_02_181-lvconvert-reject-conversions-of-LVs-under-snapshot.patch
-Patch12: lvm2-2_02_181-dmsetup-fix-error-propagation-in-_display_info_cols.patch
-Patch13: lvm2-2_02_181-reject-conversions-trackchanges-SubLVs.patch
-Patch14: lvm2-2_02_181-reject-conversions-trackchanges-LVs.patch
-Patch15: lvm2-2_02_181-dmeventd-base-vdo-plugin.patch
-Patch16: lvm2-2_02_181-dmeventd-rebase-to-stable-branch.patch
-Patch17: lvm2-2_02_181-WHATS_NEW.patch
-Patch18: lvm2-2_02_181-build-make-generate.patch
-Patch19: lvm2-2_02_182-vgcreate-close-exclusive-fd-after-pvcreate.patch
-Patch20: lvm2-2_02_182-mirrors-fix-read_only_volume_list.patch
-Patch21: lvm2-2_02_182-cache-drop-metadata_format-validation.patch
-Patch22: lvm2-2_02_182-mirror-fix-splitmirrors-for-mirror-type.patch
-Patch23: lvm2-2_02_182-lvconvert-fix-direct-raid0-to-striped-conversion.patch
-Patch24: lvm2-2_02_182-lvconvert-fix-conversion-attempts-to-linear.patch
-Patch25: lvm2-2_02_182-dmeventd-lvm2-plugin-uses-envvar-registry.patch
-Patch26: lvm2-2_02_182-scripts-add-After-rbdmap.service-to-lvm2-activation.patch
-Patch27: lvm2-2_02_182-lvconvert-avoid-superfluous-interim-raid-type.patch
-Patch28: lvm2-2_02_182-lvconvert-fix-interim-segtype-regression-on-raid6-co.patch
-Patch29: lvm2-2_02_182-fix-clustered-mirror-repair.patch
-Patch30: lvm2-2_02_182-metadata-prevent-writing-beyond-metadata-area.patch
-Patch31: lvm2-2_02_183-libdm-stats-move-no-regions-warning-after-dm_stats_l.patch
-Patch32: lvm2-2_02_183-dmsetup-fix-stats-report-command-output.patch
-Patch33: lvm2-2_02_183-io-use-sync-io-if-aio-fails.patch
-Patch34: lvm2-2_02_183-bcache-sync-io-fixes.patch
-Patch35: lvm2-2_02_183-WHATS_NEW-sync-io.patch
-Patch36: lvm2-2_02_182-scan-use-full-md-filter-when-md-1.0-devices-are-pres.patch
-Patch37: lvm2-2_02_182-scan-enable-full-md-filter-when-md-1.0-devices-are-p.patch
-Patch38: lvm2-2_02_183-scan-md-metadata-version-0.90-is-at-the-end-of-disk.patch
-Patch39: lvm2-2_02_183-pvscan-lvmetad-use-full-md-filter-when-md-1.0-device.patch
-Patch40: lvm2-2_02_183-pvscan-lvmetad-use-udev-info-to-improve-md-component.patch
-Patch41: lvm2-2_02_183-build-make-generate.patch
-Patch42: lvm2-2_02_183-WHATS_NEW.patch
-Patch43: allow_lv_change_with_metadata_ro
-Patch44: scan_only_the_device_in_LVM_DEVICE_env.diff
-Patch45: udev-rule-to-stop-device-mapper-running-blkid-on.patch
-Patch46: CA-289958-Revert-vgcreate-pvcreate-vgextend-don-t-use-a-device.patch
-Patch47: lvm-udev.patch
-Patch48: CA-384527-skip-nbd-device-scan-in-lvm-utilities.patch
-Patch49: CA-410086_filter_out_unnecessary_devices
-# BZ 1647718:
-# BZ 1656498:
-# BZ 1657640:
-# Overhead:
+Source0: lvm2-2.03.25.tar.gz
+Patch0: 0001-Revert-10-dm.rules-bump-DM_UDEV_RULES_VSN-to-3.patch
+Patch1: 0002-Revert-dm-udev-rules-don-t-export-and-save-DM_NOSCAN.patch
+Patch2: 0003-Revert-dm-udev-rules-don-t-export-and-save-DM_SUSPEN.patch
+Patch3: 0004-Revert-11-dm-lvm.rules-don-t-restore-DM_UDEV_DISABLE.patch
+Patch4: 0005-Revert-10-dm-rules-don-t-restore-DM_UDEV_DISABLE_OTH.patch
+Patch5: 0006-WHATS_NEW-update.patch
+Patch6: 0007-lv_manip-avoid-unreleased-memory-pool-s-message-on-R.patch
+Patch7: udev-rule-to-stop-device-mapper-running-blkid-on.patch
+Patch8: CA-289958-Revert-vgcreate-pvcreate-vgextend-don-t-use-a-device.patch
+Patch9: CA-384527-skip-nbd-device-scan-in-lvm-utilities.patch
+Patch10: ca_404530_do_not_auto_activate_vgs
 
+BuildRequires: make
 BuildRequires: gcc
-BuildRequires: libselinux-devel >= %{libselinux_version}, libsepol-devel
+%if %{enable_testsuite}
+BuildRequires: gcc-c++
+%endif
 BuildRequires: libblkid-devel >= %{util_linux_version}
 BuildRequires: ncurses-devel
-BuildRequires: readline-devel
+BuildRequires: libedit-devel
 BuildRequires: libaio-devel
-%if %{enable_cluster}
-BuildRequires: corosynclib-devel >= %{corosync_version}
-%endif
-%if %{enable_cluster} || %{enable_lockd_dlm}
-BuildRequires: dlm-devel >= %{dlm_version}
-%endif
 BuildRequires: module-init-tools
 BuildRequires: pkgconfig
 BuildRequires: systemd-devel
 BuildRequires: systemd-units
-%if %{enable_python} || %{enable_boom}
-## Pull in the correct RPM macros for the distributon
-## (Any fedora which is still in support uses python3)
-%if 0%{?centos} > 7 || 0%{?rhel} > 7 || 0%{?fedora} > 0
+%if %{enable_lvmdbusd}
 BuildRequires: python3-devel
-BuildRequires: python3-rpm-macros
-%global py_sitearch %{python3_sitearch}
-%global __python %{__python3}
-%else
-BuildRequires: python2-devel
-BuildRequires: python2-rpm-macros
-%global py_sitearch %{python2_sitearch}
-%global __python %{__python2}
-%endif
-BuildRequires: python-setuptools
+BuildRequires: python3-setuptools
+BuildRequires: python3-dbus
+BuildRequires: python3-pyudev
 %endif
 %if %{enable_thin} || %{enable_cache}
 BuildRequires: device-mapper-persistent-data >= %{persistent_data_version}
@@ -180,7 +97,7 @@ BuildRequires: sanlock-devel >= %{sanlock_version}
 %endif
 %{?_cov_buildrequires}
 
-Requires: %{name}-libs = %{epoch}:%{version}-%{release}
+Requires: %{name}-libs = %{?epoch}:%{version}-%{release}
 Requires: bash >= %{bash_version}
 Requires(post): systemd-units >= %{systemd_version}
 Requires(preun): systemd-units >= %{systemd_version}
@@ -189,7 +106,6 @@ Requires: module-init-tools
 %if %{enable_thin} || %{enable_cache}
 Requires: device-mapper-persistent-data >= %{persistent_data_version}
 %endif
-# BZ https://bugzilla.redhat.com/show_bug.cgi?id=1523288
 
 %description
 LVM2 includes all of the support for handling read/write operations on
@@ -200,9 +116,6 @@ or more physical volumes and creating one or more logical volumes
 (kind of logical partitions) in volume groups.
 
 %prep
-%if %{enable_boom}
-%setup -q -b 1 -n %{boom_dir}
-%endif
 %autosetup -p1
 %{?_cov_prepare}
 
@@ -213,124 +126,119 @@ or more physical volumes and creating one or more logical volumes
 %global _default_locking_dir /run/lock/lvm
 
 %global _udevdir %{_prefix}/lib/udev/rules.d
-%global _tmpfilesdir %{_prefix}/lib/tmpfiles.d
 
-%global configure_udev --with-udevdir=%{_udevdir} --enable-udev_sync
-
-%if %{enable_cache}
-%global configure_cache --with-cache=internal
+%configure \
+  --with-default-dm-run-dir=%{_default_dm_run_dir} \
+  --with-default-run-dir=%{_default_run_dir} \
+  --with-default-pid-dir=%{_default_pid_dir} \
+  --with-default-locking-dir=%{_default_locking_dir} \
+  --with-usrlibdir=%{_libdir} \
+  --enable-fsadm \
+  --enable-write_install \
+  --with-user= \
+  --with-group= \
+  --with-device-uid=0 \
+  --with-device-gid=6 \
+  --with-device-mode=0660 \
+  --enable-pkgconfig \
+  --enable-cmdlib \
+%if %{with dm-event}
+  --enable-dmeventd \
 %endif
-
+  --enable-blkid_wiping \
+  --with-udevdir=%{_udevdir} --enable-udev_sync \
 %if %{enable_thin}
-%global configure_thin --with-thin=internal
+  --with-thin=internal \
 %endif
-
-%if %{enable_lvmetad}
-%global configure_lvmetad --enable-lvmetad
+%if %{enable_cache}
+  --with-cache=internal \
 %endif
-
-%if %{enable_lockd_dlm}
-%global configure_lockd_dlm --enable-lvmlockd-dlm
-%endif
-
-%if %{enable_lockd_sanlock}
-%global configure_lockd_sanlock --enable-lvmlockd-sanlock
-%endif
-
 %if %{enable_lvmpolld}
-%global configure_lvmpolld --enable-lvmpolld
+  --enable-lvmpolld \
 %endif
-
-%if %{enable_python}
-%global configure_python --enable-python2-bindings
+%if %{enable_lockd_dlm}
+  --enable-lvmlockd-dlm --enable-lvmlockd-dlmcontrol \
 %endif
-
+%if %{enable_lockd_sanlock}
+  --enable-lvmlockd-sanlock \
+%endif
+%if %{enable_lvmdbusd}
+  --enable-dbus-service --enable-notify-dbus \
+%endif
 %if %{enable_dmfilemapd}
-%global configure_dmfilemapd --enable-dmfilemapd
+  --enable-dmfilemapd \
 %endif
-
-%configure --with-default-dm-run-dir=%{_default_dm_run_dir} --with-default-run-dir=%{_default_run_dir} --with-default-pid-dir=%{_default_pid_dir} --with-default-locking-dir=%{_default_locking_dir} --with-usrlibdir=%{_libdir} --enable-lvm1_fallback --enable-fsadm --with-pool=internal --enable-write_install --with-user= --with-group= --with-device-uid=0 --with-device-gid=6 --with-device-mode=0660 --enable-pkgconfig --enable-applib --enable-cmdlib --enable-dmeventd --enable-blkid_wiping %{?configure_python} %{?configure_cluster} %{?configure_cmirror} %{?configure_udev} %{?configure_thin} %{?configure_lvmetad} %{?configure_cache} %{?configure_lvmpolld} %{?configure_lockd_dlm} %{?configure_lockd_sanlock} %{?configure_dmfilemapd}
-
-%{?_cov_wrap} make %{?_smp_mflags}
-
-%if %{enable_boom}
-(
-cd ../%{boom_dir}
-%py2_build
-)
+%if %{enable_writecache}
+  --with-writecache=internal \
 %endif
+%if %{enable_vdo}
+  --with-vdo=internal --with-vdo-format=%{_bindir}/vdoformat \
+%else
+  --with-vdo=none \
+%endif
+%if %{enable_integrity}
+  --with-integrity=internal \
+%endif
+  --with-default-use-devices-file=0 \
+  --disable-silent-rules \
+  --enable-app-machineid \
+  --enable-editline \
+  --disable-readline
+
+%{?_cov_wrap} %make_build
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
-make install_system_dirs DESTDIR=$RPM_BUILD_ROOT
-make install_initscripts DESTDIR=$RPM_BUILD_ROOT
-make install_systemd_units DESTDIR=$RPM_BUILD_ROOT
-make install_systemd_generators DESTDIR=$RPM_BUILD_ROOT
-make install_tmpfiles_configuration DESTDIR=$RPM_BUILD_ROOT
-
-%if ! %{enable_lvmetad}
-sed -i -e 's/use_lvmetad = 1/use_lvmetad = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+V=1 %make_install
+V=1 make install_system_dirs DESTDIR=$RPM_BUILD_ROOT
+V=1 make install_systemd_units DESTDIR=$RPM_BUILD_ROOT
+V=1 make install_systemd_generators DESTDIR=$RPM_BUILD_ROOT
+V=1 make install_tmpfiles_configuration DESTDIR=$RPM_BUILD_ROOT
+#install -d ${RPM_BUILD_ROOT}%{_sysconfdir}/lvm/devices
+%if %{enable_testsuite}
+%make_install -C test
 %endif
 
-sed -i 's/archive = .*/archive = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i 's/udev_sync = 1/udev_sync = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i 's/udev_rules = 1/udev_rules = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i 's/obtain_device_list_from_udev = 1/obtain_device_list_from_udev = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i 's/write_cache_state = 1/write_cache_state = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i 's/[# ]*types =.*$/types = \[ "scini", 16 \]/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+# Source build doesn't correctly drop all the vdo bits
+%if !%{enable_vdo}
+rm ${RPM_BUILD_ROOT}%{_sysconfdir}/lvm/profile/vdo-small.profile
+%endif
+
+# Source build doesn't properly drop all the thin bits
+%if %{with dm-event}
+%if !%{enable_thin}
+rm ${RPM_BUILD_ROOT}%{_libdir}/libdevmapper-event-lvm2thin.so
+rm ${RPM_BUILD_ROOT}%{_libdir}/device-mapper/libdevmapper-event-lvm2thin.so
+%endif
+%endif
+
+# XenServer settings
+sed -E -i 's/(# )?archive = .*/archive = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+sed -E -i 's/(# )?udev_sync = .*/udev_sync = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+sed -E -i 's/(# )?udev_rules = .*/udev_rules = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+sed -E -i 's/(# )?obtain_device_list_from_udev = .*/obtain_device_list_from_udev = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+# Drop filtering out multipath components
+sed -E -i 's/(# )?multipath_component_detection = .*/multipath_component_detection = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+sed -E -i 's/(# )?allow_changes_with_duplicate_pvs = .*/allow_changes_with_duplicate_pvs = 1/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+sed -E -i 's/(# )?types =.*$/types = \[ "scini", 16 \]/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
+# Anchored: vdo_use_metadata_hints also contains "hints ="
+sed -E -i 's/^(\s*)(# )?hints = .*/\1hints = "none"/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
 
 mkdir $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master
 cp $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master/lvm.conf
-sed -i 's/metadata_read_only =.*/metadata_read_only = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master/lvm.conf
-
-%if 0%{?enable_aio} == 0
-AIO_ON="# use_aio = 1"
-AIO_OFF="use_aio = 0"
-sed -i -e "s/$AIO_ON/$AIO_OFF/" $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/lvm.conf
-sed -i -e "s/$AIO_ON/$AIO_OFF/" $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master/lvm.conf
-%endif
-
-%if %{enable_boom}
-(
-cd ../%{boom_dir}
-%py2_install
-
-# Install Grub2 integration scripts
-install -d -m 700 ${RPM_BUILD_ROOT}/etc/grub.d
-install -d -m 755 ${RPM_BUILD_ROOT}/etc/default
-install -m 755 etc/grub.d/42_boom ${RPM_BUILD_ROOT}/etc/grub.d
-install -m 644 etc/default/boom ${RPM_BUILD_ROOT}/etc/default
-
-# Make configuration directories
-install -d -m 700 ${RPM_BUILD_ROOT}/boot/boom/profiles
-install -d -m 700 ${RPM_BUILD_ROOT}/boot/loader/entries
-install -m 644 examples/profiles/*.profile ${RPM_BUILD_ROOT}/boot/boom/profiles
-
-install -d -m 755 ${RPM_BUILD_ROOT}/%{_mandir}/man8
-install -m 644 man/man8/boom.8 ${RPM_BUILD_ROOT}/%{_mandir}/man8
-)
-%endif
+sed -E -i 's/(# )?metadata_read_only =.*/metadata_read_only = 0/' $RPM_BUILD_ROOT/%{_sysconfdir}/lvm/master/lvm.conf
 
 %{?_cov_install}
 
-%clean
-rm -rf $RPM_BUILD_ROOT
-
 %post
-/sbin/ldconfig
+%systemd_post blk-availability.service
+%if %{with dm-event}
 %systemd_post lvm2-monitor.service
 if [ "$1" = "1" ] ; then
-    # enable and start lvm2-monitor.service on completely new installation only, not on upgrades
-    systemctl enable lvm2-monitor.service
-    systemctl start lvm2-monitor.service > /dev/null 2>&1 || :
+	# FIXME: what to do with this? We do not want to start it in a container/chroot
+	# enable and start lvm2-monitor.service on completely new installation only, not on upgrades
+	systemctl enable lvm2-monitor.service
+	systemctl start lvm2-monitor.service >/dev/null 2>&1 || :
 fi
-%if %{enable_lvmetad}
-%systemd_post lvm2-lvmetad.socket
-# lvm2-lvmetad.socket is always enabled and started and ready to serve if lvmetad is used
-# replace direct systemctl calls with systemd rpm macro once this is provided in the macro:
-# http://cgit.freedesktop.org/systemd/systemd/commit/?id=57ab2eabb8f92fad5239c7d4492e9c6e23ee0678
-systemctl enable lvm2-lvmetad.socket
-systemctl start lvm2-lvmetad.socket > /dev/null 2>&1 || :
 %endif
 
 %if %{enable_lvmpolld}
@@ -339,13 +247,13 @@ systemctl start lvm2-lvmetad.socket > /dev/null 2>&1 || :
 # replace direct systemctl calls with systemd rpm macro once this is provided in the macro:
 # http://cgit.freedesktop.org/systemd/systemd/commit/?id=57ab2eabb8f92fad5239c7d4492e9c6e23ee0678
 systemctl enable lvm2-lvmpolld.socket
-systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
+systemctl start lvm2-lvmpolld.socket >/dev/null 2>&1 || :
 %endif
 
 %preun
+%systemd_preun blk-availability.service
+%if %{with dm-event}
 %systemd_preun lvm2-monitor.service
-%if %{enable_lvmetad}
-%systemd_preun lvm2-lvmetad.service lvm2-lvmetad.socket
 %endif
 
 %if %{enable_lvmpolld}
@@ -353,24 +261,16 @@ systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
 %endif
 
 %postun
+%if %{with dm-event}
 %systemd_postun lvm2-monitor.service
-%if %{enable_lvmetad}
-%systemd_postun_with_restart lvm2-lvmetad.service
 %endif
 
 %if %{enable_lvmpolld}
 %systemd_postun_with_restart lvm2-lvmpolld.service
 %endif
 
-%triggerun -- %{name} < 2.02.86-2
-%{_bindir}/systemd-sysv-convert --save lvm2-monitor >/dev/null 2>&1 || :
-/bin/systemctl --no-reload enable lvm2-monitor.service > /dev/null 2>&1 || :
-/sbin/chkconfig --del lvm2-monitor > /dev/null 2>&1 || :
-/bin/systemctl try-restart lvm2-monitor.service > /dev/null 2>&1 || :
-
 %files
 %defattr(-,root,root,755)
-%{!?_licensedir:%global license %%doc}
 %license COPYING COPYING.LIB
 %doc README VERSION WHATS_NEW
 %doc doc/lvm_fault_handling.txt
@@ -379,17 +279,13 @@ systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
 %defattr(555,root,root,-)
 %{_sbindir}/fsadm
 %{_sbindir}/lvm
-%{_sbindir}/lvmconf
 %{_sbindir}/lvmconfig
+%{_sbindir}/lvmdevices
 %{_sbindir}/lvmdump
-%if %{enable_lvmetad}
-%{_sbindir}/lvmetad
-%else
-%exclude %{_sbindir}/lvmetad
-%endif
 %if %{enable_lvmpolld}
 %{_sbindir}/lvmpolld
 %endif
+%{_sbindir}/lvm_import_vdo
 
 # Other files
 %defattr(444,root,root,-)
@@ -427,6 +323,7 @@ systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
 %{_sbindir}/vgextend
 %{_sbindir}/vgimport
 %{_sbindir}/vgimportclone
+%{_sbindir}/vgimportdevices
 %{_sbindir}/vgmerge
 %{_sbindir}/vgmknodes
 %{_sbindir}/vgreduce
@@ -435,74 +332,13 @@ systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
 %{_sbindir}/vgs
 %{_sbindir}/vgscan
 %{_sbindir}/vgsplit
-%{_mandir}/man5/lvm.conf.5.gz
-%{_mandir}/man7/lvmcache.7.gz
-%{_mandir}/man7/lvmraid.7.gz
-%{_mandir}/man7/lvmreport.7.gz
-%{_mandir}/man7/lvmthin.7.gz
-%{_mandir}/man7/lvmsystemid.7.gz
-%{_mandir}/man8/fsadm.8.gz
-%{_mandir}/man8/lvchange.8.gz
-%{_mandir}/man8/lvconvert.8.gz
-%{_mandir}/man8/lvcreate.8.gz
-%{_mandir}/man8/lvdisplay.8.gz
-%{_mandir}/man8/lvextend.8.gz
-%{_mandir}/man8/lvm.8.gz
-%{_mandir}/man8/lvm2-activation-generator.8.gz
-%{_mandir}/man8/lvm-config.8.gz
-%{_mandir}/man8/lvmconfig.8.gz
-%{_mandir}/man8/lvm-dumpconfig.8.gz
-%{_mandir}/man8/lvmconf.8.gz
-%{_mandir}/man8/lvmdiskscan.8.gz
-%{_mandir}/man8/lvmdump.8.gz
-%{_mandir}/man8/lvm-fullreport.8.gz
-%{_mandir}/man8/lvmsadc.8.gz
-%{_mandir}/man8/lvmsar.8.gz
-%{_mandir}/man8/lvreduce.8.gz
-%{_mandir}/man8/lvremove.8.gz
-%{_mandir}/man8/lvrename.8.gz
-%{_mandir}/man8/lvresize.8.gz
-%{_mandir}/man8/lvs.8.gz
-%{_mandir}/man8/lvscan.8.gz
-%{_mandir}/man8/pvchange.8.gz
-%{_mandir}/man8/pvck.8.gz
-%{_mandir}/man8/pvcreate.8.gz
-%{_mandir}/man8/pvdisplay.8.gz
-%{_mandir}/man8/pvmove.8.gz
-%{_mandir}/man8/pvremove.8.gz
-%{_mandir}/man8/pvresize.8.gz
-%{_mandir}/man8/pvs.8.gz
-%{_mandir}/man8/pvscan.8.gz
-%{_mandir}/man8/vgcfgbackup.8.gz
-%{_mandir}/man8/vgcfgrestore.8.gz
-%{_mandir}/man8/vgchange.8.gz
-%{_mandir}/man8/vgck.8.gz
-%{_mandir}/man8/vgconvert.8.gz
-%{_mandir}/man8/vgcreate.8.gz
-%{_mandir}/man8/vgdisplay.8.gz
-%{_mandir}/man8/vgexport.8.gz
-%{_mandir}/man8/vgextend.8.gz
-%{_mandir}/man8/vgimport.8.gz
-%{_mandir}/man8/vgimportclone.8.gz
-%{_mandir}/man8/vgmerge.8.gz
-%{_mandir}/man8/vgmknodes.8.gz
-%{_mandir}/man8/vgreduce.8.gz
-%{_mandir}/man8/vgremove.8.gz
-%{_mandir}/man8/vgrename.8.gz
-%{_mandir}/man8/vgs.8.gz
-%{_mandir}/man8/vgscan.8.gz
-%{_mandir}/man8/vgsplit.8.gz
+%attr(755, -, -) %{_libexecdir}/lvresize_fs_helper
+%exclude %{_mandir}/
 %{_udevdir}/11-dm-lvm.rules
-%if %{enable_lvmetad}
-%{_mandir}/man8/lvmetad.8.gz
-%{_udevdir}/69-dm-lvm-metad.rules
-%else
-%exclude %{_mandir}/man8/lvmetad.8.gz
-%exclude %{_udevdir}/69-dm-lvm-metad.rules
-%endif
+%{_udevdir}/69-dm-lvm.rules
 %if %{enable_lvmpolld}
-%{_mandir}/man8/lvmpolld.8.gz
-%{_mandir}/man8/lvm-lvpoll.8.gz
+%exclude %{_mandir}/man8/lvmpolld.8.gz
+%exclude %{_mandir}/man8/lvm-lvpoll.8.gz
 %endif
 %attr(755, -, -) %dir %{_sysconfdir}/lvm
 %ghost %{_sysconfdir}/lvm/cache/.cache
@@ -518,39 +354,39 @@ systemctl start lvm2-lvmpolld.socket > /dev/null 2>&1 || :
 %{_sysconfdir}/lvm/profile/cache-mq.profile
 %{_sysconfdir}/lvm/profile/cache-smq.profile
 %{_sysconfdir}/lvm/profile/lvmdbusd.profile
-%attr(700, -, -) %dir %{_sysconfdir}/lvm/backup
-%attr(700, -, -) %dir %{_sysconfdir}/lvm/cache
-%attr(700, -, -) %dir %{_sysconfdir}/lvm/archive
-%ghost %attr(700, -, -) %dir %{_default_locking_dir}
-%ghost %attr(700, -, -) %dir %{_default_run_dir}
-%{_tmpfilesdir}/%{name}.conf
-%{_unitdir}/lvm2-monitor.service
-%attr(555, -, -) %{_prefix}/lib/systemd/system-generators/lvm2-activation-generator
-%if %{enable_lvmetad}
-%{_unitdir}/lvm2-lvmetad.socket
-%{_unitdir}/lvm2-lvmetad.service
-%{_unitdir}/lvm2-pvscan@.service
-%else
-%exclude %{_unitdir}/lvm2-lvmetad.socket
-%exclude %{_unitdir}/lvm2-lvmetad.service
-%exclude %{_unitdir}/lvm2-pvscan@.service
+%if %{enable_vdo}
+%{_sysconfdir}/lvm/profile/vdo-small.profile
 %endif
+%dir %{_sysconfdir}/lvm/backup
+%dir %{_sysconfdir}/lvm/cache
+%dir %{_sysconfdir}/lvm/archive
+%dir %{_sysconfdir}/lvm/devices
+%dir %{_default_locking_dir}
+%dir %{_default_run_dir}
+%{_tmpfilesdir}/%{name}.conf
+%if %{with dm-event}
+%exclude %{_unitdir}/lvm2-monitor.service
+%endif
+%exclude %{_unitdir}/blk-availability.service
+#%%{_unitdir}/lvm-vgchange@.service # vgchange is now part of udev rule
 %if %{enable_lvmpolld}
 %{_unitdir}/lvm2-lvmpolld.socket
 %{_unitdir}/lvm2-lvmpolld.service
 %endif
-
+%{_unitdir}/lvm-devices-import.service
+%{_unitdir}/lvm-devices-import.path
 
 ##############################################################################
 # Library and Development subpackages
 ##############################################################################
 %package devel
 Summary: Development libraries and headers
-Group: Development/Libraries
-License: LGPLv2
-Requires: %{name} = %{epoch}:%{version}-%{release}
-Requires: device-mapper-devel = %{epoch}:%{device_mapper_version}-%{release}
-Requires: device-mapper-event-devel = %{epoch}:%{device_mapper_version}-%{release}
+License: LGPL-2.1-only
+Requires: %{name} = %{?epoch}:%{version}-%{release}
+Requires: device-mapper-devel = %{?epoch}:%{device_mapper_version}-%{release}
+%if %{with dm-event}
+Requires: device-mapper-event-devel = %{?epoch}:%{device_mapper_version}-%{release}
+%endif
 Requires: pkgconfig
 
 %description devel
@@ -559,32 +395,29 @@ the lvm2 libraries.
 
 %files devel
 %defattr(444,root,root,-)
-%{_libdir}/liblvm2app.so
 %{_libdir}/liblvm2cmd.so
+%if %{with dm-event}
 %{_libdir}/libdevmapper-event-lvm2.so
-%{_includedir}/lvm2app.h
+%endif
 %{_includedir}/lvm2cmd.h
-%{_libdir}/pkgconfig/lvm2app.pc
 
 %package libs
 Summary: Shared libraries for lvm2
-License: LGPLv2
-Group: System Environment/Libraries
-Requires: device-mapper-event = %{epoch}:%{device_mapper_version}-%{release}
+License: LGPL-2.1-only
+%if %{with dm-event}
+Requires: device-mapper-event = %{?epoch}:%{device_mapper_version}-%{release}
+%endif
 
 %description libs
 This package contains shared lvm2 libraries for applications.
 
-%post libs -p /sbin/ldconfig
-
-%postun libs -p /sbin/ldconfig
+%ldconfig_scriptlets libs
 
 %files libs
 %defattr(555,root,root,555)
-%{!?_licensedir:%global license %%doc}
 %license COPYING.LIB
-%{_libdir}/liblvm2app.so.*
 %{_libdir}/liblvm2cmd.so.*
+%if %{with dm-event}
 %{_libdir}/libdevmapper-event-lvm2.so.*
 %dir %{_libdir}/device-mapper
 %{_libdir}/device-mapper/libdevmapper-event-lvm2mirror.so
@@ -599,27 +432,8 @@ This package contains shared lvm2 libraries for applications.
 %{_libdir}/device-mapper/libdevmapper-event-lvm2thin.so
 %endif
 
-%{_libdir}/device-mapper/libdevmapper-event-lvm2vdo.so
 %{_libdir}/libdevmapper-event-lvm2vdo.so
-
-
-%if %{enable_python}
-
-%package python-libs
-Summary: Python module to access LVM
-License: LGPLv2
-Group: Development/Libraries
-Provides: python-lvm = %{epoch}:%{version}-%{release}
-Obsoletes: python-lvm < 2.02.98-3
-Requires: %{name}-libs = %{epoch}:%{version}-%{release}
-
-%description python-libs
-Python module to allow the creation and use of LVM
-logical volumes, physical volumes, and volume groups.
-
-%files python-libs
-%{python_sitearch}/lvm*
-
+%{_libdir}/device-mapper/libdevmapper-event-lvm2vdo.so
 %endif
 
 ##############################################################################
@@ -628,8 +442,7 @@ logical volumes, physical volumes, and volume groups.
 %if %{enable_lockd_dlm} || %{enable_lockd_sanlock}
 %package lockd
 Summary: LVM locking daemon
-Group: System Environment/Base
-Requires: lvm2 = %{epoch}:%{version}-%{release}
+Requires: lvm2 = %{?epoch}:%{version}-%{release}
 %if %{enable_lockd_sanlock}
 Requires: sanlock-lib >= %{sanlock_version}
 %endif
@@ -645,190 +458,35 @@ Requires(postun): systemd-units >= %{systemd_version}
 LVM commands use lvmlockd to coordinate access to shared storage.
 
 %post lockd
-%systemd_post lvm2-lvmlockd.service lvm2-lvmlocking.service
+%systemd_post lvmlockd.service lvmlocks.service
 
 %preun lockd
-%systemd_preun lvm2-lvmlockd.service lvm2-lvmlocking.service
+%systemd_preun lvmlockd.service lvmlocks.service
 
 %postun lockd
-%systemd_postun lvm2-lvmlockd.service lvm2-lvmlocking.service
+%systemd_postun lvmlockd.service lvmlocks.service
 
 %files lockd
-%defattr(444,root,root,-)
-%%attr(555, -, -) %{_sbindir}/lvmlockd
-%%attr(555, -, -) %{_sbindir}/lvmlockctl
+%{_sbindir}/lvmlockd
+%{_sbindir}/lvmlockctl
 %{_mandir}/man8/lvmlockd.8.gz
 %{_mandir}/man8/lvmlockctl.8.gz
-%{_unitdir}/lvm2-lvmlockd.service
-%{_unitdir}/lvm2-lvmlocking.service
+%{_unitdir}/lvmlockd.service
+%{_unitdir}/lvmlocks.service
 
 %endif
 
 ##############################################################################
-# Cluster subpackage
-# The 'clvm' OCF script to manage clvmd instance is part of resource-agents.
-##############################################################################
-%if %{enable_cluster}
-
-%package cluster
-Summary: Cluster extensions for userland logical volume management tools
-License: GPLv2
-Group: System Environment/Base
-Requires: lvm2 = %{epoch}:%{version}-%{release}
-Requires(preun): device-mapper = %{epoch}:%{device_mapper_version}
-Requires(preun): lvm2 >= 2.02
-Requires: corosync >= %{corosync_version}
-Requires: dlm >= %{dlm_version}
-Requires: resource-agents >= %{resource_agents_version}
-
-%description cluster
-
-Extensions to LVM2 to support clusters.
-
-%post cluster
-if [ -e %{_default_pid_dir}/clvmd.pid ]; then
-    /usr/sbin/clvmd -S || echo "Failed to restart clvmd daemon. Please, try manual restart."
-fi
-
-%preun cluster
-if [ "$1" = "0" ]; then
-    /sbin/lvmconf --disable-cluster
-fi
-
-%files cluster
-%defattr(555,root,root,-)
-%{_sbindir}/clvmd
-%attr(444, -, -) %{_mandir}/man8/clvmd.8.gz
-
-##############################################################################
-# Cluster-standalone subpackage
-##############################################################################
-%package cluster-standalone
-Summary: Additional files to support clustered LVM2 in standalone mode
-License: GPLv2
-Group: System Environment/Base
-Requires: lvm2-cluster = %{epoch}:%{version}-%{release}
-
-%description cluster-standalone
-
-Additional files needed to run clustered LVM2 daemon and clustered volume
-activation in standalone mode as services without cluster resource manager
-involvement (e.g. pacemaker).
-
-%post cluster-standalone
-%systemd_post lvm2-clvmd.service lvm2-cluster-activation.service
-
-%preun cluster-standalone
-%systemd_preun lvm2-clvmd.service lvm2-cluster-activation.service
-
-%postun cluster-standalone
-%systemd_postun lvm2-clvmd.service lvm2-cluster-activation.service
-
-%files cluster-standalone
-%defattr(555,root,root,-)
-%{_prefix}/lib/systemd/lvm2-cluster-activation
-%defattr(444,root,root,-)
-%{_unitdir}/lvm2-clvmd.service
-%{_unitdir}/lvm2-cluster-activation.service
-
-%endif
-
-###############################################################################
-# Cluster mirror subpackage
-# The 'clvm' OCF script to manage cmirrord instance is part of resource-agents.
-###############################################################################
-%if %{enable_cluster}
-%if %{enable_cmirror}
-
-%package -n cmirror
-Summary: Daemon for device-mapper-based clustered mirrors
-Group: System Environment/Base
-Requires: corosync >= %{corosync_version}
-Requires: device-mapper = %{epoch}:%{device_mapper_version}-%{release}
-Requires: resource-agents >= %{resource_agents_version}
-
-%description -n cmirror
-Daemon providing device-mapper-based mirrors in a shared-storage cluster.
-
-%files -n cmirror
-%defattr(555,root,root,-)
-%{_sbindir}/cmirrord
-%attr(444, -, -) %{_mandir}/man8/cmirrord.8.gz
-
-##############################################################################
-# Cmirror-standalone subpackage
-##############################################################################
-%package -n cmirror-standalone
-Summary: Additional files to support device-mapper-based clustered mirrors in standalone mode
-License: GPLv2
-Group: System Environment/Base
-Requires: cmirror >= %{epoch}:%{version}-%{release}
-
-%description -n cmirror-standalone
-
-Additional files needed to run daemon for device-mapper-based clustered
-mirrors in standalone mode as a service without cluster resource manager
-involvement (e.g. pacemaker).
-
-%post -n cmirror-standalone
-%systemd_post lvm2-cmirrord.service
-
-%preun -n cmirror-standalone
-%systemd_preun lvm2-cmirrord.service
-
-%postun -n cmirror-standalone
-%systemd_postun lvm2-cmirrord.service
-
-%files -n cmirror-standalone
-%defattr(444,root,root,-)
-%{_unitdir}/lvm2-cmirrord.service
-
-%endif
-%endif
-
-##############################################################################
-# Legacy SysV init subpackage
-##############################################################################
-%package sysvinit
-Summary: SysV style init script for LVM2.
-Group: System Environment/Base
-Requires: %{name} = %{epoch}:%{version}-%{release}
-Requires: initscripts
-
-%description sysvinit
-SysV style init script for LVM2. It needs to be installed only if systemd
-is not used as the system init process.
-
-%files sysvinit
-%defattr(555,root,root,-)
-%{_sysconfdir}/rc.d/init.d/blk-availability
-%{_sysconfdir}/rc.d/init.d/lvm2-monitor
-%if %{enable_cluster}
-%{_sysconfdir}/rc.d/init.d/clvmd
-%if %{enable_cmirror}
-%{_sysconfdir}/rc.d/init.d/cmirrord
-%endif
-%endif
-%if %{enable_lvmetad}
-%{_sysconfdir}/rc.d/init.d/lvm2-lvmetad
-%else
-%exclude %{_sysconfdir}/rc.d/init.d/lvm2-lvmetad
-%endif
-%if %{enable_lvmpolld}
-%{_sysconfdir}/rc.d/init.d/lvm2-lvmpolld
-%endif
-
 ##############################################################################
 # Device-mapper subpackages
 ##############################################################################
 %package -n device-mapper
 Summary: Device mapper utility
 Version: %{device_mapper_version}
-License: GPLv2
-Group: System Environment/Base
-URL: http://sources.redhat.com/dm
-Requires: device-mapper-libs = %{epoch}:%{device_mapper_version}-%{release}
-Requires: util-linux >= %{util_linux_version}
+License: GPL-2.0-only
+URL: https://www.sourceware.org/dm/
+Requires: device-mapper-libs = %{?epoch}:%{device_mapper_version}-%{release}
+Requires: util-linux-core >= %{util_linux_version}
 Requires: systemd >= %{systemd_version}
 # We need dracut to install required udev rules if udev_sync
 # feature is turned on so we don't lose required notifications.
@@ -838,39 +496,31 @@ Conflicts: dracut < %{dracut_version}
 This package contains the supporting userspace utility, dmsetup,
 for the kernel device-mapper.
 
-%post -n device-mapper
-%systemd_post blk-availability.service
-
-%preun -n device-mapper
-%systemd_preun blk-availability.service
-
 %files -n device-mapper
-%defattr(-,root,root,-)
-%doc COPYING COPYING.LIB WHATS_NEW_DM VERSION_DM README INSTALL
+%license COPYING COPYING.LIB
+%doc WHATS_NEW_DM VERSION_DM README
 %doc udev/12-dm-permissions.rules
 %defattr(444,root,root,-)
 %attr(555, -, -) %{_sbindir}/dmsetup
 %attr(555, -, -) %{_sbindir}/blkdeactivate
 # dmstats is a symlink
 %{_sbindir}/dmstats
-%{_mandir}/man8/dmsetup.8.gz
-%{_mandir}/man8/dmstats.8.gz
-%{_mandir}/man8/blkdeactivate.8.gz
+%exclude %{_mandir}/man8/dmsetup.8.gz
+%exclude %{_mandir}/man8/dmstats.8.gz
+%exclude %{_mandir}/man8/blkdeactivate.8.gz
 %if %{enable_dmfilemapd}
 %attr(555, -, -) %{_sbindir}/dmfilemapd
-%{_mandir}/man8/dmfilemapd.8.gz
+%exclude %{_mandir}/man8/dmfilemapd.8.gz
 %endif
 %{_udevdir}/10-dm.rules
 %{_udevdir}/13-dm-disk.rules
 %{_udevdir}/95-dm-notify.rules
-%{_unitdir}/blk-availability.service
 
 %package -n device-mapper-devel
 Summary: Development libraries and headers for device-mapper
 Version: %{device_mapper_version}
-License: LGPLv2
-Group: Development/Libraries
-Requires: device-mapper = %{epoch}:%{device_mapper_version}-%{release}
+License: LGPL-2.1-only
+Requires: device-mapper = %{?epoch}:%{device_mapper_version}-%{release}
 Requires: pkgconfig
 
 %description -n device-mapper-devel
@@ -886,34 +536,25 @@ the device-mapper libraries.
 %package -n device-mapper-libs
 Summary: Device-mapper shared library
 Version: %{device_mapper_version}
-License: LGPLv2
-Group: System Environment/Libraries
-Requires: device-mapper = %{epoch}:%{device_mapper_version}-%{release}
+License: LGPL-2.1-only
+Requires: device-mapper = %{?epoch}:%{device_mapper_version}-%{release}
 
 %description -n device-mapper-libs
 This package contains the device-mapper shared library, libdevmapper.
 
-%post -n device-mapper-libs -p /sbin/ldconfig
-
-%postun -n device-mapper-libs -p /sbin/ldconfig
+%ldconfig_scriptlets -n device-mapper-libs
 
 %files -n device-mapper-libs
 %defattr(555,root,root,555)
-%{!?_licensedir:%global license %%doc}
 %license COPYING COPYING.LIB
 %{_libdir}/libdevmapper.so.*
 
+%if %{with dm-event}
 %package -n device-mapper-event
 Summary: Device-mapper event daemon
-Group: System Environment/Base
 Version: %{device_mapper_version}
-# Older lvm2 versions had incorrect dependency on device-mapper-event
-# package where lvm2-libs had "Requires: device-mapper-event >="
-# instead of "Requires: device-mapper-event =". This was fixed in
-# lvm2-2.02.111-1 and later.
-Conflicts: lvm2-libs < 7:2.02.111
-Requires: device-mapper = %{epoch}:%{device_mapper_version}-%{release}
-Requires: device-mapper-event-libs = %{epoch}:%{device_mapper_version}-%{release}
+Requires: device-mapper = %{?epoch}:%{device_mapper_version}-%{release}
+Requires: device-mapper-event-libs = %{?epoch}:%{device_mapper_version}-%{release}
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units
@@ -928,15 +569,13 @@ of device-mapper devices.
 # replace direct systemctl calls with systemd rpm macro once this is provided in the macro:
 # http://cgit.freedesktop.org/systemd/systemd/commit/?id=57ab2eabb8f92fad5239c7d4492e9c6e23ee0678
 systemctl enable dm-event.socket
-systemctl start dm-event.socket > /dev/null 2>&1 || :
+systemctl start dm-event.socket >/dev/null 2>&1 || :
+if [ -e %{_default_pid_dir}/dmeventd.pid ]; then
+	%{_sbindir}/dmeventd -R || echo "Failed to restart dmeventd daemon. Please, try manual restart."
+fi
 
 %preun -n device-mapper-event
 %systemd_preun dm-event.service dm-event.socket
-
-%posttrans -n device-mapper-event
-if [ -e %{_default_pid_dir}/dmeventd.pid ]; then
-    %{_sbindir}/dmeventd -R || echo "Failed to restart dmeventd daemon. Please, try manual restart."
-fi
 
 %files -n device-mapper-event
 %defattr(444,root,root,-)
@@ -948,29 +587,24 @@ fi
 %package -n device-mapper-event-libs
 Summary: Device-mapper event daemon shared library
 Version: %{device_mapper_version}
-License: LGPLv2
-Group: System Environment/Libraries
+License: LGPL-2.1-only
 
 %description -n device-mapper-event-libs
 This package contains the device-mapper event daemon shared library,
 libdevmapper-event.
 
-%post -n device-mapper-event-libs -p /sbin/ldconfig
-
-%postun -n device-mapper-event-libs -p /sbin/ldconfig
+%ldconfig_scriptlets -n device-mapper-event-libs
 
 %files -n device-mapper-event-libs
 %defattr(555,root,root,555)
-%{!?_licensedir:%global license %%doc}
 %license COPYING.LIB
 %{_libdir}/libdevmapper-event.so.*
 
 %package -n device-mapper-event-devel
 Summary: Development libraries and headers for the device-mapper event daemon
 Version: %{device_mapper_version}
-License: LGPLv2
-Group: Development/Libraries
-Requires: device-mapper-event = %{epoch}:%{device_mapper_version}-%{release}
+License: LGPL-2.1-only
+Requires: device-mapper-event = %{?epoch}:%{device_mapper_version}-%{release}
 Requires: pkgconfig
 
 %description -n device-mapper-event-devel
@@ -982,47 +616,58 @@ the device-mapper event library.
 %{_libdir}/libdevmapper-event.so
 %{_includedir}/libdevmapper-event.h
 %{_libdir}/pkgconfig/devmapper-event.pc
+%endif
 
-%if %{enable_boom}
 ##############################################################################
-# boom subpackages
+# Testsuite
 ##############################################################################
-%package -n %{boom_pkgname}
-Summary: %{boom_summary}
-Version: %{boom_version}
-Release: %{boom_release}%{?dist}.2%{?scratch}
-License: GPLv2
-Group: System Environment/Base
-BuildArch: noarch
-%{?python_provide:%python_provide python2-boom}
-Requires: grub2
+%if %{enable_testsuite}
+%package testsuite
+Summary: LVM2 Testsuite
+# Most of the code is GPLv2, the harness in test/lib/{brick-shelltest.h,runner.cpp} is BSD, and C files in test/api are LGPLv2...
+License: GPL-2.0-only AND LGPL-2.1-only AND BSD-2-Clause
 
-%description -n %{boom_pkgname}
-Boom is a boot manager for Linux systems using boot loaders that support
-the BootLoader Specification for boot entry configuration.
+%description testsuite
+An extensive functional testsuite for LVM2.
 
-Boom requires a BLS compatible boot loader to function: either the
-systemd-boot project, or Grub2 with the bls patch (Red Hat Grub2 builds
-include this support in both Red Hat Enterprise Linux 7 and Fedora).
-
-This package provides the python2 version of boom.
-
-%files -n %{boom_pkgname}
-%license COPYING
-%{_mandir}/man8/boom.*
-%{python2_sitelib}/boom*
-%{_bindir}/boom
-/etc/grub.d/42_boom
-%config(noreplace) /etc/default/boom
-/boot/*
-%doc ../%{boom_dir}/README.md
-%doc ../%{boom_dir}/examples/
-%doc ../%{boom_dir}/tests/
+%files testsuite
+%license COPYING COPYING.LIB COPYING.BSD
+%{_datadir}/lvm2-testsuite/
+%{_libexecdir}/lvm2-testsuite/
+%{_bindir}/lvm2-testsuite
 %endif
 
 %{?_cov_results_package}
 
 %changelog
+* Wed Dec 09 2026 Damien Thenot <damien.thenot@vates.tech> - 2.03.25-5.1
+- Rebase on 2.03.25-5
+- *** Upstream changelog ***
+  * Thu Oct 22 2026 Mark Syms <mark.syms@citrix.com> - 2.03.25-5
+  - Add dist to coverity stream
+  - CP-315397: disable LVM device hints
+  * Mon Dec 08 2025 Mark Syms <mark.syms@citrix.com> - 2.03.25-4
+  - Fix up the Coverity instrumented build
+  * Fri Dec 05 2025 Mark Syms <mark.syms@citrix.com> - 2.03.25-3
+  - CP-31079: update default config
+  * Fri Feb 28 2025 Mark Syms <mark.syms@cloud.com> - 2.03.25-2
+  - CP-53771: strip dm-event out completely
+  * Mon Feb 10 2025 Mark Syms <mark.syms@citrix.com> - 2.03.25-1
+  - Update to 2.03.25
+  * Fri Jan 17 2025 Stephen Cheng <stephen.cheng@cloud.com> - 2.02.180-24
+  - CP-53234: Remove sysvinit package
+  * Thu Jan 16 2025 Mark Syms <mark.syms@cloud.com> - 2.02.180-23
+  - Remove dlm lockd
+  * Thu Jan 9 2025 AshwinH <ashwin.h@cloud.com> - 2.02.180-22
+  - CP-49883: Updated epoch conditionals based on XenServer Version
+  * Fri Dec 06 2024 Stephen Cheng <Stephen.Cheng@cloud.com> - 7:2.02.180-21
+  - CP-50699: For xs9, not install lvm2-monitor.service and dm-event.socket
+  - These were configed as disabled in xenserver-release.spec, now move them here
+  * Tue Nov 12 2024 Lin Liu <Lin.Liu01@cloud.com> - 7:2.02.180-20
+  - CP-50489: Remove selinux for XS9
+  * Wed Oct 02 2024 Ashwinh <ashwin.h@cloud.com> - 7:2.02.180-19
+  - CP-51607: Disabled legacy package sanlock-devel
+
 * Thu Feb 26 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 7:2.02.180-18.3.1
 - Rebase on 7:2.02.180-18.3
 - *** Upstream changelog ***

@@ -6,60 +6,61 @@ Subject: [PATCH] [PATCH] Revert "vgcreate, pvcreate, vgextend: don't use a
 
 This reverts commit 86f92714574487cce6a9de785ba2ff93b23a98f7.
 
+Updated to work on top of d1b7438c9fb7ab9b0940ce433c0ece2fa17a6f03
+
 There is a scenario in a enviroment with remote storage and multiple
 paths should work.
 diff --git a/lib/cache/lvmcache.c b/lib/cache/lvmcache.c
-index f55a14c..d135967 100644
+index e965903ef..10f209872 100644
 --- a/lib/cache/lvmcache.c
 +++ b/lib/cache/lvmcache.c
-@@ -1788,17 +1788,6 @@ const char *lvmcache_pvid_from_devname(struct cmd_context *cmd,
- 	return dev->pvid;
+@@ -1732,17 +1732,6 @@ struct device *lvmcache_device_from_pv_id(struct cmd_context *cmd, const struct
+ 	return NULL;
  }
  
--int lvmcache_pvid_in_unchosen_duplicates(const char *pvid)
+-int lvmcache_pvid_in_unused_duplicates(const char *pvid)
 -{
 -	struct device_list *devl;
 -
--	dm_list_iterate_items(devl, &_unused_duplicate_devs) {
--		if (!strncmp(devl->dev->pvid, pvid, ID_LEN))
+-	dm_list_iterate_items(devl, &_unused_duplicates) {
+-		if (!memcmp(devl->dev->pvid, pvid, ID_LEN))
 -			return 1;
 -	}
 -	return 0;
 -}
 -
- static int _free_vginfo(struct lvmcache_vginfo *vginfo)
+ static void _free_vginfo(struct lvmcache_vginfo *vginfo)
  {
- 	struct lvmcache_vginfo *primary_vginfo, *vginfo2;
+ 	free(vginfo->vgname);
 diff --git a/lib/cache/lvmcache.h b/lib/cache/lvmcache.h
-index bf976e9..d515ee7 100644
+index 760ff6ba1..b9e5a6a66 100644
 --- a/lib/cache/lvmcache.h
 +++ b/lib/cache/lvmcache.h
-@@ -207,8 +207,6 @@ int lvmcache_dev_is_unchosen_duplicate(struct device *dev);
+@@ -165,7 +165,6 @@ uint64_t lvmcache_smallest_mda_size(struct lvmcache_info *info);
+ bool lvmcache_has_duplicate_devs(void);
+ void lvmcache_del_dev_from_duplicates(struct device *dev);
+ bool lvmcache_dev_is_unused_duplicate(struct device *dev);
+-int lvmcache_pvid_in_unused_duplicates(const char *pvid);
+ int lvmcache_get_unused_duplicates(struct cmd_context *cmd, struct dm_list *head);
+ int vg_has_duplicate_pvs(struct volume_group *vg);
  
- void lvmcache_remove_unchosen_duplicate(struct device *dev);
- 
--int lvmcache_pvid_in_unchosen_duplicates(const char *pvid);
--
- int lvmcache_get_vg_devs(struct cmd_context *cmd,
- 			 struct lvmcache_vginfo *vginfo,
- 			 struct dm_list *devs);
 diff --git a/tools/toollib.c b/tools/toollib.c
-index e1c86f9..bab9f70 100644
+index 62cc5cf65..37105eb55 100644
 --- a/tools/toollib.c
 +++ b/tools/toollib.c
-@@ -5097,15 +5097,6 @@ static int _pvcreate_check_single(struct cmd_context *cmd,
+@@ -5145,15 +5145,6 @@ static int _pvcreate_check_used(struct cmd_context *cmd,
+ 		return 1;
+ 	}
  
- 
- 	/*
+-	/*
 -	 * Don't allow using a device with duplicates.
 -	 */
--	if (lvmcache_pvid_in_unchosen_duplicates(pd->dev->pvid)) {
--		log_error("Cannot use device %s with duplicates.", pd->name);
+-	if (lvmcache_pvid_in_unused_duplicates(pd->dev->pvid)) {
+-		log_error("Cannot use device %s with duplicates.", dev_name(pd->dev));
 -		dm_list_move(&pp->arg_fail, &pd->list);
--		return 1;
+-		return 0;
 -	}
 -
--	/*
- 	 * What kind of device is this: an orphan PV, an uninitialized/unused
- 	 * device, a PV used in a VG.
- 	 */
+ 	if (!(info = lvmcache_info_from_pvid(pd->dev->pvid, pd->dev, 0))) {
+ 		log_error("Failed to read lvm info for %s PVID %s.", dev_name(pd->dev), pd->dev->pvid);
+ 		dm_list_move(&pp->arg_fail, &pd->list);
