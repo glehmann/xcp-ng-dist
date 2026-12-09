@@ -84,6 +84,10 @@ uv run xcraft reuse --built-against xen    # those whose only change is xen, lik
 uv run xcraft reuse xapi xcp-featured      # the given packages, whatever changed but their own directories
 ```
 
+Order the commits of a branch so that a package changes before those built against it, like sm before xapi:
+otherwise, the commit changing sm makes xapi outdated again, and xapi builds twice. Reordering them later makes
+conflicts in `xcraft.builds`. `uv run xcraft graph <pkg> --dependents` lists the packages built against a package.
+
 ## Conflicts in xcraft.builds
 
 Don't edit it by hand, nor take one side: xcraft drops the packages of its conflicts, of git or jj, and numbers them
