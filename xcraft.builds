@@ -367,7 +367,7 @@ xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "x
 
 # xcp-ng-pv-tools
 xcp-ng-pv-tools.build = 1
-xcp-ng-pv-tools.key = "4d5f833a4cbae7f39b5b0456b89005318cddf1d5e5c4c0609f3832d11f94bd66"
+xcp-ng-pv-tools.key = "03d4fdbdec8fca597425885d6637ce502bfe829d19a44ef68a06f5d2894aca37"
 xcp-ng-pv-tools.evr = "8.3-22"
 xcp-ng-pv-tools.requires."xcp-ng-pv-tools" = ["bash"]
 

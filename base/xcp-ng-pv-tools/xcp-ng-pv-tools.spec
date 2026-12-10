@@ -17,11 +17,10 @@ Version: %{xcp_ng_release}
 # xe-guest-utilies is versioned after the RPM release, so we need to keep it upwards,
 # without reinitializing it to 1 when the RPM version changes.
 # Try to keep this in sync with other XCP-ng releases.
-%define _release 22
-Release: %{_release}%{?dist}
+Release: 22%{?dist}
 
-# The xe-guest-utilities release is the xcp-ng-pv-tools release
-%define xgu_release %{_release}
+# The xe-guest-utilities release is the first number of the xcp-ng-pv-tools release
+%global xgu_release %(echo %{release} | sed 's/[^0-9].*//')
 
 Summary: ISO with the Linux PV Tools
 
