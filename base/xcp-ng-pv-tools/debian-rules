@@ -40,8 +40,8 @@ binary-arch: build
 	strip $(DESTDIR)/usr/sbin/xe-daemon
 
 	mkdir -p $(DESTDIR)/DEBIAN
-	(cd $(DESTDIR); find ./etc -type f | sed s,.,,) > $(DESTDIR)/DEBIAN/conffiles
-	(cd $(DESTDIR); find lib usr -type f -print0 | xargs -0 md5sum) > $(DESTDIR)/DEBIAN/md5sums
+	(cd $(DESTDIR); find ./etc -type f | LC_ALL=C sort | sed s,.,,) > $(DESTDIR)/DEBIAN/conffiles
+	(cd $(DESTDIR); find lib usr -type f -print0 | LC_ALL=C sort -z | xargs -0 md5sum) > $(DESTDIR)/DEBIAN/md5sums
 	cp debian/postinst debian/postrm debian/prerm $(DESTDIR)/DEBIAN/
 	dpkg-gencontrol
 	chown -R root.root $(DESTDIR)
