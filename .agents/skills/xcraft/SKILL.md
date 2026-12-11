@@ -1,6 +1,6 @@
 ---
 name: xcraft
-description: Build and check the packages of xcp-ng-dist with xcraft, keeping xcraft.builds and xcraft.lock right in each commit. Use when changing, updating, importing or reverting a package, after changing a package others are built against, when updating upstream packages, or when resolving a conflict in xcraft.builds.
+description: Build and check the packages of xcp-ng-dist with xcraft, keeping xcraft.lock right in each commit, and xcraft.builds at the top of the branch. Use when changing, updating, importing or reverting a package, after changing a package others are built against, when updating upstream packages, or when resolving a conflict in xcraft.builds.
 ---
 
 # xcraft

@@ -1,4 +1,5 @@
-# The checks of the CI that need no build, to run before pushing: uv run prek run --all-files
+# The checks of the CI that need no build, to run before pushing: uv run prek run --all-files --hook-stage manual
+# xcraft.builds is not checked at the pre-commit stage, as the commits of a branch may leave it behind until its top.
 # The pre-push stage also pushes the source archives the builds could not download, and the manual one only checks them.
 fail_fast: true
 repos:
@@ -16,6 +17,7 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+        stages: [pre-push, manual]
       - id: xcraft-sources
         name: push the source archives no URL serves
         entry: uv run xcraft push sources --unfetchable --to auto

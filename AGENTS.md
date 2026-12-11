@@ -18,8 +18,10 @@ See the [README](README.md) for the layout of the repository. Build and test wit
 - **One commit per package and per change.** A change touching two packages makes two commits, each building on its
   own; a move of code and its fixes make separate commits, the move first, unchanged.
 - **Start new branches from master.**
-- **Update `xcraft.builds` and `xcraft.lock` in each commit** that changes a package, not only in the last commit of the
-  branch: build the changed packages before committing, and commit both files with the change. Each commit must build
-  from its own state, and pass `uv run xcraft build --ids --locked`, as CI checks.
+- **Update `xcraft.lock` in each commit** that needs other upstream packages, with the change needing them: each commit
+  must build from its own state.
+- **Update `xcraft.builds` at the top of the branch**, with `uv run xcraft build --ids`. The commits before may leave it
+  behind, to keep them readable. The head of the branch must pass `uv run xcraft build --ids --locked`, which CI checks,
+  and which the `pre-push` hooks of `.pre-commit-config.yaml` check before pushing.
 - **Never rewrite the `import/*` branches**, which `xcraft import` makes: no rebase, amend, squash or signature. They
   only move forward, and a merge commit brings them into master.
