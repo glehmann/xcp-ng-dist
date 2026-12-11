@@ -1,0 +1,32 @@
+# The checks of the CI that need no build, to run before pushing: uv run prek run --all-files
+# The pre-push stage also pushes the source archives the builds could not download, and the manual one only checks them.
+fail_fast: true
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: uv.lock matches pyproject.toml
+        entry: uv lock --check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: xcraft-ids
+        name: xcraft.builds matches the packages
+        entry: uv run xcraft build --ids --locked
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: xcraft-sources
+        name: push the source archives no URL serves
+        entry: uv run xcraft push sources --unfetchable --to auto
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: xcraft-sources-check
+        name: the remote storage has the source archives no URL serves
+        entry: uv run xcraft push sources --unfetchable --check --to auto
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
