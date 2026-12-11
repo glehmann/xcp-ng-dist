@@ -35,6 +35,11 @@ in one snapshot, with `xcraft publish --locked --fetch-only --to main --stage in
 Repositories are published under `repos/9.0/incoming/latest/`, and ISOs under `isos/9.0/incoming/latest/`. Developer
 publishing defaults to a stage named after the current OS user; `--stage` selects another name.
 
+The previews, `preview/<name>`, are built and published the same way, in the stage `preview-<name>`: a whole
+snapshot, with the builds of master they merged. Their hosts join and leave a preview with the `.repo` file of its
+stage, or of the release's, and `dnf distro-sync`, which downgrades the builds the release does not have. Deleting the
+branch of a preview removes its stage.
+
 With the same test key imported into your GPG keyring and the S3 credentials configured:
 
 ```sh

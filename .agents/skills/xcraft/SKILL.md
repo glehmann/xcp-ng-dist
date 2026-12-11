@@ -82,6 +82,16 @@ entry its line; `--no-bump` doesn't bump, and lists nothing then.
 
 Don't edit it by hand: resolve the other files, run `uv run xcraft build --ids`, and follow its hints.
 
+## Previews
+
+On a preview, `preview/<name>`, or a branch of one, bump and write changelog entries as on master: only the build IDs
+differ, numbered after master's build of the same release, `+b42.0.qcow2.3`, or `+b0.0.qcow2.1` for a release master
+never built. xcraft tells the preview by the branch, or by the fork point once the preview has commits of its own;
+otherwise, like on a branch of a preview just made, give it with `--maintenance preview/<name>`. A merge of master into
+a preview: `uv run xcraft resolve` for the specs, then `uv run xcraft build --ids`, as for any conflict in
+`xcraft.builds`. Never merge a preview into master: `--locked` refuses its build IDs there. A change of the preview
+lands on master by a branch of master, numbered there by `uv run xcraft build --ids`.
+
 ## Upstream packages
 
 ```sh

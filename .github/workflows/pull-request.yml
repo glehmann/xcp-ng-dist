@@ -69,13 +69,13 @@ jobs:
         with:
           persist-credentials: false
           # the merge with its version branch and that branch, which the build IDs of the main branch are checked
-          # against; all of them for a maintenance branch, whose commits are told from its version branch's by their
-          # first-parent chains
+          # against; all of them for a maintenance branch or a preview, whose commits are told from its version
+          # branch's by their first-parent chains
           fetch-depth: ${{ !contains(github.base_ref, '/') && 2 || 0 }}
       # the version branch the merge commit was made from, its first parent, as the main branch xcraft looks for, which
       # the checkout of a pull request does not have: without it, all the builds would be final ones; or the
-      # maintenance branch, numbered against, with its version branch, the main branch of its xcraft.toml, as the public
-      # repository has it
+      # maintenance branch or the preview, numbered against, with its version branch, the main branch of its
+      # xcraft.toml, as the public repository has it
       - env:
           BASE_REF: ${{ github.base_ref }}
           PUBLIC_REPOSITORY: ${{ vars.XCRAFT_PUBLIC_REPOSITORY || format('{0}/{1}', github.server_url, github.repository) }}
@@ -225,11 +225,20 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: ${{ !contains(github.base_ref, '/') && 2 || 0 }}
+      # numbered as the build jobs, for the keys of the development builds they made
       - if: env.PUBLISH == 'true'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: git update-ref "refs/remotes/origin/$BASE_REF" HEAD^1
+          PUBLIC_REPOSITORY: ${{ vars.XCRAFT_PUBLIC_REPOSITORY || format('{0}/{1}', github.server_url, github.repository) }}
+        run: |
+          git update-ref "refs/remotes/origin/$BASE_REF" HEAD^1
+          if [ "${BASE_REF#*/}" != "$BASE_REF" ]; then
+            main=$(python3 -c 'import tomllib as t
+          print(t.load(open("xcraft.toml", "rb")).get("main_branch", "master"))')
+            git fetch --no-tags "$PUBLIC_REPOSITORY" "+$main:refs/remotes/origin/$main"
+            printf 'XCRAFT_MAINTENANCE=%s\n' "$BASE_REF" >> "$GITHUB_ENV"
+          fi
       - if: env.PUBLISH == 'true'
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:

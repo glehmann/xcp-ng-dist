@@ -1,10 +1,12 @@
 name: Prune
 
 # the builds of the buckets whose packages no publication has, pushed more than 3 days ago, see xcraft prune: each
-# week, or by hand, with --dry-run to see what would go, or another grace period
+# week, or by hand, with --dry-run to see what would go, or another grace period. The stage of a preview, preview-<name>,
+# is unpublished once its branch is deleted, see build.yml: its builds go at the next prune.
 on:
   schedule:
     - cron: "17 4 * * 0"
+  delete:
   workflow_dispatch:
     inputs:
       dry-run:
@@ -29,7 +31,7 @@ jobs:
           - {bucket: main, publishing: build.yml, environment: main}
           - {bucket: dev, publishing: pull-request.yml}
     name: prune (${{ matrix.bucket }})
-    if: vars.XCRAFT_ROLE == 'public'
+    if: vars.XCRAFT_ROLE == 'public' && github.event_name != 'delete'
     runs-on: ubuntu-latest
     environment: ${{ matrix.environment }}
     permissions:
@@ -71,3 +73,29 @@ jobs:
         run: |
           if [ "$DRY_RUN" = true ]; then set -- --dry-run; fi
           xcraft prune --to "$BUCKET" --keep-days "$KEEP_DAYS" "$@"
+
+  unpublish-preview:
+    if: >-
+      vars.XCRAFT_ROLE == 'public' && github.event_name == 'delete' && github.event.ref_type == 'branch'
+      && startsWith(github.event.ref, 'preview/')
+    runs-on: ubuntu-latest
+    environment: main
+    # after the publication of its last push, if any
+    concurrency:
+      group: publish-refs/heads/${{ github.event.ref }}
+    env:
+      FORCE_COLOR: "1"
+      PREVIEW: ${{ github.event.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
+        with:
+          version: "0.10.x"
+          activate-environment: true
+      - run: uv sync --locked
+      - env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: xcraft unpublish --to main --stage "preview-${PREVIEW##*/}"

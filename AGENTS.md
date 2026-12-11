@@ -13,6 +13,19 @@ See the [README](README.md) for the layout of the repository. Build and test wit
 - **Changelog entries:** one short line per change, in the imperative, like "Start chronyd once the network is
   online". The details go in the commit message.
 
+## Previews
+
+A preview, `preview/<name>` like `preview/qcow2`, gives users a feature before its release. It starts from master,
+takes master by merges, and is developed as master is: bumps, changelog entries and pull requests. Only its build IDs
+differ, `+b<n>.0.<name>.<c>`.
+
+- **Start the branches of a preview from it**, and target it with their pull requests.
+- **Merge master into it**, then resolve with `uv run xcraft resolve` and `uv run xcraft build --ids`: the entries of
+  the preview go above master's, and those master has too are master's.
+- **Never merge a preview into master.** Its changes land there by branches of their own, numbered for master by
+  `uv run xcraft build --ids`: the same branch merged into both, or a copy of the preview's commits on a branch of
+  master.
+
 ## Commits
 
 - **One commit per package and per change.** A change touching two packages makes two commits, each building on its
