@@ -512,6 +512,7 @@ version = 4
 "python-coverage" = "7.3.2-5.el10_0"
 "python-cryptography" = "49.0.0-1.el10"
 "python-dateutil" = "2.9.0.post0-1.el10_0"
+"python-defusedxml" = "0.7.1-17.el10_0"
 "python-deprecated" = "1.2.15-1.el10_0"
 "python-dill" = "0.3.9-1.el10_0"
 "python-docutils" = "0.20.1-5.el10"
@@ -1423,6 +1424,7 @@ version = 4
 "python3-cryptography" = "49.0.0-1.el10 aarch64 4036778df29839c5d71dea23550f0d55382c2586ae6cfd8865e432be3c6f06e5 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 aarch64 0335fdd866a82a04e2e9149b61eb54f1046a764af4c0e7d21a9f08452f7be881 dbus-python"
+"python3-defusedxml" = "0.7.1-17.el10_0 noarch 413152d8fa8757c60414a2b391eed43a103cc419c0f66db3b69d69f2c0abaf82 python-defusedxml"
 "python3-deprecated" = "1.2.15-1.el10_0 noarch 41a9382b517255a10eb9edc5bf09a8c1d0e3ee5411726b698e2610787ecee80c python-deprecated"
 "python3-devel" = "3.12.16-2.el10_3 aarch64 9cd4e3a7e6b428c15cf7ffdd33ff02add844a9133d2e6bf2ca5f7c2777daa01b python3.12"
 "python3-dill" = "0.3.9-1.el10_0 noarch 38d60ffb13089386f76d853f4c9b4b4f0b921ea518352db8ed51ad7d8923430e python-dill"
@@ -2438,6 +2440,7 @@ version = 4
 "python3-cryptography" = "49.0.0-1.el10 x86_64_v2 0058ea037fac198fe705d33b998beb24522e62b6e5e7b265baa0c491947efee2 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 x86_64_v2 08b7bedeb61cbd8fadc25ecadaa14a4010daf84e20ad1a8216ca60d1490656bb dbus-python"
+"python3-defusedxml" = "0.7.1-17.el10_0.alma_altarch noarch ad2325889c3039479f6f7b603aa5df5cb3ef984f9ae09cfb0d2f66f2d47cb2d3 python-defusedxml"
 "python3-deprecated" = "1.2.15-1.el10_0.alma_altarch noarch d00a70f9840605587b64993b8fb300f49777660e8419c87d3ff525cfc024be88 python-deprecated"
 "python3-devel" = "3.12.16-2.el10_3 x86_64_v2 27abe85985b08f7846ec783eef4133b3daf2eb55d95e073a7bc1cf6c0d1e02b1 python3.12"
 "python3-dill" = "0.3.9-1.el10_0.alma_altarch noarch 0eda644323ea679a5574d55d27a3a2c6b4585de74ef8c087c557d72e0338c0dd python-dill"
@@ -6248,6 +6251,17 @@ version = 4
     "python3-pip-wheel",
     "tzdata",
     "xxhash-libs",
+]
+"xenserver-status-report" = [
+    "expat",
+    "gdbm-libs",
+    "mpdecimal",
+    "python-unversioned-command",
+    "python3",
+    "python3-defusedxml",
+    "python3-libs",
+    "python3-pip-wheel",
+    "tzdata",
 ]
 "xo-lite" = [
     "expat",
@@ -10333,6 +10347,7 @@ version = 4
 "aarch64" = [
     "Judy",
     "SDL3",
+    "acpica-tools",
     "almalinux-gpg-keys",
     "alternatives",
     "amd-gpu-firmware",
@@ -10815,6 +10830,7 @@ version = 4
     "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
+    "python3-defusedxml",
     "python3-deprecated",
     "python3-dnf",
     "python3-dnf-plugins-core",
@@ -10952,6 +10968,7 @@ version = 4
 "x86_64_v2" = [
     "Judy",
     "SDL3",
+    "acpica-tools",
     "almalinux-gpg-keys",
     "alternatives",
     "amd-gpu-firmware",
@@ -11432,6 +11449,7 @@ version = 4
     "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
+    "python3-defusedxml",
     "python3-deprecated",
     "python3-dnf",
     "python3-dnf-plugins-core",

@@ -391,6 +391,11 @@ xen-crashdump-analyser.key = "0d7b9cff81639563f25b2d03b897c8e2e7d952184eaa73b979
 xen-crashdump-analyser.evr = "2.6.3-1.2"
 xen-crashdump-analyser.requires."xen-crashdump-analyser" = ["glibc", "libgcc", "libstdc++"]
 
+# xenserver-status-report
+xenserver-status-report.build = 1
+xenserver-status-report.key = "85b611c671805828557f215f02f4fcb63a38ab58c5b6383c7e84e426a1d8cd56"
+xenserver-status-report.evr = "2.1.2-1.2"
+
 # xo-lite
 xo-lite.build = 1
 xo-lite.key = "b5ad1bd94cb84f8519be8ba4c3234e2d3e9c1dc4f31d0cd330930cf9e01c66c7"
