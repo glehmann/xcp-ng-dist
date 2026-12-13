@@ -738,9 +738,6 @@ version = 4
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 aarch64 185cb8b3a800aaa57f5b12a14a5581730064eb36edb0a21ee34dc4769016dfb5 desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 aarch64 9ecd8d0dfc83bb9e2a5e1a11fd22246b6db392c15cfe4eb0458ee7c2009dfefd lvm2"
-"device-mapper-devel" = "10:1.02.215-3.el10 aarch64 28675a577e3201fe2979879d408fef173181e4dbb44a1cd293eb10ee5b23c81d lvm2"
-"device-mapper-event" = "10:1.02.215-3.el10 aarch64 db83c429c80ef00ff642014d765062e1a192e5a2ba8e019c6370aee136c78353 lvm2"
-"device-mapper-event-libs" = "10:1.02.215-3.el10 aarch64 4434e2c3a543ba9316c6018bd1b27ad1830b04d07135ee1624977b6b4a269bbc lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 aarch64 51a68c5f63d70aaef87ed614a6e3d008c91095e4a2030c6a260350f8c0b49dac lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 aarch64 72d06ac5f4b9ddca44b2944394c1bf50acce858e125eb488a4d50b2d5b8f0f33 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 aarch64 032df291c5db79883528c65809c7301823cdf66929b159d88bb7fbc9b7558954 device-mapper-multipath"
@@ -985,6 +982,7 @@ version = 4
 "libdwarves1" = "1.31-1.el10 aarch64 894ce20519d34737a73774cc13d3a29f19f814ca1a167936a7949bd54f72c375 dwarves"
 "libeconf" = "0.6.2-4.el10 aarch64 64a52f6d3897a3831cc437e506ee7533bd4baa1b6ba0409935c70e208d76f264 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 aarch64 183cc585ad539ae4788e6ebc9d9269b78fd79a1e544467c672306447d2b8e29c libedit"
+"libedit-devel" = "3.1-52.20230828cvs.el10 aarch64 b46fc23ec2933ac32e661a53c474c280475a2370e6d05aea9fd626e179effd62 libedit"
 "libev" = "4.33-15.el10 aarch64 c1da3a89c81c70648345acb720996e7d621de56ea55b90afda1c2b7e0541bb5c libev"
 "libev-devel" = "4.33-15.el10 aarch64 53738027ede84c16f080d11b843baea8f997012e4f677660b1073bd6c2e783c5 libev"
 "libevent" = "2.1.13-1.el10_2 aarch64 22ef3aca098d62bce9e86ee8759a96c95f60a7a2ed61a81b9c156db3bb9d585b libevent"
@@ -1150,8 +1148,6 @@ version = 4
 "ltrace" = "0.7.91-53.el10.alma.1 aarch64 c7de75aed8a44ffafbadd0b3383224a291bcbc6fe1c529f68f991c1ce2635e68 ltrace"
 "lua-libs" = "5.4.8-1.el10 aarch64 d0eed609100dd19a4b1fa1d31bf0d5c2e11d0cf200fc27f6182f9d735138e9d5 lua"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
-"lvm2" = "10:2.03.41-3.el10 aarch64 e0ac48d99a784a11b70de2d17aec8bff9affc0f28291ac3a9cffa264d7b92b66 lvm2"
-"lvm2-libs" = "10:2.03.41-3.el10 aarch64 e4c00ade6a3ae8a52bd7eaf0a9d595b3aa39568a315ad108d620957cd5a99594 lvm2"
 "lz4-devel" = "1.9.4-8.el10 aarch64 aab6c52225e8b33d3bf0d72c9989bfe180d8eabd3377060e1c3a2667c7b372e0 lz4"
 "lz4-libs" = "1.9.4-8.el10 aarch64 f5a4df096215c09262d42d83cecc83d1980f803e0172c6495f82a6c90d292f12 lz4"
 "lzo" = "2.10-14.el10 aarch64 a39e0d55401d1c74e36f4f97957773d8be5ed3c5a295de75f8751b2b89a05490 lzo"
@@ -1739,9 +1735,6 @@ version = 4
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 x86_64_v2 89e81e1822d413f0529f05a8ae95c85a936ca7a9c18d353775030395de4b055c desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 x86_64_v2 73ac067268b1e68b11d60d19cbe6016991760df3d7dd3142bbb597b812fc7253 lvm2"
-"device-mapper-devel" = "10:1.02.215-3.el10 x86_64_v2 db23d502751e41fe8b8a064c0a589c567f820bf4b210c750f54c8b7a314961e8 lvm2"
-"device-mapper-event" = "10:1.02.215-3.el10 x86_64_v2 82b02e2b67d71c819dd03941cf7ffc08e729f9c3291494c64989d97f6b81d2b1 lvm2"
-"device-mapper-event-libs" = "10:1.02.215-3.el10 x86_64_v2 dcfb25955703d81aa518311ae950069c99455adae37a0a0988b204dbf4ec5291 lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 x86_64_v2 1f354731d6ea6ea5d9c4bfff39a0666e4b169eb1c6fc88a911c357fcda75a40c lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 x86_64_v2 f98d490514a060a10e7f3d35465e8986cb0faa93465931970aac7120129aa1d4 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 x86_64_v2 eb299d5e3db1d2a0b85dab97000fe683d7727d9975a4213df33d0cdaaa70957c device-mapper-multipath"
@@ -1984,6 +1977,7 @@ version = 4
 "libdwarves1" = "1.31-1.el10 x86_64_v2 72f7e5ae2f6ce9b85030417eb36d03ff11969780508ff89699c84a2cbb8042c3 dwarves"
 "libeconf" = "0.6.2-4.el10 x86_64_v2 96ae8779c56863dbc6bbec93b8ccebf101cc24fa16e516ca772eabd4d27bcf96 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 x86_64_v2 42721020101064bd8106878264cf1b547128ea705f3f8bf13434d53ded854072 libedit"
+"libedit-devel" = "3.1-52.20230828cvs.el10 x86_64_v2 d14f5adcb23a303f0828e7f4c5b11bf1abc42a92c4aca5705f9cb89eb56be0a6 libedit"
 "libev" = "4.33-15.el10 x86_64_v2 8bc95ea0dc93bf1cc97ea44f18ddafced9c64ccc0d74bbb243c7cc98997f41d3 libev"
 "libev-devel" = "4.33-15.el10 x86_64_v2 fe5988fa311f7341ea6c688934521120e9aa305be4057893388951251aec4a16 libev"
 "libevent" = "2.1.13-1.el10_2 x86_64_v2 d53b8fbfa85ac5c4d7cffcd711c38a594a648f1cd44a415caaa18f2d63ac15c4 libevent"
@@ -2148,8 +2142,6 @@ version = 4
 "ltrace" = "0.7.91-53.el10.alma.1 x86_64_v2 a0d126e5a4cdd27957e1ee96d4966306f37ad359b4da6b09580620b678be778a ltrace"
 "lua-libs" = "5.4.8-1.el10 x86_64_v2 f573267247c4b1896900ae2a128495fa8b875950571c5123103335b2d9aacb6c lua"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
-"lvm2" = "10:2.03.41-3.el10 x86_64_v2 86a159af2f0c372497efcb17800ec34508dc80f0595861e2648f52992dfebf7c lvm2"
-"lvm2-libs" = "10:2.03.41-3.el10 x86_64_v2 0100f72a1115644f488c4b7daf2b39517e792a23456d888158e72b5bd30b1d6c lvm2"
 "lz4-devel" = "1.9.4-8.el10 x86_64_v2 ed76352204f892bae207368e5bfe80ed8326d741f05c0f7adaa0055a0d1a60f0 lz4"
 "lz4-libs" = "1.9.4-8.el10 x86_64_v2 a0657ca2436584eb4457750517184b652ab4db63bf47a308cbc0a6893e48b0fd lz4"
 "lzo" = "2.10-14.el10 x86_64_v2 c877a6d9863a75c04dc9af854c17794b6ff3f2a752895f4d7979839ad5b5ad63 lzo"
@@ -3467,9 +3459,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "device-mapper",
-    "device-mapper-devel",
-    "device-mapper-libs",
     "emacs-filesystem",
     "expat",
     "flex",
@@ -3502,9 +3491,7 @@ version = 4
     "libmpc",
     "libpwquality",
     "libseccomp",
-    "libselinux-devel",
     "libsemanage",
-    "libsepol-devel",
     "libusb1",
     "libusb1-devel",
     "libutempter",
@@ -3520,9 +3507,6 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
-    "pcre2-devel",
-    "pcre2-utf16",
-    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -4284,6 +4268,59 @@ version = 4
     "python3-libs",
     "python3-pip-wheel",
     "tzdata",
+    "xxhash-libs",
+]
+"lvm2" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "device-mapper-persistent-data",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libedit",
+    "libedit-devel",
+    "libfdisk",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "mpdecimal",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
     "xxhash-libs",
 ]
 "nbd" = [
@@ -5510,11 +5547,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "dbus-libs",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -5556,7 +5588,6 @@ version = 4
     "libnl3",
     "libnl3-cli",
     "libnl3-devel",
-    "libnvme",
     "libpwquality",
     "libseccomp",
     "libsemanage",
@@ -5565,8 +5596,6 @@ version = 4
     "libxcrypt-devel",
     "libxkbcommon",
     "logrotate",
-    "lvm2",
-    "lvm2-libs",
     "lzo",
     "m4",
     "make",
@@ -5766,8 +5795,6 @@ version = 4
     "dbus-broker",
     "dbus-common",
     "dbus-libs",
-    "device-mapper",
-    "device-mapper-libs",
     "dmidecode",
     "dnf-data",
     "expat",
@@ -7155,9 +7182,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "device-mapper",
-    "device-mapper-devel",
-    "device-mapper-libs",
     "emacs-filesystem",
     "expat",
     "flex",
@@ -7192,9 +7216,7 @@ version = 4
     "libmpc",
     "libpwquality",
     "libseccomp",
-    "libselinux-devel",
     "libsemanage",
-    "libsepol-devel",
     "libubsan",
     "libusb1",
     "libusb1-devel",
@@ -7211,9 +7233,6 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
-    "pcre2-devel",
-    "pcre2-utf16",
-    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -7711,6 +7730,62 @@ version = 4
     "python3-libs",
     "python3-pip-wheel",
     "tzdata",
+    "xxhash-libs",
+]
+"lvm2" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "device-mapper-persistent-data",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libasan",
+    "libatomic",
+    "libblkid-devel",
+    "libbpf",
+    "libedit",
+    "libedit-devel",
+    "libfdisk",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libubsan",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "mpdecimal",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
     "xxhash-libs",
 ]
 "nbd" = [
@@ -8882,11 +8957,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "dbus-libs",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -8931,7 +9001,6 @@ version = 4
     "libnl3",
     "libnl3-cli",
     "libnl3-devel",
-    "libnvme",
     "libpwquality",
     "libseccomp",
     "libsemanage",
@@ -8941,8 +9010,6 @@ version = 4
     "libxcrypt-devel",
     "libxkbcommon",
     "logrotate",
-    "lvm2",
-    "lvm2-libs",
     "m4",
     "make",
     "mpdecimal",
@@ -9131,8 +9198,6 @@ version = 4
     "dbus-broker",
     "dbus-common",
     "dbus-libs",
-    "device-mapper",
-    "device-mapper-libs",
     "dmidecode",
     "dnf-data",
     "expat",
@@ -10425,10 +10490,6 @@ version = 4
     "dbus-common",
     "dbus-libs",
     "default-fonts-core-sans",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -10694,8 +10755,6 @@ version = 4
     "ltrace",
     "lua-libs",
     "lua-srpm-macros",
-    "lvm2",
-    "lvm2-libs",
     "lz4-libs",
     "m4",
     "make",
@@ -10930,6 +10989,7 @@ version = 4
     "sudo",
     "sysstat",
     "systemd",
+    "systemd-devel",
     "systemd-libs",
     "systemd-networkd",
     "systemd-pam",
@@ -11050,10 +11110,6 @@ version = 4
     "dbus-common",
     "dbus-libs",
     "default-fonts-core-sans",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -11316,8 +11372,6 @@ version = 4
     "ltrace",
     "lua-libs",
     "lua-srpm-macros",
-    "lvm2",
-    "lvm2-libs",
     "lz4-libs",
     "lzo",
     "m4",
@@ -11554,6 +11608,7 @@ version = 4
     "sudo",
     "sysstat",
     "systemd",
+    "systemd-devel",
     "systemd-libs",
     "systemd-networkd",
     "systemd-pam",

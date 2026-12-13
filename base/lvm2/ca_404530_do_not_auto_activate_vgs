@@ -1,0 +1,15 @@
+diff --git a/udev/69-dm-lvm.rules.in b/udev/69-dm-lvm.rules.in
+index f7a6eef8f..0f316d74c 100644
+--- a/udev/69-dm-lvm.rules.in
++++ b/udev/69-dm-lvm.rules.in
+@@ -27,6 +27,10 @@ ACTION=="remove", GOTO="lvm_end"
+ # Create /dev/disk/by-id/lvm-pv-uuid-<PV_UUID> symlink for each PV
+ ENV{ID_FS_UUID_ENC}=="?*", SYMLINK+="disk/by-id/lvm-pv-uuid-$env{ID_FS_UUID_ENC}"
+ 
++# XenServer does not want volume groups to be auto-activated
++# Entries left to simplify future upgrades.
++GOTO="lvm_end"
++
+ # If the PV is a special device listed below, scan only if the device is
+ # properly activated. These devices are not usable after an ADD event,
+ # but they require an extra setup and they are ready after a CHANGE event.
