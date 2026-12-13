@@ -1076,6 +1076,7 @@ version = 4
 "libsepol-devel" = "3.11-2.el10 aarch64 15fd925385f5b083da1fc4ea9e843aa963727c45707d731d1f66a22c3f0ad395 libsepol"
 "libserf" = "1.3.10-7.el10 aarch64 2c450b09c1c04d091159a40fd03fc4d91e5634053992a1632c6bb74974a77563 libserf"
 "libsmartcols" = "2.40.2-24.el10_3.24 aarch64 96986e623e55b786347164040991692573b11bf4fd6ba5ada69b7fedb5eb7685 util-linux"
+"libsmbclient" = "4.24.5-101.el10 aarch64 425de4d2955ca83e0d1afa2b85ba46b10552c269137ea2c6f10f1d3601a70b68 samba"
 "libsmi" = "0.4.8-43.el10 aarch64 d211e3d1acaacf794cd7a0876e05acbea0248d7b1ef4667c85db39f42fb76f31 libsmi"
 "libsolv" = "0.7.33-5.el10_2.alma.1 aarch64 d3b79b35f5b427c724ff7f0eebbbd2f1ed0f440c2bb70151756d1a7fda38ba28 libsolv"
 "libss" = "1.47.1-5.el10 aarch64 81c438d6aefb48dbc7f4d3af4ee76e573b71653368149fe9dd6b70acb8889c2c e2fsprogs"
@@ -1512,6 +1513,7 @@ version = 4
 "rsvg-pixbuf-loader" = "2.57.1-9.el10_3.10 aarch64 45bca6b66c4455ec2ae2f34400a5fd72b7e2cb70fd09dee1fd900047b17c9220 librsvg2"
 "rsync" = "3.5.0-3.el10_2 aarch64 083a290c8202305d7e47d055fce15fb023be49dd11e0bab9a828988db93b52ee rsync"
 "rust-toolset-srpm-macros" = "1.97.1-5.el10_3.alma.1 noarch b9ceefdd234c924e9e2f5275157d0f3abb21804e704d2a0294b86e35ea3b50f7 rust"
+"samba-client" = "4.24.5-101.el10 aarch64 f5d48e19d9390d7f84f67e4e27aeaf5ab90d91f55116a03536e561f08966042f samba"
 "samba-client-libs" = "4.24.5-101.el10 aarch64 ad52c266fd014cbea6cf72f07c501af6d631af3f6c92a0fcf52d687bf3a80f18 samba"
 "samba-common" = "4.24.5-101.el10 noarch 7ba018ee5005fa4578002140bf3e33ae0d68f2972d35cc15c09f6853e2cc4953 samba"
 "samba-common-tools" = "4.24.5-101.el10 aarch64 c30a90a8f7cab1513b290e095e8e8d7c1281f1136317aa97b450b07b62424bff samba"
@@ -1521,6 +1523,7 @@ version = 4
 "samba-libs" = "4.24.5-101.el10 aarch64 5316c43848322f1e4a41fcd781eb10f18fa26370dd7b6a358f6e065c2eabbbc7 samba"
 "samba-ndr-libs" = "4.24.5-101.el10 aarch64 d9055d168a64e7531b6d67fa3683c01d384bdd76aa803f84bdc2d173b465a78e samba"
 "samba-winbind" = "4.24.5-101.el10 aarch64 ef7026fd8ffa33010e33cf3b0c2d0b98386f3fec6532a5153f44966691fa0ef2 samba"
+"samba-winbind-clients" = "4.24.5-101.el10 aarch64 a5e12e906f47879c40cf263aa18eadb0691169866c72913438b9217b945f240a samba"
 "samba-winbind-modules" = "4.24.5-101.el10 aarch64 57931cb268c832c1717c9ff6fea96de575daedce2727d78cdc6e59b425c0157e samba"
 "screen" = "5.0.1-6.el10_2 aarch64 a7c21e6435299e307985f2dbaaecb3eb3284d61bc7d78a55db2c7f570492ee40 screen"
 "sdl12-compat" = "1.2.68-4.el10 aarch64 c7abf1573ecad074c31376b5fdfc505238a8a7d9a89057b6498107dbd6553e4a sdl12-compat"
@@ -2071,6 +2074,7 @@ version = 4
 "libsepol-devel" = "3.11-2.el10 x86_64_v2 311a3cda7e42b12f639539b15052012fc257e00a86dad5a19808ad613ceb5e40 libsepol"
 "libserf" = "1.3.10-7.el10 x86_64_v2 19f23e6558b0018e600e5729ee8eab2846ca385504d3db26b3262150e0eaff0e libserf"
 "libsmartcols" = "2.40.2-24.el10_3.24 x86_64_v2 2ce0cc70bf2eaa7c719dbc75b0fd8bec744da010754e68b77025ba58ef27cbc3 util-linux"
+"libsmbclient" = "4.24.5-101.el10 x86_64_v2 e94e6cf9fac7caa6795eb594e7969da867c5193b3c458933c39c2c930fca6bdf samba"
 "libsmi" = "0.4.8-43.el10 x86_64_v2 9b007e53df94dcdfa3a1b15c9a3dc7323bbe34bd2c980bf5a1611dbc6ab4a87b libsmi"
 "libsolv" = "0.7.33-5.el10_2.alma.1 x86_64_v2 e895ffa0c46f76581d290afd40baae1bc23e918e5216f18a707d4f2d3148afb2 libsolv"
 "libss" = "1.47.1-5.el10 x86_64_v2 28e7e5fd1fac104a5b523386e7d9b8bf82015160705afef0c121813207f42a5f e2fsprogs"
@@ -2528,6 +2532,7 @@ version = 4
 "rsvg-pixbuf-loader" = "2.57.1-9.el10_3.10 x86_64_v2 d65ff81525acbd20ead0238832d144e653c4b797582610146e4e7e1ba516dffa librsvg2"
 "rsync" = "3.5.0-3.el10_2 x86_64_v2 0ef43712db75150af848c2d4b7c0bf5afed44360f9c1e5232140fc0d819ddedf rsync"
 "rust-toolset-srpm-macros" = "1.97.1-5.el10_3.alma.1 noarch b9ceefdd234c924e9e2f5275157d0f3abb21804e704d2a0294b86e35ea3b50f7 rust"
+"samba-client" = "4.24.5-101.el10 x86_64_v2 97266ad2a043d336544d7010e2097f7a29f2340ec0beab0c5fdaad9bdd944c08 samba"
 "samba-client-libs" = "4.24.5-101.el10 x86_64_v2 862324bc09e43327ea11dff12573ecf5f13b7491f8fd824749c68e045e1a3ef2 samba"
 "samba-common" = "4.24.5-101.el10 noarch 7ba018ee5005fa4578002140bf3e33ae0d68f2972d35cc15c09f6853e2cc4953 samba"
 "samba-common-tools" = "4.24.5-101.el10 x86_64_v2 91877c62332003339d29995cf2fc018986c860e9eb26787c4b144ef3adaf60d7 samba"
@@ -2537,6 +2542,7 @@ version = 4
 "samba-libs" = "4.24.5-101.el10 x86_64_v2 5ce2b1ab1b0a462d0c5f5d9ec218d2d7d17801b375a85827fd033c2bb17bfff4 samba"
 "samba-ndr-libs" = "4.24.5-101.el10 x86_64_v2 2f24a399c9a8a91cc60f16c3d01c73530f084d15d89d4691eb110bf6c56e1fe2 samba"
 "samba-winbind" = "4.24.5-101.el10 x86_64_v2 21b6c2eaea1d116884783b440be62623ae98e778d5ea81297f543673ddda1374 samba"
+"samba-winbind-clients" = "4.24.5-101.el10 x86_64_v2 c0f63b103aa2341cb31f657174200922e8a9e1f50230394b7075fd955741e405 samba"
 "samba-winbind-modules" = "4.24.5-101.el10 x86_64_v2 3c87b60df88d5a727df4937f24179e4d53e91f0487e5bfed1204f85c84cc2a66 samba"
 "screen" = "5.0.1-6.el10_2.alma_altarch x86_64_v2 95d0d7f2f66bf600bcf4c9430f8b346049c555211b7665b436315966e23a2a6b screen"
 "sdl12-compat" = "1.2.68-4.el10 x86_64_v2 5cfa434312572bf2eb78a3dd0eed5b2790f46dfc76772cd7964ed196bad3cc50 sdl12-compat"
@@ -10633,6 +10639,7 @@ version = 4
     "libsemanage",
     "libsepol",
     "libsmartcols",
+    "libsmbclient",
     "libsmi",
     "libsolv",
     "libss",
@@ -10883,6 +10890,7 @@ version = 4
     "rsvg-pixbuf-loader",
     "rsync",
     "rust-toolset-srpm-macros",
+    "samba-client",
     "samba-client-libs",
     "samba-common",
     "samba-common-tools",
@@ -10892,6 +10900,7 @@ version = 4
     "samba-libs",
     "samba-ndr-libs",
     "samba-winbind",
+    "samba-winbind-clients",
     "samba-winbind-modules",
     "screen",
     "sdl12-compat",
@@ -11253,6 +11262,7 @@ version = 4
     "libsemanage",
     "libsepol",
     "libsmartcols",
+    "libsmbclient",
     "libsmi",
     "libsolv",
     "libss",
@@ -11313,6 +11323,7 @@ version = 4
     "man-db",
     "mc",
     "mdadm",
+    "memtest86+",
     "mpdecimal",
     "mpfr",
     "mt7xxx-firmware",
@@ -11502,6 +11513,7 @@ version = 4
     "rsvg-pixbuf-loader",
     "rsync",
     "rust-toolset-srpm-macros",
+    "samba-client",
     "samba-client-libs",
     "samba-common",
     "samba-common-tools",
@@ -11511,6 +11523,7 @@ version = 4
     "samba-libs",
     "samba-ndr-libs",
     "samba-winbind",
+    "samba-winbind-clients",
     "samba-winbind-modules",
     "screen",
     "sdl12-compat",

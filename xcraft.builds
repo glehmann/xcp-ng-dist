@@ -329,10 +329,8 @@ xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
 xcp-ng-deps.build = 1
-xcp-ng-deps.key = "21efc57570c8230db1bc7daae104ce637eb2962e98dd32273e36040958ae6a24"
-xcp-ng-deps.accepts = "19c5c9da6b5af81ea6895d54da85cde8c69887c6e76da988e6eadc80b2d39f92"
-xcp-ng-deps.reused = "identical"
-xcp-ng-deps.evr = "8.99-8"
+xcp-ng-deps.key = "4d30f0d95ef18b6f29bb73531192a5d9a2d0a2086555408e5857a0bd172c5327"
+xcp-ng-deps.evr = "8.99-9"
 
 # xcp-ng-generic-lib
 xcp-ng-generic-lib.build = 1

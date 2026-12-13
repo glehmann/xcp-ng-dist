@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -9,63 +9,57 @@ URL:            https://xcp-ng.org
 BuildArch:      noarch
 
 # core distro in addition to Alma's @core
-Requires: xcp-ng-release
-Requires: xcp-ng-release-config
 # Requires: almalinux-repos
 Requires: bzip2
 Requires: cronie-noanacron
 # Requires: gdisk
-# a noarch package: %ifarch tests the noarch target, %{_arch} the architecture of the build
-%if "%{_arch}" == "aarch64"
-Requires: grub2-efi-aa64
-Requires: grub2-efi-aa64-modules
-Requires: shim-aa64
-%else
-Requires: grub2-efi-x64
-Requires: grub2-efi-x64-modules
-Requires: shim-x64
-%endif
+Requires: grub2-efi
 Requires: kernel-xcpng
-Requires: nvme-cli
 Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
 Requires: smartmontools
 Requires: usbutils
 Requires: wget
-Requires: xen-hypervisor-elf
+Requires: which
+
+# core XCP-ng distro
 Requires: xcp-ng-config
+Requires: xcp-ng-release
+Requires: xcp-ng-release-config
+Requires: xen-hypervisor-elf
 
 # Additional niceties
 Requires: bash-completion
 Requires: cryptsetup
+Requires: file
 Requires: htop
 Requires: iftop
 Requires: lsof
 Requires: man-db
-# Requires: nano
-# Requires: memtest86+
+Requires: mdadm
+Requires: nano
 Requires: netcat
 # Requires: net-snmp
+Requires: nvme-cli
 Requires: openssh-clients
 Requires: parted
 # Requires: rsync
 Requires: screen
 Requires: strace
+# Requires: sudo
 Requires: systemtap-runtime
 Requires: tcpdump
 Requires: tmux
 Requires: traceroute
 Requires: unzip
 Requires: vim-minimal
-Requires: which
 Requires: zip
 
-# XCP-ng/XS utilities
-Requires: vcputune
-
 # deps that should live somewhere else
+Requires: chrony
 Requires: cifs-utils
+Requires: efibootmgr
 # xapi's firewall, iptables, but xapi only requires iptables-legacy: firewall-port saves the rules with the
 # iptables.init of iptables-services, which requires /usr/sbin/restorecon
 Requires: iptables-legacy
@@ -73,11 +67,6 @@ Requires: iptables-services
 Requires: iptables-utils
 Requires: policycoreutils
 Requires: iscsi-initiator-utils
-# /etc/sysconfig/fcoe, for xs-fcoe of xcp-ng-release-config, which the presets enable
-Requires: fcoe-utils
-# surely not only host-installer using it?
-Requires: chrony
-Requires: efibootmgr
 
 # hardware support
 # Requires: aic94xx-firmware
@@ -105,21 +94,11 @@ Requires: blktap
 # Requires: gpumon
 Requires: guest-templates-json
 Requires: guest-templates-json-data-linux
-Requires: guest-templates-json-data-windows
 Requires: guest-templates-json-data-other
+Requires: guest-templates-json-data-windows
 # Requires: host-upgrade-plugin
-Requires: mdadm
-Requires: nfs-utils
 Requires: rrdd-plugins
 Requires: sm-cli
-%if "%{_arch}" == "x86_64"
-# the UEFI variables of the x86 HVM guests
-Requires: varstored
-Requires: varstored-tools
-# the crash dumps of Xen, whose kexec is x86 only; xen-crashdump-analyser only Recommended by kexec-tools for now
-Requires: kexec-tools
-Requires: xen-crashdump-analyser
-%endif
 Requires: vncterm
 # Requires: vncsnapshot
 # Requires: wsproxy
@@ -133,42 +112,51 @@ Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
 Requires: xenopsd-cli
 Requires: xenopsd-xc
-# Requires: xenserver-status-report
+Requires: xenserver-status-report
 # Requires: xha
 Requires: xo-lite
 Requires: xsconsole
 
+# XAPI stack dependencies (most should instead be Req'd by other packages)
+Requires: e2fsprogs
+Requires: fcoe-utils
+Requires: nfs-utils
+Requires: samba-client
+Requires: samba-winbind-clients
+
+# XAPI stack add-ons
+Requires: irqbalance
+# Requires: kpatch
+Requires: vcputune
+# a noarch package: %ifarch tests the noarch target, %{_arch} the architecture of the build
+%if "%{_arch}" == "x86_64"
+# the UEFI variables of the x86 HVM guests
+Requires: varstored
+Requires: varstored-tools
+# the crash dumps of Xen, whose kexec is x86 only; xen-crashdump-analyser only Recommended by kexec-tools for now
+Requires: kexec-tools
+Requires: xen-crashdump-analyser
+Requires: memtest86+
+%endif
+
 # Required in the installed host by host-installer
 Requires: dnf-plugins-core
 
-# dropped from the list, possibly temporarily
+# Unversioned requires, sorted alphabetically, unreviewed
 # Requires: dracut-network
 # Requires: gnupg2
-# Requires: iproute-tc
 # Requires: ipset
-# Requires: irqbalance
-# Requires: kpatch
 # Requires: makedumpfile
-# Currently requires acpica-tools, also pulled by xenserver-status-report
 # Requires: pmtools
 # Requires: policycoreutils
 # Requires: redhat-lsb-core
 # Requires: redhat-lsb-submod-security
-# Requires: samba-client
-# Requires: samba-winbind-clients
-# Requires: sharutils
-# Requires: sudo
 # Requires: sysfsutils
 # Requires: sysstat
 # Requires: system-config-firewall-tui
 # Requires: vendor-update-keys
 # Requires: xdelta
 # Requires: xenserver-dracut
-
-# Default provider of libverto-module-base in CentOS 7, to ensure
-# reproducibility of the nfs-utils -> gssproxy -> libverto-module-base
-# chain, which is too weak
-# Requires: libverto-tevent
 
 %description
 This package has dependencies to all the packages that make a XCP-ng server.
@@ -200,8 +188,27 @@ fi
 %files
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9
+- Merge the master of xcp-ng-rpms, as the bitbake prototype has it: require xenserver-status-report, file, nano,
+  e2fsprogs, irqbalance, samba-client and samba-winbind-clients, and grub2-efi rather than the boot packages of
+  each architecture, which our grub provides
+- Still require iptables-legacy, iptables-services, iptables-utils and policycoreutils for the firewall of xapi,
+  and the firmware linux-firmware recommends
+- Require memtest86+ on x86_64 only, with varstored, kexec-tools and xen-crashdump-analyser
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-8
 - Require tmux, as the bitbake prototype does
+
+* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1 WIP
+- Base for 9.0 based on Alma 10
+- Include missing %%{dist} in Release
+- Drop Obsoletes clauses
+- Drop duplicate Requires that are or were pulled from other packages
+- Stop pulling obsolete packages
+- Include dnf-plugins-core
+- Pull xen-hypervisor-elf, as xen-hypervisor since 4.20 only contains EFI binaries
+- Directly pull xapi-core guest-templates-json, only pulled in 8.3 by indirect ways
+- Install more convenience packages: man-db netcat nvme-cli tmux
 
 * Fri Nov 27 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-7
 - Require fcoe-utils again, from AlmaLinux 10, for xs-fcoe, which fails at boot without its configuration
