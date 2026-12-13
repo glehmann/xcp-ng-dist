@@ -33,6 +33,9 @@ jobs:
       (vars.XCRAFT_ROLE == 'public' && !startsWith(github.ref_name, 'embargo/'))
       || (vars.XCRAFT_ROLE == 'private' && startsWith(github.ref_name, 'embargo/'))
     runs-on: ${{ matrix.runner }}
+    permissions:
+      # the runs of the commits of master a preview merges, waited for
+      actions: read
     # the CI key and the credentials of the bucket, in its environment, which only the branches built deploy to: a
     # branch changing this workflow cannot get them; main, of the version and maintenance branches, or private, of the
     # embargo branches, with the CI key too, the builds copied as they are once the embargo ends
@@ -132,6 +135,24 @@ jobs:
           restore-keys: xcraft-images-2-${{ matrix.arch }}-
       - if: steps.images.outputs.cache-matched-key != ''
         run: time podman load -q -i "$RUNNER_TEMP/images/images.tar"
+      # the builds of the commits of master a merge of a preview brings, which the Build workflow may still be making,
+      # and the preview shares for the packages it does not change: waited for, to fetch them rather than build them
+      # again, at another time, slightly different, as the pull requests do; once failed, cancelled, or after the
+      # timeout, the preview builds what they miss
+      - name: Wait for the builds of master merged
+        if: startsWith(github.ref_name, 'preview/')
+        timeout-minutes: 120
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for merged in $(git rev-parse 'HEAD^@' | tail -n +2); do
+            runs="repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$merged"
+            while [ "$(gh api "$runs" --jq '[.workflow_runs[] | select(.status != "completed")] | length')" -gt 0 ]; do
+              echo "waiting for the build of $merged"
+              sleep 60
+            done
+          done
       # signed once made, by the CI key
       # what the remote storage has is not built again, nor fetched, but for the builds of the others
       - run: xcraft build --locked --fetch=needed
