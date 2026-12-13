@@ -33,6 +33,9 @@ jobs:
     name: isos (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     environment: release
+    permissions:
+      # the runs of the Build workflow of the commit, waited for
+      actions: read
     concurrency:
       group: promote-${{ github.ref }}-${{ matrix.arch }}
     env:
@@ -45,6 +48,21 @@ jobs:
           persist-credentials: false
           # master and the maintenance branches, whose first-parent chains tell whose the commit is
           fetch-depth: 0
+      # the builds and the ISOs of the commit, which the Build workflow may still be making and pushing, like when the
+      # stage is promoted right after the commit landed: waited for, as nothing is built here; once failed, cancelled,
+      # or after the timeout, what the main bucket misses fails the promotion
+      - &wait
+        name: Wait for the build of the commit
+        timeout-minutes: 120
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$GITHUB_SHA"
+          while [ "$(gh api "$runs" --jq '[.workflow_runs[] | select(.status != "completed")] | length')" -gt 0 ]; do
+            echo "waiting for the build of $GITHUB_SHA"
+            sleep 60
+          done
       # of the version of the branch
       - &release
         name: Check the version
@@ -99,6 +117,9 @@ jobs:
       && (needs.isos.result == 'success' || (needs.isos.result == 'skipped' && !endsWith(github.ref_name, '/release')))
     runs-on: ubuntu-latest
     environment: ${{ endsWith(github.ref_name, '/release') && 'release' || 'main' }}
+    permissions:
+      # the runs of the Build workflow of the commit, waited for
+      actions: read
     # in the order of the pushes of the branch
     concurrency:
       group: promote-${{ github.ref }}
@@ -111,6 +132,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - *wait
       - *release
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
