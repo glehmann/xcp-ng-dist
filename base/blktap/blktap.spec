@@ -9,7 +9,7 @@ Name: blktap
 # XCP-ng: 3.55 after XenServer 9's 4.0, which we had
 Epoch: 1
 Version: 3.55.5
-Release: %{?xsrel}.4.2%{?dist}
+Release: %{?xsrel}.4.3%{?dist}
 License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
@@ -289,6 +289,10 @@ without requiring other libraries
 %{_libdir}/libblockcrypto.so.*
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.55.5-12.4.3
+- Merge 3.55.5-12.4 of xcp-ng-rpms again, from its master, as the bitbake prototype has it: the same, with
+  patch 0105 restyled
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1:3.55.5-12.4.2
 - Build on aarch64, with blktap 4.0.6's libc xattr functions and Xen's memory barriers
 
