@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.1%{?dist}
+Release: %{?xsrel}.3.2%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -67,6 +67,9 @@ Patch7: 0007-Add-xen_boot-module-for-x86_64_efi.patch
 Patch8: wait-before-drain.patch
 Patch9: fix-oob-write-in-chainloader.patch
 Patch10: sb-fix-nested-shim.patch
+
+#XCP-NG patches
+Patch11: revert-bump-version-to-2.13.patch
 
 BuildRequires:  gcc
 BuildRequires:  flex, bison, binutils, python
@@ -97,9 +100,6 @@ Provides: grub2-pc-modules
 Provides: grub2-tools
 Provides: grub2-tools-extra
 Provides: grub2-tools-minimal
-Provides: grub2-pc
-Provides: grub2-pc-modules
-
 
 # XCP-ng: Preserve grub-efi package (that contain EFI files)
 %global filespkg efi
@@ -120,12 +120,12 @@ Provides: shim-%{efiarch}
 # XCP-ng: xcp-ng-deps requires some not needed/desired packages (contains almalinux ref)
 Provides: efi-filesystem
 
-
 %description %{filespkg}
 The GRand Unified Bootloader (GRUB) is a highly configurable and customizable
 bootloader with modular architecture.  It support rich varietyof kernel formats,
 file systems, computer architectures and hardware devices.
 This package provides support for EFI systems.
+
 %endif
 
 %description
@@ -231,7 +231,7 @@ do
         TGT=$(echo $MODULE |sed "s,$RPM_BUILD_ROOT,.debugroot,")
 #        install -m 755 -D $BASE$EXT $TGT
 done
-%if 0%{?xcpng} >= 9
+%if 0%{?xcpng}
 # XCP-ng: install the unsigned image, XenServer SB signing key is not available
 install -m 755 %{grubefiname} $RPM_BUILD_ROOT/boot/efi/EFI/%{efidir}/%{grubefiname}
 %else
@@ -259,15 +259,6 @@ do
 done
 
 rm -rf $RPM_BUILD_ROOT%{_infodir}/dir
-
-# XCP-ng: ship the GRUB modules on the ESP, under the image prefix, so that
-# they can be loaded with insmod when Secure Boot is disabled.
-# With Secure Boot enabled, lockdown and the shim verifier refuse to load
-# modules from disk: only the modules built into the image are usable.
-install -m 755 -d $RPM_BUILD_ROOT/boot/efi/EFI/%{efidir}/%{grubefiarch}
-install -m 644 $RPM_BUILD_ROOT%{_libdir}/grub/%{grubefiarch}/*.mod \
-        $RPM_BUILD_ROOT%{_libdir}/grub/%{grubefiarch}/*.lst \
-        $RPM_BUILD_ROOT/boot/efi/EFI/%{efidir}/%{grubefiarch}/
 
 # Remove grub files
 rm -rf $RPM_BUILD_ROOT%{_libdir}/grub
@@ -306,6 +297,10 @@ rm -rf $RPM_BUILD_ROOT%{_infodir}/%{name}*
 rm -rf $RPM_BUILD_ROOT%{_mandir}/man1/*
 rm -rf $RPM_BUILD_ROOT%{_mandir}/man8/*
 
+# XCP-ng: Turn off test mode
+echo "grub's file used by host-installer to re-generate /etc/grub.d/xs_settings without XS__GRUB_TEST_ONLY" > installer-use-update-grub
+install -m 644 installer-use-update-grub $RPM_BUILD_ROOT%{_sysconfdir}/
+
 # Install xenserver grub-config generators
 install -D -m 755 %{SOURCE3} ${RPM_BUILD_ROOT}%{_sbindir}/update-grub
 install -D -m 644 %{SOURCE4} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/xs_settings
@@ -335,34 +330,40 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %config(noreplace) %{_sysconfdir}/%{name}-efi.cfg
 %dir /boot/efi/EFI/%{efidir}
 %attr(0755,root,root) /boot/efi/EFI/%{efidir}/*.efi
-/boot/efi/EFI/%{efidir}/%{grubefiarch}/
 %dir /boot/efi/EFI/%{efibootdir}
 %attr(0755,root,root) /boot/efi/EFI/%{efibootdir}/%{grubefibootname}
 %ghost %config(noreplace) /boot/efi/EFI/%{efidir}/grub.cfg
+# XCP-ng: File used by host-installer to generate xs_settings without test mode
+%config %{_sysconfdir}/installer-use-update-grub
+
 %doc COPYING
 
 %{?_cov_results_package}
 
-%posttrans
+# XCP-ng: Turn test file generation off
+%posttrans %{?filespkg}
 %{_sbindir}/update-grub || :
 
-%transfiletriggerin -- /boot
+%transfiletriggerin %{?filespkg} -- /boot
 %{_sbindir}/update-grub || :
 
-%transfiletriggerpostun -- /boot
+%transfiletriggerpostun %{?filespkg} -- /boot
 %{_sbindir}/update-grub || :
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2
+- Merge XCPNG-3614/master of xcp-ng-rpms, as the bitbake prototype has it, rather than cop/9-Modules-Loading:
+  installer-use-update-grub for host-installer, the update of grub.cfg by the triggers of grub-efi, and the version
+  2.12 in the binaries, without the GRUB modules on the ESP
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.1
 - Epoch 2, after AlmaLinux's grub 1:2.12-22, which we had
 - Build for aarch64 too: arm64-efi, grubaa64.efi and BOOTAA64.EFI, without multiboot2, x86 only
 - The release in the SBAT entry without the number of the build, the same for the same sources
 - Unpack the sources in a directory without the version, for the compiler cache across versions
 
-* Wed Dec 02 2026 Philippe Coval <philippe.coval@vates.tech> - 2.12-17.3 - WIP
-- Ship GRUB modules on the ESP for loading with Secure Boot disabled
-
-* Tue Dec 01 2026 Philippe Coval <philippe.coval@vates.tech> - 2.12-17.2 - WIP
+* Tue Dec 01 2026 Philippe Coval <philippe.coval@vates.tech> - 2.12-17.2
+- Add installer-use-update-grub for host-installer to turn off test mode of update-grub
 - Add grub subpackage depending on grub-efi for XCP-ng 9+
 - Reintroduce grub-efi package for create-install-image
 - Override alma packages: grub2-*, efi-filesystem, shim-x64.
@@ -372,11 +373,10 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 - Remove VLAN networking patches now part of upstream grub 2.12
 - Keep EFI/BOOT/BOOTX64.EFI fallback for now, moved to shim by XenServer
 - Disable XenServer SB signing when building for XCP-ng
-- Ship GRUB modules on the ESP so they can be loaded when Secure Boot is disabled
 - Add gcc to BuildRequires, replace crt1.o file dependency with glibc-devel
 - Document the upstream grub commit the source tarball comes from
 - Use a grub.xcpng SBAT entry instead of grub.xs
-- Sync with XenServer 2.12-17
+- Revert upstream "Bump version to 2.13" so the binaries report 2.12
 - *** Upstream changelog ***
   * Tue Sep 29 2026 Tim Smith <tim.smith@citrix.com> - 2.12-17
   - CA-432037 Use the corrrect filename for the debug hypervisor

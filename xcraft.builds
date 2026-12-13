@@ -54,10 +54,8 @@ edk2.evr = "202608-1.1"
 
 # grub
 grub.build = 1
-grub.key = "79bc8b8c2fb59944922fd586e46287c4998eb0a23ca3f8fb85b2c6b4341174af"
-grub.accepts = "23325241198bb4d9a3dfa63eb283e261cf60c7797ab116077dd78cf7f7727e60"
-grub.reused = "identical"
-grub.evr = "2:2.12-17.3.1"
+grub.key = "934b8fdd0a700df70d766f4f1d0d427a4ad5853e6560d04fd36fdc282eb6d2f4"
+grub.evr = "2:2.12-17.3.2"
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
 
