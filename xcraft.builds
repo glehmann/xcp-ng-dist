@@ -9,8 +9,10 @@ biosdevname.evr = "0.7.3-6.3"
 biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
-blktap.build = 2
-blktap.key = "5f87820fc11ec88378cbd1575770cd6054e71cf9046ac60863d46668201e2457"
+blktap.build = 1
+blktap.key = "49771a653dd10b7052a2414c6a2ddf1467f8d7db831c3e9b0ca07a538e25db56"
+blktap.accepts = "5f87820fc11ec88378cbd1575770cd6054e71cf9046ac60863d46668201e2457"
+blktap.reused = "identical"
 blktap.evr = "1:3.55.5-12.4.2"
 blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
@@ -261,23 +263,21 @@ vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
-xapi.build = 3
-xapi.key = "83e5d2c5dcb00d784a7712b6e5ea0d73515ba529da2614b9b50f73d1b7cc2134"
-xapi.evr = "26.19.0-2.8"
+xapi.build = 1
+xapi.key = "ae2b452c0695bf26a45050de6bb6a356986cb6a464ec5a7ef91e0f204e896b5c"
+xapi.evr = "26.19.0-2.9"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."message-switch" = ["glibc", "libev", "openssl-libs"]
 xapi.requires."message-switch-devel" = ["message-switch", "ocaml", "ocaml-runtime", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."python3-xapi-storage" = ["python3"]
 xapi.requires."qcow-stream-tool" = ["glibc", "libev"]
-xapi.requires."rrdd-plugins" = ["glibc", "libev", "libffi", "xen-dom0-libs"]
 xapi.requires."sm-cli" = ["glibc", "gmp", "libev", "libffi", "libxcrypt", "pam-libs", "pciutils-libs", "xxhash-libs"]
 xapi.requires."squeezed" = ["glibc", "xen-dom0-libs"]
 xapi.requires."varstored-guard" = ["glibc", "libev", "openssl-libs"]
 xapi.requires."vhd-tool" = ["glibc", "libev", "openssl-libs", "python3"]
 xapi.requires."wsproxy" = ["glibc", "libev"]
 xapi.requires."xapi-client-devel" = ["ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
-xapi.requires."xapi-core" = ["bash", "glibc", "gmp", "libev", "libffi", "libxcrypt", "pam-libs", "pciutils-libs", "python3", "xxhash-libs"]
 xapi.requires."xapi-datamodel-devel" = ["ocaml", "ocaml-runtime", "xapi-client-devel", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."xapi-doc" = ["bash"]
 xapi.requires."xapi-idl-devel" = ["forkexecd-devel", "glibc", "message-switch-devel", "ocaml", "ocaml-runtime", "xapi-client-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -292,10 +292,6 @@ xapi.requires."xapi-xe" = ["glibc"]
 xapi.requires."xcp-networkd" = ["glibc", "libffi"]
 xapi.requires."xcp-rrdd" = ["glibc", "python3", "xen-dom0-libs"]
 xapi.requires."xcp-rrdd-devel" = ["forkexecd-devel", "glibc", "message-switch-devel", "ocaml", "ocaml-runtime", "xapi-client-devel", "xapi-idl-devel", "xapi-libs-devel", "xcp-rrdd", "xs-opam-repo"]
-xapi.requires."xenopsd" = ["bash", "glibc", "libev", "python3"]
-xapi.requires."xenopsd-cli" = ["glibc", "xenopsd"]
-xapi.requires."xenopsd-simulator" = ["glibc", "xenopsd"]
-xapi.requires."xenopsd-xc" = ["glibc", "openssl-libs", "xen-dom0-libs", "xenopsd"]
 
 # xcp-clipboardd
 xcp-clipboardd.build = 2
@@ -321,7 +317,7 @@ xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver",
 
 # xcp-featured
 xcp-featured.build = 4
-xcp-featured.key = "92c81abc9827a48c8e4147dd29fea2c84985fc314bcb383bb8b6a22825197bdf"
+xcp-featured.key = "7e2b24e642c8b8e1cd9ad7c6bf1bc835f18a6f29f501ba04235671b2f32d2c24"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 

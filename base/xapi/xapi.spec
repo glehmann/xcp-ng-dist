@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.8%{?dist}
+Release: 2%{?xsrel}.9%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -70,8 +70,13 @@ Patch1005: 0005-xcp-ng-update-db-tunnel-protocol-from-other-config.patch
 Patch1006: 0006-xcp-ng-do-not-change-rsyslog-configuration.patch
 # Drop this when upstream feature flag is enabled
 Patch1007: 0007-xcp-ng-xapi.conf-Switch-to-optimized-data-cluster-fo.patch
+# PR 7408: fix ovs-vsctl calls on openvswitch >= 3.6.0
+Patch1008: 0008-xenopsd-common.py-run-should-log-stderr-content.patch
+Patch1009: 0009-xenopsd-add-unit-tests-for-common.py-run.patch
+Patch1010: 0010-fix-ovs-vsctl-calls-on-openvswitch-3.6.0.patch
+
 # the dates of the builds from SOURCE_DATE_EPOCH: the same builds for the same sources
-Patch1008: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
+Patch1011: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
 
 # Xapi compiles to a baseline of Xen 4.21
 
@@ -296,8 +301,10 @@ Requires:       sm >= 3.0.12-2
 
 Requires:       python3-scapy
 Requires:       jemalloc
-Requires:       swtpm >= 0.7.3-4
-Requires:       swtpm-tools
+
+# XCP-ng: Change Requires to xcp-ng specfic packages
+Requires:       swtpm-xcpng >= 0.7.3-4
+Requires:       swtpm-tools-xcpng
 
 %description -n xenopsd
 Simple VM manager for the xapi toolstack.
@@ -1493,9 +1500,20 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.9
+- Merge 26.19.0-2.5 of xcp-ng-rpms, as the bitbake prototype has it: require swtpm-xcpng, and fix xapi with
+  openvswitch 3.6.0
+- Number our patch of the dates of the build 1011, after those of upstream, which take 1008 to 1010
+
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.8
 - Create the group certusers, of gid 204, which gencert gives xapi-ssl.pem, and the installer needs to upgrade
 - Rotate the log of rrdd-plugins only when there is one, as rsyslog, which writes it, is not installed
+
+* Fri Dec 04 2026 Sebastien Rodot <sebastien.rodot@vates.tech> - 26.19.0-2.5
+- Add patches to fix xapi if running with openvswitch>=3.6.0
+
+* Fri Dec 04 2026 Thierry Escande <thierry.escande@vates.tech> - 26.19.0-2.4
+- Change swtpm Requires to swtpm-xcpng
 
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.7
 - Require oxenstored again, now a package of its own, which obsoletes xen-oxenstored
