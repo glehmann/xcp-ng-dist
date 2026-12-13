@@ -1,7 +1,7 @@
 Name:           branding-xcp-ng
 Version:        8.99.0
 # When increasing the first number, also update the hash if needed
-Release:        4.50287bb%{?autorev}
+Release:        5.50287bb%{?autorev}
 Summary:        XCP-ng branding
 License:        ISC
 URL:            https://github.com/xcp-ng/branding-xcp-ng
@@ -11,6 +11,10 @@ URL:            https://github.com/xcp-ng/branding-xcp-ng
 # export VER=8.3.0; git archive --format tgz master . --prefix branding-xcp-ng-$VER/ -o /path/to/SOURCES/branding-xcp-ng-$VER.tar.gz
 # Document the git hash of the commit corresponding to the tarball in the Release tag. Example: 2.d5ffe4d.
 Source0:        https://github.com/xcp-ng/branding-xcp-ng/archive/v%{version}/branding-xcp-ng-%{version}.tar.gz
+
+# patch to 50287bb
+Patch000:       0001-Update-copyright-year-to-2026.patch
+
 BuildArch:      noarch
 Requires:       python3
 
@@ -41,6 +45,15 @@ This package contains branding information for XCP-ng.
 %{_usrsrc}/branding/LICENSES
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-5.50287bb
+- Merge 8.99.0-3.50287bb of xcp-ng-rpms, as the bitbake prototype has it: the archive of 219ab5b, with a patch
+  updating COPYRIGHT_YEARS up to 2026, rather than the archive of 50287bb
+- Fix the day of the 8.99.0-3.50287bb changelog entry, Web, which rpm rejects
+
+* Wed Dec 09 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99.0-3.50287bb
+- Update COPYRIGHT_YEARS up to 2026, using a patchfile to sync with sha1
+  mentioned in Release
+
 * Sun Dec 06 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99.0-4.50287bb
 - COPYRIGHT_YEARS up to 2026
 
