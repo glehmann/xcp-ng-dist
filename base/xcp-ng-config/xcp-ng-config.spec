@@ -306,6 +306,7 @@ fi
   in 90-default.preset, with only what differs from them in 89-default.preset, enable iptables.service again,
   and disable iscsi-starter and iscsi-onboot
 - Still disable getty@.service, which the presets of systemd enable
+- Edit the arguments in xs_settings with xen-cmdline, then run update-grub
 
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3
 - Move the presets from xcp-ng-release-presets, with disable * after those of systemd
