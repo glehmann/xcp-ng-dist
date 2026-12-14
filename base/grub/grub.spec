@@ -342,6 +342,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 - Add grub subpackage depending on grub-efi for XCP-ng 9+
 - Reintroduce grub-efi package for create-install-image
 - Override alma packages: grub2-*, efi-filesystem, shim-x64.
+- Use XCP-ng instead of XenServer in boot menu entries
 
 * Tue Nov 24 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 2.12-17.1
 - Sync with XenServer 2.12-17

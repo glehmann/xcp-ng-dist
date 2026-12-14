@@ -97,7 +97,7 @@ EOF
 
 function menuentry_main {
 cat << EOF
-menuentry "XenServer - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION}" {
+menuentry "XCP-ng - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION}" {
     search --label --set root ${XS__ROOTDISK_LABEL}
     xen_hypervisor ${XEN_IMG}.${XEN_FMT} ${XS__XEN_MAIN_PARAMS}
     xen_module ${VMLINUZ} ${XS__KERNEL_MAIN_PARAMS}
@@ -110,7 +110,7 @@ function menuentry_serial {
 # The menuentry for serial boot must end with the string "(Serial)" exactly
 # because there are libraries which parse the GRUB config looking for it.
 cat << EOF
-menuentry "XenServer - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION} - (Serial)" {
+menuentry "XCP-ng - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION} - (Serial)" {
     search --label --set root ${XS__ROOTDISK_LABEL}
     xen_hypervisor ${XEN_IMG}.${XEN_FMT} ${XS__XEN_SERIAL_PARAMS}
     xen_module ${VMLINUZ} ${XS__KERNEL_SERIAL_PARAMS}
@@ -123,7 +123,7 @@ function menuentry_safe {
 # The menuentry for "safe mode" must end with the string "Safe Mode" exactly
 # because there are libraries which parse the GRUB config looking for it.
 cat << EOF
-menuentry "XenServer - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION} - Safe Mode" {
+menuentry "XCP-ng - Xen ${XEN_VERSION}, Linux ${LINUX_VERSION} - Safe Mode" {
     search --label --set root ${XS__ROOTDISK_LABEL}
     xen_hypervisor ${XEN_IMG}.${XEN_FMT} ${XS__XEN_SAFEMODE_PARAMS}
     xen_module ${VMLINUZ} ${XS__KERNEL_SAFEMODE_PARAMS}
