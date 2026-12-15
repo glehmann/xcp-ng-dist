@@ -18,6 +18,17 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-push, manual]
+      - id: xcraft-lint
+        name: rpmlint finds no errors in the specs changed
+        # It lints the specs that the commits pushed change, each given to xcraft lint by --spec. The development
+        # builds only show the errors of rpmlint, while the final builds of CI fail on them.
+        entry: sh -c 'for f; do set -- "$@" --spec "$f"; shift; done; exec uv run xcraft lint "$@"' --
+        language: system
+        files: ^base/[^/]+/[^/]+\.spec$
+        # The specs of xe-guest-utilities are sources of xcp-ng-pv-tools.spec, which defines their macros: rpmlint
+        # cannot parse them alone, and CI only lints the main spec of each package.
+        exclude: ^base/xcp-ng-pv-tools/xe-guest-utilities
+        stages: [pre-push, manual]
       - id: xcraft-sources
         name: push the source archives no URL serves
         entry: uv run xcraft push sources --unfetchable --to auto
