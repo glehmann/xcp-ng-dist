@@ -86,6 +86,8 @@ iptables-epel.requires."iptables-legacy-libs" = ["glibc"]
 iptables-epel.requires."iptables-services" = ["bash", "iptables-legacy"]
 iptables-epel.provides."iptables-legacy-devel" = ["pkgconfig(libip4tc) = %{version}", "pkgconfig(libip6tc) = %{version}"]
 iptables-epel.provides."iptables-legacy-libs" = ["libip4tc.so.2()(64bit)", "libip6tc.so.2()(64bit)"]
+iptables-epel.aarch64.provides."iptables-legacy-devel" = []
+iptables-epel.aarch64.provides."iptables-legacy-libs" = []
 
 # ipxe
 ipxe.build = 2
@@ -415,7 +417,7 @@ xen-crashdump-analyser.requires."xen-crashdump-analyser" = ["glibc", "libgcc", "
 xenserver-status-report.build = 1
 xenserver-status-report.key = "ea728e805e65bded1bdb485f7a3300a95de81cfad85dab4a8b07f44d0998c609"
 xenserver-status-report.evr = "2.1.2-1.2.2"
-xenserver-status-report.requires."xenserver-status-report" = ["coreutils-single"]
+xenserver-status-report.requires."xenserver-status-report" = ["python3"]
 
 # xo-lite
 xo-lite.build = 1
