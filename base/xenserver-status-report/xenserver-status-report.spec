@@ -4,7 +4,7 @@
 Summary:        A program that generates status reports for a XenServer host
 Name:           xenserver-status-report
 Version: 2.1.2
-Release: 1%{?xsrel}.2.1%{?dist}
+Release: 1%{?xsrel}.2.2%{?dist}
 License:        GPLv2+
 Source0: xenserver-status-report-2.1.2.tar.gz
 # XCP-ng patches. We keep rebasing on XenServer's package: these patches
@@ -22,6 +22,8 @@ BuildArch:      noarch
 %if 0%{?xenserver} < 9
 BuildRequires:  help2man
 %endif
+# XCP-ng: for %%py3_shebang_fix
+BuildRequires:  python3-devel
 BuildRequires:  python3-defusedxml
 # Same code is used for XS8/python2 and XS9/python3
 # we disable the shebang check here
@@ -97,6 +99,8 @@ diagnosing issues.
 
 %prep
 %autosetup -p1 -n %{name} -C
+# XCP-ng: python3 rather than env python3, which rpmlint refuses
+%py3_shebang_fix %{bin0_name}
 
 %build
 %install
@@ -132,6 +136,9 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 %endif
 
 %changelog
+* Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.1.2-1.2.2
+- Run xen-bugtool with python3 rather than env python3
+
 * Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.1.2-1.2.1
 - Unpack the sources in a directory without the version, for the compiler cache
 

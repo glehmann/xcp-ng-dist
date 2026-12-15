@@ -9,8 +9,8 @@ biosdevname.evr = "0.7.3-6.3"
 biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
-blktap.build = 2
-blktap.key = "c0a8c18c307ce3d4c813dbee4d162b087b706f8ccf095f9352ef130cb76d6690"
+blktap.build = 3
+blktap.key = "27dbcd357aceb06d809f0fd81ae694d0a70198d6f7415f7d0956d188f2aa9f36"
 blktap.evr = "1:3.55.5-12.4.3"
 blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
@@ -31,8 +31,8 @@ dev86.evr = "0.16.21-34"
 dev86.requires."dev86" = ["bash", "glibc"]
 
 # dhcp
-dhcp.build = 2
-dhcp.key = "41464d36596bb53788911cb6008788b3368f77df4cc3d958ccf7f129c8347bf5"
+dhcp.build = 3
+dhcp.key = "10ba567eee1695f4490fd4dc968055113e25c04d39514df46d11b27247846803"
 dhcp.evr = "12:4.4.3-23.2"
 dhcp.requires."dhcp-client" = ["bash", "dhcp-common", "glibc", "libcap-ng"]
 dhcp.requires."dhcp-relay" = ["dhcp-common", "glibc", "libcap-ng", "systemd-libs"]
@@ -51,8 +51,8 @@ edk2.key = "19e6e263a87b34eaf169b478cd1d125b73cdbfb3a5e5c0813762ce1cffa98aa0"
 edk2.evr = "202608-1.1"
 
 # grub
-grub.build = 2
-grub.key = "356a2c888e47536c33a8717c5e6a9bf2c8969414f41b9972fa838e0d5071cab2"
+grub.build = 3
+grub.key = "394d6f437ece4ef3adb836a33a20878aa94e00ca46afcea02a03f702538eaa9a"
 grub.evr = "2:2.12-17.3.2"
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
@@ -70,15 +70,15 @@ guest-templates-json.requires."guest-templates-json-data-pv" = ["guest-templates
 guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-templates-json"]
 
 # host-installer
-host-installer.build = 2
-host-installer.key = "efed69c667877f2c3b117d2571d69e18e20968aaca2dd41ac693694823444b57"
+host-installer.build = 3
+host-installer.key = "10f2a69dfcd57a49c8dcd3481da7ed119f64c3b317767da562192f31d7688900"
 host-installer.evr = "11.2.0-1.1.13"
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
 # iptables-epel
-iptables-epel.build = 3
-iptables-epel.key = "4d9f608babb1f8fc2ab32b6d2c4270e5bfe8b8a2735b4f6b45e026ae0519f833"
+iptables-epel.build = 4
+iptables-epel.key = "4d252cb3f7d83f9153e0793dafcb67d5156760735aa3cbb29bdd11bd257acb1a"
 iptables-epel.evr = "1.8.11-7.1.1"
 iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "iptables-libs"]
 iptables-epel.requires."iptables-legacy-devel" = ["iptables-legacy-libs", "pkgconf-pkg-config"]
@@ -100,8 +100,8 @@ kernel.requires."perf-xcpng" = ["bash", "elfutils-libelf", "elfutils-libs", "gli
 kernel.requires."python3-perf-xcpng" = ["elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "python3", "python3-libs", "xz-libs", "zlib-ng-compat"]
 
 # kexec-tools
-kexec-tools.build = 3
-kexec-tools.key = "5b0257ef33ad801e56b1ec5c7978cf84b5daf05279136cb0db4e905d9900592a"
+kexec-tools.build = 4
+kexec-tools.key = "3e61ec0e1c66a7ce950c968f7af50d6633f252988e7d19da4ef75d0b02d99b69"
 kexec-tools.evr = "0:2.0.29-8.2.1"
 kexec-tools.requires."kexec-tools" = ["bash", "glibc", "xen-dom0-libs", "zlib-ng-compat"]
 
@@ -116,8 +116,8 @@ libempserver.requires."libempserver-devel" = ["libempserver"]
 
 # lvm2
 lvm2.build = 1
-lvm2.key = "deb2acec71f83191651a61d9ffb23b62f467611029b6b061a3572e2ef17190a7"
-lvm2.evr = "11:2.03.25-5.1.2"
+lvm2.key = "568fecc886035e21676ffde0a4a002f35982a23e7b973f6ccc0c1ac3b4e5033a"
+lvm2.evr = "11:2.03.25-5.1.3"
 lvm2.requires."device-mapper" = ["bash", "device-mapper-libs", "glibc"]
 lvm2.requires."device-mapper-devel" = ["device-mapper", "device-mapper-libs", "pkgconf-pkg-config", "systemd-devel"]
 lvm2.requires."device-mapper-libs" = ["device-mapper", "glibc", "systemd-libs"]
@@ -129,8 +129,8 @@ lvm2.provides."device-mapper-libs" = ["libdevmapper.so.1.02()(64bit)", "libdevma
 lvm2.provides."lvm2-libs" = ["liblvm2cmd.so.2.03()(64bit)"]
 
 # nbd
-nbd.build = 2
-nbd.key = "f53fab294d597b8c6c9b122f6899d2c0658b0b3dbda421f420e5bfdeb68fe8f5"
+nbd.build = 3
+nbd.key = "72c2c5ea4329fbbc964e10261b2b2a8ff802fa13bb85d07a722e875d4de2a2ab"
 nbd.evr = "3.25-2.3"
 nbd.requires."nbd" = ["glib2", "glibc", "gnutls", "libnl3"]
 
@@ -165,8 +165,8 @@ opam.evr = "2.5.2-1.2"
 opam.requires."opam" = ["glibc", "libgcc", "libstdc++"]
 
 # openvswitch
-openvswitch.build = 4
-openvswitch.key = "80b933b5730d154c07e99c497e10023e83ea38e1c40f8ead07234a7e225ecc0b"
+openvswitch.build = 5
+openvswitch.key = "dbc21feab50341a5cd3ccbedd3da3890aab681841540870c6c6d08b94f1ee078"
 openvswitch.evr = "3.7.1-3.7"
 openvswitch.requires."openvswitch" = ["bash", "glibc", "libcap-ng", "openssl-libs", "python3", "unbound-libs"]
 openvswitch.requires."openvswitch-devel" = ["openvswitch", "pkgconf-pkg-config"]
@@ -214,8 +214,8 @@ qemu.evr = "0:10.1.0-1.6"
 qemu.requires."qemu" = ["glib2", "glibc", "libaio", "libgcc", "libjpeg-turbo", "libpng", "libseccomp", "libselinux", "libusb1", "pixman", "python3", "xen-dom0-libs", "xen-libs", "zlib-ng-compat"]
 
 # sm
-sm.build = 2
-sm.key = "5d4c65177d351b7286c75936b0d357092154a8c76e68ad62cc093b795cc83fbd"
+sm.build = 3
+sm.key = "7c6c4cc1071cee01dd5c6809c7938502a24ed35f8c8d6b7e21e83abc99555077"
 sm.evr = "1:3.2.12-25.3.2"
 sm.requires."sm" = ["bash", "glibc", "libgomp", "python3", "sm-fairlock"]
 sm.requires."sm-fairlock" = ["glibc", "python3"]
@@ -266,14 +266,14 @@ vmss.evr = "1.2.2-1.2"
 vmss.requires."vmss" = ["python3"]
 
 # vncterm
-vncterm.build = 2
-vncterm.key = "1d9d007d84191e84097ba5338b9065a427ab4816b4fcd816516d610f9fffc365"
+vncterm.build = 3
+vncterm.key = "b1bffc0f63c0abb6ae12d4eb12ba8fcbbc268183101c0278dc204c75c7918187"
 vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
-xapi.build = 3
-xapi.key = "af2b6e64b42a111f6fe7245c4c2a3f9d620404c30849a14a4c30887191df40c0"
+xapi.build = 4
+xapi.key = "45ebc9077c25be54bfb7bb184e58dbf285f4f464f6ee6292ed2f15c32e0c76ff"
 xapi.evr = "26.19.0-2.9"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -333,8 +333,8 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 5
-xcp-featured.key = "6df2c77e4c1ebf600dadc7aa7796705b1fda93d7d0eed4f7aa9f86fc58ed3fe3"
+xcp-featured.build = 6
+xcp-featured.key = "ddcd039ee1eae2cc669a83235255c65e49f7acf4d9348d09195fda85632517f8"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
@@ -359,8 +359,8 @@ xcp-ng-generic-lib.requires."xcp-ng-generic-lib" = ["glibc", "zlib-ng-compat"]
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "xcp-ng-generic-lib"]
 
 # xcp-ng-pv-tools
-xcp-ng-pv-tools.build = 2
-xcp-ng-pv-tools.key = "be57f05472c702c3ab2d79c674524581c338ab52d841bcd2916c05fd6e165194"
+xcp-ng-pv-tools.build = 3
+xcp-ng-pv-tools.key = "3baa08d7324c8cb3e57cc3c7accd646ad2841c9d707a0220cc94930a3a87d987"
 xcp-ng-pv-tools.evr = "8.3-22"
 xcp-ng-pv-tools.requires."xcp-ng-pv-tools" = ["bash"]
 
@@ -413,8 +413,8 @@ xen-crashdump-analyser.requires."xen-crashdump-analyser" = ["glibc", "libgcc", "
 
 # xenserver-status-report
 xenserver-status-report.build = 1
-xenserver-status-report.key = "a7919d434a313b2ad5a38922185aee36ded19b3685321ca8db26963e78a963f8"
-xenserver-status-report.evr = "2.1.2-1.2.1"
+xenserver-status-report.key = "ea728e805e65bded1bdb485f7a3300a95de81cfad85dab4a8b07f44d0998c609"
+xenserver-status-report.evr = "2.1.2-1.2.2"
 xenserver-status-report.requires."xenserver-status-report" = ["coreutils-single"]
 
 # xo-lite
@@ -438,7 +438,7 @@ xs-opam-src.reused = "identical"
 xs-opam-src.evr = "5.1.0-5.1"
 
 # xsconsole
-xsconsole.build = 2
-xsconsole.key = "14c73d17b11c01b9055135cf06627695ac1c51bbec796d7d3814b440e66e130f"
+xsconsole.build = 3
+xsconsole.key = "64168c663a0160de3ab47b8aad17d06a17de444f574629d9564284f4d2bdf070"
 xsconsole.evr = "11.1.4-1.1.4"
 xsconsole.requires."xsconsole" = ["bash"]
