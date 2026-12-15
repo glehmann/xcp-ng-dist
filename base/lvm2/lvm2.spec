@@ -54,7 +54,7 @@ Name: lvm2
 # XCP-ng: XenServer's 2.03.25 after AlmaLinux's 10:2.03.41, which we had
 Epoch: 11
 Version: %{lvm2_version}
-Release: %{?xsrel}.1.2%{?dist}
+Release: %{?xsrel}.1.3%{?dist}
 License: GPL-2.0-only
 Provides: xenserver-lvm2
 URL: https://sourceware.org/lvm2
@@ -420,7 +420,8 @@ This package contains shared lvm2 libraries for applications.
 
 %files libs
 %defattr(555,root,root,555)
-%license COPYING.LIB
+# XCP-ng: the license files are not executable, unlike the libraries, as rpmlint requires
+%attr(644,-,-) %license COPYING.LIB
 %{_libdir}/liblvm2cmd.so.*
 %if %{with dm-event}
 %{_libdir}/libdevmapper-event-lvm2.so.*
@@ -551,7 +552,8 @@ This package contains the device-mapper shared library, libdevmapper.
 
 %files -n device-mapper-libs
 %defattr(555,root,root,555)
-%license COPYING COPYING.LIB
+# XCP-ng: the license files are not executable, unlike the libraries, as rpmlint requires
+%attr(644,-,-) %license COPYING COPYING.LIB
 %{_libdir}/libdevmapper.so.*
 
 %if %{with dm-event}
@@ -602,7 +604,8 @@ libdevmapper-event.
 
 %files -n device-mapper-event-libs
 %defattr(555,root,root,555)
-%license COPYING.LIB
+# XCP-ng: the license files are not executable, unlike the libraries, as rpmlint requires
+%attr(644,-,-) %license COPYING.LIB
 %{_libdir}/libdevmapper-event.so.*
 
 %package -n device-mapper-event-devel
@@ -645,6 +648,9 @@ An extensive functional testsuite for LVM2.
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11:2.03.25-5.1.3
+- Make the license files not executable
+
 * Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11:2.03.25-5.1.2
 - Unpack the sources in a directory without the version, for the compiler cache
 
