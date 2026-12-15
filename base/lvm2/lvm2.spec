@@ -54,7 +54,7 @@ Name: lvm2
 # XCP-ng: XenServer's 2.03.25 after AlmaLinux's 10:2.03.41, which we had
 Epoch: 11
 Version: %{lvm2_version}
-Release: %{?xsrel}.1.1%{?dist}
+Release: %{?xsrel}.1.2%{?dist}
 License: GPL-2.0-only
 Provides: xenserver-lvm2
 URL: https://sourceware.org/lvm2
@@ -121,7 +121,7 @@ or more physical volumes and creating one or more logical volumes
 (kind of logical partitions) in volume groups.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 %{?_cov_prepare}
 
 %build
@@ -645,6 +645,9 @@ An extensive functional testsuite for LVM2.
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11:2.03.25-5.1.2
+- Unpack the sources in a directory without the version, for the compiler cache
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11:2.03.25-5.1.1
 - Epoch 11, for the hosts to upgrade from AlmaLinux's 10:2.03.41, and for our packages to replace AlmaLinux's in the
   build roots
