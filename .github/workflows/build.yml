@@ -59,6 +59,17 @@ jobs:
           # maintenance branch or a preview, whose commits are told from its version branch's by their first-parent
           # chains
           fetch-depth: ${{ !contains(github.ref_name, '/') && 2 || 0 }}
+      - &previous
+        name: Check the build IDs against the branch before the push
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # the commit built before, rather than the first parent: a push of several commits builds only its head, so
+          # the numbers of the others were never given; zeros for a new branch, which keeps the first parent; xcraft
+          # keeps it too, with a warning, when the commit can't be fetched, like after a force push
+          [ -n "${BEFORE//0/}" ] || exit 0
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BEFORE" || true
+          printf 'XCRAFT_PREVIOUS=%s\n' "$BEFORE" >> "$GITHUB_ENV"
       - &number
         name: Number against the maintenance branch or the preview
         if: contains(github.ref_name, '/')
@@ -233,6 +244,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: ${{ !contains(github.ref_name, '/') && 2 || 0 }}
+      - *previous
       - *number
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
         with:
