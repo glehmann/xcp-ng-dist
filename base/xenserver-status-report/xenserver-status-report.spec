@@ -4,7 +4,7 @@
 Summary:        A program that generates status reports for a XenServer host
 Name:           xenserver-status-report
 Version: 2.1.2
-Release: 1%{?xsrel}.2%{?dist}
+Release: 1%{?xsrel}.2.1%{?dist}
 License:        GPLv2+
 Source0: xenserver-status-report-2.1.2.tar.gz
 # XCP-ng patches. We keep rebasing on XenServer's package: these patches
@@ -96,7 +96,7 @@ The %{name} package collects various system configuration and state to aid in
 diagnosing issues.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 
 %build
 %install
@@ -132,6 +132,9 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 %endif
 
 %changelog
+* Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.1.2-1.2.1
+- Unpack the sources in a directory without the version, for the compiler cache
+
 * Fri Dec 04 2026 Yann Dirson <yann.dirson@vates.tech> - 2.1.2-1.2
 - Comment out hwloc-bugtool-plugin dependency
 
