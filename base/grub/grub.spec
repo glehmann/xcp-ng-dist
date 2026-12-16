@@ -354,6 +354,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %changelog
 * Wed Dec 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.4
 - Build the Btrfs driver into the image, for a Btrfs root
+- Find the files of the menu in the Btrfs subvolume of /boot
 
 * Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3
 - Use XCP-ng instead of XenServer in the boot menu entries
