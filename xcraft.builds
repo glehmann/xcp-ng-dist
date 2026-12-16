@@ -51,9 +51,9 @@ edk2.reused = "identical"
 edk2.evr = "202608-1.1"
 
 # grub
-grub.build = 4
-grub.key = "1bf92cff8f246f77345160f96fa2c1c0fe7c5053140cd52b918d7da63f119280"
-grub.evr = "2:2.12-17.3.2"
+grub.build = 1
+grub.key = "afbdbecd772de706ccdfcf4825163e9e3e86c9182cd99ad64ce646a1e4e3ddec"
+grub.evr = "2:2.12-17.3.3"
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
 
@@ -70,11 +70,9 @@ guest-templates-json.requires."guest-templates-json-data-pv" = ["guest-templates
 guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-templates-json"]
 
 # host-installer
-host-installer.build = 3
-host-installer.key = "10f2a69dfcd57a49c8dcd3481da7ed119f64c3b317767da562192f31d7688900"
-host-installer.accepts = "74edbed3cc594b0364fa204e83ccc584e328d5042ee866049f6eb8f7b4f4391d"
-host-installer.reused = "identical"
-host-installer.evr = "11.2.0-1.1.13"
+host-installer.build = 1
+host-installer.key = "206f619c9dbc2cca9666e53120b530a5c1ceff82a24a563255db676f7bd85626"
+host-installer.evr = "11.2.0-1.1.14"
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
@@ -266,6 +264,8 @@ vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 # xapi
 xapi.build = 5
 xapi.key = "bdefa00c0c4507e65dc8d911c5299de992e176c0d81d10353e632f6edfd6ebb9"
+xapi.accepts = "0a8afc1f5cc94fd7afcd70b6c81fad3e2452f05ea9f1b55e0997818d6dad671d"
+xapi.reused = "identical"
 xapi.evr = "26.19.0-2.9"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -327,11 +327,9 @@ xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
-xcp-ng-config.build = 2
-xcp-ng-config.key = "c02c1c573fac625a03a80f42d9c7084973d00f8e7278bfe147194e4a2599168e"
-xcp-ng-config.accepts = "95ace7be4293f9a84274edc09a252a9998d41580769cd0bebdc5d4a27303b77b"
-xcp-ng-config.reused = "identical"
-xcp-ng-config.evr = "0-3.1"
+xcp-ng-config.build = 1
+xcp-ng-config.key = "2dc851b09e6fac090e9bbed30ba9d545a82afb8a2da099a6daf9d1cde556c07d"
+xcp-ng-config.evr = "0-3.2"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps

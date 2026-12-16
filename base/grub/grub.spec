@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.2%{?dist}
+Release: %{?xsrel}.3.3%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -174,6 +174,7 @@ sed -e 's/@@VERSION@@/%{version}/g' -e 's/@@RELEASE@@/%{source_release}/g' < %{S
 # not the entire list of included modules, only the direct dependencies.
 GRUB_MODULES="\
     boot            $(: Needed to boot) \
+    btrfs           $(: Load xen, kernel from /boot on a Btrfs root) \
     chain           $(: Needed for chainloading, e.g. during testing) \
     configfile      $(: Load config files) \
     efifwsetup      $(: Allow rebooting into the firmware setup menu) \
@@ -351,6 +352,10 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
+* Wed Dec 16 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3
+- Build the Btrfs driver into the image, for a Btrfs root
+- Find the files of the menu in the Btrfs subvolume of /boot
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2
 - Merge XCPNG-3614/master of xcp-ng-rpms, as the bitbake prototype has it, rather than cop/9-Modules-Loading:
   installer-use-update-grub for host-installer, the update of grub.cfg by the triggers of grub-efi, and the version

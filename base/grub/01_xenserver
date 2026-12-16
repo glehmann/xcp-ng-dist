@@ -133,6 +133,11 @@ EOF
 }
 
 ##################################################
+# GRUB reads the paths from the top of the filesystem, but /boot can be in a
+# Btrfs subvolume, like /@root/boot. The paths of the menu start with the root
+# of the mount of /boot in its filesystem, which is / without subvolume.
+BOOT="$(/usr/bin/findmnt -n -o FSROOT -T /boot)"
+BOOT="${BOOT%/}/boot"
 XEN_FMT=efi
 # There is only one "latest" Xen for legacy boot symlinks
 XEN_LN=""
@@ -183,11 +188,11 @@ do
             KERNEL_LN[$LINUX_SHORT_VERSION]="done"
         fi
 
-        VMLINUZ="/boot/vmlinuz-${LINUX_VERSION}"
-        INITRD="/boot/initrd-${LINUX_VERSION}.img"
+        VMLINUZ="${BOOT}/vmlinuz-${LINUX_VERSION}"
+        INITRD="${BOOT}/initrd-${LINUX_VERSION}.img"
 
         XEN_VERSION=${XEN_FOUND_VERSION}
-        XEN_IMG="/boot/xen-${XEN_VERSION}"
+        XEN_IMG="${BOOT}/xen-${XEN_VERSION}"
 
         # Two initial entries which are used to cover the usual default boot.
         # These are present so that we don't have to put the default entry into
@@ -214,7 +219,7 @@ do
         # Menu for the debug version. The installed file just uses "-d" rather than
         # "-debug"
         XEN_VERSION="${XEN_FOUND_VERSION}-d"
-        XEN_IMG="/boot/xen-${XEN_VERSION}"
+        XEN_IMG="${BOOT}/xen-${XEN_VERSION}"
         echo "submenu \"[MENU] Xen ${XEN_FOUND_VERSION}-debug,  Linux ${LINUX_VERSION}\" {"
         echo
             menuentry_main
@@ -229,10 +234,10 @@ do
         # kernel, but until we have multiboot Xen we don't use this yet anyway.
         if [ -e "/boot/vmlinuz-fallback" ]; then
             XEN_VERSION=${XEN_FOUND_VERSION}
-            XEN_IMG="/boot/xen-${XEN_VERSION}"
+            XEN_IMG="${BOOT}/xen-${XEN_VERSION}"
             LINUX_VERSION="fallback"
-            VMLINUZ="/boot/vmlinuz-${LINUX_VERSION}"
-            INITRD="/boot/initrd-${LINUX_VERSION}.img"
+            VMLINUZ="${BOOT}/vmlinuz-${LINUX_VERSION}"
+            INITRD="${BOOT}/initrd-${LINUX_VERSION}.img"
             echo "submenu \"[MENU] Xen ${XEN_FOUND_VERSION},  Linux (Fallback)\" {"
             echo
                 menuentry_main

@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.13%{?xsrel}%{?dist}
+Release: 1.1.14%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -73,6 +73,10 @@ Patch2001: 0023-Show-the-stable-id-and-path-of-the-disks-for-the-ans.patch
 Patch2003: 0025-Resolve-the-single-label-names-through-DNS-in-the-ins.patch
 Patch2004: 0026-Build-the-host-s-and-the-fallback-initrds-at-the-sam.patch
 Patch2005: 0027-answerfile-fallback-false-on-bootloader-for-faster-t.patch
+Patch2006: 0028-Use-Btrfs-for-host-filesystems.patch
+Patch2007: 0029-Use-snapshot-ready-Btrfs-root-subvolumes.patch
+Patch2008: 0030-Install-private-live-system-snapshot-and-restore-com.patch
+Patch2009: 0031-Create-answerfile-requested-system-snapshots-using-p.patch
 
 # This is where we get 'multipath.conf' from
 BuildRequires: device-mapper-multipath
@@ -87,7 +91,7 @@ Requires: systemd-networkd
 Requires: systemd-resolved
 
 # partitioning tools
-Requires: gdisk kpartx e2fsprogs dosfstools
+Requires: gdisk kpartx e2fsprogs dosfstools btrfs-progs
 
 # CUI interface
 Requires: python3-newt
@@ -269,6 +273,9 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Wed Dec 16 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.14
+- Use Btrfs for host filesystems, with answerfile-requested system snapshots
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.13
 - Merge the bitbake prototype's branch again, with its patches renumbered: fail when a package to install is
   missing, create the software RAID degraded with one disk only, and on more than 2 disks
