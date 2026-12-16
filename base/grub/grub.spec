@@ -354,6 +354,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %changelog
 * Wed Dec 16 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3
 - Build the Btrfs driver into the image, for a Btrfs root
+- Find the files of the menu in the Btrfs subvolume of /boot
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2
 - Merge XCPNG-3614/master of xcp-ng-rpms, as the bitbake prototype has it, rather than cop/9-Modules-Loading:
