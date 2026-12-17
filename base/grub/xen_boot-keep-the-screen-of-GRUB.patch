@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 18:17:07 +0100
+Subject: [PATCH] xen_boot: keep the screen of GRUB with -basevideo and -quiet
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+xen_boot started xen.efi without options but -cfg. Xen then set the
+largest modes of the text console and of the GOP, which cleared the
+screen: an image GRUB drew, like the splash of the boot, disappeared
+as soon as Xen started. Xen also printed its version, and the
+addresses of the kernel and of the ramdisk, on the console of EFI.
+
+With -basevideo, Xen keeps the mode GRUB set, and what it drew, until
+dom0 draws on the framebuffer. With -quiet, which the xen package of
+XCP-ng adds, it prints only its errors.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ grub-core/loader/efi/xen_boot.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/loader/efi/xen_boot.c b/grub-core/loader/efi/xen_boot.c
+index 776240f..64c1a94 100644
+--- a/grub-core/loader/efi/xen_boot.c
++++ b/grub-core/loader/efi/xen_boot.c
+@@ -509,10 +509,15 @@ xen_boot (void)
+       return err;
+     }
+ 
++  /*
++   * -basevideo keeps the video mode GRUB set, and what it drew, like the image of the splash. Without it, Xen sets the
++   * largest modes of the text console and of the GOP, which clears the screen. With -quiet, Xen prints only its errors
++   * over it.
++   */
+   return grub_arch_efi_linux_boot_image_dp (xen_boot_address_align (xen_hypervisor_start,
+ 							            xen_hypervisor_align),
+ 					 xen_hypervisor_size,
+-					 "dummy -cfg=xen.cfg",
++					 "dummy -basevideo -quiet -cfg=xen.cfg",
+                                          fs_handle,
+                                          (grub_efi_device_path_t *) &dp);
+ }

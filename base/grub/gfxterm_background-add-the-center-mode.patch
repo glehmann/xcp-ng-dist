@@ -1,0 +1,106 @@
+From 3a72d71dcc310bf2278f5e6a13ac76a3840c03f0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 21:53:14 +0100
+Subject: [PATCH] gfxterm_background: add the center mode to background_image
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+background_image stretches the image to the screen, or draws it at the
+top-left corner of the screen. The center mode draws it at its size,
+at the center of the screen, and the color of its top-left pixel fills
+the rest of the screen. A splash drawn the same way, like the logo of
+a plymouth theme, can then replace the image of GRUB without a change
+on the screen, whatever the size of the screen.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ docs/grub.texi                      |  4 ++-
+ grub-core/term/gfxterm_background.c | 46 ++++++++++++++++++++++++++++-
+ 2 files changed, 48 insertions(+), 2 deletions(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 34b3484..367d8ee 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -6562,9 +6562,11 @@ is controlled by environment variables @var{color_normal}, @var{color_highlight}
+ @node background_image
+ @subsection background_image
+ 
+-@deffn Command background_image [[@option{--mode} @samp{stretch}|@samp{normal}] file]
++@deffn Command background_image [[@option{--mode} @samp{stretch}|@samp{normal}|@samp{center}] file]
+ Load background image for active terminal from @var{file}. Image is stretched
+ to fill up entire screen unless option @option{--mode} @samp{normal} is given.
++With @option{--mode} @samp{center}, the image keeps its size, at the center of
++the screen, and the color of its top-left pixel fills the rest of the screen.
+ Without arguments remove currently loaded background image. Background image
+ can be changed only when using @samp{gfxterm} for terminal output.
+ 
+diff --git a/grub-core/term/gfxterm_background.c b/grub-core/term/gfxterm_background.c
+index a0e2d51..d94a8b0 100644
+--- a/grub-core/term/gfxterm_background.c
++++ b/grub-core/term/gfxterm_background.c
+@@ -52,11 +52,46 @@ static const struct grub_arg_option background_image_cmd_options[] =
+        may not know the word stretch or normal I recommend
+        putting the translation either here or in "Background image mode."
+        string.  */
+-     N_("stretch|normal"),
++     N_("stretch|normal|center"),
+      ARG_TYPE_STRING},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
++/* Put the bitmap at the center of a bitmap of the size of the screen, filled
++   with the color of its top-left pixel.  */
++static grub_err_t
++center_bitmap (struct grub_video_bitmap **bitmap)
++{
++  struct grub_video_bitmap *src = *bitmap, *dst;
++  unsigned int bpp = src->mode_info.bytes_per_pixel;
++  unsigned int w = src->mode_info.width, h = src->mode_info.height;
++  unsigned int width, height, x, y;
++  grub_uint8_t *d;
++
++  grub_gfxterm_get_dimensions (&width, &height);
++  if (!bpp || w > width || h > height)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       N_("the image cannot be centered on the screen"));
++  if (grub_video_bitmap_create (&dst, width, height,
++                                src->mode_info.blit_format) != GRUB_ERR_NONE)
++    return grub_errno;
++
++  d = dst->data;
++  for (x = 0; x < width; x++)
++    grub_memcpy (d + x * bpp, src->data, bpp);
++  for (y = 1; y < height; y++)
++    grub_memcpy (d + y * dst->mode_info.pitch, d, width * bpp);
++  for (y = 0; y < h; y++)
++    grub_memcpy (d + ((height - h) / 2 + y) * dst->mode_info.pitch
++                 + (width - w) / 2 * bpp,
++                 (grub_uint8_t *) src->data + y * src->mode_info.pitch,
++                 w * bpp);
++
++  grub_video_bitmap_destroy (src);
++  *bitmap = dst;
++  return GRUB_ERR_NONE;
++}
++
+ static grub_err_t
+ grub_gfxterm_background_image_cmd (grub_extcmd_context_t ctxt,
+                                    int argc, char **args)
+@@ -112,6 +147,15 @@ grub_gfxterm_background_image_cmd (grub_extcmd_context_t ctxt,
+                   }
+               }
+           }
++      else if (grub_strcmp (state[BACKGROUND_CMD_ARGINDEX_MODE].arg,
++                            "center") == 0
++               && center_bitmap (&grub_gfxterm_background.bitmap)
++                  != GRUB_ERR_NONE)
++        {
++          grub_video_bitmap_destroy (grub_gfxterm_background.bitmap);
++          grub_gfxterm_background.bitmap = 0;
++          return grub_errno;
++        }
+ 
+       /* If bitmap was loaded correctly, display it.  */
+       if (grub_gfxterm_background.bitmap)

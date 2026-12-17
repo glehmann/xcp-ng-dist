@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.2.1%{?dist}
+Release: %{?xsrel}.3.2.2%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -70,6 +70,8 @@ Patch10: sb-fix-nested-shim.patch
 
 #XCP-NG patches
 Patch11: revert-bump-version-to-2.13.patch
+Patch12: xen_boot-keep-the-screen-of-GRUB.patch
+Patch13: gfxterm_background-add-the-center-mode.patch
 
 BuildRequires:  gcc
 BuildRequires:  flex, bison, binutils, python
@@ -177,9 +179,12 @@ GRUB_MODULES="\
     chain           $(: Needed for chainloading, e.g. during testing) \
     configfile      $(: Load config files) \
     efifwsetup      $(: Allow rebooting into the firmware setup menu) \
+    efi_gop         $(: Draw the image of the splash, with gfxterm) \
     efinet          $(: Allow GRUB to load files from the network when PXE booting) \
     ext2            $(: Load xen, kernel from /boot) \
     fat             $(: Load grub.cfg from ESP) \
+    gfxterm         $(: Draw the image of the splash) \
+    gfxterm_background $(: Draw the image of the splash) \
     gzio            $(: Decompress xen.gz) \
     halt            $(: Allow shutting down from GRUB) \
     iso9660         $(: Load xen, kernel from ISO during installation) \
@@ -187,11 +192,13 @@ GRUB_MODULES="\
     minicmd         $(: Provides a few basic GRUB commands) \
     normal          $(: Basic GRUB functionality) \
     part_gpt        $(: Allow reading GPT partition tables) \
+    png             $(: Load the image of the splash) \
     reboot          $(: Allow rebooting from GRUB) \
     search          $(: Support for the search command to set the root variable as needed) \
     search_fs_file  $(: Used for setting the root based on the presence of a file when installing from USB) \
     search_label    $(: Used for setting the root on an installed system based on a filesystem label) \
     serial          $(: Configure the serial console) \
+    sleep           $(: Wait for Esc, which shows the menu, under the image of the splash) \
     test            $(: Provides the test command which is used to evaluate an expression) \
     tftp            $(: Allow GRUB to load files from a TFTP server when PXE booting) \
     xen_boot        $(: Used for booting xen.efi) \
@@ -351,6 +358,13 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.2
+- Draw the image of the splash while GRUB waits to boot the default entry, and show the menu on Esc
+- Add the center mode to background_image, to draw the logo of plymouth where plymouth draws it
+- Keep the screen of GRUB in Xen with -basevideo and -quiet
+- Draw nothing from Xen on the screen in the default entry, with console=none
+- Show the status of the units only on failures in the default entry, with systemd.show_status=error
+
 * Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.1
 - The splash of plymouth on the default boot entry, with quiet and plymouth.ignore-serial-consoles, like in XCP-ng 8.3
 

@@ -48,15 +48,19 @@ export XS__XEN_CONSOLE_VGA="console=vga"
 # Serial port specification is 0-based for GRUB, but 1-based for the kernel
 COM_PORT="com$(( ${XS__SERIAL_PORT} + 1 ))"
 export XS__XEN_CONSOLE_SERIAL="${COM_PORT}=${XS__SERIAL_BAUD},8n1 console=${COM_PORT},vga"
-export XS__XEN_MAIN_PARAMS="${XS__XEN_CORE} ${XS__XEN_CONSOLE_VGA} ${XS__XEN_SHARED}"
+# XCP-ng: Xen draws nothing on the screen in the default entry, which keeps the image of the splash that GRUB drew. Its
+# messages stay in its ring, which xl dmesg shows.
+export XS__XEN_MAIN_PARAMS="${XS__XEN_CORE} console=none ${XS__XEN_SHARED}"
 export XS__XEN_SERIAL_PARAMS="${XS__XEN_CORE} ${XS__XEN_CONSOLE_SERIAL} ${XS__XEN_SHARED}"
 export XS__XEN_SAFEMODE_PARAMS="${XS__XEN_CORE} ${XS__XEN_CONSOLE_SERIAL} ${XS__XEN_SAFEMODE}"
 
 export XS__KERNEL_CONSOLE_VGA="console=hvc0 console=tty0"
 export XS__KERNEL_CONSOLE_SERIAL="console=tty0 console=hvc0"
 # XCP-ng: the splash of plymouth on the default entry, like in 8.3, which shows only with splash. The serial consoles
-# keep the messages of the boot.
-export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE} quiet splash plymouth.ignore-serial-consoles"
+# keep the messages of the boot. systemd shows the status of the units only on failures, rather than until plymouth
+# starts in the initrd, as ShowStatus=yes of xcp-ng-config makes it: plymouth hides it after. systemd ignores the
+# rd.systemd.show_status of the initrd only.
+export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE} quiet splash plymouth.ignore-serial-consoles systemd.show_status=error"
 export XS__KERNEL_SERIAL_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_CORE}"
 export XS__KERNEL_SAFEMODE_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_SAFEMODE}"
 
@@ -93,6 +97,31 @@ fi
 
 if [ -n "$override_entry" ]; then
         set default=$override_entry
+fi
+
+EOF
+
+# XCP-ng: GRUB draws the logo of plymouth while it waits to boot the entry of the VGA console, at the center of the
+# screen, where plymouth draws it. Xen keeps it on the screen, and the kernel too, until plymouth draws it again. GRUB has no font for gfxterm, so Esc shows
+# the menu on the text console.
+cat << EOF
+if [ -z "\$override_entry" -a "\$default" = 0 -a "\$timeout" -gt 0 ]; then
+    if search --no-floppy --label --set=splash_root ${XS__ROOTDISK_LABEL}; then
+        if terminal_output gfxterm serial; then
+            if background_image -m center (\$splash_root)/usr/share/plymouth/themes/xcp-ng/logo.png; then
+                # gfxterm draws the image at its next refresh, which clear makes: sleep draws nothing
+                clear
+                if sleep --interruptible \$timeout; then
+                    set timeout=0
+                    set timeout_style=hidden
+                else
+                    terminal_output serial console
+                fi
+            else
+                terminal_output serial console
+            fi
+        fi
+    fi
 fi
 
 EOF
