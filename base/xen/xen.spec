@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.11%{?dist}
+Release: %{?xsrel}.11.1%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -206,6 +206,9 @@ Patch1005: xsa543.patch
 
 # the same xen.efi for the same sources: strip wrote the current time in its PE header
 Patch1006: xcpng-strip-efi-keep-timestamp.patch
+
+# -quiet of xen.efi, which GRUB passes: the console of EFI shows only the errors, over the splash GRUB drew
+Patch1007: xcpng-efi-quiet.patch
 
 # ARM patches
 Patch2001: 0001-xen-numa-fix-the-per-node-NUMA-additions-for-non-NUM.patch
@@ -1246,6 +1249,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.11.1
+- Add -quiet to xen.efi, to print only the errors over the splash of GRUB
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.11
 - Merge 4.21.2-3.5 of xcp-ng-rpms, as the bitbake prototype has it: fixes for XSA-542 and XSA-543
 - Number xcpng-strip-efi-keep-timestamp.patch 1006, after the patches of the XSAs, which take 1004 and 1005
