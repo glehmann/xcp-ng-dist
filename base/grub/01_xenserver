@@ -54,7 +54,9 @@ export XS__XEN_SAFEMODE_PARAMS="${XS__XEN_CORE} ${XS__XEN_CONSOLE_SERIAL} ${XS__
 
 export XS__KERNEL_CONSOLE_VGA="console=hvc0 console=tty0"
 export XS__KERNEL_CONSOLE_SERIAL="console=tty0 console=hvc0"
-export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE}"
+# XCP-ng: the splash of plymouth on the default entry, like in 8.3, which shows only with splash. The serial consoles
+# keep the messages of the boot.
+export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE} quiet splash plymouth.ignore-serial-consoles"
 export XS__KERNEL_SERIAL_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_CORE}"
 export XS__KERNEL_SAFEMODE_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_SAFEMODE}"
 

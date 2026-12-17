@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.2%{?dist}
+Release: %{?xsrel}.3.2.1%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -351,6 +351,9 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.1
+- The splash of plymouth on the default boot entry, with quiet and plymouth.ignore-serial-consoles, like in XCP-ng 8.3
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2
 - Merge XCPNG-3614/master of xcp-ng-rpms, as the bitbake prototype has it, rather than cop/9-Modules-Loading:
   installer-use-update-grub for host-installer, the update of grub.cfg by the triggers of grub-efi, and the version
