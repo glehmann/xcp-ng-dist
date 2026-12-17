@@ -54,7 +54,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 11.1%{dist}
+Release: 11.2%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -524,6 +524,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11.2
+- Defer the takeover of the framebuffer by fbcon until text shows: the image of GRUB stays until the splash of
+  plymouth
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11.1
 - The devices of the framebuffers, /dev/fb*, like in 8.3's 4.19, where CONFIG_FB gave them: plymouth draws on efifb's,
   which has no DRM driver under Xen. It changes the kABI of 65 symbols of the framebuffers, of fbcon, of the LCD class
