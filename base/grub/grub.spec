@@ -56,6 +56,9 @@ Source3: update-grub
 Source4: xs_settings
 Source5: 01_xenserver
 Source6: 02_memtest86
+# XCP-ng: the glyphs of the ASCII fallback font, which gfxterm draws the text with, as no font file can be loaded with
+# secure boot
+Source7: https://ftp.gnu.org/gnu/unifont/unifont-18.0.02/unifont-18.0.02.pcf.gz
 Patch0: 00045-efi-disallow-fallback-to-legacy-Linux-loader-when-shim.patch
 Patch1: 0001-efi-Add-EFI-string-comparison-function.patch
 Patch2: 0002-efi-Add-filesystem-definitions.patch
@@ -72,6 +75,8 @@ Patch10: sb-fix-nested-shim.patch
 Patch11: revert-bump-version-to-2.13.patch
 Patch12: xen_boot-keep-the-screen-of-GRUB.patch
 Patch13: gfxterm_background-add-the-center-mode.patch
+Patch14: font-the-glyphs-of-the-menu-in-the-fallback-font.patch
+Patch15: normal-the-title-of-the-menu-in-menu_title.patch
 
 BuildRequires:  gcc
 BuildRequires:  flex, bison, binutils, python
@@ -81,6 +86,8 @@ BuildRequires:  glibc-devel, glibc-static
 BuildRequires:  autoconf, automake, device-mapper-devel
 BuildRequires:  gettext-devel, git
 BuildRequires:  texinfo
+# XCP-ng: grub-mkfont at build time, for the ASCII fallback font
+BuildRequires:  freetype-devel
 %if ! 0%{?xcpng}
 BuildRequires:  xssign-macros
 %endif
@@ -163,7 +170,8 @@ tar -zxf %{SOURCE1}
     --with-grubdir=%{name} \
         --program-transform-name=s,grub,%{name}, \
     --disable-grub-mount \
-    --disable-werror
+    --disable-werror \
+    --with-unifont=%{SOURCE7}
 %{?_cov_wrap} make %{?_smp_mflags}
 
 # XCP-ng: without the number of the build, the same for the same sources: the revocations of secure boot use the
@@ -293,6 +301,9 @@ rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-mkrelpath
 rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-mkrescue
 rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-mkstandalone
 rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-render-label
+rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-mkfont
+# XCP-ng: the fonts built from unifont, which secure boot forbids loading: the ASCII fallback font is built in
+rm -rf $RPM_BUILD_ROOT%{_datarootdir}/grub/*.pf2
 rm -rf $RPM_BUILD_ROOT%{_bindir}/%{name}-syslinux2cfg
 rm -rf $RPM_BUILD_ROOT%{_datadir}/bash-completion/completions
 rm -rf $RPM_BUILD_ROOT%{_sysconfdir}/prelink.conf.d/grub2.conf
@@ -361,6 +372,9 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 * Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.2
 - Draw the image of the splash while GRUB waits to boot the default entry, and show the menu on Esc
 - Add the center mode to background_image, to draw the logo of plymouth where plymouth draws it
+- Draw the menu on the color of the splash after Esc, with the ASCII fallback font built from unifont
+- Set the black of the consoles to the color of the splash, in the default entry
+- Show the name and version of the system above the menu, rather than those of GRUB
 - Keep the screen of GRUB in Xen with -basevideo and -quiet
 - Draw nothing from Xen on the screen in the default entry, with console=none
 - Show the status of the units only on failures in the default entry, with systemd.show_status=error

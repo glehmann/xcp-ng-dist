@@ -631,6 +631,7 @@ version = 4
 "xfsprogs" = "6.16.0-2.el10_3"
 "xkeyboard-config" = "2.41-3.el10"
 "xmlto" = "0.0.28-25.el10"
+"xorg-x11-proto-devel" = "2024.1-3.el10"
 "xxhash" = "0.8.4-2.el10_3"
 "xz" = "5.6.2-5.el10"
 "zip" = "3.0-45.el10"
@@ -701,6 +702,7 @@ version = 4
 "c-ares" = "1.34.6-5.el10_3.2 aarch64 f4d00fed8814064fdafe40d0d480107da3f58a64c4ed16cced6d110ab08f2ecc c-ares"
 "ca-certificates" = "2026.2.92_v9.0.319-100.3.el10_2 noarch 5826da756d4b5843290093de22c6e85167399af60fb3a0b31be0fd99358d929a ca-certificates"
 "cairo" = "1.18.2-3.el10 aarch64 e0383c6ad519ad9844c2c2779782e72b9e25ab77b81f7c3b562352cf66eb7d2d cairo"
+"cairo-devel" = "1.18.2-3.el10 aarch64 ab46597b591feaa9c0d345a0e80d307a7c2e6713d1b7c627cced386c96524bb1 cairo"
 "cairo-gobject" = "1.18.2-3.el10 aarch64 085d99d6d092566d5ff23186d006a5d0e0670c1322142d1b139e0b21d9900ea4 cairo"
 "ccache" = "4.11.3-1.el10_1 aarch64 3421cbffefea64351e80d2ce64eb0042d98dcc23262a03504cf988305ff34a24 ccache"
 "chkconfig" = "1.30-2.el10 aarch64 a581aef8caa2a9e1630a4f7caba7fc8189b3fb7df7a7634f7a85c8e76fd7034e chkconfig"
@@ -799,10 +801,12 @@ version = 4
 "flex" = "2.6.4-19.el10 aarch64 dd953c85148380cf67fc33eb90568415fab617c687c8b62d6ab88a96368274db flex"
 "fmt" = "11.0.2-1.el10_0 aarch64 949134527021226492381163c6a11b278df1cc62d0de201af2cc0b3eabb9867f fmt"
 "fontconfig" = "2.15.0-7.el10 aarch64 5003431f136d7469839941320a62d3791d240bfb90ba78ac67daa34955201408 fontconfig"
+"fontconfig-devel" = "2.15.0-7.el10 aarch64 e94009b2eab31c42b8875490429b5b584fea56f1089a18da902567268edc0cc6 fontconfig"
 "fonts-filesystem" = "1:2.0.5-18.el10 noarch da1d69f35d4fcc937ac3c1ac56ed083c5f067a6344fc6316fff580771ab42b83 fonts-rpm-macros"
 "fonts-srpm-macros" = "1:2.0.5-18.el10 noarch 1c4eda423634a984d4976c2e9b4ef071aee2a3e60a16f148f1b83fcd64e05e96 fonts-rpm-macros"
 "forge-srpm-macros" = "0.4.0-6.el10 noarch c07ce83b6542f27f1f781c12dc1deee72e422c2ec8df742882e8cec9e4467471 forge-srpm-macros"
 "freetype" = "2.13.2-8.el10 aarch64 1e717bc6502d00cfe9e7655236860d93bb2aa02ccdfceb1de294c86c3dfbe1c8 freetype"
+"freetype-devel" = "2.13.2-8.el10 aarch64 213f25d0ef224f3f877ba9b7c3e120f38d1f837151775d79550547af21d4d3d7 freetype"
 "fribidi" = "1.0.14-4.el10 aarch64 1608425d32bdcc5ea4bd5721ffe53b2d2ec1ce5905071f37a35fd01d344eee72 fribidi"
 "fstrm" = "0.6.1-12.el10 aarch64 f614ed8d76c927638f228a6f58479808c40ed94c9a0f2927db96b1af01f28610 fstrm"
 "fuse3-libs" = "3.16.2-5.el10 aarch64 a18b434322a492cc8283c91f94f0a4ca684645eb87c98865dc41e2ce40a2c359 fuse3"
@@ -862,6 +866,7 @@ version = 4
 "gpgme" = "1.23.2-6.el10_3.1.alma.1 aarch64 3ad0207d196ee14e8e276149349cc2b28a12c5b9878d6763861e68ebb34b3e7c gpgme"
 "gpgmepp" = "1.23.2-6.el10_3.1.alma.1 aarch64 b90d281cc3aaab7ea3a9014e684b5af1e6417939fe86f68a56880f6a89803514 gpgme"
 "graphite2" = "1.3.14-17.el10 aarch64 5c3dbe7e362e639e748223686db20043acc9942ec4cf641805df2f47b32a75d7 graphite2"
+"graphite2-devel" = "1.3.14-17.el10 aarch64 c7105db81865c0f8d9127ec026784b5c5dfa9d74823f874ca7c8b7e32a19e704 graphite2"
 "graphviz" = "9.0.0-15.el10 aarch64 f3e08c2d9e7562a4985bc5349c3f7343d9b5506d2961f9af3c7ced1464f838eb graphviz"
 "grep" = "3.11-10.el10 aarch64 2d18c7cefb8fe1db50cae84f8efbab08b4935c33b296a9ffeab9ea7fcaef768e grep"
 "groff-base" = "1.23.0-10.el10 aarch64 e521de553036e6bb35f6bc7edb8c6989de55812cc5c5241700e73a0d762fb94e groff"
@@ -869,6 +874,9 @@ version = 4
 "gssproxy" = "0.9.2-10.el10 aarch64 a92c68d59e63309e19b0b53964a03b033a7e9eba38aca449e4b826d949472220 gssproxy"
 "gzip" = "1.13-4.el10_2 aarch64 5606020bf53d11907a658794c18a1a5d6299c64035ea18cce2b0f563ab82a9f3 gzip"
 "harfbuzz" = "8.4.0-6.el10 aarch64 25db5632bda3fa610400142f0d424674f6ace45370a2e0b235f048b57a621aaa harfbuzz"
+"harfbuzz-cairo" = "8.4.0-6.el10 aarch64 7061d2cd432595b15822734a05b2e6b3589b32af9ef726d4c6747ab64d51379b harfbuzz"
+"harfbuzz-devel" = "8.4.0-6.el10 aarch64 70aabdec8354b7c24e080ad0da4102385bfffca0694cd7ec476de398dbf5ddb3 harfbuzz"
+"harfbuzz-icu" = "8.4.0-6.el10 aarch64 cdfa2a535934cc60b0f269edeed39377e901a4233641e113beb65406b50c0137 harfbuzz"
 "hdparm" = "9.65-6.el10 aarch64 0bb254135820e3ca52a29fb92e223878a3303a6f6d1ab9f2effacd7d624c3dce hdparm"
 "highway" = "1.3.0-1.el10_2 aarch64 8781ac03661ffe2427033695e4d6bb3ba417602ed6c873a2e29ad98c95ce0a1d highway"
 "hiredis" = "1.2.0-5.el10_0 aarch64 8ed5d76daf9593411b6732894b37b711d48a8f848f418fabfedab797b3b0a256 hiredis"
@@ -941,11 +949,16 @@ version = 4
 "libSM" = "1.2.4-5.el10 aarch64 72a06c819484dccba3c35fd0b1cae8447549b3450288bcc5ea4c179cad63413e libSM"
 "libX11" = "1.8.13-1.el10_3.1 aarch64 1b007507e394938587a9882beea720e6615135be8a8344977fc67da20989b9c2 libX11"
 "libX11-common" = "1.8.13-1.el10_3.1 noarch 9c016b006497aa91ba66142ee95b4dc6ee3b201722b37fbe5841dd7fae6d95e6 libX11"
+"libX11-devel" = "1.8.13-1.el10_3.1 aarch64 f1b10c60ad1d53095598d47e775c9f5df1d7273888bb413a459e7d2b0dbd501b libX11"
+"libX11-xcb" = "1.8.13-1.el10_3.1 aarch64 022233e2c120410e223ae82b673ddebb135ff7319b9343a6abe7fc58309dd094 libX11"
 "libXau" = "1.0.11-8.el10 aarch64 d07cf55a3bb8e615176df95302ccf579160d6c364a8f451cdf2f91d4b76a9060 libXau"
+"libXau-devel" = "1.0.11-8.el10 aarch64 ca84f95b779a8b1e699a19cbcd8b2093c6ebe66852c561cc5ca030d9758d056f libXau"
 "libXext" = "1.3.6-3.el10 aarch64 a6faeb524d1acd75570b54dd3b66ff8fb0328d3383a819f7679e6780c1689dc3 libXext"
+"libXext-devel" = "1.3.6-3.el10 aarch64 0f78fdcf8925ff3e702ca408c05227ad3e3d29a162b4debf25d2144bd0dd693b libXext"
 "libXft" = "2.3.8-8.el10 aarch64 7d8e41689743dbd6034652095998e4dca984f95949ae97a026c8ef1d6cdc4448 libXft"
 "libXpm" = "3.5.17-5.el10 aarch64 56ba7e86f992aa8d01deb505a1340818aacf4105eb69717e8c131249f74bac5e libXpm"
 "libXrender" = "0.9.11-8.el10_3.1 aarch64 b6e2ea996c87f489dbb31cb60de3583920848fd18be4174284482038a3162697 libXrender"
+"libXrender-devel" = "0.9.11-8.el10_3.1 aarch64 0fb934eb28b8561473683d8182c9cb1f1ae777a18d64721899f03e7d475aa791 libXrender"
 "libXt" = "1.3.0-5.el10 aarch64 382ad43c7ee1c372be76c6ea101f450123edd164b3cd7f2b3f0de90d336cf12f libXt"
 "libacl" = "2.4.0-2.el10 aarch64 f6a191c39bb634a059a8849a3a6b44a79e278b371c8255aa747ad994833a91de acl"
 "libaio" = "0.3.112-1.el10 aarch64 4e3cb1c6d9e67204064df3171ec3f6f62577529d030d672fdefe2757438da06e libaio"
@@ -1008,6 +1021,7 @@ version = 4
 "libibumad" = "1:61.0-2.el10_2 aarch64 9ccefc2552f8b6800f179482e7c74eecd9ef8ab59bf80467949209414878da25 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 aarch64 cc4972fa6b8c7c55fff29099c349fed22900f25e5b1aa4e52279400915a99632 rdma-core"
 "libicu" = "74.2-5.el10_0 aarch64 0b5ddcb9dd4a62967a8c9017188d83c916721c6c8f13549d57a58aa8b7fbe55f icu"
+"libicu-devel" = "74.2-5.el10_0 aarch64 f033d7e4b608e30a8ad470f73e78628e6fa9a9e21bdbce5d69a73f85921a2cbb icu"
 "libidn2" = "2.3.7-3.el10 aarch64 c1b303786923dadf259477d2f09e716b9f747c8b7ab1277f32f5c4cd0d537990 libidn2"
 "libidn2-devel" = "2.3.7-3.el10 aarch64 4c60ac591483d49deec95ad9180aafcc2f80809a4072b2c9bed0419688a0baae libidn2"
 "libijs" = "0.35-24.el10 aarch64 7122af1de06191dff3c73f3f3969f75c1d3fb23b44b5729a2735f32d70ecc743 libijs"
@@ -1130,11 +1144,13 @@ version = 4
 "libwebp" = "1.3.2-10.el10 aarch64 6dc02fc616775dc6ded94900d45f9974c3bcc3427ca87ed95aeb579fe3bf8229 libwebp"
 "libwmf-lite" = "0.2.13-6.el10_0 aarch64 bfc3999c6ae9385e7e081046ae9ec7e6e7d09734185eeae5a7809f5e7e37ef56 libwmf"
 "libxcb" = "1.17.0-3.el10 aarch64 23f2dd096d4715885352b601cfced37c6e3e0a1b6d43cfe9ed2acdc5f875c7aa libxcb"
+"libxcb-devel" = "1.17.0-3.el10 aarch64 366a574b4485d0256f2667dd25793e6829c0c56a2e36c1a58dd0dbfebb63e9a4 libxcb"
 "libxcrypt" = "4.4.36-10.el10 aarch64 a4c4b29b6f5bcbe498dfb101e058fb2ac3b78e032cf380db7169411c103c9c39 libxcrypt"
 "libxcrypt-devel" = "4.4.36-10.el10 aarch64 09f529b4131c31f3ed45df3266e12a33ef7d8f1f83eef7ef03e75759dfdf54c8 libxcrypt"
 "libxcrypt-static" = "4.4.36-10.el10 aarch64 c99e404e46fe1f4630abf51d1bde72482f3fdecc566e3a35b07221db6d9b785a libxcrypt"
 "libxkbcommon" = "1.7.0-4.el10 aarch64 3cf06b8dc99ec8660497a4b9d93b37b69d73ff187162f4e7e84e38fc405d65ee libxkbcommon"
 "libxml2" = "2.12.5-15.el10_3.2 aarch64 bc7fbca049d06123d7d168331fc83acd19ffc6e97449bc34f91911cc6be22e0a libxml2"
+"libxml2-devel" = "2.12.5-15.el10_3.2 aarch64 d7177ac144d519e63135f73fc798f53b6b463d0072624229e07bebadcb8df64f libxml2"
 "libxslt" = "1.1.39-9.el10 aarch64 dfebcbda20d348fd98a9f47c7600497be43e948bbddcef592cf35ca26eac520d libxslt"
 "libyaml" = "0.2.5-16.el10 aarch64 5b435f7a651f21853a06eb2f6f1f2be44305b3cf3bb5f7067ff15d49a0e918a9 libyaml"
 "libzip" = "1.10.1-5.el10 aarch64 afd1494e8ec7fdce57f529e56bb160ec22cdefa057737cd29dee02b60d988c67 libzip"
@@ -1627,6 +1643,7 @@ version = 4
 "xkeyboard-config" = "2.41-3.el10 noarch 314888f0735303e7173cbe8750947cd02b6c817f689001cde60f22887b665dff xkeyboard-config"
 "xml-common" = "0.6.3-65.el10 noarch 850cda3bbf605e45e08c33124c08b9f42eb5a3a5ce7f9947c2a124b383ebe30d sgml-common"
 "xmlto" = "0.0.28-25.el10 aarch64 8b8bc9723f4ed3fe2c1065d723e3050516f649541e5e30f0d41d272818b32fda xmlto"
+"xorg-x11-proto-devel" = "2024.1-3.el10 noarch 2bea35b7beb98d163c08e8c37bf95788ac663edee1a96ef0a653ce6e9b96c30e xorg-x11-proto-devel"
 "xorriso" = "1.5.6-6.el10 aarch64 d59c7cf5d6e9a3322f0da3391468c8d5eb699721187a327fcadb67985d1368c8 libisoburn"
 "xxd" = "2:9.1.083-26.el10_3 aarch64 6b0c3107d62cccf7f866069899be979cfcc1827b56f7670125d360badc926e7b vim"
 "xxhash-devel" = "0.8.4-2.el10_3 aarch64 eecba8f7c06a2ff11d6db6b20cdf3b77a1e54a10007d0c2c95802f829badc4e5 xxhash"
@@ -1706,6 +1723,7 @@ version = 4
 "c-ares" = "1.34.6-5.el10_3.2 x86_64_v2 7af0c293f875ef0e70962ffdc64b1ece7c5bc8cdc5962fe811fca23543d2fa18 c-ares"
 "ca-certificates" = "2026.2.92_v9.0.319-100.3.el10_2 noarch 5826da756d4b5843290093de22c6e85167399af60fb3a0b31be0fd99358d929a ca-certificates"
 "cairo" = "1.18.2-3.el10 x86_64_v2 9b483f81a142f0147393c64a72e6c662cddf997e6d9de1b966295626387b0e58 cairo"
+"cairo-devel" = "1.18.2-3.el10 x86_64_v2 c45f1534754b058cfc399fcd878a008b4034e0495e37f9d10c789fc6617926e7 cairo"
 "cairo-gobject" = "1.18.2-3.el10 x86_64_v2 b0cd722c050e5c3ecfbc585900f5f0f6f3fd8b49e3c833b11b969e48767d5232 cairo"
 "ccache" = "4.11.3-1.el10_1.alma_altarch x86_64_v2 d3094317035b5e501c33f31a4ce71f8cc9d3699a94eddee921dcd39d510541db ccache"
 "chkconfig" = "1.30-2.el10 x86_64_v2 452c0b0baea9fa1e804a70bcb3c02bdcc3b176efd5d811cb4d535e4cd007a674 chkconfig"
@@ -1804,10 +1822,12 @@ version = 4
 "flex" = "2.6.4-19.el10 x86_64_v2 ced8a8995cfcfa0ccac6da12565cd133c253ce54b8c735b74c1ec637de70a00c flex"
 "fmt" = "11.0.2-1.el10_0.alma_altarch x86_64_v2 6dbbfb99fb56a190a1318aa387744ca983087d0a1a707d51385d03830d215b0e fmt"
 "fontconfig" = "2.15.0-7.el10 x86_64_v2 fe6f01d0e4f7096a1aa4555c3ca13c0e61082b7b008b17f9c00b6cfa3407c45a fontconfig"
+"fontconfig-devel" = "2.15.0-7.el10 x86_64_v2 19c24789768de0ff2ab8c7a958f17770193b486f7fdae6b136611f3bd2281c56 fontconfig"
 "fonts-filesystem" = "1:2.0.5-18.el10 noarch da1d69f35d4fcc937ac3c1ac56ed083c5f067a6344fc6316fff580771ab42b83 fonts-rpm-macros"
 "fonts-srpm-macros" = "1:2.0.5-18.el10 noarch 1c4eda423634a984d4976c2e9b4ef071aee2a3e60a16f148f1b83fcd64e05e96 fonts-rpm-macros"
 "forge-srpm-macros" = "0.4.0-6.el10 noarch c07ce83b6542f27f1f781c12dc1deee72e422c2ec8df742882e8cec9e4467471 forge-srpm-macros"
 "freetype" = "2.13.2-8.el10 x86_64_v2 7f6f20fce68c15df7068b895663ac4f7b4605bb9d20c555a4712810b8b37dd38 freetype"
+"freetype-devel" = "2.13.2-8.el10 x86_64_v2 379c936541d99640de3703a3c9de404796afc71feaeb501ff2a741dc100b4cb8 freetype"
 "fribidi" = "1.0.14-4.el10 x86_64_v2 196aff68e354cc2cf981fab8bb54c411dfb68373eb80c63fd7a5295aa188615a fribidi"
 "fstrm" = "0.6.1-12.el10 x86_64_v2 b9af1dd3d0f2547214a84e6c5cf57b435968a30e1111b396fcb08ed67241e9f8 fstrm"
 "fuse3-libs" = "3.16.2-5.el10 x86_64_v2 ac715f88060545438e4aa9009404d868e5b045905b171c7c9a269c3e1dfa894c fuse3"
@@ -1867,6 +1887,7 @@ version = 4
 "gpgme" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 ed64e29822842030d0ceca1fa47f9fa1c8b5a43371ff5e8c3f559dcd72feb41a gpgme"
 "gpgmepp" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 cc8f82fcd755463eb1a86d614596899837784dd6eca8c1103454a008961bd5bf gpgme"
 "graphite2" = "1.3.14-17.el10 x86_64_v2 71343dc73b8f9d334178629770459d7fc9c912e43859b68190fe469ab6a48d42 graphite2"
+"graphite2-devel" = "1.3.14-17.el10 x86_64_v2 916deb379429c74b56be8dbe2ff52f1023b35d293b5354a15fabb5b8f96d6cd1 graphite2"
 "graphviz" = "9.0.0-15.el10 x86_64_v2 cd98550c7bd992fe0e3c2f3e09ec327e087eb92f66456767f1d8e6749999f23b graphviz"
 "grep" = "3.11-10.el10 x86_64_v2 b0c5ef874347ff443b763d42bbc7f102c7ed19ab01436839e163cd0f0f3a5f7a grep"
 "groff-base" = "1.23.0-10.el10 x86_64_v2 46e0e7b3ae9c88d5bbb8640a66d1203b3759c2a3ad6ae9505d377a19aac5614a groff"
@@ -1874,6 +1895,9 @@ version = 4
 "gssproxy" = "0.9.2-10.el10 x86_64_v2 5e084d73094f2018898c71eeeed8a23af5481732edae754c42f3c382c619f5f6 gssproxy"
 "gzip" = "1.13-4.el10_2 x86_64_v2 b4d7e20d83319b9cc41e19776f6c6f904ca2a983b36c29b9e9d2d6eab01f2b03 gzip"
 "harfbuzz" = "8.4.0-6.el10 x86_64_v2 587b44404de519c23a390c5b92b949df490d1c0d16864a3ee550a31ae5023041 harfbuzz"
+"harfbuzz-cairo" = "8.4.0-6.el10 x86_64_v2 409f6deae01f43ac842dfe0286a44b1b0fe778579acd2e62efb18cd2d57e4cad harfbuzz"
+"harfbuzz-devel" = "8.4.0-6.el10 x86_64_v2 a15b3d5ea977929219e9d693716a7622578534fd6a0993177910c6868cdbd0a7 harfbuzz"
+"harfbuzz-icu" = "8.4.0-6.el10 x86_64_v2 b0cca69752e15a5fe63ea03598fbfa8a77e0911857405971089a09c30426b353 harfbuzz"
 "hdparm" = "9.65-6.el10 x86_64_v2 a178332d4e4d08e84caa223aa99fa02183c17be4ee4d15a14b7bdd04dcb30bd4 hdparm"
 "highway" = "1.3.0-1.el10_2.alma_altarch x86_64_v2 cabda2d2090e51b965f0f8ff6c635b9cc29e4c2b2c51eee55538b0e7e8fac80f highway"
 "hiredis" = "1.2.0-5.el10_0.alma_altarch x86_64_v2 ba2c64f10fa106c5ad882ad2de9bc3c4fa925c0fd7f6cffe214efa3089c612ce hiredis"
@@ -1946,11 +1970,16 @@ version = 4
 "libSM" = "1.2.4-5.el10 x86_64_v2 096a4878913609999b12be4f576943dd1617e91e4bd19b69e58e6a8dc65ba0fb libSM"
 "libX11" = "1.8.13-1.el10_3.1 x86_64_v2 c88a5b16a825194c84370179e6fdce078cdebbd7da6f034b21c74e70bdf3ac27 libX11"
 "libX11-common" = "1.8.13-1.el10_3.1 noarch 9c016b006497aa91ba66142ee95b4dc6ee3b201722b37fbe5841dd7fae6d95e6 libX11"
+"libX11-devel" = "1.8.13-1.el10_3.1 x86_64_v2 38419c569fcc9288956244154a010d13626c8097d49667732bb153f042b01f77 libX11"
+"libX11-xcb" = "1.8.13-1.el10_3.1 x86_64_v2 fa90567ea95f62058c8f20ee8600fa546f0da2e0b1be5e41f0329d0a0c3b0419 libX11"
 "libXau" = "1.0.11-8.el10 x86_64_v2 9e94d413a2855f3bff9b74c6a1ac61afb2249b965c3e2b18531b4e896d9fee8e libXau"
+"libXau-devel" = "1.0.11-8.el10 x86_64_v2 400a1bde64584160f21623d56e960c07aa1cad6196d025bb01b59b09d345f35e libXau"
 "libXext" = "1.3.6-3.el10 x86_64_v2 304b9904a670f759834d13a67e5aa92e8db3d5649a36a04d1a8530a6c6a2a645 libXext"
+"libXext-devel" = "1.3.6-3.el10 x86_64_v2 10fc6e150be7faff5e33d4dd804bcec6b9b0b0f951d598b56800e87d71bf9753 libXext"
 "libXft" = "2.3.8-8.el10 x86_64_v2 6c700a52a9c51c8f01e8f87c1a3734a25bd807d82223ade53ac2e46da071bf27 libXft"
 "libXpm" = "3.5.17-5.el10 x86_64_v2 7bc380eac7c0ec5040eaa27855e585c3ae868fa7b4b542c315ef7226f6c229f9 libXpm"
 "libXrender" = "0.9.11-8.el10_3.1 x86_64_v2 e69acdec0688de672d3c608676abbb0c066c18360a309b30467187e15edce039 libXrender"
+"libXrender-devel" = "0.9.11-8.el10_3.1 x86_64_v2 0d6cde5a1a4778469a6f1dd8cf58d5e1bd72c0920040ca653830190767464158 libXrender"
 "libXt" = "1.3.0-5.el10 x86_64_v2 8cda6fb244a9f576f794f4469f37c5aab03202e0c61c7d1d9ef907bec839d7fb libXt"
 "libacl" = "2.4.0-2.el10 x86_64_v2 da486f671ecc95885780117de1bba316493de560c01f958c3010702ae91b62af acl"
 "libaio" = "0.3.112-1.el10 x86_64_v2 4861c30dec2d1b364abd4cb464761e174d8a0012ef5b6f86089da5ea6d67670b libaio"
@@ -2009,6 +2038,7 @@ version = 4
 "libibumad" = "1:61.0-2.el10_2 x86_64_v2 543d14a49354769d452f583e1eb501b4ef4a558f30a9eee7f3758dc381f3af39 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 x86_64_v2 d757ee5ed4528e7fe44ffdbd3218648c394c4d652c77d2c481f062a97e267e4c rdma-core"
 "libicu" = "74.2-5.el10_0 x86_64_v2 9cfd087e77da931ea76af6a825dcb0e29a36bbe11295ad8a8994b121242f5fc8 icu"
+"libicu-devel" = "74.2-5.el10_0 x86_64_v2 fab8ed71b550ef77f5ceb5c4f3017b6720c98548d5e287b1a0c90c8950ae0636 icu"
 "libidn2" = "2.3.7-3.el10 x86_64_v2 cf11ba9b604d4729b7c6c5d7e54eda60282412b2d9ca4b8b661c4222de146a73 libidn2"
 "libidn2-devel" = "2.3.7-3.el10 x86_64_v2 cd9451a4d2b360bac2f62dda5cb7190c13a5cff3a4eab363e4cce81695522e92 libidn2"
 "libijs" = "0.35-24.el10 x86_64_v2 bfe65e7d076b745768234d3966ccd5e45c2767cc13da6034ea55453b2656c49d libijs"
@@ -2131,6 +2161,7 @@ version = 4
 "libwebp" = "1.3.2-10.el10 x86_64_v2 01013067813df7d320f5fa73e6e40e4270316c6eb6624bf2b236e20f3f578a3d libwebp"
 "libwmf-lite" = "0.2.13-6.el10_0.alma_altarch x86_64_v2 8e44c78b9b6ee6119eaf3f84e53bcd989af4ced41a6913ac24e68045dfa62129 libwmf"
 "libxcb" = "1.17.0-3.el10 x86_64_v2 81285982958b61c7b937e07153cd70f50d673b2e784b93bbcebc63bf1c8b1d22 libxcb"
+"libxcb-devel" = "1.17.0-3.el10 x86_64_v2 e0ff560cc6311817c913fe7bf072750f4d78cb4d0ad3326798b55c14222cc19c libxcb"
 "libxcrypt" = "4.4.36-10.el10 x86_64_v2 c184529c73318313d486a814a98c7e909dbd03dcf08e536d90b57e25b4a18c2e libxcrypt"
 "libxcrypt-devel" = "4.4.36-10.el10 x86_64_v2 d117408e5feca7cd9a28353c5abb04d87b5f2f5ccbba6d8a8ca699de7cef5c1f libxcrypt"
 "libxcrypt-static" = "4.4.36-10.el10 x86_64_v2 7f4979029741d05b6ca18d72a355c304503a8676275ee0c4fddf8b9ab0ce3435 libxcrypt"
@@ -2652,6 +2683,7 @@ version = 4
 "xkeyboard-config" = "2.41-3.el10 noarch 314888f0735303e7173cbe8750947cd02b6c817f689001cde60f22887b665dff xkeyboard-config"
 "xml-common" = "0.6.3-65.el10 noarch 850cda3bbf605e45e08c33124c08b9f42eb5a3a5ce7f9947c2a124b383ebe30d sgml-common"
 "xmlto" = "0.0.28-25.el10 x86_64_v2 8a9c29dc38826021eeff059e7fc537047053e7e71358d80f00a5295085a0eff0 xmlto"
+"xorg-x11-proto-devel" = "2024.1-3.el10 noarch 2bea35b7beb98d163c08e8c37bf95788ac663edee1a96ef0a653ce6e9b96c30e xorg-x11-proto-devel"
 "xorriso" = "1.5.6-6.el10 x86_64_v2 8c6007c4612d4816d64db7ae9a8080fba65a4a0de4162181e9212e22fea110bf libisoburn"
 "xxd" = "2:9.1.083-26.el10_3 x86_64_v2 f13f1de7337af03fa1fdf464dd28df46d455ea19c3c6b6e8f246c5d745d0f32e vim"
 "xxhash-devel" = "0.8.4-2.el10_3.alma_altarch x86_64_v2 d07c717dab2ff25514ca72a1162ccd1cec6c7beb4876a03b80d67b85bffa58af xxhash"
@@ -3471,7 +3503,13 @@ version = 4
     "autoconf",
     "automake",
     "bison",
+    "brotli",
+    "brotli-devel",
+    "bzip2-devel",
+    "cairo",
+    "cairo-devel",
     "ccache",
+    "cmake-filesystem",
     "cpp",
     "cracklib",
     "cracklib-dicts",
@@ -3479,10 +3517,16 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
+    "default-fonts-core-sans",
     "emacs-filesystem",
     "expat",
     "flex",
     "fmt",
+    "fontconfig",
+    "fontconfig-devel",
+    "fonts-filesystem",
+    "freetype",
+    "freetype-devel",
     "gcc",
     "gcc-plugin-annobin",
     "gdbm",
@@ -3496,28 +3540,62 @@ version = 4
     "git",
     "git-core",
     "git-core-doc",
+    "glib2",
+    "glib2-devel",
     "glibc-devel",
     "glibc-static",
+    "gnutls",
+    "google-noto-fonts-common",
+    "google-noto-sans-vf-fonts",
+    "graphite2",
+    "graphite2-devel",
     "groff-base",
+    "harfbuzz",
+    "harfbuzz-cairo",
+    "harfbuzz-devel",
+    "harfbuzz-icu",
     "hiredis",
     "kernel-headers",
     "kmod-libs",
     "less",
+    "libX11",
+    "libX11-common",
+    "libX11-devel",
+    "libX11-xcb",
+    "libXau",
+    "libXau-devel",
+    "libXext",
+    "libXext-devel",
+    "libXrender",
+    "libXrender-devel",
+    "libblkid-devel",
     "libbpf",
+    "libbrotli",
     "libcbor",
     "libedit",
     "libfdisk",
+    "libffi-devel",
     "libfido2",
+    "libicu",
+    "libicu-devel",
+    "libmount-devel",
     "libmpc",
+    "libpng",
+    "libpng-devel",
     "libpwquality",
     "libseccomp",
+    "libselinux-devel",
     "libsemanage",
+    "libsepol-devel",
     "libusb1",
     "libusb1-devel",
     "libutempter",
+    "libxcb",
+    "libxcb-devel",
     "libxcrypt-devel",
     "libxcrypt-static",
     "libxkbcommon",
+    "libxml2-devel",
     "m4",
     "make",
     "mpdecimal",
@@ -3527,6 +3605,9 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
+    "pcre2-devel",
+    "pcre2-utf16",
+    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -3608,12 +3689,17 @@ version = 4
     "perl-threads",
     "perl-threads-shared",
     "perl-vars",
+    "pixman",
+    "pixman-devel",
     "python-unversioned-command",
     "python3",
     "python3-libs",
+    "python3-packaging",
     "python3-pip-wheel",
+    "redhat-text-vf-fonts",
     "rpm-plugin-syslog",
     "shadow-utils",
+    "sysprof-capture-devel",
     "systemd",
     "systemd-devel",
     "systemd-pam",
@@ -3622,8 +3708,11 @@ version = 4
     "tzdata",
     "util-linux",
     "xkeyboard-config",
+    "xml-common",
+    "xorg-x11-proto-devel",
     "xxhash-libs",
     "xz-devel",
+    "zlib-ng-compat-devel",
 ]
 "guest-templates-json" = [
     "expat",
@@ -7210,7 +7299,13 @@ version = 4
     "autoconf",
     "automake",
     "bison",
+    "brotli",
+    "brotli-devel",
+    "bzip2-devel",
+    "cairo",
+    "cairo-devel",
     "ccache",
+    "cmake-filesystem",
     "cpp",
     "cracklib",
     "cracklib-dicts",
@@ -7218,10 +7313,16 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
+    "default-fonts-core-sans",
     "emacs-filesystem",
     "expat",
     "flex",
     "fmt",
+    "fontconfig",
+    "fontconfig-devel",
+    "fonts-filesystem",
+    "freetype",
+    "freetype-devel",
     "gcc",
     "gcc-plugin-annobin",
     "gdbm",
@@ -7235,31 +7336,65 @@ version = 4
     "git",
     "git-core",
     "git-core-doc",
+    "glib2",
+    "glib2-devel",
     "glibc-devel",
     "glibc-static",
+    "gnutls",
+    "google-noto-fonts-common",
+    "google-noto-sans-vf-fonts",
+    "graphite2",
+    "graphite2-devel",
     "groff-base",
+    "harfbuzz",
+    "harfbuzz-cairo",
+    "harfbuzz-devel",
+    "harfbuzz-icu",
     "hiredis",
     "kernel-headers",
     "kmod-libs",
     "less",
+    "libX11",
+    "libX11-common",
+    "libX11-devel",
+    "libX11-xcb",
+    "libXau",
+    "libXau-devel",
+    "libXext",
+    "libXext-devel",
+    "libXrender",
+    "libXrender-devel",
     "libasan",
     "libatomic",
+    "libblkid-devel",
     "libbpf",
+    "libbrotli",
     "libcbor",
     "libedit",
     "libfdisk",
+    "libffi-devel",
     "libfido2",
+    "libicu",
+    "libicu-devel",
+    "libmount-devel",
     "libmpc",
+    "libpng",
+    "libpng-devel",
     "libpwquality",
     "libseccomp",
+    "libselinux-devel",
     "libsemanage",
+    "libsepol-devel",
     "libubsan",
     "libusb1",
     "libusb1-devel",
     "libutempter",
+    "libxcb",
+    "libxcb-devel",
     "libxcrypt-devel",
     "libxcrypt-static",
     "libxkbcommon",
+    "libxml2-devel",
     "m4",
     "make",
     "mpdecimal",
@@ -7269,6 +7404,9 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
+    "pcre2-devel",
+    "pcre2-utf16",
+    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -7350,12 +7488,17 @@ version = 4
     "perl-threads",
     "perl-threads-shared",
     "perl-vars",
+    "pixman",
+    "pixman-devel",
     "python-unversioned-command",
     "python3",
     "python3-libs",
+    "python3-packaging",
     "python3-pip-wheel",
+    "redhat-text-vf-fonts",
     "rpm-plugin-syslog",
     "shadow-utils",
+    "sysprof-capture-devel",
     "systemd",
     "systemd-devel",
     "systemd-pam",
@@ -7364,8 +7507,11 @@ version = 4
     "tzdata",
     "util-linux",
     "xkeyboard-config",
+    "xml-common",
+    "xorg-x11-proto-devel",
     "xxhash-libs",
     "xz-devel",
+    "zlib-ng-compat-devel",
 ]
 "iptables-epel" = [
     "annobin-docs",

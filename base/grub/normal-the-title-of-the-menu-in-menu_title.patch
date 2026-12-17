@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 23:24:53 +0100
+Subject: [PATCH] normal: the title of the menu in menu_title
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The menu has the title GNU GRUB and the version of GRUB. A distribution
+may show its own name and version instead: the menu now takes its title
+from the variable menu_title when it is set.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ docs/grub.texi          | 8 ++++++++
+ grub-core/normal/main.c | 7 ++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 34b3484..34f4ee2 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3303,6 +3303,7 @@ These variables have special meaning to GRUB.
+ * lockdown::
+ * menu_color_highlight::
+ * menu_color_normal::
++* menu_title::
+ * net_@var{<interface>}_boot_file::
+ * net_@var{<interface>}_clientid::
+ * net_@var{<interface>}_clientuuid::
+@@ -3656,6 +3657,13 @@ variable changes those colors.  For the available color names,
+ The default is the value of @samp{color_normal} (@pxref{color_normal}).
+ 
+ 
++@node menu_title
++@subsection menu_title
++
++This variable contains the title shown above the menu. The default is
++@samp{GNU GRUB  version} and the version of GRUB.
++
++
+ @node net_@var{<interface>}_boot_file
+ @subsection net_@var{<interface>}_boot_file
+ 
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index 96abfda..1e2ae1c 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -207,9 +207,14 @@ grub_normal_init_page (struct grub_term_output *term,
+   grub_uint32_t *unicode_msg;
+   grub_uint32_t *last_position;
+ 
++  const char *title = grub_env_get ("menu_title");
++
+   grub_term_cls (term);
+ 
+-  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
++  if (title && *title)
++    msg_formatted = grub_strdup (title);
++  else
++    msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
+   if (!msg_formatted)
+     return;
+ 

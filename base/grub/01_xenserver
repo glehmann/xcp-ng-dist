@@ -59,8 +59,12 @@ export XS__KERNEL_CONSOLE_SERIAL="console=tty0 console=hvc0"
 # XCP-ng: the splash of plymouth on the default entry, like in 8.3, which shows only with splash. The serial consoles
 # keep the messages of the boot. systemd shows the status of the units only on failures, rather than until plymouth
 # starts in the initrd, as ShowStatus=yes of xcp-ng-config makes it: plymouth hides it after. systemd ignores the
-# rd.systemd.show_status of the initrd only.
-export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE} quiet splash plymouth.ignore-serial-consoles systemd.show_status=error"
+# rd.systemd.show_status of the initrd only. The palette of the consoles is the default one, but its black, which
+# the background of the consoles is, is the color of the background of the splash.
+XS__VT_PALETTE="vt.default_red=26,170,0,170,0,170,0,170,85,255,85,255,85,255,85,255"
+XS__VT_PALETTE="${XS__VT_PALETTE} vt.default_grn=27,0,170,85,0,0,170,170,85,85,255,255,85,85,255,255"
+XS__VT_PALETTE="${XS__VT_PALETTE} vt.default_blu=56,0,0,0,170,170,170,170,85,85,85,85,255,255,255,255"
+export XS__KERNEL_MAIN_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_VGA} ${XS__KERNEL_CORE} quiet splash plymouth.ignore-serial-consoles systemd.show_status=error ${XS__VT_PALETTE}"
 export XS__KERNEL_SERIAL_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_CORE}"
 export XS__KERNEL_SAFEMODE_PARAMS="root=LABEL=${XS__ROOTDISK_LABEL} ${XS__KERNEL_CONSOLE_SERIAL} ${XS__KERNEL_SAFEMODE}"
 
@@ -88,6 +92,10 @@ set default='${XS__MENUENTRY_DEFAULT}'
 set timeout=${XS__MENU_TIMEOUT}
 EOF
 
+# XCP-ng: the name and version of the system above the menu, like XCP-ng 8.99, rather than those of GRUB
+XS__MENU_TITLE=$(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME}")
+[ -n "${XS__MENU_TITLE}" ] && echo "set menu_title='${XS__MENU_TITLE}'"
+
 # $prefix and $override_entry are to be evaluted by GRUB
 # so don't attempt to expand them here.
 cat << 'EOF'
@@ -102,8 +110,8 @@ fi
 EOF
 
 # XCP-ng: GRUB draws the logo of plymouth while it waits to boot the entry of the VGA console, at the center of the
-# screen, where plymouth draws it. Xen keeps it on the screen, and the kernel too, until plymouth draws it again. GRUB has no font for gfxterm, so Esc shows
-# the menu on the text console.
+# screen, where plymouth draws it. Xen keeps it on the screen, and the kernel too, until plymouth draws it again. Esc
+# shows the menu in gfxterm, with the ASCII fallback font, on the color of the background of the logo.
 cat << EOF
 if [ -z "\$override_entry" -a "\$default" = 0 -a "\$timeout" -gt 0 ]; then
     if search --no-floppy --label --set=splash_root ${XS__ROOTDISK_LABEL}; then
@@ -115,7 +123,11 @@ if [ -z "\$override_entry" -a "\$default" = 0 -a "\$timeout" -gt 0 ]; then
                     set timeout=0
                     set timeout_style=hidden
                 else
-                    terminal_output serial console
+                    # The menu would hide the logo
+                    background_image
+                    background_color "#1a1b38"
+                    set menu_color_normal=white/black
+                    set menu_color_highlight=black/light-blue
                 fi
             else
                 terminal_output serial console

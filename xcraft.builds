@@ -54,7 +54,7 @@ edk2.evr = "202608-1.1"
 
 # grub
 grub.build = "0.0.splash.1"
-grub.key = "f71553fcb2a4718a9c3800270383cc96543b11506916c2eb4ed16d538004ec99"
+grub.key = "e0962f43992182846fb4078e93763fd170dd9e8b01b245d2505aca19bd40ceaa"
 grub.evr = "2:2.12-17.3.2.2"
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]

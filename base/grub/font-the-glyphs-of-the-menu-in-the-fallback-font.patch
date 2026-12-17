@@ -1,0 +1,236 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 22:47:46 +0100
+Subject: [PATCH] font: the glyphs of the menu in the fallback font
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Without a font file, GRUB draws text with its ASCII fallback font, the
+glyphs of unifont it embeds. The borders and arrows of the menu have no
+glyph in it, and show as unknown glyphs. grub-gen-asciih now embeds the
+glyphs of the characters of the menu beyond ASCII too: its arrows, and
+the lines and corners of its border.
+
+The glyphs of ASCII are two rows higher than in unifont, and lose their
+two top rows, which are blank. Those of box drawing keep the rows of
+unifont, and fill their cell like the unknown glyph, to join the glyphs
+of the next cells.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ grub-core/font/font.c  |  27 +++++++--
+ util/grub-gen-asciih.c | 124 +++++++++++++++++++++++++----------------
+ 2 files changed, 98 insertions(+), 53 deletions(-)
+
+diff --git a/grub-core/font/font.c b/grub-core/font/font.c
+index 18de525..e8f43b2 100644
+--- a/grub-core/font/font.c
++++ b/grub-core/font/font.c
+@@ -112,7 +112,9 @@ static struct grub_font null_font;
+ static grub_uint8_t font_loader_initialized;
+ 
+ #if HAVE_FONT_SOURCE
+-static struct grub_font_glyph *ascii_font_glyph[0x80];
++/* The glyphs of ASCII, then those of ascii_extra_codes, the characters of the
++   menu beyond ASCII.  */
++static struct grub_font_glyph *ascii_font_glyph[0x80 + ARRAY_SIZE (ascii_extra_codes)];
+ #endif
+ 
+ static struct grub_font_glyph *
+@@ -120,14 +122,24 @@ ascii_glyph_lookup (grub_uint32_t code)
+ {
+ #if HAVE_FONT_SOURCE
+   static int ascii_failback_initialized = 0;
++  grub_uint32_t index = code;
+ 
+   if (code >= 0x80)
+-    return NULL;
++    {
++      unsigned int i;
++
++      for (i = 0; i < ARRAY_SIZE (ascii_extra_codes); i++)
++	if (ascii_extra_codes[i] == code)
++	  break;
++      if (i == ARRAY_SIZE (ascii_extra_codes))
++	return NULL;
++      index = 0x80 + i;
++    }
+ 
+   if (ascii_failback_initialized == 0)
+     {
+-      int current;
+-      for (current = 0; current < 0x80; current++)
++      unsigned int current;
++      for (current = 0; current < ARRAY_SIZE (ascii_font_glyph); current++)
+ 	{
+ 	  ascii_font_glyph[current] =
+ 	    grub_malloc (sizeof (struct grub_font_glyph) + ASCII_BITMAP_SIZE);
+@@ -140,7 +152,10 @@ ascii_glyph_lookup (grub_uint32_t code)
+ 	  ascii_font_glyph[current]->width = 8;
+ 	  ascii_font_glyph[current]->height = 16;
+ 	  ascii_font_glyph[current]->offset_x = 0;
+-	  ascii_font_glyph[current]->offset_y = -2;
++	  /* The glyphs of box drawing fill their cell, like unknown_glyph.  */
++	  ascii_font_glyph[current]->offset_y =
++	    current >= 0x80 && ascii_extra_codes[current - 0x80] >= 0x2500
++	    && ascii_extra_codes[current - 0x80] < 0x2580 ? -3 : -2;
+ 	  ascii_font_glyph[current]->device_width = 8;
+ 	  ascii_font_glyph[current]->font = &null_font;
+ 
+@@ -152,7 +167,7 @@ ascii_glyph_lookup (grub_uint32_t code)
+       ascii_failback_initialized = 1;
+     }
+ 
+-  return ascii_font_glyph[code];
++  return ascii_font_glyph[index];
+ #else
+   (void) code;
+   return NULL;
+diff --git a/util/grub-gen-asciih.c b/util/grub-gen-asciih.c
+index 58a1005..9e79ea5 100644
+--- a/util/grub-gen-asciih.c
++++ b/util/grub-gen-asciih.c
+@@ -125,65 +125,95 @@ add_glyph (FT_UInt glyph_idx, FT_Face face,
+ 		 (1 << (7 - (i & 7))));
+ }
+ 
++/* The characters of the menu beyond ASCII: its arrows, and the lines and
++   corners of its border. The glyphs of ASCII lose their two top rows, which
++   are blank, to be two rows higher; those of box drawing keep the rows of
++   unifont, to join the glyphs of the next cells.  */
++static const unsigned int extra_codes[] =
++  {
++    0x2190, 0x2191, 0x2192, 0x2193, 0x2195,
++    0x2501, 0x2503, 0x250f, 0x2513, 0x2517, 0x251b
++  };
++
++#define BOX_DRAWING(code) ((code) >= 0x2500 && (code) < 0x2580)
++
++static int
++write_glyph (FILE *file, FT_Face face, unsigned int char_code)
++{
++  FT_UInt glyph_idx;
++  struct grub_glyph_info glyph;
++
++  glyph_idx = FT_Get_Char_Index (face, char_code);
++  if (!glyph_idx)
++    return 0;
++
++  memset (&glyph, 0, sizeof(glyph));
++
++  add_glyph (glyph_idx, face, char_code, &glyph);
++
++  if (glyph.width == 8 && glyph.height == 16
++      && glyph.x_ofs == 0 && glyph.y_ofs == 0)
++    {
++      int row;
++      for (row = 0; row < 16; row++)
++	fprintf (file, "0x%02x, ", glyph.bitmap[row]);
++    }
++  else
++    {
++      unsigned char glph[16];
++      int p = 0, mask = 0x80;
++      int row, col;
++      int dy = (BOX_DRAWING (char_code) ? 14 : 12) - glyph.height - glyph.y_ofs;
++      for (row = 0; row < 16; row++)
++	glph[row] = 0;
++      for (row = 0; row < glyph.height; row++)
++	for (col = 0; col < glyph.width; col++)
++	  {
++	    int val = glyph.bitmap[p] & mask;
++	    mask >>= 1;
++	    if (mask == 0)
++	      {
++		mask = 0x80;
++		p++;
++	      }
++	    if (val && dy + row >= 0
++		&& dy + row < 16
++		&& glyph.x_ofs + col >= 0
++		&& glyph.x_ofs + col < 8)
++	      glph[dy + row] |= 1 << (7 - (glyph.x_ofs + col));
++	  }
++      for (row = 0; row < 16; row++)
++	fprintf (file, "0x%02x, ", glph[row]);
++    }
++  fprintf (file, "\n");
++  free (glyph.bitmap);
++  return 1;
++}
++
+ static void
+ write_font_ascii_bitmap (FILE *file, FT_Face face)
+ {
+-  int char_code;
++  unsigned int char_code, i;
+ 
+   fprintf (file, "/* THIS CHUNK OF BYTES IS AUTOMATICALLY GENERATED */\n");
+   fprintf (file, "unsigned char ascii_bitmaps[] =\n");
+   fprintf (file, "{\n");
+ 
+   for (char_code = 0; char_code <= 0x7f; char_code++)
+-    {
+-      FT_UInt glyph_idx;
+-      struct grub_glyph_info glyph;
+-
+-      glyph_idx = FT_Get_Char_Index (face, char_code);
+-      if (!glyph_idx)
+-	return;
++    if (!write_glyph (file, face, char_code))
++      return;
+ 
+-      memset (&glyph, 0, sizeof(glyph));
++  /* The glyphs of extra_codes follow those of ASCII, in their order.  */
++  for (i = 0; i < ARRAY_SIZE (extra_codes); i++)
++    if (!write_glyph (file, face, extra_codes[i]))
++      return;
+ 
+-      add_glyph (glyph_idx, face, char_code, &glyph);
++  fprintf (file, "};\n");
+ 
+-      if (glyph.width == 8 && glyph.height == 16
+-	  && glyph.x_ofs == 0 && glyph.y_ofs == 0)
+-	{
+-	  int row;
+-	  for (row = 0; row < 16; row++)
+-	    fprintf (file, "0x%02x, ", glyph.bitmap[row]);
+-	}
+-      else
+-	{
+-	  unsigned char glph[16];
+-	  int p = 0, mask = 0x80;
+-	  int row, col;
+-	  int dy = 12 - glyph.height - glyph.y_ofs;
+-	  for (row = 0; row < 16; row++)
+-	    glph[row] = 0;
+-	  for (row = 0; row < glyph.height; row++)
+-	    for (col = 0; col < glyph.width; col++)
+-	      {
+-		int val = glyph.bitmap[p] & mask;
+-		mask >>= 1;
+-		if (mask == 0)
+-		  {
+-		    mask = 0x80;
+-		    p++;
+-		  }
+-		if (val && dy + row >= 0
+-		    && dy + row < 16
+-		    && glyph.x_ofs + col >= 0
+-		    && glyph.x_ofs + col < 8)
+-		  glph[dy + row] |= 1 << (7 - (glyph.x_ofs + col));
+-	      }
+-	  for (row = 0; row < 16; row++)
+-	    fprintf (file, "0x%02x, ", glph[row]);
+-	}
+-      fprintf (file, "\n");
+-      free (glyph.bitmap);
+-    }
++  fprintf (file, "static const grub_uint32_t ascii_extra_codes[] =\n");
++  fprintf (file, "{\n");
++  for (i = 0; i < ARRAY_SIZE (extra_codes); i++)
++    fprintf (file, "0x%x,\n", extra_codes[i]);
+   fprintf (file, "};\n");
+ }
+ 
