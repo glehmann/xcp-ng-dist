@@ -1,42 +1,34 @@
 # written by xcraft: the builds of our packages, and what they found that the specs do not say
 
 # biosdevname
-biosdevname.build = 1
-biosdevname.key = "c88b560e98898db3d8c72f947ca7fef2641105d05ee9abd706933a1d7506224b"
-biosdevname.accepts = "fd1033268c8200c7bf72e3e3f4232a2b39e59182d76cde60e753e5649f4a9b6a"
-biosdevname.reused = "identical"
+biosdevname.build = "1.0.splash.1"
+biosdevname.key = "d1caaf7cf0d07c9b0e318fcd12f97c9fdabb0ab96c1edecb3a2aa63ea79db120"
 biosdevname.evr = "0.7.3-6.3"
 biosdevname.requires."biosdevname" = ["glibc", "pciutils-libs"]
 
 # blktap
-blktap.build = 1
-blktap.key = "49771a653dd10b7052a2414c6a2ddf1467f8d7db831c3e9b0ca07a538e25db56"
-blktap.accepts = "59a7fefe2b2d86d4e2fc25b702e7641cae1973d15caa7eeecf91b29fb2e3dc74"
-blktap.reused = "identical"
-blktap.evr = "1:3.55.5-12.4.2"
+blktap.build = "0.0.splash.1"
+blktap.key = "e9a140cc27c2015865854f95678dfa388603457e6fbc6583a819c324da83a407"
+blktap.evr = "1:3.55.5-12.4.3"
 blktap.requires."blktap" = ["bash", "glib2", "glibc", "libaio", "libgcc", "libuuid", "libzstd", "openssl-libs", "xen-libs", "zlib-ng-compat"]
 blktap.requires."blktap-devel" = ["blktap"]
 blktap.requires."vhd-util-standalone" = ["glibc", "libuuid", "openssl-libs"]
 
 # branding-xcp-ng
-branding-xcp-ng.build = 1
-branding-xcp-ng.key = "d50abb690535142b95dba472954a8d0aaed7d0fef6d0983ac4d100467b893d58"
-branding-xcp-ng.evr = "8.99.0-4.50287bb"
+branding-xcp-ng.build = "0.0.splash.1"
+branding-xcp-ng.key = "5d0f8dec4d6af069edd924f135a73f3fa3b4081b6fe38f855b9c01ba033076ca"
+branding-xcp-ng.evr = "8.99.0-5.50287bb"
 branding-xcp-ng.requires."branding-xcp-ng" = ["python3"]
 
 # dev86
-dev86.build = 1
-dev86.key = "b9bcfebae0f6832e18808d26a1ffbe19af77f2d45b04b4f4945946d5fa55c52c"
-dev86.accepts = "4969264dfbe1e9124a07a2a92f9837c0719c480eeea5c8f5b3882f04731fa0f3"
-dev86.reused = "identical"
+dev86.build = "1.0.splash.1"
+dev86.key = "dfe9975bffdd1e940adcaf6a7326d89b042f8fee4ea4b3433a88c5c1cdbf06b9"
 dev86.evr = "0.16.21-34"
 dev86.requires."dev86" = ["bash", "glibc"]
 
 # dhcp
-dhcp.build = 1
-dhcp.key = "47ba7db72705b5c2a60167bb50ddd619954dc8883fca1e0193ce7960f989eb76"
-dhcp.accepts = "08825a62dd7b28a8d94e90dd90fe7e0b6da246d365b8c1a42acf390c949187ad"
-dhcp.reused = "identical"
+dhcp.build = "1.0.splash.1"
+dhcp.key = "aa95f0ebbbf176f42f4efca94e26f7976261fb0a55cde744e2dda76e62f0928e"
 dhcp.evr = "12:4.4.3-23.2"
 dhcp.requires."dhcp-client" = ["bash", "dhcp-common", "glibc", "libcap-ng"]
 dhcp.requires."dhcp-relay" = ["dhcp-common", "glibc", "libcap-ng", "systemd-libs"]
@@ -44,7 +36,7 @@ dhcp.requires."dhcp-relay" = ["dhcp-common", "glibc", "libcap-ng", "systemd-libs
 # dmv-utils
 dmv-utils.build = 5
 dmv-utils.key = "b12dad7778f3d1354692065825426651e21857f476b0195c9b936abeb82c521f"
-dmv-utils.accepts = "9bc835a185846adb51ac2ea4c2512e056959873a2b95ea29dfe488e65043467e"
+dmv-utils.accepts = "b139b321d0dfbfcf83ae399eb99e1c6613ad431859f270a25be425c689361664"
 dmv-utils.reused = "identical"
 dmv-utils.evr = "1.0.3-2"
 dmv-utils.requires."dmv-utils" = ["python3"]
@@ -52,21 +44,21 @@ dmv-utils.requires."dmv-utils" = ["python3"]
 # edk2
 edk2.build = 2
 edk2.key = "19e6e263a87b34eaf169b478cd1d125b73cdbfb3a5e5c0813762ce1cffa98aa0"
+edk2.accepts = "3babaa45f4aa62d8c7720d4ed6d0f18e6a353c1a2a680c0ef6b2f4a59cc0704d"
+edk2.reused = "identical"
 edk2.evr = "202608-1.1"
 
 # grub
-grub.build = 1
-grub.key = "79bc8b8c2fb59944922fd586e46287c4998eb0a23ca3f8fb85b2c6b4341174af"
-grub.accepts = "23325241198bb4d9a3dfa63eb283e261cf60c7797ab116077dd78cf7f7727e60"
-grub.reused = "identical"
-grub.evr = "2:2.12-17.3.1"
+grub.build = "0.0.splash.1"
+grub.key = "83a60a23d0364cc39e0ad677d4e7417b53d50ecb1ac512114769d17863481f5b"
+grub.evr = "2:2.12-17.3.2"
 grub.requires."grub" = ["grub-efi"]
 grub.requires."grub-efi" = ["bash", "device-mapper-libs", "glibc", "xz-libs"]
 
 # guest-templates-json
 guest-templates-json.build = 1
 guest-templates-json.key = "f923031d9cf10737e40a7f6e4f2e37c1c45fdff821c90b7c9960e320641d3d18"
-guest-templates-json.accepts = "ccd42da888e6adfe3e12e2ab7e24602fe4fa5fd5de5cb7bd012f380cdd0f42c8"
+guest-templates-json.accepts = "2225ed35bd8a7e5def9b83cad3e1fd0911d6df649ee88df5c209c7538b4ad08b"
 guest-templates-json.reused = "identical"
 guest-templates-json.evr = "2.1.1-1.2.2"
 guest-templates-json.requires."guest-templates-json" = ["bash", "python3"]
@@ -77,62 +69,74 @@ guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-temp
 
 # host-installer
 host-installer.build = "0.0.splash.1"
-host-installer.key = "c055f95088f1e2df6608c2c5d12a51c6e4c573bd3273ac111a695b9aff6e5f35"
-host-installer.evr = "11.2.0-1.1.12.1"
+host-installer.key = "c5c386ca646f3ebbbf3db9be5554e04d1ccb150de7f0900603ed7b0563d8a0be"
+host-installer.evr = "11.2.0-1.1.13.1"
 host-installer.requires."host-installer" = ["bash", "python3"]
 host-installer.requires."host-installer-startup" = ["bash"]
 
 # iptables-epel
-iptables-epel.build = 2
-iptables-epel.key = "d97febffee5fb69df4ad7c499984b674d6646fa8c457b26095d6ff95b2b1604f"
-iptables-epel.accepts = "d53d3348e2ae4bf6d2ba5752fafeb090b72e3ae46a08fb4854cbea985057aa6b"
-iptables-epel.reused = "identical"
+iptables-epel.build = "2.0.splash.1"
+iptables-epel.key = "fe7fe1c304d36e5f08fe5eec080ceee84223fde790116500d3425a41cf874016"
 iptables-epel.evr = "1.8.11-7.1.1"
 iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "iptables-libs"]
 iptables-epel.requires."iptables-legacy-devel" = ["iptables-legacy-libs", "pkgconf-pkg-config"]
 iptables-epel.requires."iptables-legacy-libs" = ["glibc"]
 iptables-epel.requires."iptables-services" = ["bash", "iptables-legacy"]
+iptables-epel.provides."iptables-legacy-devel" = ["pkgconfig(libip4tc) = %{version}", "pkgconfig(libip6tc) = %{version}"]
+iptables-epel.provides."iptables-legacy-libs" = ["libip4tc.so.2()(64bit)", "libip6tc.so.2()(64bit)"]
 
 # ipxe
 ipxe.build = 2
 ipxe.key = "8e2ca90174f855c914568828a861f083afcce80720b4e733225f0c2266da7826"
+ipxe.accepts = "c89b1110958b86c9929abeebc050585783b3b07d542b88d41e7405a8f163e7e7"
+ipxe.reused = "identical"
 ipxe.evr = "2.0.0-3"
 
 # kernel
-kernel.build = "0.0.splash.1"
-kernel.key = "79fb2223f63839b4badf7e6c80656e8db4f801c04ae0c5b0241c5c9bd5008682"
+kernel.build = "0.0.splash.2"
+kernel.key = "832d22ad90c2cdaf4140f63ae3ce95fb7ebd7b8f43d9d707b15a22e9cf330012"
 kernel.evr = "6.12.0-11.1"
 kernel.requires."perf-xcpng" = ["bash", "elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "perl-interpreter", "python3-libs", "xz-libs", "zlib-ng-compat"]
 kernel.requires."python3-perf-xcpng" = ["elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "python3", "python3-libs", "xz-libs", "zlib-ng-compat"]
 
 # kexec-tools
-kexec-tools.build = 2
-kexec-tools.key = "41adc84a8b2bd55ddfe3fe95aba2f89af384c8d5e32607c46384e30d92554d55"
+kexec-tools.build = "2.0.splash.1"
+kexec-tools.key = "960870897e6d8f491df64161cd17f6e249b0b10bbc1aee1deab8ab1e2e7ce315"
 kexec-tools.evr = "0:2.0.29-8.2.1"
 kexec-tools.requires."kexec-tools" = ["bash", "glibc", "xen-dom0-libs", "zlib-ng-compat"]
 
 # libempserver
 libempserver.build = 1
 libempserver.key = "5ac2ae5523f7e8707385cf03c5f5863d1b126a16d4be10f4c7b2367491656000"
-libempserver.accepts = "00f5c10359e51a8f695b390d570c43bfe7a6b4a0f31f4a73a0092c86d0646df5"
+libempserver.accepts = "3f2423803542871ea6b1239c2f05970a12b144f4a7d47ba4e91fca7158a4aef6"
 libempserver.reused = "identical"
 libempserver.evr = "1.1.1-2.1"
 libempserver.requires."libempserver" = ["glibc"]
 libempserver.requires."libempserver-devel" = ["libempserver"]
 
+# lvm2
+lvm2.build = "0.0.splash.1"
+lvm2.key = "eda85ed8b0aa009f3469312d2008c19611db4b4a9bcfc3973e8a61c416ac3c2b"
+lvm2.evr = "11:2.03.25-5.1.3"
+lvm2.requires."device-mapper" = ["bash", "device-mapper-libs", "glibc"]
+lvm2.requires."device-mapper-devel" = ["device-mapper", "device-mapper-libs", "pkgconf-pkg-config", "systemd-devel"]
+lvm2.requires."device-mapper-libs" = ["device-mapper", "glibc", "systemd-libs"]
+lvm2.requires."lvm2" = ["bash", "glibc", "libaio", "libblkid", "libedit", "lvm2-libs", "systemd-libs"]
+lvm2.requires."lvm2-devel" = ["device-mapper-devel", "lvm2", "lvm2-libs"]
+lvm2.requires."lvm2-libs" = ["glibc", "libaio", "libblkid", "systemd-libs"]
+lvm2.provides."device-mapper-devel" = ["pkgconfig(devmapper) = %{version}"]
+lvm2.provides."device-mapper-libs" = ["libdevmapper.so.1.02()(64bit)", "libdevmapper.so.1.02(Base)(64bit)", "libdevmapper.so.1.02(DM_1_02_100)(64bit)", "libdevmapper.so.1.02(DM_1_02_101)(64bit)", "libdevmapper.so.1.02(DM_1_02_103)(64bit)", "libdevmapper.so.1.02(DM_1_02_104)(64bit)", "libdevmapper.so.1.02(DM_1_02_105)(64bit)", "libdevmapper.so.1.02(DM_1_02_106)(64bit)", "libdevmapper.so.1.02(DM_1_02_107)(64bit)", "libdevmapper.so.1.02(DM_1_02_110)(64bit)", "libdevmapper.so.1.02(DM_1_02_113)(64bit)", "libdevmapper.so.1.02(DM_1_02_128)(64bit)", "libdevmapper.so.1.02(DM_1_02_129)(64bit)", "libdevmapper.so.1.02(DM_1_02_131)(64bit)", "libdevmapper.so.1.02(DM_1_02_133)(64bit)", "libdevmapper.so.1.02(DM_1_02_135)(64bit)", "libdevmapper.so.1.02(DM_1_02_138)(64bit)", "libdevmapper.so.1.02(DM_1_02_141)(64bit)", "libdevmapper.so.1.02(DM_1_02_172)(64bit)", "libdevmapper.so.1.02(DM_1_02_181)(64bit)", "libdevmapper.so.1.02(DM_1_02_197)(64bit)", "libdevmapper.so.1.02(DM_1_02_97)(64bit)", "libdevmapper.so.1.02(DM_1_02_98)(64bit)"]
+lvm2.provides."lvm2-libs" = ["liblvm2cmd.so.2.03()(64bit)"]
+
 # nbd
-nbd.build = 1
-nbd.key = "f41e7c41260849e5ed79ecc238e83d4821a9593ccb9d2e3175a412beea7e5c0b"
-nbd.accepts = "3b460f9f4298f59b59f587cbfc929db0112d3ec666b54932cca49f6ccc629727"
-nbd.reused = "identical"
+nbd.build = "1.0.splash.1"
+nbd.key = "b62e98ed374f950f04e4a28a5644be12b1e9519d2349690a403cf473494ff31a"
 nbd.evr = "3.25-2.3"
 nbd.requires."nbd" = ["glib2", "glibc", "gnutls", "libnl3"]
 
 # ocaml
-ocaml.build = 1
-ocaml.key = "56ec7f3e59360e5e08cdae761939d7b40f6a334fdfaeb0b24b9ad0eeef5bd76f"
-ocaml.accepts = "bf63e1f58e197b0ca54f1d9192caed8bb5647b9433a058c820d50c8cda3df939"
-ocaml.reused = "identical"
+ocaml.build = "1.0.splash.1"
+ocaml.key = "603e90367dbd4f2c35c9c5470fedc78216cb42a9203d80b1aa578139c6ff25e9"
 ocaml.evr = "4.14.2-1.5"
 ocaml.requires."ocaml" = ["glibc", "ocaml-runtime"]
 ocaml.requires."ocaml-compiler-libs" = ["ocaml", "ocaml-runtime"]
@@ -142,25 +146,21 @@ ocaml.requires."ocaml-runtime" = ["glibc", "ocaml", "ocaml-compiler-libs"]
 ocaml.requires."ocaml-source" = ["ocaml"]
 
 # ocaml-findlib
-ocaml-findlib.build = 1
-ocaml-findlib.key = "6259f06bc963dedc3cf1306c101710e9c016910ba39c86dac10844b81b4f0825"
-ocaml-findlib.accepts = "f9ae69301e02f13dc6e62046472f5ec39b8f1341f75a26f8bcfa579fffca8c9b"
-ocaml-findlib.reused = "identical"
+ocaml-findlib.build = "1.0.splash.1"
+ocaml-findlib.key = "c3a64e9af74914c63acbce5adb71a48326b62bfa61863ea5fcf3043884d0cb62"
 ocaml-findlib.evr = "1.9.8-1.1"
 ocaml-findlib.requires."ocaml-findlib" = ["glibc", "ocaml", "ocaml-runtime"]
 ocaml-findlib.requires."ocaml-findlib-devel" = ["ocaml", "ocaml-compiler-libs", "ocaml-findlib", "ocaml-runtime"]
 
 # opam
-opam.build = 1
-opam.key = "0d651a675fd4e5106b08fec324ed93476f6cf837f4f9f6cd14fcccc7c02f1c00"
-opam.accepts = "767a34470821b6a8e5af7b0effc30ccf36f415df92262c3e56d0f949b46e0118"
-opam.reused = "identical"
+opam.build = "1.0.splash.1"
+opam.key = "82b4bafd3f53848734c4550528ad90bf8cf09c30561173e27f22106e5348959e"
 opam.evr = "2.5.2-1.2"
 opam.requires."opam" = ["glibc", "libgcc", "libstdc++"]
 
 # openvswitch
-openvswitch.build = 2
-openvswitch.key = "ea018c0d7bc8c9e40dccea9c93514c483b00fa45554b80ef6fbcca4179a5a88d"
+openvswitch.build = "2.0.splash.1"
+openvswitch.key = "db1030e932e1a1e9fd5059aada8172de365f42430137e2d217a4704e62fcfeaa"
 openvswitch.evr = "3.7.1-3.7"
 openvswitch.requires."openvswitch" = ["bash", "glibc", "libcap-ng", "openssl-libs", "python3", "unbound-libs"]
 openvswitch.requires."openvswitch-devel" = ["openvswitch", "pkgconf-pkg-config"]
@@ -170,10 +170,8 @@ openvswitch.requires."python3-openvswitch" = ["glibc", "openvswitch", "python3"]
 openvswitch.aarch64.requires."openvswitch" = ["bash", "glibc", "libatomic", "libcap-ng", "openssl-libs", "python3", "unbound-libs"]
 
 # oxenstored
-oxenstored.build = 1
-oxenstored.key = "c8fd865889f87949eb4c6a976c63e8bc8695695d3625b76ca77ed24103cda5d7"
-oxenstored.accepts = "c0735cb49fc5a778038a8102919ae3b617b4726bd13070262eac0e90950f85de"
-oxenstored.reused = "identical"
+oxenstored.build = "1.0.splash.1"
+oxenstored.key = "a3fc63c02fa3a3b58de5598614e3600b6ccbdaeac94870353105e6cd3e5dd42b"
 oxenstored.evr = "26.0.0-3.2.2"
 oxenstored.requires."oxenstored" = ["glibc", "libgcc", "xen-libs"]
 oxenstored.provides."oxenstored" = ["/usr/sbin/oxenstored"]
@@ -181,7 +179,7 @@ oxenstored.provides."oxenstored" = ["/usr/sbin/oxenstored"]
 # python-bitarray
 python-bitarray.build = 1
 python-bitarray.key = "b2e30e9de03cabd6acaf98be99911bd97d328eec65cb666d0402476cb494b1d1"
-python-bitarray.accepts = "a03c89a97bae93508a7d85721abe75a071e88973873b243210210a3df305a547"
+python-bitarray.accepts = "4bd54a83e6ae298925e360df0da12c3f8a3fd34ae5dfff049efeacc7b3caec75"
 python-bitarray.reused = "identical"
 python-bitarray.evr = "2.8.5-13"
 python-bitarray.requires."python3-bitarray" = ["glibc", "python3"]
@@ -189,7 +187,7 @@ python-bitarray.requires."python3-bitarray" = ["glibc", "python3"]
 # python-opentelemetry
 python-opentelemetry.build = 1
 python-opentelemetry.key = "c855b731ad7b02f1f3ec13fd64b5a982e9a6137abed7e72fefbcf5a6b80b32e2"
-python-opentelemetry.accepts = "0352da976325a7ab76d191447421b769da3d2d074435f645ee490253dec85b5b"
+python-opentelemetry.accepts = "96bc2fd7853ceecaa82188d912cdf0b867ce576728c8f3d985512f4dced98b08"
 python-opentelemetry.reused = "identical"
 python-opentelemetry.evr = "1.12.0-2"
 python-opentelemetry.requires."python3-opentelemetry-api" = ["python3", "python3-deprecated", "python3-setuptools"]
@@ -200,46 +198,39 @@ python-opentelemetry.requires."python3-opentelemetry-sdk" = ["python3", "python3
 python-opentelemetry.requires."python3-opentelemetry-semantic-conventions" = ["python3"]
 
 # qemu
-qemu.build = 1
-qemu.key = "bfa1e58776c75414b5914e519a9be69c1abaef60a125f29e44b2773b77229354"
-qemu.accepts = "e003c8106d02631f9d71903285c6b167058a17533a6d6eed8b497e3883f8a8db"
-qemu.reused = "identical"
+qemu.build = "1.0.splash.1"
+qemu.key = "35319bcba778dd780cddf7d78103d1ac0697e49b1b7bdebe389c180ab834e407"
 qemu.evr = "0:10.1.0-1.6"
 qemu.requires."qemu" = ["glib2", "glibc", "libaio", "libgcc", "libjpeg-turbo", "libpng", "libseccomp", "libselinux", "libusb1", "pixman", "python3", "xen-dom0-libs", "xen-libs", "zlib-ng-compat"]
 
 # sm
-sm.build = 1
-sm.key = "6535d9931567acddd6ff7823cb8ecdac4add9512444dd2173be6ee40ba82c087"
-sm.accepts = "3842737a7d8b154f7958d68d34f659c80872c1a4467dff7b48ffa3886a54c403"
-sm.reused = "identical"
+sm.build = "1.0.splash.1"
+sm.key = "b2ded3aef4c381fa2b497fd2721525289fe5adf676d0303f9582fcca729f9898"
 sm.evr = "1:3.2.12-25.3.2"
 sm.requires."sm" = ["bash", "glibc", "libgomp", "python3", "sm-fairlock"]
 sm.requires."sm-fairlock" = ["glibc", "python3"]
 sm.requires."sm-test-plugins" = ["python3"]
 
 # ssmtp
-ssmtp.build = 1
-ssmtp.key = "f91581315d414569177fff41fe09028ef1008c19b32d3d86cd39467ed3c7de31"
-ssmtp.accepts = "a4ca99a28a4ba4945021e8e8121ba494fcc7d86b2ed7febc4bbb597e3ad61549"
-ssmtp.reused = "identical"
+ssmtp.build = "1.0.splash.1"
+ssmtp.key = "a85c1044ac8a48e1aaaa3c0649f4fd8ce15ccc1f94adacf4f58a5191d1c46836"
 ssmtp.evr = "2.64-14.3"
 ssmtp.requires."ssmtp" = ["glibc", "openssl-libs"]
 ssmtp.provides."ssmtp" = ["/usr/sbin/ssmtp"]
 
 # swtpm
-swtpm.build = 1
-swtpm.key = "dda737d6b1d0275be1b645c2ca76309ea4d6dbd0d9a27090731e0150510719c8"
-swtpm.accepts = "b3ab9cab4f794424f27e9998ca2c70dce532f2c03dcd14e344a9275f214cb39d"
-swtpm.reused = "identical"
-swtpm.evr = "0.7.3-12.2.1"
+swtpm.build = "0.0.splash.1"
+swtpm.key = "f53c0a02f3517f62d9ccedc94fba57b8a2a6d46af60459a6c6fa0c4d0e373e02"
+swtpm.evr = "0.7.5-1.1.1"
 swtpm.requires."swtpm" = ["glibc", "libtpms", "swtpm-libs"]
 swtpm.requires."swtpm-devel" = ["swtpm"]
 swtpm.requires."swtpm-libs" = ["glib2", "glibc", "libcurl-minimal", "libseccomp", "libtpms", "openssl-libs"]
 swtpm.requires."swtpm-tools" = ["bash", "glib2", "glibc", "gnutls", "json-glib", "libgcc", "libtasn1", "openssl-libs", "swtpm"]
+swtpm.provides."swtpm-libs" = ["libswtpm_libtpms.so.0()(64bit)"]
 
 # varstored
-varstored.build = 2
-varstored.key = "7ef729777186c815d9501836d281f72cee4b2a35469cbe625b325bace2e73cd4"
+varstored.build = "2.0.splash.1"
+varstored.key = "6aea0b4d2999d90860d160884a6b80ef1885236eba3b7ddc7bb0ce8092fa4650"
 varstored.evr = "1.3.4-2.5"
 varstored.requires."varstored" = ["glibc", "libseccomp", "libxml2", "openssl-libs", "xen-dom0-libs", "xen-libs"]
 varstored.requires."varstored-tools" = ["glibc", "libseccomp", "libxml2", "openssl-libs"]
@@ -247,7 +238,7 @@ varstored.requires."varstored-tools" = ["glibc", "libseccomp", "libxml2", "opens
 # vcputune
 vcputune.build = 1
 vcputune.key = "cdf837e78cb80e5527e2e87834b12daa18fca994465cac28d618242c7bfefc3e"
-vcputune.accepts = "08c4733babb74377d6a0642d2d6e922e516da23aa1ba01767d71ba626cce86a2"
+vcputune.accepts = "386f1e82f82c67ddb9332fbdec65e5e0a1985917ef12629ccbb91fe5aa3e6de2"
 vcputune.reused = "identical"
 vcputune.evr = "2.0.2-2.1"
 vcputune.requires."vcputune" = ["python3"]
@@ -255,25 +246,21 @@ vcputune.requires."vcputune" = ["python3"]
 # vmss
 vmss.build = 1
 vmss.key = "c4e88ca6b0b4c40958817977f1ca9033a97b9a7807d25edc83d93187e08d3c62"
-vmss.accepts = "3edc13b10bfe9c11b1c0ef51b9f1d6f53d7c7de235ac225a4b9ce64203fc18d4"
+vmss.accepts = "01348a4f4c2c6bde939fe77796fbd211597ad612b43bbedf45db97e77fa849bb"
 vmss.reused = "identical"
 vmss.evr = "1.2.2-1.2"
 vmss.requires."vmss" = ["python3"]
 
 # vncterm
-vncterm.build = 1
-vncterm.key = "18b48f75999eeca687b92ca2192c8cef677d3d3620cee58b33d536d20e94f2ba"
-vncterm.accepts = "9e8b838bab66fa0e36d062c7d4635b2e73910ae016a4174a48b0dcc8270c297c"
-vncterm.reused = "identical"
+vncterm.build = "1.0.splash.1"
+vncterm.key = "b117bb40d0473875f71e6e0db9f919348c65f0edb1e781638f9f9b548886390c"
 vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
-xapi.build = 2
-xapi.key = "942f3b3f89b79eca84e8c20899fe1153c85c8afc3d2943077dd3b18865298bae"
-xapi.accepts = "ae5aa2bce2982d9019f1f1fcc4f8c757c02e4b5b001e20df4279067d67b49ffc"
-xapi.reused = "identical"
-xapi.evr = "26.19.0-2.8"
+xapi.build = "0.0.splash.1"
+xapi.key = "ba0ec7fe969585f93fb07f726d1f84e9b0185a7c8b2524bb724b65218ffb82b2"
+xapi.evr = "26.19.0-2.9"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
 xapi.requires."message-switch" = ["glibc", "libev", "openssl-libs"]
@@ -308,80 +295,74 @@ xapi.requires."xenopsd-simulator" = ["glibc", "xenopsd"]
 xapi.requires."xenopsd-xc" = ["glibc", "openssl-libs", "xen-dom0-libs", "xenopsd"]
 
 # xcp-clipboardd
-xcp-clipboardd.build = 1
-xcp-clipboardd.key = "79af7b95c8101dbe737822af31469915afa4da8c2a59c830751bf5cafba89f96"
-xcp-clipboardd.accepts = "cd4f5bd3ef83037d4207d3c1498fab3a86d3646aa18003ce211a5ffed7ddd8a3"
-xcp-clipboardd.reused = "identical"
+xcp-clipboardd.build = "1.0.splash.1"
+xcp-clipboardd.key = "496fdffae57b2c0bd51c32a01d761310f57a1be26b9256697e339a538d717510"
 xcp-clipboardd.evr = "1.0.3-12"
 xcp-clipboardd.requires."xcp-clipboardd" = ["glibc", "xen-libs"]
 
 # xcp-efivar-utils
 xcp-efivar-utils.build = 4
 xcp-efivar-utils.key = "f259e90150610595b1b8de29a7db975065166b9deeedd6453287508d04eac5ee"
-xcp-efivar-utils.accepts = "3c73ff13208f3fb438561a61f73075a57d1835ec9dc37ac93235090f1838864f"
+xcp-efivar-utils.accepts = "f1e2fc4cde27e1377a9398dc5c78953e712217b769636052318a0888ef0b36fe"
 xcp-efivar-utils.reused = "identical"
 xcp-efivar-utils.evr = "1.0.0-2"
 xcp-efivar-utils.requires."xcp-efivar-utils" = ["python3"]
 
 # xcp-emu-manager
-xcp-emu-manager.build = 1
-xcp-emu-manager.key = "975e27967c04270ac7f68184f293a4b0dadf1b871ee914e7f2da7e1f07315457"
-xcp-emu-manager.accepts = "29306c4dbd3dbb8dba1667e78bc5a3450bf9cf4029ae4ef644f841e9a1645c4b"
-xcp-emu-manager.reused = "identical"
+xcp-emu-manager.build = "1.0.splash.1"
+xcp-emu-manager.key = "5530f9ed1028eb6dabd2afdaf596bd60e4c53780ec15b7addd6dfcf959459c3c"
 xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 3
-xcp-featured.key = "f8b13cbae302479e91798f82d7b36625f5c1728131f870c760ccb88c1269bfa6"
-xcp-featured.accepts = "c188682505be50c537d2b7f1ae955cc8b45d0d99532c46ea90c323b88b5ce68d"
-xcp-featured.reused = "identical"
+xcp-featured.build = "3.0.splash.1"
+xcp-featured.key = "3039e8a98915c2ffd2595598081da3d9a4a68c642d0e10be345ce4a0c4dcdc42"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
-xcp-ng-config.build = 1
-xcp-ng-config.key = "918a16126d27494ba2d3a65681f3effa31f59ada97f3a9b4b0ffe89b43047085"
-xcp-ng-config.accepts = "e9970a69e2805f62d243fc971a9175298ad514965f09916028efba749d8c3c83"
-xcp-ng-config.reused = "identical"
-xcp-ng-config.evr = "0-2.9"
+xcp-ng-config.build = "0.0.splash.1"
+xcp-ng-config.key = "95ace7be4293f9a84274edc09a252a9998d41580769cd0bebdc5d4a27303b77b"
+xcp-ng-config.evr = "0-3.1"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
 xcp-ng-deps.build = "0.0.splash.1"
-xcp-ng-deps.key = "35c9a870900bd0d6d4772cbc51a9aedcdbb8aba9bd693874c4881d43b05e63c3"
-xcp-ng-deps.evr = "8.99-8.1"
+xcp-ng-deps.key = "2b764f63b5526f01393bb792f45a0b0139b69cb09b6ad8e03c8b715986b542fc"
+xcp-ng-deps.evr = "8.99-9.1"
 
 # xcp-ng-generic-lib
 xcp-ng-generic-lib.build = 1
 xcp-ng-generic-lib.key = "338b971ba47a5d02b641dca9c94449f81b16b1773922bbcf64d717162d6a052f"
-xcp-ng-generic-lib.accepts = "3c857e8d3c24905d0ec74decac9fb92f482d4904a9037c978a73f395f8a74741"
+xcp-ng-generic-lib.accepts = "60a6d9039c2dd16bab9f3f5b34343bc8567dbdf0959b0bca19f35d0089c11901"
 xcp-ng-generic-lib.reused = "identical"
 xcp-ng-generic-lib.evr = "1.2.1-3"
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib" = ["glibc", "zlib-ng-compat"]
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "xcp-ng-generic-lib"]
 
 # xcp-ng-plymouth-theme
-xcp-ng-plymouth-theme.build = "0.0.splash.1"
-xcp-ng-plymouth-theme.key = "1a0999d95f93e9fd3c68d2ae90638a0edf694fc408cf4c1a72129e89d6763192"
+xcp-ng-plymouth-theme.build = "0.0.splash.2"
+xcp-ng-plymouth-theme.key = "055dd542a5053274ecd79bd4286d4404c05c1f90018bb5bdd88e502077ceee8b"
 xcp-ng-plymouth-theme.evr = "1.1.0-5.2"
 
 # xcp-ng-pv-tools
-xcp-ng-pv-tools.build = 1
-xcp-ng-pv-tools.key = "03d4fdbdec8fca597425885d6637ce502bfe829d19a44ef68a06f5d2894aca37"
+xcp-ng-pv-tools.build = "1.0.splash.1"
+xcp-ng-pv-tools.key = "df1a3f17d1b5a03231ca669126405bf6e7f38eef0d2c9315a53665f66701965e"
 xcp-ng-pv-tools.evr = "8.3-22"
 xcp-ng-pv-tools.requires."xcp-ng-pv-tools" = ["bash"]
 
 # xcp-ng-release
 xcp-ng-release.build = 1
 xcp-ng-release.key = "a1f62fe18006269ab1736c3574bdea542673154b4fb003d21f2f9fd23dd40fad"
+xcp-ng-release.accepts = "dc8dfedc1ee653ac150d6f71d23c726cab8512fc629b41302ef3c6c1b1f682cf"
+xcp-ng-release.reused = "identical"
 xcp-ng-release.evr = "8.99.0-16"
 xcp-ng-release.requires."xcp-ng-release" = ["python3"]
 
 # xcp-ng-xapi-plugins
 xcp-ng-xapi-plugins.build = 1
 xcp-ng-xapi-plugins.key = "0ed6434024bb1025270ccb2b6bfb72fab60e804c6f9b2840392cda7aef4e2cd3"
-xcp-ng-xapi-plugins.accepts = "31d5daf181cf8593f582106d68d4a9d89d15b2127b9e3bf25d144cb26b88a606"
+xcp-ng-xapi-plugins.accepts = "3c72401bd7f08ecd482d79d91e0b7faf67a0c45f115570e6c4d23dbb3576044f"
 xcp-ng-xapi-plugins.reused = "identical"
 xcp-ng-xapi-plugins.evr = "1.18.0-1.1"
 xcp-ng-xapi-plugins.requires."xcp-ng-xapi-plugins" = ["python3"]
@@ -389,18 +370,16 @@ xcp-ng-xapi-plugins.requires."xcp-ng-xapi-plugins" = ["python3"]
 # xcp-python-libs
 xcp-python-libs.build = 1
 xcp-python-libs.key = "bd360ab20a12fadc381359cfda1c1b60af777f5c08811233761d25e38ffb886f"
-xcp-python-libs.accepts = "817b77f6acfa65aca8e8e0bc9ee9604f703e9f025c7cdb9c82e7370095007ddd"
+xcp-python-libs.accepts = "d357cde27da8f6bd7a59c847ccc726e0af91c29f465c7c540a6b4fc63a20ecce"
 xcp-python-libs.reused = "identical"
 xcp-python-libs.evr = "3.0.11-1.2.1"
 xcp-python-libs.buildrequires = ["(python3dist(tomli) if python3-devel < 3.11)", "python3dist(packaging)", "python3dist(pip) >= 19", "python3dist(setuptools) >= 42", "python3dist(six)", "python3dist(wheel)"]
 xcp-python-libs.requires."python3-xcp-libs" = ["python3", "python3-six"]
 
 # xen
-xen.build = 1
-xen.key = "f9247a8880c05e669ae5bd2d58d19dd110d71354dc5cbcf4118a940390f4ed9d"
-xen.accepts = "e40b78ae0c07cad2961025650d4e7afebcb27b833f90fa0d58abceee6540fb3c"
-xen.reused = "identical"
-xen.evr = "4.21.2-3.10"
+xen.build = "0.0.splash.1"
+xen.key = "014dc6539c301b9d5487260587bf8e4afc6bf45c5d5656a7452333b80ac1ab4c"
+xen.evr = "4.21.2-3.11"
 xen.requires."xen-dom0-libs" = ["bzip2-libs", "e2fsprogs-libs", "glibc", "json-c", "libuuid", "libzstd", "lz4-libs", "lzo", "xen-libs", "xz-libs", "zlib-ng-compat"]
 xen.requires."xen-dom0-libs-devel" = ["pkgconf-pkg-config", "xen-dom0-libs", "xen-libs-devel"]
 xen.requires."xen-dom0-tests" = ["glibc", "xen-dom0-libs", "xen-libs"]
@@ -414,35 +393,37 @@ xen.aarch64.requires."xen-dom0-libs" = ["e2fsprogs-libs", "glibc", "json-c", "li
 xen.aarch64.requires."xen-dom0-tools" = ["bash", "glibc", "json-c", "libempserver", "libfdt", "libgcc", "ncurses-libs", "python3", "xen-dom0-libs", "xen-libs"]
 
 # xen-crashdump-analyser
-xen-crashdump-analyser.build = 2
-xen-crashdump-analyser.key = "0d7b9cff81639563f25b2d03b897c8e2e7d952184eaa73b9795cd621058ae9d7"
+xen-crashdump-analyser.build = "2.0.splash.1"
+xen-crashdump-analyser.key = "f139ea4a2c25701ff8c89fb0b147edf9a7a7fc5eaf4eacaec2c4c5830b0da1f1"
 xen-crashdump-analyser.evr = "2.6.3-1.2"
 xen-crashdump-analyser.requires."xen-crashdump-analyser" = ["glibc", "libgcc", "libstdc++"]
 
+# xenserver-status-report
+xenserver-status-report.build = "0.0.splash.1"
+xenserver-status-report.key = "07b793a8fcf7464a3010d9db7d805d601f55964c58d2796cc026aa819eaa236a"
+xenserver-status-report.evr = "2.1.2-1.2.2"
+xenserver-status-report.requires."xenserver-status-report" = ["python3"]
+
 # xo-lite
-xo-lite.build = 1
-xo-lite.key = "b5ad1bd94cb84f8519be8ba4c3234e2d3e9c1dc4f31d0cd330930cf9e01c66c7"
-xo-lite.accepts = "2f1e4551dec5b117f9a303a5a08f56cc76d912b604ccdd752ef3089017f6d3c7"
-xo-lite.reused = "identical"
-xo-lite.evr = "0.28.0-1.1"
+xo-lite.build = "0.0.splash.1"
+xo-lite.key = "1a21ba8cb0e2257e024f97f119838e94794a4bac7e0e0f0ed5104de8adbebbd5"
+xo-lite.evr = "0.28.1-1.1"
 
 # xs-opam-repo
-xs-opam-repo.build = 1
-xs-opam-repo.key = "543707c837f7f6b8f314c2a6ff80fd5f8e847292a6af746372b73ebcb9d6fd0a"
-xs-opam-repo.accepts = "589a9907e32024be930da0ce10688485aa060dc82880fe0147c624c2d7af2415"
-xs-opam-repo.reused = "identical"
+xs-opam-repo.build = "1.0.splash.1"
+xs-opam-repo.key = "d09d27ee3d41a39292cd3e5de8d51b2aca2da5fdfc0e96509ce973d670c5f2c2"
 xs-opam-repo.evr = "6.99.0-1.5"
 xs-opam-repo.requires."xs-opam-repo" = ["bash", "glibc", "gmp", "libcurl-minimal", "libev", "libffi", "ocaml", "ocaml-compiler-libs", "ocaml-runtime", "openssl-libs", "pciutils-libs"]
 
 # xs-opam-src
 xs-opam-src.build = 4
 xs-opam-src.key = "6a6faf70e7dfaa49188412de02d7b7c8e9b736d885802138490af75223469135"
-xs-opam-src.accepts = "b1d249bbbf9913f816b1333112ea0085176bb072d399375d326682770637a5ea"
+xs-opam-src.accepts = "dfa0d0a0eff815f57b6b5a6f386723a6b263e93e39a172d63b6b3f2bf05bd9f5"
 xs-opam-src.reused = "identical"
 xs-opam-src.evr = "5.1.0-5.1"
 
 # xsconsole
-xsconsole.build = "0.0.splash.1"
-xsconsole.key = "0257e3874d79e0dc1547a934bfe1894f8024bb9d4ecc9b85a4692a964fb46855"
+xsconsole.build = "0.0.splash.2"
+xsconsole.key = "336317d22ba422d32a5f49a80733f11d7b095c924bca46741c8fa8d1771561d8"
 xsconsole.evr = "11.1.4-1.1.5"
 xsconsole.requires."xsconsole" = ["bash"]

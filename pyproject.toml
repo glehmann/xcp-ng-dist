@@ -9,7 +9,7 @@ dependencies = ["xcraft"]
 package = false
 
 [tool.uv.sources]
-xcraft = { git = "https://github.com/glehmann/xcraft", rev = "8cc8329a18904910a2459ba47e0c59fec801e679" }
+xcraft = { git = "https://github.com/glehmann/xcraft", rev = "2d644b293d66b1f4918f76e16e97ba8de1527f94" }
 
 [dependency-groups]
 dev = ["prek>=0.6.1"]

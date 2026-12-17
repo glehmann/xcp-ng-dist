@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        2.9%{?dist}
+Release:        3.1%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -29,6 +29,8 @@ Source0:        RPM-GPG-KEY-xcpng-release
 Source1:        RPM-GPG-KEY-xcpng-ci
 Source10:       89-default.preset
 Source11:       99-xcpng-default-disable.preset
+# the presets of almalinux-release, which xcp-ng-release replaces
+Source12:       90-default.preset
 # the files of xcp-ng-release-config, branded, named after their directory when their own name is not unique
 Source20:       dhclient.d-xs.sh
 Source21:       logrotate.d-drbd
@@ -116,7 +118,7 @@ ln -s ../../../dev/null %{buildroot}%{_sysconfdir}/systemd/system/autovt@tty2.se
 # HACK avoid overriding system setting with a broken one
 sed -i '/^kernel.core_pattern=/ s/^/#/' %{buildroot}%{_sysconfdir}/sysctl.d/90-dom0.conf
 
-install -D -m 644 %{SOURCE10} %{SOURCE11} -t %{buildroot}%{_prefix}/lib/systemd/system-preset
+install -D -m 644 %{SOURCE10} %{SOURCE11} %{SOURCE12} -t %{buildroot}%{_prefix}/lib/systemd/system-preset
 
 # enable persistent systemd journal
 install -d -m755 %{buildroot}/var/log/journal
@@ -207,9 +209,12 @@ if [ -n "$TERM" ] && command -v tput >/dev/null && ! tput -T "$TERM" longname >/
 fi
 EOF
 
-# Apply the presets once all the packages are installed. On the first installation, apply all of them, which also
-# disables the units of the packages installed before this one. On an update, only enable units, not to disable those
-# enabled by hand.
+# Apply the presets once all the packages are installed. On the first installation, apply all of them, to disable the
+# units enabled before then:
+# - systemd applies all the presets when it is installed, before ours exist;
+# - the packages installed before this one apply their presets without ours;
+# - some packages enable their units in their scriptlets, whatever the presets say.
+# On an update, only enable units, not to disable those enabled by hand.
 %post
 if [ $1 -eq 1 ]; then
     mkdir -p %{_localstatedir}/lib/rpm-state/%{name}
@@ -296,6 +301,19 @@ fi
 
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.1
+- Merge 0-3 of xcp-ng-rpms, its gln/presets, as the bitbake prototype has it: ship the presets of AlmaLinux 10
+  in 90-default.preset, with only what differs from them in 89-default.preset, enable iptables.service again,
+  and disable iscsi-starter and iscsi-onboot
+- Still disable getty@.service, which the presets of systemd enable
+- Edit the arguments in xs_settings with xen-cmdline, then run update-grub
+
+* Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3
+- Move the presets from xcp-ng-release-presets, with disable * after those of systemd
+- Drop the masks of stunnel.service and sshd.socket, which disable * covers
+- Ship the presets of AlmaLinux 10, and only what differs from them in ours
+- Disable iscsi-starter and iscsi-onboot
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-2.9
 - Move the presets from xcp-ng-release-presets, with disable * after those of systemd
 - Drop the masks of stunnel.service, sshd.socket, nbd-server.service, systemd-sysupdate, iptables.service and

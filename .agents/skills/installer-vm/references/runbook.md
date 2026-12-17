@@ -24,7 +24,8 @@ session. `vm start` keeps the options of `boot`, but those it is given, like `--
 ```sh
 uv run xcraft vm destroy                 # a previous VM: its firmware boots the installed host first
 uv run xcraft boot --unattended --fast   # builds the ISO, installs it, reports the result
-uv run xcraft vm start                   # boots the installed disk
+uv run xcraft vm start                   # boots the installed disk, and returns
+uv run xcraft vm wait                    # until the boot finished
 uv run xcraft vm ssh                     # root, password xcp-ng
 ```
 
@@ -34,8 +35,8 @@ with the answers of `xcraft.toml`. `--answer` changes it too: `NAME=VALUE` sets 
 `NAME.ATTR=VALUE` an attribute, and `.ATTR=VALUE` an attribute of the root, like
 `--answer system-snapshot.name=installed`. Keep the default NTP: `<ntp source="none"/>` makes the installer fail.
 
-`boot` returns once the installer has asked to reboot. An installation takes about 2 minutes, and the installed host
-answers on SSH about 30 seconds after `vm start`.
+`boot` returns once the installer has asked to reboot. An installation takes about 2 minutes, and the boot of the
+installed host about 40 seconds.
 
 ### Another ISO
 
@@ -65,7 +66,8 @@ To check that a host installed from master updates to the packages of a branch:
 git switch master
 uv run xcraft vm destroy
 uv run xcraft boot --unattended --fast             # a host installed from master
-uv run xcraft vm start --background
+uv run xcraft vm start
+uv run xcraft vm wait
 uv run xcraft vm ssh-copy-id
 uv run xcraft vm ssh 'systemctl list-unit-files --state=enabled --no-legend' > /var/tmp/units-before.txt
 git switch <branch>
@@ -80,18 +82,25 @@ Then check:
 - `uv run xcraft vm ssh 'rpm -q <pkg>...; rpm -V <pkg>...'`: the versions of the branch, and their files intact. A
   warning of `repo` that the host still has a package installed instead of the built one means it wasn't upgraded;
 - the units, enabled or not, as the diff shows;
-- the next boot, with `uv run xcraft vm ssh systemctl reboot`, then the checks below.
+- the next boot, with `uv run xcraft vm ssh systemctl reboot` and `uv run xcraft vm wait --reboot`, then the checks
+  below.
 
 ## Checks of the installed host
 
 ```sh
-uv run xcraft vm ssh 'systemctl is-system-running --wait; systemctl --failed --no-legend'
+uv run xcraft vm wait                    # --reboot after a reboot
 uv run xcraft vm ssh 'journalctl -b -o short-monotonic --no-pager | grep -E "Started xsconsole|Reached target multi-user"'
 uv run xcraft vm ssh 'systemd-analyze blame --no-pager | head'
 uv run xcraft vm screenshot /var/tmp/console.png
 ```
 
-- `running` means no unit failed; `degraded`, that one did: `systemctl --failed` names it.
+- `vm wait` waits until ssh reaches the host, then until systemd finished the boot, which includes the initialization
+  of xapi. It shows the state of systemd, the time of the boot and the failed units. `running` means no unit failed,
+  and `degraded` that one did: `vm wait` then exits with 1. On a timeout, it saves the diagnostics in the session.
+- `vm wait --reboot` skips the boot that the last `vm wait` saw. Without it, a wait right after a reboot can see the
+  system going down. It fails when that boot keeps running for a minute, like after a reboot command that failed.
+- `vm wait` fails on a panic on the serial console. The default GRUB entry of the host sends the console of Xen to VGA
+  only, so a panic of the host doesn't reach it: check a screenshot then.
 - The journal is persistent: `journalctl --list-boots` and `journalctl -b -1` show the previous boots.
 - The first boot does more than the next ones, like xapi's first-boot setup: check it after each new installation.
 - Check the console with screenshots: xsconsole on tty1, with nothing drawn over it.

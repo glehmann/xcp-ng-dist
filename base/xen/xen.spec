@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.10%{?dist}
+Release: %{?xsrel}.11%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -199,8 +199,13 @@ Patch1001: xenguest-xg_emu-mem_pnode.patch
 # Viridian for >64 vCPUs
 Patch1002: 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch
 Patch1003: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
+
+# XSA-542, XSA-543
+Patch1004: xsa542-4.22.patch
+Patch1005: xsa543.patch
+
 # the same xen.efi for the same sources: strip wrote the current time in its PE header
-Patch1004: xcpng-strip-efi-keep-timestamp.patch
+Patch1006: xcpng-strip-efi-keep-timestamp.patch
 
 # ARM patches
 Patch2001: 0001-xen-numa-fix-the-per-node-NUMA-additions-for-non-NUM.patch
@@ -1241,8 +1246,17 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.11
+- Merge 4.21.2-3.5 of xcp-ng-rpms, as the bitbake prototype has it: fixes for XSA-542 and XSA-543
+- Number xcpng-strip-efi-keep-timestamp.patch 1006, after the patches of the XSAs, which take 1004 and 1005
+
 * Fri Dec 04 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.10
 - Install the hypervisor of aarch64 as xen-*.efi too, linked as /boot/xen.efi, as XenServer's grub and installer expect
+
+* Fri Dec 04 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 4.21.2-3.5
+- Fixes for:
+  - XSA-542 CVE-2026-142563: VCVTPS2PH used by a guest to crash Xen
+  - XSA-543 CVE-2026-142564: insufficient grant unmapping checks for HVM domains
 
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.9
 - No xen-oxenstored: oxenstored comes with its own package, which obsoletes it

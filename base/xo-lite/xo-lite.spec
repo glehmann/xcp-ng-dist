@@ -1,6 +1,6 @@
 Summary: Xen Orchestra Lite
 Name:    xo-lite
-Version: 0.28.0
+Version: 0.28.1
 Release: 1.1%{?dist}
 License: AGPL3-only
 URL:     https://github.com/vatesfr/xen-orchestra
@@ -35,6 +35,12 @@ rm %{buildroot}/opt/xensource/www/LICENSE %{buildroot}/opt/xensource/www/CHANGEL
 %doc CHANGELOG.md
 
 %changelog
+* Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0.28.1-1.1
+- Merge 0.28.1-1 of xcp-ng-rpms, as the bitbake prototype has it, with our changes of 0.28.0-1.1
+
+* Fri Dec 04 2026 Yann Dirson <yann.dirson@vates.tech> - 0.28.1-1
+- Update to version 0.28.1
+
 * Thu Dec 03 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0.28.0-1.1
 - Merge 0.28.0-1 of xcp-ng-rpms, with our changes of 0.27.0-1.1
 

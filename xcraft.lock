@@ -3,7 +3,7 @@
 version = 4
 
 [sources]
-"ImageMagick" = "7.1.2.35-1.el10_3"
+"ImageMagick" = "7.1.2.36-1.el10_3"
 "Judy" = "1.0.5-38.el10"
 "LibRaw" = "0.21.3-1.el10_0"
 "SDL3" = "3.2.4-1.el10"
@@ -48,7 +48,7 @@ version = 4
 "ccache" = "4.11.3-1.el10_1"
 "chkconfig" = "1.30-2.el10"
 "chrony" = "4.8-2.el10"
-"cifs-utils" = "7.7-1.el10_2"
+"cifs-utils" = "7.7-2.el10_3.2"
 "cmake" = "3.31.8-1.el10"
 "cmocka" = "1.1.8-1.el10"
 "coreutils" = "9.5-14.el10_3"
@@ -59,10 +59,10 @@ version = 4
 "crontabs" = "1.11^20190603git9e74f2d-6.el10"
 "crypto-policies" = "20260811-1.git4dcd294.el10.alma.1"
 "cryptsetup" = "2.8.6-2.el10"
-"cups" = "2.4.10-18.el10_2"
+"cups" = "2.4.10-21.el10_3"
 "curl" = "8.12.1-9.el10_3"
 "cyrus-sasl" = "2.1.28-30.el10_2"
-"dbus" = "1.14.10-6.el10"
+"dbus" = "1.14.10-6.el10_3.1"
 "dbus-broker" = "36-5.el10_3"
 "dbus-python" = "1.3.2-8.el10"
 "debugedit" = "5.3-2.el10"
@@ -91,10 +91,10 @@ version = 4
 "efibootmgr" = "18-9.el10"
 "efivar" = "39-3.el10"
 "elfutils" = "0.195-1.el10"
-"emacs" = "29.4-14.el10_2.4"
+"emacs" = "29.4-19.el10_3"
 "enchant2" = "2.6.9-1.el10"
 "ethtool" = "6.19-1.el10"
-"expat" = "2.7.3-2.el10_3.8"
+"expat" = "2.7.3-2.el10_3.11"
 "expect" = "5.45.4-25.el10"
 "fakeroot" = "1.37-1.el10_0"
 "fcoe-utils" = "1.0.34-11.gitb233050.el10"
@@ -123,21 +123,21 @@ version = 4
 "gdisk" = "1.0.10-2.el10_0"
 "gdk-pixbuf2" = "2.42.12-4.el10_2.5"
 "gettext" = "0.22.5-6.el10"
-"ghostscript" = "10.02.1-16.el10_2.3"
+"ghostscript" = "10.02.1-17.el10_3.1"
 "giflib" = "5.2.1-25.el10_2"
-"git" = "2.52.0-1.el10"
-"glib2" = "2.80.4-22.el10_3.23"
-"glibc" = "2.39-147.el10_3.alma.1"
+"git" = "2.52.1-1.el10_3"
+"glib2" = "2.80.4-22.el10_3.24"
+"glibc" = "2.39-147.el10_3.2.alma.1"
 "gmp" = "6.2.1-12.el10"
 "gnupg2" = "2.4.5-5.el10"
 "gnutls" = "3.8.10-5.el10_2"
 "go-rpm-macros" = "3.8.0-1.el10"
 "gobject-introspection" = "1.79.1-7.el10"
-"golang" = "1.27.3-1.el10_3.alma.1"
+"golang" = "1.27.4-3.el10_3.alma.1"
 "golang-x-sys" = "0.26.0-1.el10_0"
 "google-droid-fonts" = "20200215-22.el10"
 "google-noto-fonts" = "20240401-5.el10"
-"gpgme" = "1.23.2-6.el10.alma.1"
+"gpgme" = "1.23.2-6.el10_3.1.alma.1"
 "graphite2" = "1.3.14-17.el10"
 "graphviz" = "9.0.0-15.el10"
 "grep" = "3.11-10.el10"
@@ -170,7 +170,7 @@ version = 4
 "iptables" = "1.8.11-16.el10_2"
 "iputils" = "20240905-5.el10"
 "irqbalance" = "1.9.4-6.el10"
-"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10"
+"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10_3.1"
 "isns-utils" = "0.103-2.el10"
 "jansson" = "2.14-3.el10"
 "jasper" = "4.1.0-5.el10"
@@ -179,9 +179,9 @@ version = 4
 "jemalloc" = "5.3.0-10.el10_1"
 "jpegxl" = "0.10.4-1.el10_1"
 "json-c" = "0.18-3.el10"
-"json-glib" = "1.8.0-5.el10"
+"json-glib" = "1.8.0-6.el10_3"
 "kbd" = "2.6.4-8.el10_2"
-"kernel" = "6.12.0-264.17.1.el10_3"
+"kernel" = "6.12.0-264.25.1.el10_3"
 "kernel-srpm-macros" = "1.0-29.el10"
 "keyutils" = "1.6.3-5.el10"
 "kmod" = "31-13.el10"
@@ -235,12 +235,12 @@ version = 4
 "libjpeg-turbo" = "3.0.2-4.el10"
 "libkcapi" = "1.5.1-1.el10_2"
 "libksba" = "1.6.7-2.el10"
-"liblerc" = "4.0.0-8.el10"
+"liblerc" = "4.3.0-1.el10_3"
 "liblqr-1" = "0.4.2-26.el10_0"
 "libmaxminddb" = "1.9.1-4.el10"
 "libmd" = "1.3.0-1.el10_3"
 "libmnl" = "1.0.5-7.el10"
-"libmodulemd" = "2.15.0-12.el10"
+"libmodulemd" = "2.15.0-13.el10_3"
 "libmpc" = "1.3.1-7.el10"
 "libnetfilter_conntrack" = "1.0.9-12.el10"
 "libnfnetlink" = "1.0.2-3.el10"
@@ -257,7 +257,7 @@ version = 4
 "libpwquality" = "1.4.5-13.el10"
 "libraqm" = "0.10.1-1.el10_0"
 "librepo" = "1.19.0-1.el10"
-"libreswan" = "5.4.1-1.el10_3"
+"libreswan" = "5.4.2-1.el10_3"
 "libretls" = "3.8.1-4.el10_0"
 "librsvg2" = "2.57.1-9.el10_3.10"
 "libseccomp" = "2.5.6-1.el10"
@@ -297,7 +297,7 @@ version = 4
 "libxslt" = "1.1.39-9.el10"
 "libyaml" = "0.2.5-16.el10"
 "libzip" = "1.10.1-5.el10"
-"linux-firmware" = "20261026-23.5.el10_2"
+"linux-firmware" = "20261111-26.1.el10_3"
 "lksctp-tools" = "1.0.21-1.el10"
 "lldpad" = "1.1.1-4.gitf1dd9eb.el10"
 "llvm" = "22.1.8-1.el10.alma.1"
@@ -318,7 +318,7 @@ version = 4
 "make" = "4.4.1-9.el10"
 "man-db" = "2.12.0-10.el10"
 "mc" = "4.8.31-3.el10"
-"mdadm" = "4.4-4.el10_3.1"
+"mdadm" = "4.4-4.el10_3.2"
 "memtest86+" = "7.00-8.el10"
 "mercurial" = "6.8.1-2.el10_0"
 "mpdecimal" = "2.5.1-12.el10"
@@ -346,15 +346,15 @@ version = 4
 "openexr" = "3.1.10-12.el10_3.2"
 "openjpeg2" = "2.5.2-5.el10"
 "openldap" = "2.6.13-1.el10"
-"openssh" = "9.9p1-33.el10_3.alma.1"
-"openssl" = "3.5.9-1.el10_3.alma.1"
+"openssh" = "9.9p1-34.el10_3.alma.1"
+"openssl" = "3.5.10-1.el10_3.alma.1"
 "p11-kit" = "0.26.4-1.el10_2"
 "package-notes" = "0.5-13.el10"
 "pam" = "1.6.1-11.el10"
 "pango" = "1.54.0-4.el10"
 "parallel" = "20261022-2.el10_3"
 "parted" = "3.6-7.el10"
-"patch" = "2.7.6-26.el10"
+"patch" = "2.7.6-26.el10_3.1"
 "pciutils" = "3.13.0-6.el10"
 "pcp" = "7.1.5-7.el10_3"
 "pcre2" = "10.44-1.5.el10_2"
@@ -409,7 +409,7 @@ version = 4
 "perl-Getopt-Long" = "2.58-3.el10"
 "perl-HTML-Parser" = "3.82-3.el10"
 "perl-HTML-Tagset" = "3.20-59.el10"
-"perl-HTTP-Date" = "6.06-6.el10"
+"perl-HTTP-Date" = "6.06-6.el10_3.1"
 "perl-HTTP-Message" = "6.45-5.el10"
 "perl-HTTP-Tiny" = "0.088-512.el10"
 "perl-IO-Compress" = "2.212-512.el10_2.1"
@@ -516,6 +516,7 @@ version = 4
 "python-coverage" = "7.3.2-5.el10_0"
 "python-cryptography" = "49.0.0-1.el10"
 "python-dateutil" = "2.9.0.post0-1.el10_0"
+"python-defusedxml" = "0.7.1-17.el10_0"
 "python-deprecated" = "1.2.15-1.el10_0"
 "python-dill" = "0.3.9-1.el10_0"
 "python-docutils" = "0.20.1-5.el10"
@@ -551,11 +552,11 @@ version = 4
 "python-tomli-w" = "1.0.0-12.el10"
 "python-tomlkit" = "0.13.2-1.el10_0"
 "python-typing-extensions" = "4.9.0-6.el10"
-"python-urllib3" = "1.26.19-4.el10_2.2"
+"python-urllib3" = "1.26.19-7.el10_3"
 "python-wheel" = "0.41.2-5.el10_1.1"
 "python-wrapt" = "1.17.1-1.el10_0"
-"python-zstandard" = "0.23.0-2.el10"
-"python3.12" = "3.12.16-2.el10_3"
+"python-zstandard" = "0.23.0-2.el10_3.1"
+"python3.12" = "3.12.16-3.el10_3"
 "pyxdg" = "0.27-13.el10"
 "qt6" = "6.10.1-1.el10"
 "quota" = "4.09-10.el10"
@@ -567,7 +568,7 @@ version = 4
 "rpcbind" = "1.2.9-0.el10_3.2"
 "rpm" = "4.19.1.1-29.el10_3.alma.1"
 "rpmlint" = "2.8.0-2.el10_2"
-"rsync" = "3.5.0-3.el10_2"
+"rsync" = "3.5.0-4.el10_3"
 "rust" = "1.97.1-5.el10_3.alma.1"
 "rust-rpm-sequoia" = "1.10.2.3-1.el10"
 "samba" = "4.24.5-101.el10"
@@ -579,7 +580,7 @@ version = 4
 "sed" = "4.9-5.el10"
 "selinux-policy" = "42.1.27-2.el10_3.2"
 "setup" = "2.14.5-7.el10"
-"sg3_utils" = "1.48-10.el10"
+"sg3_utils" = "1.48-10.el10_3.1"
 "sgml-common" = "0.6.3-65.el10"
 "shadow-utils" = "4.15.0-13.el10"
 "shared-mime-info" = "2.3-8.el10"
@@ -588,7 +589,7 @@ version = 4
 "socat" = "1.7.4.4-9.el10"
 "source-highlight" = "3.1.9-25.el10"
 "speexdsp" = "1.2.1-8.el10"
-"sqlite" = "3.46.1-6.el10_2"
+"sqlite" = "3.46.1-7.el10_3"
 "sssd" = "2.13.1-3.el10_3"
 "strace" = "6.12-3.el10"
 "stress-ng" = "0.19.03-2.el10"
@@ -614,7 +615,7 @@ version = 4
 "traceroute" = "2.1.6-3.el10"
 "tree-pkg" = "2.1.0-8.el10"
 "tzdata" = "2026f-1.el10_3"
-"unbound" = "1.26.1-2.el10_3"
+"unbound" = "1.26.3-1.el10_3"
 "unzip" = "6.0-69.el10"
 "urw-base35-fonts" = "20200910-21.el10"
 "usbutils" = "018-1.el10"
@@ -634,11 +635,11 @@ version = 4
 "xz" = "5.6.2-5.el10"
 "zip" = "3.0-45.el10"
 "zlib-ng" = "2.2.3-3.el10_1"
-"zstd" = "1.5.5-9.el10"
+"zstd" = "1.5.5-9.el10_3.1"
 
 [binaries.aarch64]  # <evr> <arch> <sha256> <source>
-"ImageMagick" = "1:7.1.2.35-1.el10_3 aarch64 a2449c1e079ab18dfb11eb164200d9e01879065f9ae545b4ac4968343ba46b6a ImageMagick"
-"ImageMagick-libs" = "1:7.1.2.35-1.el10_3 aarch64 18758717904876cd07ed0b2c3c745f9111be963655e6d2c919bb126533678c6d ImageMagick"
+"ImageMagick" = "1:7.1.2.36-1.el10_3 aarch64 3566489d5b53b4b4447c4c94b8e7c00f07c1bc0e75b8405babbd9473171bd59f ImageMagick"
+"ImageMagick-libs" = "1:7.1.2.36-1.el10_3 aarch64 3432a823c094e122936441574960bd80b44353dfe6c20a2145de7a63a4491bf9 ImageMagick"
 "Judy" = "1.0.5-38.el10 aarch64 aaba368c2e1709126ea60eb672dfcdd15ba9f57ad49567f53eb2144df9d19488 Judy"
 "LibRaw" = "0.21.3-1.el10_0 aarch64 0e1d43f0cc21aaa811029c363fa3aac75dbe9d5eb76b7538c7589ccf87662ad6 LibRaw"
 "SDL3" = "3.2.4-1.el10 aarch64 5943232f1ab6930ce55483d85b02bc406d72a3fe6f8e5e41e8b9acecf3b24001 SDL3"
@@ -651,8 +652,8 @@ version = 4
 "almalinux-release" = "10.3-15.el10 aarch64 f6c19f260081aa127b226467ef4a31e5f6a7dd8cc1d777bf3d027c94b23f072d almalinux-release"
 "almalinux-repos" = "10.3-15.el10 aarch64 6983e6063887905e5ae930b5717d6be67d78a9808968ee9ff1642f82c3a88014 almalinux-release"
 "alternatives" = "1.30-2.el10 aarch64 168026a798b6cdece803762754000e56f7f96d825eb925765397f37d1b572b5f chkconfig"
-"amd-gpu-firmware" = "20261026-23.5.el10_2 noarch 14f5c9e147c76dd5c8b3db2d602aab0cf803fee9791886de73bc434bbaca488c linux-firmware"
-"amd-ucode-firmware" = "20261026-23.5.el10_2 noarch 7a958f7fe355f2023f478b72695112ecb97f6e8a8f08fd143d7cde8b7cd9a731 linux-firmware"
+"amd-gpu-firmware" = "20261111-26.1.el10_3 noarch 7a486f9e606164d8ad97bb589d01d1373aec099d2152fc6a647844354df7bd75 linux-firmware"
+"amd-ucode-firmware" = "20261111-26.1.el10_3 noarch 2e9eb9cc44b4f6bdab1627aaed2b85d7c12947989d8ff86781139daf835ebdfe linux-firmware"
 "annobin-docs" = "13.28-1.el10 noarch 36f480ae7bfdb82ff12e876e3536b7a2e59cb634718501d06925bc88c11139fd annobin"
 "annobin-plugin-gcc" = "13.28-1.el10 aarch64 106e3becb57e4efb4ca22de61f50c6fd106d9c28cb6cd2fac558ed6dcc67d668 annobin"
 "apr" = "1.7.5-3.el10 aarch64 e0bc3d6cb26ff44ad9e044cc98e033ca3ee90f542db814dcdda358fa5a599126 apr"
@@ -660,7 +661,7 @@ version = 4
 "apr-util-lmdb" = "1.6.3-23.el10_2.1 aarch64 5af1b9178dc4683b5b4383974b5f67f7ad8fc571e196c8dd56324827ec8ba03e apr-util"
 "apr-util-openssl" = "1.6.3-23.el10_2.1 aarch64 858b0ead7edb3f0c698b0b2bb6d6feb9340fab47cbacd18044627774a7730bf1 apr-util"
 "asciidoc" = "10.2.0-12.el10 noarch bb34a342421805e3df245b074ee2787ca5d2f0134e2fecbefafad3285a14a74c asciidoc"
-"atheros-firmware" = "20261026-23.5.el10_2 noarch 8efd11b707778cd27189f66dc0d222d20f90acc9c44f44028ff1c09c551f36ed linux-firmware"
+"atheros-firmware" = "20261111-26.1.el10_3 noarch c87c654ce9cf1568d4bdefc7d24f32c61b1cbe2a991e5b700ae5996b5584773b linux-firmware"
 "atop" = "2.11.1-1.el10_1 aarch64 fe7a658e9552e47c2a271313f031a7eb3d6776a646486cb951f19ccf22ee66b6 atop"
 "attr" = "2.6.0-2.el10 aarch64 9ede1ea9ea2e385da1ecf2938ec1d247bbbe06f3d6dcb3bd5f7cdca27884acfc attr"
 "audit" = "4.2.1-3.el10 aarch64 f7933676c6d8eb53c9a8f0255ce81322942f3246a68e092005cc575e21650e2e audit"
@@ -688,7 +689,7 @@ version = 4
 "boost-system" = "1.83.0-8.el10 aarch64 c530fac64c84b6f2c7de4595fe009ae22873ddc260a80be21155db2ade6ac6a5 boost"
 "boost-thread" = "1.83.0-8.el10 aarch64 e18f09267ea4ebcc1748c39272688f85c8b74750a046694100d41dd6b52f1da3 boost"
 "bpftool" = "7.7.0-3.el10 aarch64 ffbbbf14f45715f0959ce0a7dea2f11d07dfba37743bb1f9a42d4c2a53052350 bpftool"
-"brcmfmac-firmware" = "20261026-23.5.el10_2 noarch 2515b6f924703c067ca684a7f2ffe0c89af7069ac4942d82d6291575dd9a9c7a linux-firmware"
+"brcmfmac-firmware" = "20261111-26.1.el10_3 noarch 3b5bed66f39e37087f01199980ef2dc9e17ef99bdde359c22708a2045f655e74 linux-firmware"
 "bridge-utils" = "1.7.1-11.el10_0 aarch64 475e805b0f01e66348f4af4c5181f7d9907a9a3373d5f6e3dd9c8f1e0963fbd1 bridge-utils"
 "brotli" = "1.1.0-8.el10_2.1 aarch64 1bd8141a590b98d7b7bcdcb348891c33e5d242f0f07f676a03092935a14022a6 brotli"
 "brotli-devel" = "1.1.0-8.el10_2.1 aarch64 8533292e1c3f71421a64e6a1b5e5ff3d98bdd205bb53d7016800c15d4275a50c brotli"
@@ -704,8 +705,8 @@ version = 4
 "ccache" = "4.11.3-1.el10_1 aarch64 3421cbffefea64351e80d2ce64eb0042d98dcc23262a03504cf988305ff34a24 ccache"
 "chkconfig" = "1.30-2.el10 aarch64 a581aef8caa2a9e1630a4f7caba7fc8189b3fb7df7a7634f7a85c8e76fd7034e chkconfig"
 "chrony" = "4.8-2.el10 aarch64 4a07938e9497a2d032efe33b7bed2f8517addf1e530943f32d9d8b658e181bfe chrony"
-"cifs-utils" = "7.7-1.el10_2 aarch64 6139e97379134a902657897f7d3453ea9c466269b51219e976d46933d8245cab cifs-utils"
-"cirrus-audio-firmware" = "20261026-23.5.el10_2 noarch d5383897c39f07a668a5b48d035e63fbc8e57e1136a59b1f896e0688aecdfb52 linux-firmware"
+"cifs-utils" = "7.7-2.el10_3.2 aarch64 3a7f87c79fede05979c6ff4a9c7301281546fff3172df5bd786022f45dbea608 cifs-utils"
+"cirrus-audio-firmware" = "20261111-26.1.el10_3 noarch a13ab156966263e23520277c3983f35d2d6910310d31de21e6c6bea7018d395d linux-firmware"
 "cmake" = "3.31.8-1.el10 aarch64 94e3923cba24e01053a9005747db060ca9502fbe07991024986a451a43e194b6 cmake"
 "cmake-data" = "3.31.8-1.el10 noarch 157396ea7f30dfd5b297a9370ae429e8031e3c45fc6ea98f8e7bc2fdcdef6b56 cmake"
 "cmake-filesystem" = "3.31.8-1.el10 aarch64 1bab3f3876d9ff7df87d8028b8da9abe24f04545244d920ac97c7774974ab01e cmake"
@@ -727,24 +728,21 @@ version = 4
 "crypto-policies-scripts" = "20260811-1.git4dcd294.el10.alma.1 noarch 1b4417d700609d007b969ffc5527d1429fe8266143e5d3e6df9dd616993c163d crypto-policies"
 "cryptsetup" = "2.8.6-2.el10 aarch64 08780daf2a947047acf4d4a1f9fe77bcdd35d3e79b4dc65df583f905ffa2e666 cryptsetup"
 "cryptsetup-libs" = "2.8.6-2.el10 aarch64 4bc5a6a8d549f6823292a0fddba9c300d82d2e9e2e4279c1fdcf3857efe8ecba cryptsetup"
-"cups-filesystem" = "1:2.4.10-18.el10_2 noarch 6f5fd910d9c2ae41a126bace532550a15272499b3d9cafba9217092283b872ff cups"
-"cups-libs" = "1:2.4.10-18.el10_2 aarch64 3a1744a8c553c07fff24890b21587d7ae018322efd6afb4f19439304a4259b94 cups"
+"cups-filesystem" = "1:2.4.10-21.el10_3 noarch 7169cf3227158e40bf657351f46225defb249acda0c54ca69301092e98c9930b cups"
+"cups-libs" = "1:2.4.10-21.el10_3 aarch64 39d8dcda7f404f5c2f3e27d3a331cbfcc1009b812ee141d1cc00f29a7e642abf cups"
 "curl" = "8.12.1-9.el10_3 aarch64 ad62ebe845b5c2f2eba83c6882b01c79e8200431d5ba7abd4749371422f9a77b curl"
 "cyrus-sasl" = "2.1.28-30.el10_2 aarch64 70b87a14e31da4ff4218113ac972fda709c6eedc605dc21c1dd18abe4fa7aaac cyrus-sasl"
 "cyrus-sasl-devel" = "2.1.28-30.el10_2 aarch64 756349ec8648733ae73b6a08348a49203e0b13a63a838f5d59d02a923e2c010a cyrus-sasl"
 "cyrus-sasl-gssapi" = "2.1.28-30.el10_2 aarch64 556a2142a1d6a2ac4458c70eabdf83e68b3ecd6b5042c7e29f5ea9284e13cf95 cyrus-sasl"
 "cyrus-sasl-lib" = "2.1.28-30.el10_2 aarch64 ddeea6b6a2b441e21957d4f75e2851def0ed21f9d02b5852974a4bcf0a089aaf cyrus-sasl"
-"dbus" = "1:1.14.10-6.el10 aarch64 9a8d645cddec9938ba457c5777a2d5055237c799cb592d8dcf090181acf6a466 dbus"
+"dbus" = "1:1.14.10-6.el10_3.1 aarch64 5c6035f817e27e06a8be957613b6d20b423d4bc85831066ad124ead1eb00a162 dbus"
 "dbus-broker" = "36-5.el10_3 aarch64 14bb9371ebbff8c8b8e46307c4fd9d505ffa254c9b40fe75618fa75d32e5b486 dbus-broker"
-"dbus-common" = "1:1.14.10-6.el10 noarch 80e184c8c1c9aef292e533e073429ccde318f7e044e218ea21e273d464378889 dbus"
-"dbus-libs" = "1:1.14.10-6.el10 aarch64 bad0ad14d6d010c95a7e5b8a14894c88a99bda1abc9ca2ac1b5a2af36a6181b8 dbus"
+"dbus-common" = "1:1.14.10-6.el10_3.1 noarch 91267a26287c3af1cd77a30244c3227baa308e5c3313dfe05817a83417b80de8 dbus"
+"dbus-libs" = "1:1.14.10-6.el10_3.1 aarch64 e28dca3275718713ab035f2862f245069cb391e78a1a88b00ca65fc040677c3f dbus"
 "debugedit" = "5.3-2.el10 aarch64 d1abe21ca9b586850dd31037db8e5021d313f738bd0ef1c22cbea52a5831e4e6 debugedit"
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 aarch64 185cb8b3a800aaa57f5b12a14a5581730064eb36edb0a21ee34dc4769016dfb5 desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 aarch64 9ecd8d0dfc83bb9e2a5e1a11fd22246b6db392c15cfe4eb0458ee7c2009dfefd lvm2"
-"device-mapper-devel" = "10:1.02.215-3.el10 aarch64 28675a577e3201fe2979879d408fef173181e4dbb44a1cd293eb10ee5b23c81d lvm2"
-"device-mapper-event" = "10:1.02.215-3.el10 aarch64 db83c429c80ef00ff642014d765062e1a192e5a2ba8e019c6370aee136c78353 lvm2"
-"device-mapper-event-libs" = "10:1.02.215-3.el10 aarch64 4434e2c3a543ba9316c6018bd1b27ad1830b04d07135ee1624977b6b4a269bbc lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 aarch64 51a68c5f63d70aaef87ed614a6e3d008c91095e4a2030c6a260350f8c0b49dac lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 aarch64 72d06ac5f4b9ddca44b2944394c1bf50acce858e125eb488a4d50b2d5b8f0f33 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 aarch64 032df291c5db79883528c65809c7301823cdf66929b159d88bb7fbc9b7558954 device-mapper-multipath"
@@ -781,10 +779,10 @@ version = 4
 "elfutils-libelf" = "0.195-1.el10 aarch64 f83106d5db54ff95e5780c31d0f67ddce2aaa538be99a2d3d52a7920e7f5e306 elfutils"
 "elfutils-libelf-devel" = "0.195-1.el10 aarch64 1d01af0de8777dd6522034be4bfe89d5fece9a8760652da9be1a365c644bc009 elfutils"
 "elfutils-libs" = "0.195-1.el10 aarch64 de728bf983bdccebe1749239695582b858371dc0dbf79bb2e05c279ab0f262d1 elfutils"
-"emacs-filesystem" = "1:29.4-14.el10_2.4 noarch 3e6e3b924afb7f0c3b18897e78bcc8a9725964b302ee83cd963d479deafd4f3f emacs"
+"emacs-filesystem" = "1:29.4-19.el10_3 noarch 0ee3357d3a00287f4cb153635395362d12e9efb58b2a0eb4bcb157aff901f1de emacs"
 "enchant2" = "2.6.9-1.el10 aarch64 2379ebb8c8670ee606125313a361a3d8945fb83894fb3eb786410262677f98fe enchant2"
 "ethtool" = "2:6.19-1.el10 aarch64 f4830aef2d6b1f3534f0ebb8055c3a77e649225bc1a4ed16eb441bc7e0def82e ethtool"
-"expat" = "2.7.3-2.el10_3.8 aarch64 cf5c7574b6a6076bb391056585d6b06c0e3728a5f857f9cb010f729d97eb5eac expat"
+"expat" = "2.7.3-2.el10_3.11 aarch64 700f6550fb5144a260541e4a0a13a15ba0fa25b2ec0df92f5249ac1d94400006 expat"
 "expect" = "5.45.4-25.el10 aarch64 5ebec9c28f8bfb9f008b053ea65e08d8a73420f1e5968fea368d07cfb0199ade expect"
 "fakeroot" = "1.37-1.el10_0 aarch64 29110e615547e9ac705bd8f22b624d481c0317b0a72513acb474de87c8b8f2ba fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0 aarch64 2f92d7a517f0278da551e61033c43dd36a56bf6809c2f1d5b3f1731d0fc4c3d4 fakeroot"
@@ -829,18 +827,18 @@ version = 4
 "gettext-libs" = "0.22.5-6.el10 aarch64 2c2999f1aeb9e194a1aa58ee062e8af14943651639bb8af3ff0ff0ac95991159 gettext"
 "gettext-runtime" = "0.22.5-6.el10 aarch64 dacfe30d94d17809bf48cbeb3c8100e90561b3fefe800bf9d7693793656a8dfb gettext"
 "giflib" = "5.2.1-25.el10_2 aarch64 20603f6ab27f20010640d1c20f688f635f564071b2378f0ceda83a9a6d33f7a0 giflib"
-"git" = "2.52.0-1.el10 aarch64 fd3dae4bcc51248e6c9a1d25aef1d9c0534566192b60d8b800a6d6b2b5e9e7d0 git"
-"git-core" = "2.52.0-1.el10 aarch64 c788c13b77795c37f88daf2ac7200361264093cda82ff3e517c2539a08bb2b87 git"
-"git-core-doc" = "2.52.0-1.el10 noarch 4315983d0367913abd3ad5d099aab641c0ab3c625c3c8f371045b0dce1fd5dbd git"
-"glib2" = "2.80.4-22.el10_3.23 aarch64 83e2c3653c67977f22257d28c7d4399090d2ad60ec2e63285e96c2e3fbe12de4 glib2"
-"glib2-devel" = "2.80.4-22.el10_3.23 aarch64 ac3346488314abd2721232163cc0a7469ec4f6a340d887b17afd5eb2ed5d1abb glib2"
-"glibc" = "2.39-147.el10_3.alma.1 aarch64 5b1424300901ef15a140b4a5ce671779e862edff6240fc6655e9a651b4732b31 glibc"
-"glibc-common" = "2.39-147.el10_3.alma.1 aarch64 d5db4ed3289ea484ded9bf2eebbf04859bc8be31ee17a2ad593a8a355395561b glibc"
-"glibc-devel" = "2.39-147.el10_3.alma.1 aarch64 1e17e9c893c62c0ed8e7aaa7a6da4e236a076bfff23aabd08e0731256c380919 glibc"
-"glibc-gconv-extra" = "2.39-147.el10_3.alma.1 aarch64 6692cdb686c7c7913529284b0b6d1c3f46b52258d6cc568c585ac2974f65dc53 glibc"
-"glibc-langpack-en" = "2.39-147.el10_3.alma.1 aarch64 e1b1e6986b63884ecb5e1e08444026e429cec1f9b8cc1d8cfdd1b3b190ca5c23 glibc"
-"glibc-minimal-langpack" = "2.39-147.el10_3.alma.1 aarch64 64208a0daeab4186532fa6f4aaeea5c15ab4909c0d77bbccefc917971e9806b3 glibc"
-"glibc-static" = "2.39-147.el10_3.alma.1 aarch64 fabd820640195cc2fa7e0520c8df9599158d53bf6391457a834b7a8bbef74c8c glibc"
+"git" = "2.52.1-1.el10_3 aarch64 c51e6de3771ee3507094f2562d6f059f8b49d184ac62bd02c3e8260a6be5945a git"
+"git-core" = "2.52.1-1.el10_3 aarch64 4f29e055b701d0fbb12c3e88c42fd01cf49d90d92a07ebc76a31ea2fc4a9e603 git"
+"git-core-doc" = "2.52.1-1.el10_3 noarch a89a74a85f18b118ac44e61a72ca4586f8dda5566acdc791610bb7f9d789c536 git"
+"glib2" = "2.80.4-22.el10_3.24 aarch64 6b33821164147d720d3ac1ab7291f1d5cdef54177ef0c3d5ae77febba5a23077 glib2"
+"glib2-devel" = "2.80.4-22.el10_3.24 aarch64 7d1bed73e87e430be7e7380b8bf77c3b4a422b6592d2509834a4e47b838c902f glib2"
+"glibc" = "2.39-147.el10_3.2.alma.1 aarch64 002910f363b73b7193ff7e6335809b95b1f2e1255dcdc3b56361c9e8747e67b1 glibc"
+"glibc-common" = "2.39-147.el10_3.2.alma.1 aarch64 41b99c9da2bdacf6ff1d3c30e6ea265a93d67d95ec243057003c51f2f2218b4c glibc"
+"glibc-devel" = "2.39-147.el10_3.2.alma.1 aarch64 e40d494a09c66a0645e4ac33c6e5cb4feb03e6ca62c29fedd174864805417d9b glibc"
+"glibc-gconv-extra" = "2.39-147.el10_3.2.alma.1 aarch64 1cdfa60cec0021bd4b96239e78e85e2d5042e6f010b4c977785f1f67c005a70e glibc"
+"glibc-langpack-en" = "2.39-147.el10_3.2.alma.1 aarch64 8ba37b5895b1dbe43e9fb2080d885917afbcd8cc357f83cb79c57e49666e1d7c glibc"
+"glibc-minimal-langpack" = "2.39-147.el10_3.2.alma.1 aarch64 e11998651b0f6fb8b9120cdb74929f80a49357b11311e6d216024f6308a4023e glibc"
+"glibc-static" = "2.39-147.el10_3.2.alma.1 aarch64 dbc6d8a7f52239940bc4bfd0a34a913d5e5da92390a4a58ef22e3043ea1686ba glibc"
 "gmp" = "1:6.2.1-12.el10 aarch64 2637c58c1b716d2856c735ad85a61c1640e7e3a06d58e2bc102a480526823d56 gmp"
 "gmp-c++" = "1:6.2.1-12.el10 aarch64 849732c6980e98940a1356fee5dfd927cdf8b32e06914626015ae58222fb5256 gmp"
 "gmp-devel" = "1:6.2.1-12.el10 aarch64 1bab791f2505a2bee95d31fee94ee9745349ab573beb2d7b6849a48e56f7559c gmp"
@@ -853,16 +851,16 @@ version = 4
 "go-filesystem" = "3.8.0-1.el10 aarch64 ec8e3c06aedee89c8f6f4ae9aff6e4443ef64b6ff1b99a3da10c70bb25bd1095 go-rpm-macros"
 "go-srpm-macros" = "3.8.0-1.el10 noarch 9e5e87cd317a9329616ce89932e0d9c86668c820926ad28d3a55e3421290c4e2 go-rpm-macros"
 "gobject-introspection" = "1.79.1-7.el10 aarch64 68b8b53ef9617bf72f1c1a79da6a6a95742b9a3ef57958b5a9db828238c41fa8 gobject-introspection"
-"golang" = "1.27.3-1.el10_3.alma.1 aarch64 918910c5f975a2ca7e446913536247e6e08f27e4d4149f92cd12b07a47425fc7 golang"
-"golang-bin" = "1.27.3-1.el10_3.alma.1 aarch64 5bd68b488c9783ea4a094a8b2db839bc9c7e1aa31f714b19c4e85d3fcc895bef golang"
-"golang-race" = "1.27.3-1.el10_3.alma.1 aarch64 909159f3062b1a0565c13be989c1dd728a28b034e08c14b22a7c054534cc9636 golang"
-"golang-src" = "1.27.3-1.el10_3.alma.1 noarch e61ecbe1e0333f860393540d87c729f41daa9a5f662b0aa3d65b1a1cc9b323c7 golang"
+"golang" = "1.27.4-3.el10_3.alma.1 aarch64 5250cd50ea751071d0bb896ac5f49bde0e31197d2b4cb3d890d8349cb6121c98 golang"
+"golang-bin" = "1.27.4-3.el10_3.alma.1 aarch64 692c5c28bb1acd854003e8fc1b54fe8778a872eb1d360bc82fb5912b5d05aa08 golang"
+"golang-race" = "1.27.4-3.el10_3.alma.1 aarch64 1ab7d16d6ad2bf64d397b8c454be1a1bbea0f395439f715b34e040088f6e7530 golang"
+"golang-src" = "1.27.4-3.el10_3.alma.1 noarch 64fa272b21397adfa2be9f3cecdd6cb41da4db7580012fbd0d3db88aaa76f24e golang"
 "golang-x-sys-devel" = "0.26.0-1.el10_0 noarch 8a083ae04cdcbe50a22761b016bf2dcb39cf8dab0f893f17dd71487953f14baa golang-x-sys"
 "google-droid-sans-fonts" = "20200215-22.el10 noarch fef5bcffb2f9324c00c6f5d616951698d441b9662d771edf78d7b2c7747e2e09 google-droid-fonts"
 "google-noto-fonts-common" = "20240401-5.el10 noarch 63089ee0c30df50b4a98fce875a0671da10e292a1395d5eb38e277947aabdea6 google-noto-fonts"
 "google-noto-sans-vf-fonts" = "20240401-5.el10 noarch c4f9de30e26e8f8f8db1289600e951306724dbf5e4dc6d6229229fb2c95e3b42 google-noto-fonts"
-"gpgme" = "1.23.2-6.el10.alma.1 aarch64 74c55c153c0ab2aac64de3facbe213733c554fff183c107824c554b946213e98 gpgme"
-"gpgmepp" = "1.23.2-6.el10.alma.1 aarch64 baea46848b049273cf7e84c120ed7640f05469f44e7eda66bd2b19e76d054b55 gpgme"
+"gpgme" = "1.23.2-6.el10_3.1.alma.1 aarch64 3ad0207d196ee14e8e276149349cc2b28a12c5b9878d6763861e68ebb34b3e7c gpgme"
+"gpgmepp" = "1.23.2-6.el10_3.1.alma.1 aarch64 b90d281cc3aaab7ea3a9014e684b5af1e6417939fe86f68a56880f6a89803514 gpgme"
 "graphite2" = "1.3.14-17.el10 aarch64 5c3dbe7e362e639e748223686db20043acc9942ec4cf641805df2f47b32a75d7 graphite2"
 "graphviz" = "9.0.0-15.el10 aarch64 f3e08c2d9e7562a4985bc5349c3f7343d9b5506d2961f9af3c7ced1464f838eb graphviz"
 "grep" = "3.11-10.el10 aarch64 2d18c7cefb8fe1db50cae84f8efbab08b4935c33b296a9ffeab9ea7fcaef768e grep"
@@ -891,8 +889,8 @@ version = 4
 "initscripts" = "10.26-2.el10 aarch64 2f1e08f90eb02118a9ae8669bc569f23df67d395f6db79edd3a8047b8a08d425 initscripts"
 "initscripts-rename-device" = "10.26-2.el10 aarch64 ad75df0865dc4705fc8a65581fab0850741526cb9f66b24f5072408681eea12e initscripts"
 "initscripts-service" = "10.26-2.el10 noarch dcafa01802d9e327e49f56bf3c45aaa7209f9cb9b347ffcdbc5846d91b99d951 initscripts"
-"intel-audio-firmware" = "20261026-23.5.el10_2 noarch bddb90c8e153215dd4b167d7255c3ae47251d6f929871cbecc8409fcc942c37c linux-firmware"
-"intel-gpu-firmware" = "20261026-23.5.el10_2 noarch 9ec7da26f7eb69c4442dcce8c259d97c9f606b1e20f4fc0ffc21733dfcc9893c linux-firmware"
+"intel-audio-firmware" = "20261111-26.1.el10_3 noarch 09a3511a565487b764977b9dd6c660c083ca7c1af586fd9c3241f9e767652333 linux-firmware"
+"intel-gpu-firmware" = "20261111-26.1.el10_3 noarch 12dbc2b9127cec82629e7600b442d27749821f0b44f09f3f16d4d30d5146de62 linux-firmware"
 "ioping" = "1.3-9.el10_2 aarch64 7e6fcad9f82773858a54c66a206fb05c1560fadf9d66bbe0f5ffe72bda6d12d0 ioping"
 "iotop-c" = "1.26-4.el10 aarch64 e8a23d663063ac303389714845caaeb3c83a696a5a99037c7a30dbe107aea24b iotop-c"
 "iowatcher" = "1.3.0-13.el10 aarch64 b847283b20c152404ba22956538f3882681976c32b85eeaca35bbed6dae2e3b2 blktrace"
@@ -905,8 +903,8 @@ version = 4
 "iptables-utils" = "1.8.11-16.el10_2 aarch64 02a9b5c5d0b5a9bbca879f163de54c60f997f7197a3605074f7b1ed98f0f4f3e iptables"
 "iputils" = "20240905-5.el10 aarch64 67b6582c8de3756f243337e5be79542eabef71e016259a7d9f64f40abec6732b iputils"
 "irqbalance" = "2:1.9.4-6.el10 aarch64 a7603321f4fef89d3768f1979535ed5341f741b4ea20aa353c0b9720b4c1ac41 irqbalance"
-"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10 aarch64 7582cc7a6983dfad9429cb87fe1389390b264bca4929b7f92776b23fc1b2d55d iscsi-initiator-utils"
-"iscsi-initiator-utils-iscsiuio" = "6.2.1.11-4.git4b3e853.el10 aarch64 23c76016ee8f1c7be8c56ae7d80262f8d05be32586b68a536cf2c54809761922 iscsi-initiator-utils"
+"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10_3.1 aarch64 ec88ca16028ca0f4c0dc49eba9d96ef06bbf12163b8f3d1409c6300bab7f0d22 iscsi-initiator-utils"
+"iscsi-initiator-utils-iscsiuio" = "6.2.1.11-4.git4b3e853.el10_3.1 aarch64 2d454d5ab0bc669ec5330381bc4a21b271e441aa5f478e584fa35d13e4fca8fa iscsi-initiator-utils"
 "isns-utils-libs" = "0.103-2.el10 aarch64 c3ab69362067606dbfa6a8368d2088ffd096952d969c4d2811e4af512932f2f4 isns-utils"
 "jansson" = "2.14-3.el10 aarch64 395c65895de76a35a0063dfffb360e361b5f2c3dce35d8cd306d9a72e3690c8e jansson"
 "jasper-libs" = "4.1.0-5.el10 aarch64 8bc95e36fd23779f5b178eb63426a65baaa52fd41f4e2d6df8d983c301dd61ef jasper"
@@ -916,13 +914,13 @@ version = 4
 "jemalloc-devel" = "5.3.0-10.el10_1 aarch64 3044e2ef65c64cade2a0f95cd39b44d6dcbc0dffbe7a29ef28d7b813facd73ee jemalloc"
 "json-c" = "0.18-3.el10 aarch64 ab88ed9bc7a2ef65d6bd97f3cbcf8929c90f3a8797403d5a2a9ffe23b8774570 json-c"
 "json-c-devel" = "0.18-3.el10 aarch64 2a631ddad2efc9b1704231f023ce2d2b267ccb71930a467b6405b35c25231fa6 json-c"
-"json-glib" = "1.8.0-5.el10 aarch64 937ba36283b77af460b1a63d8c4731ab5c6f7be18c633ee3fbed82dc64c5234f json-glib"
-"json-glib-devel" = "1.8.0-5.el10 aarch64 87943de99bf6b62505f51dc621aa86682aea3a204fb0a3b047debccd62ac08a0 json-glib"
+"json-glib" = "1.8.0-6.el10_3 aarch64 548e84c4e0db537142eaefadfffb94e1fecfc0a1ae9b93cfb1f5d0311735a121 json-glib"
+"json-glib-devel" = "1.8.0-6.el10_3 aarch64 b854b85f1dc0e3853693df5dcb423d778561c96c312a2bff15a58f63fbd6cc34 json-glib"
 "jxl-pixbuf-loader" = "1:0.10.4-1.el10_1 aarch64 0e5f3a3e17a772a7d0732e856132078f3f15ccd6c2f0feb4bfa85a22429d5c0c jpegxl"
 "kbd" = "2.6.4-8.el10_2 aarch64 05532970add98749242a3b5ea03e408d91417159b430949cc0263df1df2b3acc kbd"
 "kbd-legacy" = "2.6.4-8.el10_2 noarch 5cee51a736ce671b613c202d20d8e0f6a95225637cbe4d50a835bcc5ad73f7d8 kbd"
 "kbd-misc" = "2.6.4-8.el10_2 noarch dfda76f88d7916ddce2e03f78a2e971cb8b9657c8f23bc23a2a4003929e17ad0 kbd"
-"kernel-headers" = "6.12.0-264.17.1.el10_3 aarch64 fe0753364eb737d989c358422b676449b0b6bb1ed3c1ddde8d25fc54fef073fc kernel"
+"kernel-headers" = "6.12.0-264.25.1.el10_3 aarch64 9f9d48bdba68c6ba00eaae10ee557479d256cd63ef41273536445d790822c65f kernel"
 "kernel-srpm-macros" = "1.0-29.el10 noarch 7c901fa014f719a182cd631d6f3d18b7abb8e6ea60ac9de6649090f007505028 kernel-srpm-macros"
 "keyutils" = "1.6.3-5.el10 aarch64 8d52f2ccfe49a385f408deb684a39ad1bb8982f8da36428a804f3e86721fd05a keyutils"
 "keyutils-libs" = "1.6.3-5.el10 aarch64 27960866fcce55e3ff1547e73280cf1403591f18db524630990a01b3b50615c2 keyutils"
@@ -990,6 +988,7 @@ version = 4
 "libdwarves1" = "1.31-1.el10 aarch64 894ce20519d34737a73774cc13d3a29f19f814ca1a167936a7949bd54f72c375 dwarves"
 "libeconf" = "0.6.2-4.el10 aarch64 64a52f6d3897a3831cc437e506ee7533bd4baa1b6ba0409935c70e208d76f264 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 aarch64 183cc585ad539ae4788e6ebc9d9269b78fd79a1e544467c672306447d2b8e29c libedit"
+"libedit-devel" = "3.1-52.20230828cvs.el10 aarch64 b46fc23ec2933ac32e661a53c474c280475a2370e6d05aea9fd626e179effd62 libedit"
 "libev" = "4.33-15.el10 aarch64 c1da3a89c81c70648345acb720996e7d621de56ea55b90afda1c2b7e0541bb5c libev"
 "libev-devel" = "4.33-15.el10 aarch64 53738027ede84c16f080d11b843baea8f997012e4f677660b1073bd6c2e783c5 libev"
 "libevdev" = "1.13.1-6.el10 aarch64 a43178f1459082c86ab0911c8c709217445f214bc391dcb2dee5756c1ee46fe8 libevdev"
@@ -1005,7 +1004,7 @@ version = 4
 "libgcrypt" = "1.11.0-7.el10_2 aarch64 d9c0035d76f1f0ab9210edef29eb1332f0149c7fc23d790890cfabc29f856354 libgcrypt"
 "libgomp" = "14.4.1-5.el10_3.alma.3 aarch64 ae42ee88ed50fdbd2c049d2bc35fddeeba7c675651eebe87c95440d697290632 gcc"
 "libgpg-error" = "1.50-2.el10 aarch64 0adb03b48d55c5fb74f7ae8142356a4af282234908933b5397df003e1022662a libgpg-error"
-"libgs" = "10.02.1-16.el10_2.3 aarch64 227b38e6f9b213ce5302d4a5b44fcef6edfc12f268b41920913694256145931c ghostscript"
+"libgs" = "10.02.1-17.el10_3.1 aarch64 9267f49ee0b09deb40393e50d4c27d6c04f31b3acc6dbcc60feb8760d378933e ghostscript"
 "libibumad" = "1:61.0-2.el10_2 aarch64 9ccefc2552f8b6800f179482e7c74eecd9ef8ab59bf80467949209414878da25 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 aarch64 cc4972fa6b8c7c55fff29099c349fed22900f25e5b1aa4e52279400915a99632 rdma-core"
 "libicu" = "74.2-5.el10_0 aarch64 0b5ddcb9dd4a62967a8c9017188d83c916721c6c8f13549d57a58aa8b7fbe55f icu"
@@ -1024,7 +1023,7 @@ version = 4
 "libkcapi-hmaccalc" = "1.5.1-1.el10_2 aarch64 173ac17d6a6b3923841f510eec87bf73dcb7d22eddee6b9354a7460f7e59e73c libkcapi"
 "libksba" = "1.6.7-2.el10 aarch64 f7e50f3491c7ba01c098585ee98351c375abc440234dfbd1317703e734cde0fa libksba"
 "libldb" = "4.24.5-101.el10 aarch64 2b36c135d34e9f03490c56180ef1c34047ab8cd1612b75e813255a021a61db74 samba"
-"liblerc" = "4.0.0-8.el10 aarch64 39d22e83f88375a95a4d0bc735d3f3a671e695761fb875a7fcc7c65417de6b67 liblerc"
+"liblerc" = "4.3.0-1.el10_3 aarch64 99321b63d5f2a53cd7120e3bf028177770b8b1a9df9945148b15373abc7b9960 liblerc"
 "liblqr-1" = "0.4.2-26.el10_0 aarch64 53d31d5e9ea735c9f82fb5f5db9f3a270862c413444be80644d6b4f3ea3bd22b liblqr-1"
 "liblsan" = "14.4.1-5.el10_3.alma.3 aarch64 a239450fc9d54f2564db338ecf72639eb0843f6ecb91dc7269ab7cbfc0b2c3c7 gcc"
 "liblsan-static" = "14.4.1-5.el10_3.alma.3 aarch64 52a2e46cf874a00b24127eb0d4abaab71e4e4333c98994bb4b51b7f4915c5735 gcc"
@@ -1032,7 +1031,7 @@ version = 4
 "libmd" = "1.3.0-1.el10_3 aarch64 574f4daa450f7592cda3372bda903764d4edd3c06fa44c5139ffe8633a082cf8 libmd"
 "libmnl" = "1.0.5-7.el10 aarch64 ce9c444a2834aab6a1c390415f6a4ec3a553d0cd4561178c5e0f15d8db29bc9e libmnl"
 "libmnl-devel" = "1.0.5-7.el10 aarch64 22bc57cb5986e41a60f2ee08ee0cf51d916a253549dca44e4d9d33e480b078d1 libmnl"
-"libmodulemd" = "2.15.0-12.el10 aarch64 edc244d9b69ab0442686f09da06ad2646d4b01ce249a52bba4c98459bfbbb0db libmodulemd"
+"libmodulemd" = "2.15.0-13.el10_3 aarch64 bc7350872ae73ba74c47c4e133f94373d8683daf9656713684f081dd7f1debcf libmodulemd"
 "libmount" = "2.40.2-24.el10_3.24 aarch64 48928d51a70b1473920085656c1c6ce6faef557c0968c187fb13d01bb02cc3f3 util-linux"
 "libmount-devel" = "2.40.2-24.el10_3.24 aarch64 e2bc5290bc20506f18371a7b233a79cfcbfeb1e091bdb446df8869a87e5b6260 util-linux"
 "libmpc" = "1.3.1-7.el10 aarch64 733a04fe8fbcd0d22d8d378a880009d73cdafbf529469abe14aff2ff6d8f1d17 libmpc"
@@ -1067,8 +1066,8 @@ version = 4
 "librdmacm" = "1:61.0-2.el10_2 aarch64 9486fff1df34dfecb1a9f5d08f2b36c0dd3a66f7ee88fe7f748d610aef06c6d5 rdma-core"
 "libref_array" = "0.1.5-58.el10 aarch64 45c4f7a74db3582765b5bb99ec02ac507f6bcf72cbb3a213d1c1246e3f005cd5 ding-libs"
 "librepo" = "1.19.0-1.el10 aarch64 e6f2ab54f52b887e13d73b92237b0458ade775c9ee4e2a50b3b4bcec70a9a552 librepo"
-"libreswan" = "5.4.1-1.el10_3 aarch64 ef1e9b448da204d9b36a243f86e2edf3c4b8abfd5deaee0f50ee931901df2326 libreswan"
-"libreswan-minimal" = "5.4.1-1.el10_3 aarch64 1db7b5cb6ad03324ef1bab3a79dda35ea0a3d83113ebcae3511850101fa043b5 libreswan"
+"libreswan" = "5.4.2-1.el10_3 aarch64 a2c2928bf3f7810c0919d2c30672fba62374a15754170730216bf6a115394a81 libreswan"
+"libreswan-minimal" = "5.4.2-1.el10_3 aarch64 7402d44354f62aca45d7b9953f3e88db47228e8dc6c542653537c62c77c0c0b8 libreswan"
 "libretls" = "3.8.1-4.el10_0 aarch64 47d8d43a6a4a0eef6906f696e47c847021dc3482b64fa3346874835c9f5a6c80 libretls"
 "librsvg2" = "2.57.1-9.el10_3.10 aarch64 59bf0e4c58bd2cc616db9ee9b18553b0c634ebd0d21795aefbf835f4ae4492b8 librsvg2"
 "librsvg2-tools" = "2.57.1-9.el10_3.10 aarch64 09857ea9825d98257c33a82bb4a8560bdd8af8004ae58c40b0f277c005eb4d6e librsvg2"
@@ -1082,6 +1081,7 @@ version = 4
 "libsepol-devel" = "3.11-2.el10 aarch64 15fd925385f5b083da1fc4ea9e843aa963727c45707d731d1f66a22c3f0ad395 libsepol"
 "libserf" = "1.3.10-7.el10 aarch64 2c450b09c1c04d091159a40fd03fc4d91e5634053992a1632c6bb74974a77563 libserf"
 "libsmartcols" = "2.40.2-24.el10_3.24 aarch64 96986e623e55b786347164040991692573b11bf4fd6ba5ada69b7fedb5eb7685 util-linux"
+"libsmbclient" = "4.24.5-101.el10 aarch64 425de4d2955ca83e0d1afa2b85ba46b10552c269137ea2c6f10f1d3601a70b68 samba"
 "libsmi" = "0.4.8-43.el10 aarch64 d211e3d1acaacf794cd7a0876e05acbea0248d7b1ef4667c85db39f42fb76f31 libsmi"
 "libsolv" = "0.7.33-5.el10_2.alma.1 aarch64 d3b79b35f5b427c724ff7f0eebbbd2f1ed0f440c2bb70151756d1a7fda38ba28 libsolv"
 "libss" = "1.47.1-5.el10 aarch64 81c438d6aefb48dbc7f4d3af4ee76e573b71653368149fe9dd6b70acb8889c2c e2fsprogs"
@@ -1138,10 +1138,10 @@ version = 4
 "libxslt" = "1.1.39-9.el10 aarch64 dfebcbda20d348fd98a9f47c7600497be43e948bbddcef592cf35ca26eac520d libxslt"
 "libyaml" = "0.2.5-16.el10 aarch64 5b435f7a651f21853a06eb2f6f1f2be44305b3cf3bb5f7067ff15d49a0e918a9 libyaml"
 "libzip" = "1.10.1-5.el10 aarch64 afd1494e8ec7fdce57f529e56bb160ec22cdefa057737cd29dee02b60d988c67 libzip"
-"libzstd" = "1.5.5-9.el10 aarch64 fd9cfcac80f5aa625db43949b15accfd7b9e139e559ab1a7cfb1212191aaf8f1 zstd"
-"libzstd-devel" = "1.5.5-9.el10 aarch64 77a34d32489f8fec5fb5ee20c8e8ec8f2a5ee92c1122d0f2e874ec8887c2907d zstd"
-"linux-firmware" = "20261026-23.5.el10_2 noarch 371bbc6af63a4a958229046891563f42811c3f826b74a97a69b712839160b3bb linux-firmware"
-"linux-firmware-whence" = "20261026-23.5.el10_2 noarch dbd9961b721135d48c3ee822665cca6088f37379dd98abebfc19b5f73a1b6a96 linux-firmware"
+"libzstd" = "1.5.5-9.el10_3.1 aarch64 592fa75d5f8e982b06e93a9b775858b3f6d2a8d1a80a1f64f310ca488f49c77d zstd"
+"libzstd-devel" = "1.5.5-9.el10_3.1 aarch64 9b4c95d3b4b18d8f6be189538da56d13194fb47fcdc37a992551ee0d7c1ed14e zstd"
+"linux-firmware" = "20261111-26.1.el10_3 noarch d7eb38bd9e6eaffab1bf5e5bdae054a704d5b5be63e7c8d87d95ef8c778e7bf5 linux-firmware"
+"linux-firmware-whence" = "20261111-26.1.el10_3 noarch 2aeb0579cca665091fb53e1cdce8bd7fd4d509f56b5cb98fde94780c4ac02b46 linux-firmware"
 "lksctp-tools" = "1.0.21-1.el10 aarch64 fa751cfaaa989304bc6f8f8f3454e4218127e7c0f0c2cee7b98c287403d2c471 lksctp-tools"
 "lldpad" = "1.1.1-4.gitf1dd9eb.el10 aarch64 07ced24b4c88519f55810bd7f0094f3968a6df1b0771ff1a428e0521de97dd2f lldpad"
 "llvm-filesystem" = "22.1.8-1.el10.alma.1 aarch64 6e8922e30531d3917bb64c4d701596d03aaa50f0f98537e6937e2c562fd1df99 llvm"
@@ -1155,8 +1155,6 @@ version = 4
 "ltrace" = "0.7.91-53.el10.alma.1 aarch64 c7de75aed8a44ffafbadd0b3383224a291bcbc6fe1c529f68f991c1ce2635e68 ltrace"
 "lua-libs" = "5.4.8-1.el10 aarch64 d0eed609100dd19a4b1fa1d31bf0d5c2e11d0cf200fc27f6182f9d735138e9d5 lua"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
-"lvm2" = "10:2.03.41-3.el10 aarch64 e0ac48d99a784a11b70de2d17aec8bff9affc0f28291ac3a9cffa264d7b92b66 lvm2"
-"lvm2-libs" = "10:2.03.41-3.el10 aarch64 e4c00ade6a3ae8a52bd7eaf0a9d595b3aa39568a315ad108d620957cd5a99594 lvm2"
 "lz4-devel" = "1.9.4-8.el10 aarch64 aab6c52225e8b33d3bf0d72c9989bfe180d8eabd3377060e1c3a2667c7b372e0 lz4"
 "lz4-libs" = "1.9.4-8.el10 aarch64 f5a4df096215c09262d42d83cecc83d1980f803e0172c6495f82a6c90d292f12 lz4"
 "lzo" = "2.10-14.el10 aarch64 a39e0d55401d1c74e36f4f97957773d8be5ed3c5a295de75f8751b2b89a05490 lzo"
@@ -1167,11 +1165,11 @@ version = 4
 "make" = "1:4.4.1-9.el10 aarch64 9bb0bfca468d3bf7235efa7c79fe6734f1c7f875c3aa0e31e02f9fd5d09dfccb make"
 "man-db" = "2.12.0-10.el10 aarch64 a1376c34dee8d5535ef6874f90d0de33b8e6a7100474f636064875278e3a0b45 man-db"
 "mc" = "1:4.8.31-3.el10 aarch64 5415c86a0f2bc5ac1e4bb9520bec566b9a76075575da24c70962dfab12cae01b mc"
-"mdadm" = "4.4-4.el10_3.1 aarch64 d2f6d8959ed57ff6c22beb8c0023a8a79708ac305205b8a692e0b457af4f1788 mdadm"
+"mdadm" = "4.4-4.el10_3.2 aarch64 dad0bfc71fb633ba247ec4e45bc8834dd74e8ad1297b37319116762c68c3d42e mdadm"
 "mercurial" = "6.8.1-2.el10_0 aarch64 048a63bca00d72e98bdca7a87f2f02151a29a5eac488a497701feffa3feb675f mercurial"
 "mpdecimal" = "2.5.1-12.el10 aarch64 b9e107d2b85558e37a77e832200c3235c0c2e902c121f60450141fdaadd77d15 mpdecimal"
 "mpfr" = "4.2.1-8.el10 aarch64 8962a1f5b072ad02de4003626268c0865494a5134bdbd7611abe2461cf133be3 mpfr"
-"mt7xxx-firmware" = "20261026-23.5.el10_2 noarch 35fa1f9618dbb9934f837be2095083120d6843ee154259b99bc206571eaa34ed linux-firmware"
+"mt7xxx-firmware" = "20261111-26.1.el10_3 noarch 397296fae1154a6f6e0436d2f014202b82a53bea90d41386f2c858afa39ed16a linux-firmware"
 "mtools" = "4.0.43-7.el10 aarch64 d677a15fd40522c59dfef1ae2bff47386f4e3d8b53d0657cff0380550a88e784 mtools"
 "mtr" = "2:0.95-11.el10 aarch64 9e8e9568be027ee00abf87132c03a60b0e7ba027edfff7934ee5f5fec6b31a0e mtr"
 "nano" = "8.1-3.el10 aarch64 3c4d2328a3cbdc1f7856ffb749486f78028d7b3309627a64b64e91cdb61109c3 nano"
@@ -1196,9 +1194,9 @@ version = 4
 "nss-util" = "3.124.0-5.el10_0 aarch64 ed80c24fdf18b11b4c228174ac3b11b516686409d2781daf5f5a616f2403730b nss"
 "numactl" = "2.0.19-3.el10 aarch64 e0514fc88927b59e83fdf23454ea38cd206765e58f37cade7d2b2deeb6031a05 numactl"
 "numactl-libs" = "2.0.19-3.el10 aarch64 8960d2b6ab8f03b383d435bd83448797ea03d9c9d24a83142a165e2c3f9fa804 numactl"
-"nvidia-gpu-firmware" = "20261026-23.5.el10_2 noarch 5e0b6dc6e650513568da728676642a147e4cc2b119b1f258124530aea3801bf2 linux-firmware"
+"nvidia-gpu-firmware" = "20261111-26.1.el10_3 noarch 948120eba1782e61263a22c29a42d9234b61765b6cf36455ff507ad30cf2c77a linux-firmware"
 "nvme-cli" = "2.16-2.el10 aarch64 39ef498ec6aae12c8c1b620d1d8eda062b0814000e9f881c3de51c25f715cade nvme-cli"
-"nxpwireless-firmware" = "20261026-23.5.el10_2 noarch c0866d53424c9d78f24a8a9ee657842a7d58016d176324c122b4bd0c5cd13917 linux-firmware"
+"nxpwireless-firmware" = "20261111-26.1.el10_3 noarch 613903f60ebdb83c010590f350e595641a0397276904f96b12f4b5530de2f9ce linux-firmware"
 "ocaml-srpm-macros" = "10-4.el10 noarch f9ee48e40c5bc2dcdd87cb85a3d69088527801cf5c309f565753f834df097cb7 ocaml-srpm-macros"
 "ocl-icd" = "2.3.2-8.el10 aarch64 ad5d3a23c53ac459d1cfc52a01b0cdf896a0c82a2ac733e99bb14b2d6c4b41bb ocl-icd"
 "open-sans-fonts" = "1.10-24.el10 noarch 4211226285b5fe071f9d5d1609be60ff3cef2074ca232afdabfb367d2ee9c51d open-sans-fonts"
@@ -1207,14 +1205,14 @@ version = 4
 "openjpeg2" = "2.5.2-5.el10 aarch64 bad4937cc8f045b7b09aa4a9ec8f611b918762cb22669558703c2ddd5a26211e openjpeg2"
 "openldap" = "2.6.13-1.el10 aarch64 c12948ce6f19a38aa445457b39d3b152b086503412e174395aa3aec671220671 openldap"
 "openldap-devel" = "2.6.13-1.el10 aarch64 9b903a2328480fab03e9c3bbe334b3b349e47ad32797763625adc5ddd013989b openldap"
-"openssh" = "9.9p1-33.el10_3.alma.1 aarch64 d7f12a9b7e130d0d6ad8f15245fe820bfcaab34e1988bd59c1ff69d3d338c2ec openssh"
-"openssh-clients" = "9.9p1-33.el10_3.alma.1 aarch64 d3496056dd256eec3028f5709ab06b8f857bc3725d21a52e58d7d3f241bbe1ef openssh"
-"openssh-server" = "9.9p1-33.el10_3.alma.1 aarch64 17d85e2be2679b42f99756d2e9d5c3aa6330820b4000a6e44c42fed17506684d openssh"
-"openssl" = "1:3.5.9-1.el10_3.alma.1 aarch64 335344648be66dea90c2198eb073f6ab94226532e4a02fb4113d0b74f01a12fc openssl"
-"openssl-devel" = "1:3.5.9-1.el10_3.alma.1 aarch64 7d0cd2e25f3d664fe904afd1583992f6095ce7f6baebaa363d1b26443a867b5f openssl"
-"openssl-fips-provider" = "1:3.5.9-1.el10_3.alma.1 aarch64 e72ea46cfb5e06d5d6fcc8bc1b276fe4998c02b3dc998713c5c6fb4522dc5317 openssl"
-"openssl-libs" = "1:3.5.9-1.el10_3.alma.1 aarch64 53a0d87e78b27bbee49eb100258c0c308ffecbc2df6cfc50a6a84babf61640af openssl"
-"openssl-perl" = "1:3.5.9-1.el10_3.alma.1 aarch64 956342a78f432dbff83064af36aa70b591d683d9e5158beb93852f2469b2001b openssl"
+"openssh" = "9.9p1-34.el10_3.alma.1 aarch64 2f63faa4fd2b2e71cc9ccd485f82c76faf68be08c8bc42f2bd0bdcde40bb25e3 openssh"
+"openssh-clients" = "9.9p1-34.el10_3.alma.1 aarch64 77bcd3caa004cdcd94465e928fa73dc64239c1e2a09f46ef1da905d775b7155e openssh"
+"openssh-server" = "9.9p1-34.el10_3.alma.1 aarch64 428ec915595db39cf710c23613a21aded102dd4b16d379e4f99ed032ab7be5f6 openssh"
+"openssl" = "1:3.5.10-1.el10_3.alma.1 aarch64 675cc23c9f4ad19efc720254d19062d69d2342fb07b4a81116777e5654827391 openssl"
+"openssl-devel" = "1:3.5.10-1.el10_3.alma.1 aarch64 3634cb92415851e497758607e02b2b4ac38983dab6f7be7db181b9056ecad73b openssl"
+"openssl-fips-provider" = "1:3.5.10-1.el10_3.alma.1 aarch64 4344c8fb4d978884fdeb08cf3dcb3d225ef46a7cff6c8b8b957eefdf1ae536b1 openssl"
+"openssl-libs" = "1:3.5.10-1.el10_3.alma.1 aarch64 92f2424c2c1db4aff12bbd81b1674d60fd77a39aa1addbc67f2bd315e3726c0e openssl"
+"openssl-perl" = "1:3.5.10-1.el10_3.alma.1 aarch64 9c9fd2c46905fffdbf091384724ddb19625e8dc73ad4be4202fc89fd1db9f193 openssl"
 "p11-kit" = "0.26.4-1.el10_2 aarch64 c3c1289a58fac0c91996f6fb78b1ec0f35c8748f25fabb9e78d965db218e1cad p11-kit"
 "p11-kit-devel" = "0.26.4-1.el10_2 aarch64 7c9fda1e3dfad5d1797ed50b587e6a9d06fa952930d89165dc0dc2f8b7c37486 p11-kit"
 "p11-kit-trust" = "0.26.4-1.el10_2 aarch64 e9e3245e6600d93e7a3e82be70a0597ddb5dab23bfbf7db00b3e9543281a1fce p11-kit"
@@ -1225,7 +1223,7 @@ version = 4
 "pango" = "1.54.0-4.el10 aarch64 202d90aeef01519bacd848e22a72853b8cb1dce3dc95670ee0fb4b1fa8b8db81 pango"
 "parallel" = "20261022-2.el10_3 noarch 93e0d70039de54466183ae8910c74e8c76f56a1a4d0ca462181050455bc58e87 parallel"
 "parted" = "3.6-7.el10 aarch64 a4df0b50bdf2460f1be36eada2be4a3f1587c53e119ae94932158c94516bd72f parted"
-"patch" = "2.7.6-26.el10 aarch64 e2b9344530e980e72aaab80f3eab37923a32cc50128208aa11ef936a90dfd3d0 patch"
+"patch" = "2.7.6-26.el10_3.1 aarch64 0fc1aaba386170e31f5753cfb36768c7179db4d35bafb8a03c7934790e1b04d3 patch"
 "pciutils" = "3.13.0-6.el10 aarch64 0a29cf96bd4980ee14bd8bb10940813af5c946488f3e50a553bea2d92018cf5a pciutils"
 "pciutils-devel" = "3.13.0-6.el10 aarch64 d05e847d78563c142e8ac727ab72e281b44a4d6021c1d8b891ed1549284918e0 pciutils"
 "pciutils-libs" = "3.13.0-6.el10 aarch64 92c5c60d11de978305fff96df6b5042b983231d9a29120ab89287d2df5b2354d pciutils"
@@ -1292,10 +1290,10 @@ version = 4
 "perl-GD" = "2.86-1.el10_3 aarch64 f9552bcd4f8cb172caa5a31137d94208e5a93c3e9e2af02d42fae4190c6a4885 perl-GD"
 "perl-Getopt-Long" = "1:2.58-3.el10 noarch 0818ae10c8f3644563f58b19e11a50113fbb030a63134a3751cec0c4bd87e28b perl-Getopt-Long"
 "perl-Getopt-Std" = "1.14-515.el10_2 noarch 49e8e4357d64fff7c22f72bda9bbab91c9393e87d6b40473e2f3e03a651d79ad perl"
-"perl-Git" = "2.52.0-1.el10 noarch 66a8681b55967b0ee941c7877acfced04340c7266373fcec6ab646b66f97fe50 git"
+"perl-Git" = "2.52.1-1.el10_3 noarch af8755ea7e6706a0174408b58716afda9511804e0a555f86814323539aa5e76c git"
 "perl-HTML-Parser" = "3.82-3.el10 aarch64 9fdd97fd5a8286eed58417ad8d7d779b6c629f78dfa511fd54ed6183b80108e1 perl-HTML-Parser"
 "perl-HTML-Tagset" = "3.20-59.el10 noarch 57172b3cb26dac95dc94bad9b038b236bf892e0760b4d225438ae13f5d55a5f2 perl-HTML-Tagset"
-"perl-HTTP-Date" = "6.06-6.el10 noarch 0cc9443c4ee49bb73d67a5f4d083c1cd7be05f87844db954343c2d2b51f9972b perl-HTTP-Date"
+"perl-HTTP-Date" = "6.06-6.el10_3.1 noarch 595a5e31360bcd41605c41ca85bc4c07ab5276df071ffa8972dbd0a440fdea7e perl-HTTP-Date"
 "perl-HTTP-Message" = "6.45-5.el10 noarch 98cbcbc4df158ede628f9f78fae8e78dc2bed1757865be03eba33208e52f9173 perl-HTTP-Message"
 "perl-HTTP-Tiny" = "0.088-512.el10 noarch 2a09877a0cb847971f262574e289db1ab6011a6dae3b95252ad0abcf797146d3 perl-HTTP-Tiny"
 "perl-Hash-Util-FieldHash" = "1.27-515.el10_2 aarch64 aaae01bacd203c64df110c7fb68251b3797d114782af470bc2b8ef576fc5611e perl"
@@ -1424,8 +1422,8 @@ version = 4
 "pyproject-srpm-macros" = "1.23.2-1.el10 noarch 2a327d92cfdfc01777296122434f70f12a360856f8bd729c5e286df0b5701ec7 pyproject-rpm-macros"
 "python-rpm-macros" = "3.12-11.el10 noarch 4de062ca2ee3a839429d82bd51bd95dec89ffb819bfdbe22abb4429285bf637e python-rpm-macros"
 "python-srpm-macros" = "3.12-11.el10 noarch 9407f3815a6838cb1cb4691d623bad32658714b15ee3d98a482741ed3dc51953 python-rpm-macros"
-"python-unversioned-command" = "3.12.16-2.el10_3 noarch c1f822d2dfe6489d06331736dee22dfcd56a38c50d27fa602308d7b6f8f537c0 python3.12"
-"python3" = "3.12.16-2.el10_3 aarch64 2e7b0e27573fbc23fac584cbccb238a21be4915404cd113616e655325ffd3f45 python3.12"
+"python-unversioned-command" = "3.12.16-3.el10_3 noarch bd31ed314caf05de1deaabb83cac5f80e67b5f47b726585583dd5d55bdd4fe96 python3.12"
+"python3" = "3.12.16-3.el10_3 aarch64 9389268f2b8fe8fffaa6b62bed630416246eb8ca8399fd0cc97c884b4cf49410 python3.12"
 "python3-astroid" = "3.3.8-1.el10_0 noarch 0a6ef916057e85075f9c098c4a58e2ded80814a58c478af0c1f54f6e7efaa99a python-astroid"
 "python3-attrs" = "23.2.0-7.el10 noarch 933038f53d7726dbc49700c9a4b76fb59d14a723d115d0fadb9acb69212c46e5 python-attrs"
 "python3-babel" = "2.13.1-5.el10 noarch 29a00f11f4860646d98d838e0740902d8e9a81a7eb25c729f3cc7f0bf39e2077 babel"
@@ -1435,8 +1433,9 @@ version = 4
 "python3-cryptography" = "49.0.0-1.el10 aarch64 4036778df29839c5d71dea23550f0d55382c2586ae6cfd8865e432be3c6f06e5 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 aarch64 0335fdd866a82a04e2e9149b61eb54f1046a764af4c0e7d21a9f08452f7be881 dbus-python"
+"python3-defusedxml" = "0.7.1-17.el10_0 noarch 413152d8fa8757c60414a2b391eed43a103cc419c0f66db3b69d69f2c0abaf82 python-defusedxml"
 "python3-deprecated" = "1.2.15-1.el10_0 noarch 41a9382b517255a10eb9edc5bf09a8c1d0e3ee5411726b698e2610787ecee80c python-deprecated"
-"python3-devel" = "3.12.16-2.el10_3 aarch64 9cd4e3a7e6b428c15cf7ffdd33ff02add844a9133d2e6bf2ca5f7c2777daa01b python3.12"
+"python3-devel" = "3.12.16-3.el10_3 aarch64 75f8b2073a827f11bcc17e29d5920b4bb74627ade87dae4d27002c48d58d110c python3.12"
 "python3-dill" = "0.3.9-1.el10_0 noarch 38d60ffb13089386f76d853f4c9b4b4f0b921ea518352db8ed51ad7d8923430e python-dill"
 "python3-dnf" = "4.20.0-28.el10.alma.1 noarch 2f85d3774ebc43b763b744cfeee6637b3abc87752e5b45e341380d266006b68a dnf"
 "python3-dnf-plugins-core" = "4.7.0-12.el10 noarch f2663db1fa982d211a4b061077c92661a130f8431adf0480430694f09973470f dnf-plugins-core"
@@ -1456,7 +1455,7 @@ version = 4
 "python3-jsonschema-specifications" = "2023.11.2-6.el10 noarch 07d8bb385366ccf2260ae62f95d0e97e9f58cf8afc423ebaf08142685ba15d0e python-jsonschema-specifications"
 "python3-libcomps" = "0.1.21-3.el10 aarch64 3b85b031c684e77b801e05139cdc23e6774acfcedda7f30c0f52b999bd447b80 libcomps"
 "python3-libdnf" = "0.73.1-17.el10.alma.1 aarch64 ea744ac25c41bec8c2a6f43b2c9e30832ae5cc2657d7127680163469d3a5aefe libdnf"
-"python3-libs" = "3.12.16-2.el10_3 aarch64 1d7a874df73fb8fd274e09c463b025927115e31ac84001fb97844a192bf4c8cc python3.12"
+"python3-libs" = "3.12.16-3.el10_3 aarch64 c760d9e7cfb976404354127a853b026c298cf0b9df728a2975ca3bf5163f023e python3.12"
 "python3-markupsafe" = "2.1.3-6.el10 aarch64 d29da31630d0bf79442ce8b92124c213c1ebf3ba0cbc8a7039480e78d92a55c9 python-markupsafe"
 "python3-mccabe" = "0.7.0-11.el10_0 noarch 897825d0ab7b5140d90496e5c4377a0dde1c4a0b4bcc89d893a59773a7e23a11 python-mccabe"
 "python3-newt" = "0.52.24-5.el10 aarch64 8ca2baf18facfd18e07d381b207ac106dacc4634f14a42538c31efbb4865ff87 newt"
@@ -1492,16 +1491,16 @@ version = 4
 "python3-tomli-w" = "1.0.0-12.el10 noarch ed48456c4fa73b893cafbfb10ba8d48709c0c5a3a0c851c8b374e5e15a1fdf8c python-tomli-w"
 "python3-tomlkit" = "0.13.2-1.el10_0 noarch 853a7dec31adf83a33f03f4bc88a0fb14b3cf623464b0fcf7e1398d9b6462c28 python-tomlkit"
 "python3-typing-extensions" = "4.9.0-6.el10 noarch b323e7e183cda698488c44cd91f8fafffc78a910bc313d2d0de1a6ea5e21e040 python-typing-extensions"
-"python3-urllib3" = "1.26.19-4.el10_2.2 noarch 278ab5fe5ec5e71aa2735c82755dbca77b5af4695a10e37292d5d23a259d68a9 python-urllib3"
+"python3-urllib3" = "1.26.19-7.el10_3 noarch 38daf20df1a7175cd7178fe91f27173441e43fbbae407a4e9b074080739235a1 python-urllib3"
 "python3-wheel" = "1:0.41.2-5.el10_1.1 noarch 526834e9f1485bd54d081d53739d5af8b9041cb043cbac4c4a48f5dc15693afd python-wheel"
 "python3-wrapt" = "1.17.1-1.el10_0 aarch64 9ef7f00ef7392846b756a28edef0be6f4bfa0873abb1229dfc8ca3e343c02c60 python-wrapt"
-"python3-zstandard" = "0.23.0-2.el10 aarch64 3a0c2131f476cfba39d7414c186201371319f69bfaea348a8bba6a585781a998 python-zstandard"
+"python3-zstandard" = "0.23.0-2.el10_3.1 aarch64 ebbcce283cf7d3332cc3b9e13ad9a20a988b260ff0e5f5dbed4a40a296f280f9 python-zstandard"
 "qt6-srpm-macros" = "6.10.1-1.el10 noarch 894de6c329420bfac338492dbd3c77c6100f22775702f395c4d212f082abd6dd qt6"
 "quota" = "1:4.09-10.el10 aarch64 a47e0f5d62b88c3147ea452395244f051ca125fac0372f13d5bca2b4074b6488 quota"
 "quota-nls" = "1:4.09-10.el10 noarch 70902646be08b685dbe7c636092c2af98660e0891f60d8298744336c3234826c quota"
 "rdma-core-devel" = "1:61.0-2.el10_2 aarch64 5a33ae50dd93ec53e78525df23cec3e6414c4437fdc36c3ce29cbf2334e69043 rdma-core"
 "readline" = "8.2-11.el10 aarch64 3a0e19ecd07c1cf9269a7dabb57c6c6426172112d78e0f7228cead17690cb716 readline"
-"realtek-firmware" = "20261026-23.5.el10_2 noarch 29cf3ebdf162af48895ea1d18950482c50ac127746a216629be7b66026b6b5c3 linux-firmware"
+"realtek-firmware" = "20261111-26.1.el10_3 noarch 7ae9174ccdb12bf316dea2d87a1960ebe64e06017bc4cfb258459d7585ee87d5 linux-firmware"
 "redhat-rpm-config" = "296-1.el10.alma.2 noarch d8a082597eedfb402afa11285fc1f765a77baa237e968d7ca97bb89091b1cef2 redhat-rpm-config"
 "redhat-text-vf-fonts" = "4.1.0-1.el10 noarch b30117cd215b8de56ce8fb9090fca9857c7dc6f4fb48494adf2dec5f92fcdb7a redhat-fonts"
 "rootfiles" = "8.1-54.el10 noarch d5ad82249e644cefb1e8c8ce64ff717a06df68e121183650ef13a104a220795d rootfiles"
@@ -1520,8 +1519,9 @@ version = 4
 "rpmlint" = "2.8.0-2.el10_2 noarch eedfd871c719da9aac4a4bda8997d59dd69c2cd0f0ede3e00e44bbe6856f9538 rpmlint"
 "rpmlint-fedora-license-data" = "1.76-1.el10_3 noarch 06add7f06f5b794ab659e41076c3eb15e678efe4b6835e3214d09bf11bf95d55 fedora-license-data"
 "rsvg-pixbuf-loader" = "2.57.1-9.el10_3.10 aarch64 45bca6b66c4455ec2ae2f34400a5fd72b7e2cb70fd09dee1fd900047b17c9220 librsvg2"
-"rsync" = "3.5.0-3.el10_2 aarch64 083a290c8202305d7e47d055fce15fb023be49dd11e0bab9a828988db93b52ee rsync"
+"rsync" = "3.5.0-4.el10_3 aarch64 cb88558c283382a71f90d12bbdb8919295dfc3788cd018bd399dc4df72fa570d rsync"
 "rust-toolset-srpm-macros" = "1.97.1-5.el10_3.alma.1 noarch b9ceefdd234c924e9e2f5275157d0f3abb21804e704d2a0294b86e35ea3b50f7 rust"
+"samba-client" = "4.24.5-101.el10 aarch64 f5d48e19d9390d7f84f67e4e27aeaf5ab90d91f55116a03536e561f08966042f samba"
 "samba-client-libs" = "4.24.5-101.el10 aarch64 ad52c266fd014cbea6cf72f07c501af6d631af3f6c92a0fcf52d687bf3a80f18 samba"
 "samba-common" = "4.24.5-101.el10 noarch 7ba018ee5005fa4578002140bf3e33ae0d68f2972d35cc15c09f6853e2cc4953 samba"
 "samba-common-tools" = "4.24.5-101.el10 aarch64 c30a90a8f7cab1513b290e095e8e8d7c1281f1136317aa97b450b07b62424bff samba"
@@ -1531,6 +1531,7 @@ version = 4
 "samba-libs" = "4.24.5-101.el10 aarch64 5316c43848322f1e4a41fcd781eb10f18fa26370dd7b6a358f6e065c2eabbbc7 samba"
 "samba-ndr-libs" = "4.24.5-101.el10 aarch64 d9055d168a64e7531b6d67fa3683c01d384bdd76aa803f84bdc2d173b465a78e samba"
 "samba-winbind" = "4.24.5-101.el10 aarch64 ef7026fd8ffa33010e33cf3b0c2d0b98386f3fec6532a5153f44966691fa0ef2 samba"
+"samba-winbind-clients" = "4.24.5-101.el10 aarch64 a5e12e906f47879c40cf263aa18eadb0691169866c72913438b9217b945f240a samba"
 "samba-winbind-modules" = "4.24.5-101.el10 aarch64 57931cb268c832c1717c9ff6fea96de575daedce2727d78cdc6e59b425c0157e samba"
 "screen" = "5.0.1-6.el10_2 aarch64 a7c21e6435299e307985f2dbaaecb3eb3284d61bc7d78a55db2c7f570492ee40 screen"
 "sdl12-compat" = "1.2.68-4.el10 aarch64 c7abf1573ecad074c31376b5fdfc505238a8a7d9a89057b6498107dbd6553e4a sdl12-compat"
@@ -1540,8 +1541,8 @@ version = 4
 "selinux-policy" = "42.1.27-2.el10_3.2 noarch 29c2ebe2df9c6cd0687d6fc32139cd6715f8a812f01a56203a25b497e72b5c53 selinux-policy"
 "selinux-policy-targeted" = "42.1.27-2.el10_3.2 noarch 523a873163c09d5d381d6f31fa96bb351a305dff9061e582e8d2b78fc31afbcd selinux-policy"
 "setup" = "2.14.5-7.el10 noarch 4065c6f500ac20468530177b1a6012145c490c018a5d2812c951b0b7e919bc5b setup"
-"sg3_utils" = "1.48-10.el10 aarch64 c6bdc7bb1b4770c431f4c0f5d3bf55f642bc3e211046716a4e1888cfc224f135 sg3_utils"
-"sg3_utils-libs" = "1.48-10.el10 aarch64 9fefcb998cbab55b14832e9d2e74c472c8cf74f75eb94d416d9777d0a90ab12d sg3_utils"
+"sg3_utils" = "1.48-10.el10_3.1 aarch64 a72de430dad7db85d566b4eb26d095ac2254dca1530bf9c6e260765ebfd71baf sg3_utils"
+"sg3_utils-libs" = "1.48-10.el10_3.1 aarch64 59cc3745f20a89ac99583c9c9778653f31dc00bb35f40ad1bbd7384ba2453790 sg3_utils"
 "sgml-common" = "0.6.3-65.el10 noarch d7d004aec9666eadb1df40ced663a833fdc41725047ee8e736d946eb0631738e sgml-common"
 "shadow-utils" = "2:4.15.0-13.el10 aarch64 e9b7a1c1aa4fe7e16e0ef9bc548291b2e96065772b80f964f6832dd988dd3c08 shadow-utils"
 "shared-mime-info" = "2.3-8.el10 aarch64 643cc71d86e510238226bd6939032481129e2ead3bf200e5d0a8cbc82e710b46 shared-mime-info"
@@ -1550,7 +1551,7 @@ version = 4
 "socat" = "1.7.4.4-9.el10 aarch64 b34887984cd65311345e85da890b17a01777ad86f043ce0f7711bdad60af913f socat"
 "source-highlight" = "3.1.9-25.el10 aarch64 dd7219af99f2a7e7a885e15c4baa259552c68963a040f6564d60c24607fe4406 source-highlight"
 "speexdsp" = "1.2.1-8.el10 aarch64 57df623db900723cc7b56219ac359202959dd49ba78a12ef99f41ceb6b6bf533 speexdsp"
-"sqlite-libs" = "3.46.1-6.el10_2 aarch64 e63ba95d09d17e86d16752ade472827928031ca609322412c4f9b7ba8d0d8920 sqlite"
+"sqlite-libs" = "3.46.1-7.el10_3 aarch64 6eb744537d229d0326431b3ad4faca8ae23eebc2fc9dcf8c64ead4d47fd0f2ba sqlite"
 "sssd-client" = "2.13.1-3.el10_3 aarch64 394633eab8a0ae80330ff20a61c8588f67a88a590c2ea7611134376ad910a02d sssd"
 "sssd-common" = "2.13.1-3.el10_3 aarch64 d83ac3f70632fe37f19c9fc661a0cf80ae5e677ab3032f6b3852dcb7cc248769 sssd"
 "sssd-kcm" = "2.13.1-3.el10_3 aarch64 4452a3e9811bc2ecc4ea2461b1869a86dc6cd513029de2e7cdfe86f162d61c63 sssd"
@@ -1582,7 +1583,7 @@ version = 4
 "telnet" = "1:0.17-94.el10 aarch64 686262328d0a8fefe5d58f396b809d8ce47b71e99d00c2e58d177756b4ec64d8 telnet"
 "texinfo" = "7.1-6.el10 aarch64 38a3979c19246260dce0f3a960eb93e0c976649261911b75997b9cd4f6eb1514 texinfo"
 "theora-tools" = "1:1.1.1-39.el10 aarch64 5b13835a54847ec869d31356f352a332deb3f32310051dbb8d6e9fcade486115 libtheora"
-"tiwilink-firmware" = "20261026-23.5.el10_2 noarch 8a0d96db206affa285001a628ff2e201a60d22b3e75c4be7bf4385bb47d2a542 linux-firmware"
+"tiwilink-firmware" = "20261111-26.1.el10_3 noarch 2a3012acdbe48bd0dc6ca29a13ef5f3d3311b69191b21d7f8ae8f5521cceb77b linux-firmware"
 "tmux" = "3.3a-13.20230918gitb202a2f.el10 aarch64 8714d21741d993970f9757b698f8e4ab88fc55a89bc53e654d730bd8da4a68fd tmux"
 "tpm2-tools" = "5.7-6.el10 aarch64 2263da06c876f35c5f553e30c5d1a700c09ce7af7e09dd8f501b5edd01a8a213 tpm2-tools"
 "tpm2-tss" = "4.1.3-6.el10 aarch64 1d3ae3420630ec2f15318854d8fe88412d372e0388b64280340ad8ebd0c825af tpm2-tss"
@@ -1591,9 +1592,9 @@ version = 4
 "traceroute" = "3:2.1.6-3.el10 aarch64 f19dd8ab482a974a4024786668500bb39df889727cbcb72b4b23baaedccc8203 traceroute"
 "tree" = "2.1.0-8.el10 aarch64 3198416c3837427f7e5330763a191b4d618f0ecc06496de5f5456f97d2b6185c tree-pkg"
 "tzdata" = "2026f-1.el10_3 noarch 253bb3f0d3c3710ec9e708b788457ea0511a5b2af31cef890864335526dda2ca tzdata"
-"unbound-anchor" = "1.26.1-2.el10_3 aarch64 46b0247c2c2f23ec51ffd0f9d231367965a2034a490b81cf0c0553913f56a5d6 unbound"
-"unbound-devel" = "1.26.1-2.el10_3 aarch64 a29cb7a605153d441b9d52d9837085bfb0d856430670c4e15d406ac8dcec86f7 unbound"
-"unbound-libs" = "1.26.1-2.el10_3 aarch64 726a721bf210822d4cfd676bc261c00dedc26df961e5336f0e9f99ae6896baf2 unbound"
+"unbound-anchor" = "1.26.3-1.el10_3 aarch64 fa1382bb0399651853385e9d9b91c70dea9c7ecee34e991650732ca54523776f unbound"
+"unbound-devel" = "1.26.3-1.el10_3 aarch64 0c0848d53ce06754f8cdf385577db1ffb8af712cbd15a5ce903d4a80f6963cf8 unbound"
+"unbound-libs" = "1.26.3-1.el10_3 aarch64 f2703a483665d72405ba70e6a630320baa306dff2cafd7eb3666986077922154 unbound"
 "unzip" = "6.0-69.el10 aarch64 e08abb02f10992783b4e1f5bd8b3ead1974dc3d7cde7803eea8c88b2dfc32218 unzip"
 "urw-base35-bookman-fonts" = "20200910-21.el10 noarch 4a15b9b0a8530272b402e85464188b84805699f72d56c41904010a6cbfbaf19e urw-base35-fonts"
 "urw-base35-c059-fonts" = "20200910-21.el10 noarch 6686d8ea3830578a646d846c4e0604a0665b420609dd2d5472114c5a08e9a795 urw-base35-fonts"
@@ -1639,11 +1640,11 @@ version = 4
 "zlib-ng-compat" = "2.2.3-3.el10_1 aarch64 a62949e0682aa706f3d523c0361d31965779e13d63d40432ed70edbc3406e771 zlib-ng"
 "zlib-ng-compat-devel" = "2.2.3-3.el10_1 aarch64 c79dae104887d9a403b077a8dd7875887a8f43b8010cd112c233c700f6f5e2a1 zlib-ng"
 "zlib-ng-devel" = "2.2.3-3.el10_1 aarch64 04dd165f9ac32251856da1ed62e3e3498ce70e136deca74beb767bfe8c43a6c1 zlib-ng"
-"zstd" = "1.5.5-9.el10 aarch64 41c75b0b9faa6c8613d4035f15e5b4eaefcc822ce5e6c86acad38b2d75288356 zstd"
+"zstd" = "1.5.5-9.el10_3.1 aarch64 40c9ecf6d62019c2c50db7f7ed666e86968091db00abeebe99dfd4c62e961c1d zstd"
 
 [binaries.x86_64_v2]  # <evr> <arch> <sha256> <source>
-"ImageMagick" = "1:7.1.2.35-1.el10_3.alma_altarch x86_64_v2 4fa126624f0c84ab04892d31eb75fcb8dfaa4d85c2c7c99f522dfcd26f615e3e ImageMagick"
-"ImageMagick-libs" = "1:7.1.2.35-1.el10_3.alma_altarch x86_64_v2 4308665d671cd6c3e5c727610419197eae43c708a41f4b59a14817605be0de61 ImageMagick"
+"ImageMagick" = "1:7.1.2.36-1.el10_3.alma_altarch x86_64_v2 d9e09c3344c317b6b9e3eb9fadea6e94fea294e910e32b03fd0afaffa3f1dfef ImageMagick"
+"ImageMagick-libs" = "1:7.1.2.36-1.el10_3.alma_altarch x86_64_v2 f2d96d6965666035586b59296e20dec0480651f763a0e2e7bbb2a456230a6b01 ImageMagick"
 "Judy" = "1.0.5-38.el10 x86_64_v2 860fe7c6a748b945c37038454ff7fab7812c95306679e89a9b60b304c3bfe2dd Judy"
 "LibRaw" = "0.21.3-1.el10_0.alma_altarch x86_64_v2 28e3c929f1bfc4d2ee7dece9890c8f79849f0ac38c83ce17804066bf6f9a467e LibRaw"
 "SDL3" = "3.2.4-1.el10 x86_64_v2 3553c4b8bf6d7627c0885cfcb4efa668c54544d41695866e24579f2f4b7994ff SDL3"
@@ -1656,8 +1657,8 @@ version = 4
 "almalinux-release" = "10.3-15.el10 x86_64_v2 19702671634cdff22a9dd83cf074cbeda95e4643dd568b7876a0d20e5165f629 almalinux-release"
 "almalinux-repos" = "10.3-15.el10 x86_64_v2 4f9a21c76dd2ec660d35f9cc41c2a0f63099b0ed211661e7151fba8df1ffc127 almalinux-release"
 "alternatives" = "1.30-2.el10 x86_64_v2 598c955ec1ce6285ea0ac448d0145313f6fad770334945faf82abfd580af2ce6 chkconfig"
-"amd-gpu-firmware" = "20261026-23.5.el10_2 noarch 14f5c9e147c76dd5c8b3db2d602aab0cf803fee9791886de73bc434bbaca488c linux-firmware"
-"amd-ucode-firmware" = "20261026-23.5.el10_2 noarch 7a958f7fe355f2023f478b72695112ecb97f6e8a8f08fd143d7cde8b7cd9a731 linux-firmware"
+"amd-gpu-firmware" = "20261111-26.1.el10_3 noarch 7a486f9e606164d8ad97bb589d01d1373aec099d2152fc6a647844354df7bd75 linux-firmware"
+"amd-ucode-firmware" = "20261111-26.1.el10_3 noarch 2e9eb9cc44b4f6bdab1627aaed2b85d7c12947989d8ff86781139daf835ebdfe linux-firmware"
 "annobin-docs" = "13.28-1.el10 noarch 36f480ae7bfdb82ff12e876e3536b7a2e59cb634718501d06925bc88c11139fd annobin"
 "annobin-plugin-gcc" = "13.28-1.el10 x86_64_v2 f761427fa24934bc2f96f7fa8d852832388d7a2489ddfb6927db5a98abff9ef1 annobin"
 "apr" = "1.7.5-3.el10 x86_64_v2 42f7352c84985709bcd2873c1085b9ee73cbfeb607021901f5a990e8c257b12b apr"
@@ -1665,7 +1666,7 @@ version = 4
 "apr-util-lmdb" = "1.6.3-23.el10_2.1 x86_64_v2 40466a173f587b19da8d09e42ef81b8f4c2747d708231b8552e02c62d11993d2 apr-util"
 "apr-util-openssl" = "1.6.3-23.el10_2.1 x86_64_v2 d5939d757357192820462244ceee72c5615c770562b4984f6bb84c324ca2bf19 apr-util"
 "asciidoc" = "10.2.0-12.el10 noarch bb34a342421805e3df245b074ee2787ca5d2f0134e2fecbefafad3285a14a74c asciidoc"
-"atheros-firmware" = "20261026-23.5.el10_2 noarch 8efd11b707778cd27189f66dc0d222d20f90acc9c44f44028ff1c09c551f36ed linux-firmware"
+"atheros-firmware" = "20261111-26.1.el10_3 noarch c87c654ce9cf1568d4bdefc7d24f32c61b1cbe2a991e5b700ae5996b5584773b linux-firmware"
 "atop" = "2.11.1-1.el10_1.alma_altarch x86_64_v2 91a4b9b635279e2fedf4e0c94dfc1a8a2e561d09d5e2972e349ee6e83ea909a9 atop"
 "attr" = "2.6.0-2.el10 x86_64_v2 2eb448982eb97d2d96a39b121f8a4e1c621fd27c4ed1b95e0eb5077a0c2927ac attr"
 "audit" = "4.2.1-3.el10 x86_64_v2 152c730cbb81aa88430510a04ebd2d5da53df114e76a47850e6487d3545f4af8 audit"
@@ -1693,7 +1694,7 @@ version = 4
 "boost-system" = "1.83.0-8.el10 x86_64_v2 fa6ca383dfd29d6cb5dca6724000584f52448558127f1ae41ef2dc2d428787ef boost"
 "boost-thread" = "1.83.0-8.el10 x86_64_v2 49ac7c4520b71a3c992b68451823adbe37bac17e2058cec70bf34ed026d9691d boost"
 "bpftool" = "7.7.0-3.el10 x86_64_v2 c0ab1bda7d2b99ff06ad015bea05f3c8b6a4207906560051998f558889005b2b bpftool"
-"brcmfmac-firmware" = "20261026-23.5.el10_2 noarch 2515b6f924703c067ca684a7f2ffe0c89af7069ac4942d82d6291575dd9a9c7a linux-firmware"
+"brcmfmac-firmware" = "20261111-26.1.el10_3 noarch 3b5bed66f39e37087f01199980ef2dc9e17ef99bdde359c22708a2045f655e74 linux-firmware"
 "bridge-utils" = "1.7.1-11.el10_0.alma_altarch x86_64_v2 95e79ac43d48ff01c5608ebf80282c2fd17871f04208ad463b1c3d7afb99ce40 bridge-utils"
 "brotli" = "1.1.0-8.el10_2.1 x86_64_v2 ae9a1ac842671cc8e38e9f1c458d51d62cf1d871393adbfe14d1909f08a208ad brotli"
 "brotli-devel" = "1.1.0-8.el10_2.1 x86_64_v2 8eb4bf0c873718635a15be5c11aee1ed69757fc05fd0c59713e59fef215612b4 brotli"
@@ -1709,8 +1710,8 @@ version = 4
 "ccache" = "4.11.3-1.el10_1.alma_altarch x86_64_v2 d3094317035b5e501c33f31a4ce71f8cc9d3699a94eddee921dcd39d510541db ccache"
 "chkconfig" = "1.30-2.el10 x86_64_v2 452c0b0baea9fa1e804a70bcb3c02bdcc3b176efd5d811cb4d535e4cd007a674 chkconfig"
 "chrony" = "4.8-2.el10 x86_64_v2 cb1dcc8596440c214d8b1ed9040f212d09a681c3c9fe06304dfc81e3602cdae9 chrony"
-"cifs-utils" = "7.7-1.el10_2 x86_64_v2 ae05d9e9389437383e9954b8a3d47172a3ad21dd1c14988ded74615a3c8b4897 cifs-utils"
-"cirrus-audio-firmware" = "20261026-23.5.el10_2 noarch d5383897c39f07a668a5b48d035e63fbc8e57e1136a59b1f896e0688aecdfb52 linux-firmware"
+"cifs-utils" = "7.7-2.el10_3.2 x86_64_v2 8a16efddbaf5fea450019f746bd2ac046efe1dccf4f1376ae049f177bd830b12 cifs-utils"
+"cirrus-audio-firmware" = "20261111-26.1.el10_3 noarch a13ab156966263e23520277c3983f35d2d6910310d31de21e6c6bea7018d395d linux-firmware"
 "cmake" = "3.31.8-1.el10 x86_64_v2 f51580f9c781f99380d45f34d5abec7958678edae53617f186f42aee6d325f9f cmake"
 "cmake-data" = "3.31.8-1.el10 noarch 157396ea7f30dfd5b297a9370ae429e8031e3c45fc6ea98f8e7bc2fdcdef6b56 cmake"
 "cmake-filesystem" = "3.31.8-1.el10 x86_64_v2 26a3541d2dd2f3b5be59bce0e4e7b68def680cb830e3fca999585cb50d305100 cmake"
@@ -1732,24 +1733,21 @@ version = 4
 "crypto-policies-scripts" = "20260811-1.git4dcd294.el10.alma.1 noarch 1b4417d700609d007b969ffc5527d1429fe8266143e5d3e6df9dd616993c163d crypto-policies"
 "cryptsetup" = "2.8.6-2.el10 x86_64_v2 c0797e0bc9735f8fca28ba00877d02f97c9d08f648b53b3621f97fd8ca1faf5c cryptsetup"
 "cryptsetup-libs" = "2.8.6-2.el10 x86_64_v2 207105fd1f0fde62ebc20bfd046c696864f9da2f9e9c7adb29403db8414454ac cryptsetup"
-"cups-filesystem" = "1:2.4.10-18.el10_2 noarch 6f5fd910d9c2ae41a126bace532550a15272499b3d9cafba9217092283b872ff cups"
-"cups-libs" = "1:2.4.10-18.el10_2 x86_64_v2 4d561d4b2d2bc139554de05a629b5f79d95a0c05d9b33b1003ddac00db4e13d2 cups"
+"cups-filesystem" = "1:2.4.10-21.el10_3 noarch 7169cf3227158e40bf657351f46225defb249acda0c54ca69301092e98c9930b cups"
+"cups-libs" = "1:2.4.10-21.el10_3 x86_64_v2 f607ea83b4d99bac78f0d0d63757841fe41dca7890a609c818b1ef0f946ed439 cups"
 "curl" = "8.12.1-9.el10_3 x86_64_v2 4fbcca4685f87b334f0bd5d5685a0b2e4c9d0ebacfec8e97af3e3b50df6f1368 curl"
 "cyrus-sasl" = "2.1.28-30.el10_2 x86_64_v2 218fffff4f92ba5d91147263acfde1dd51262986f3c0c939257bcb105401baeb cyrus-sasl"
 "cyrus-sasl-devel" = "2.1.28-30.el10_2 x86_64_v2 a50be8367cb967ec445935bbe26cd002a569783d3594c94dca1435c1e37b27a6 cyrus-sasl"
 "cyrus-sasl-gssapi" = "2.1.28-30.el10_2 x86_64_v2 510957e5bd7477d4c9efe17517fa6641a9a28875521b8d436daaf0a26d8477ff cyrus-sasl"
 "cyrus-sasl-lib" = "2.1.28-30.el10_2 x86_64_v2 ef2d7524b165f412bcedcbcf3236d28e2d0989965c76801cc17930cad0d0549d cyrus-sasl"
-"dbus" = "1:1.14.10-6.el10 x86_64_v2 cd4017a6ea1cb63beae0a3b8c4fc9ac7b8d5c78eefb1cf258b2f0d2d86152bf9 dbus"
+"dbus" = "1:1.14.10-6.el10_3.1 x86_64_v2 94dc66a7de3cd11a011798a5fe82fa28e5ba3d6c5a6cfcf9a59120ff041e0efa dbus"
 "dbus-broker" = "36-5.el10_3 x86_64_v2 e0c235f25049c453115251afc1c7e01e08a93ee61212bc313e24f944c30f557c dbus-broker"
-"dbus-common" = "1:1.14.10-6.el10 noarch 80e184c8c1c9aef292e533e073429ccde318f7e044e218ea21e273d464378889 dbus"
-"dbus-libs" = "1:1.14.10-6.el10 x86_64_v2 3171a8413b6a67a331211858b219b277de0b5d3b0d8db4a950517b7cf424a094 dbus"
+"dbus-common" = "1:1.14.10-6.el10_3.1 noarch 91267a26287c3af1cd77a30244c3227baa308e5c3313dfe05817a83417b80de8 dbus"
+"dbus-libs" = "1:1.14.10-6.el10_3.1 x86_64_v2 f4576c58cddd2f15263110e9eefb904c84d9b7e59b1aab50fe6c0f75c0ff78d8 dbus"
 "debugedit" = "5.3-2.el10 x86_64_v2 ea52e5f0c73445db134d4dcc5b41f3546da4f783d4401f75dcf08764d3390e48 debugedit"
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 x86_64_v2 89e81e1822d413f0529f05a8ae95c85a936ca7a9c18d353775030395de4b055c desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 x86_64_v2 73ac067268b1e68b11d60d19cbe6016991760df3d7dd3142bbb597b812fc7253 lvm2"
-"device-mapper-devel" = "10:1.02.215-3.el10 x86_64_v2 db23d502751e41fe8b8a064c0a589c567f820bf4b210c750f54c8b7a314961e8 lvm2"
-"device-mapper-event" = "10:1.02.215-3.el10 x86_64_v2 82b02e2b67d71c819dd03941cf7ffc08e729f9c3291494c64989d97f6b81d2b1 lvm2"
-"device-mapper-event-libs" = "10:1.02.215-3.el10 x86_64_v2 dcfb25955703d81aa518311ae950069c99455adae37a0a0988b204dbf4ec5291 lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 x86_64_v2 1f354731d6ea6ea5d9c4bfff39a0666e4b169eb1c6fc88a911c357fcda75a40c lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 x86_64_v2 f98d490514a060a10e7f3d35465e8986cb0faa93465931970aac7120129aa1d4 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 x86_64_v2 eb299d5e3db1d2a0b85dab97000fe683d7727d9975a4213df33d0cdaaa70957c device-mapper-multipath"
@@ -1786,10 +1784,10 @@ version = 4
 "elfutils-libelf" = "0.195-1.el10 x86_64_v2 2232e8e6c1a894c88fb3e834e72efcd87253d7b8334e6d2bd1e2046beac7c023 elfutils"
 "elfutils-libelf-devel" = "0.195-1.el10 x86_64_v2 5cac343e253522e75000c6e5224cd41b6423c0bdafc95bc4d18ecf80dacd7e71 elfutils"
 "elfutils-libs" = "0.195-1.el10 x86_64_v2 bc7832728323a9f40908c3208f54d1b2b237ec715a109b64477ddfe6670cfaf0 elfutils"
-"emacs-filesystem" = "1:29.4-14.el10_2.4 noarch 3e6e3b924afb7f0c3b18897e78bcc8a9725964b302ee83cd963d479deafd4f3f emacs"
+"emacs-filesystem" = "1:29.4-19.el10_3 noarch 0ee3357d3a00287f4cb153635395362d12e9efb58b2a0eb4bcb157aff901f1de emacs"
 "enchant2" = "2.6.9-1.el10 x86_64_v2 13f6583f624ca1795e74e6c57d2dfe04db22fb46794086e38fce1f7220e25d76 enchant2"
 "ethtool" = "2:6.19-1.el10 x86_64_v2 8127d28b1974553b3832b56c8cdd065229c24bd9cd71b7ea1748cdfa85e78e17 ethtool"
-"expat" = "2.7.3-2.el10_3.8 x86_64_v2 6551e5f23ccf9f9292cf9591fdde8bee422aa843e2f7fcf74b56d63ddd4eb076 expat"
+"expat" = "2.7.3-2.el10_3.11 x86_64_v2 f03d21747db99291d54bfa53344cc8c402b2baf6d46ff57b84bd72b4ad2e5b90 expat"
 "expect" = "5.45.4-25.el10 x86_64_v2 d606f0bd7b28984e132562971f0f29a094ade44b34be401820da2c8f19cbbc25 expect"
 "fakeroot" = "1.37-1.el10_0.alma_altarch x86_64_v2 5b084dc53aafe54e8e38755b3c643aafa2542e0e710cebd13eddf24cce2ffef6 fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0.alma_altarch x86_64_v2 efb7e9a8c6cfa50220e38bb0e9ca3d88ec45638ded225923a9b13891ebfa5930 fakeroot"
@@ -1834,18 +1832,18 @@ version = 4
 "gettext-libs" = "0.22.5-6.el10 x86_64_v2 74f2fa25353c96174a143fb1402f8a43b2285e59d7fd095f82a0193ad80c6201 gettext"
 "gettext-runtime" = "0.22.5-6.el10 x86_64_v2 896b91c1684b056ece3653b2efc26a57b7d318520a38b57931fcf10475570285 gettext"
 "giflib" = "5.2.1-25.el10_2 x86_64_v2 105331590cc4914340b453820476b102cb584e054f312be2100fe9b538461922 giflib"
-"git" = "2.52.0-1.el10 x86_64_v2 21a81ce69b69b336fd9121606924b5e5bb4319b407c7aeab24eaab6b47e6139e git"
-"git-core" = "2.52.0-1.el10 x86_64_v2 c1b69cc71e5b17a6b5568484995c6683d5cb385103acf433dbf2d5e839ca2294 git"
-"git-core-doc" = "2.52.0-1.el10 noarch 4315983d0367913abd3ad5d099aab641c0ab3c625c3c8f371045b0dce1fd5dbd git"
-"glib2" = "2.80.4-22.el10_3.23 x86_64_v2 d7947e3d1499745c4fe4740c314ca038769b6d43069263d0a9b23b6c345b31ef glib2"
-"glib2-devel" = "2.80.4-22.el10_3.23 x86_64_v2 73253b3708bf70a67239664044c344dd8db6397208163dfe797f302e066c3f1e glib2"
-"glibc" = "2.39-147.el10_3.alma.1 x86_64_v2 b7977baa3fc2a213eba664ec262681f43064a363dfd47e5154ffcc1ae36c5acc glibc"
-"glibc-common" = "2.39-147.el10_3.alma.1 x86_64_v2 54c64ca5f0b852f6879cdba7857c7c4cb2d973d24d254231e6597470955d0a41 glibc"
-"glibc-devel" = "2.39-147.el10_3.alma.1 x86_64_v2 53ffa256ca3ba0ab01d5ef7ae90f7b9aa01ef0da3550760e9fd2aa899f87484b glibc"
-"glibc-gconv-extra" = "2.39-147.el10_3.alma.1 x86_64_v2 f9c9b8db7f4baeca6e87f3a02215f7bfebcba47dc83990400c045876162882b6 glibc"
-"glibc-langpack-en" = "2.39-147.el10_3.alma.1 x86_64_v2 a5d5dfc24ec23dfae548fd306e4c3a4e2189468f857e579781ff7a20f5c56e8e glibc"
-"glibc-minimal-langpack" = "2.39-147.el10_3.alma.1 x86_64_v2 86a13ce454fb9aaf2ddebc473dac18db887933a3991ceaca546695ddb532560b glibc"
-"glibc-static" = "2.39-147.el10_3.alma.1 x86_64_v2 8bbda0175bdc9293477ff29ba450bc3185ed954c7830cbc8b0b1eb91d4f50ad9 glibc"
+"git" = "2.52.1-1.el10_3 x86_64_v2 966255a277fd022a47ffc375efa9c69a67554e2ac10f33f47b0595e44e27b114 git"
+"git-core" = "2.52.1-1.el10_3 x86_64_v2 6436e1403c870a049a039d2404ff23b1d1ac1fa7d4051aded23335264449dbb8 git"
+"git-core-doc" = "2.52.1-1.el10_3 noarch a89a74a85f18b118ac44e61a72ca4586f8dda5566acdc791610bb7f9d789c536 git"
+"glib2" = "2.80.4-22.el10_3.24 x86_64_v2 7c3b998e1a9e5964abceb0373c750d14f7615dde8569e9eea1cdcb45b97faba2 glib2"
+"glib2-devel" = "2.80.4-22.el10_3.24 x86_64_v2 f8369ddac6ba3d8346550d0305c8e6a231d4283c419f0ec262824869b968a08f glib2"
+"glibc" = "2.39-147.el10_3.2.alma.1 x86_64_v2 da2cddcf2522c76d405f79ffe1249863527d4826fce87effbed8998bb8666f37 glibc"
+"glibc-common" = "2.39-147.el10_3.2.alma.1 x86_64_v2 41d816697db518974445438f40994b63c2d7a8343712cc190f88116426b7d7c9 glibc"
+"glibc-devel" = "2.39-147.el10_3.2.alma.1 x86_64_v2 fc8aed7328f293f0fe2cd0790db94e106b1355ab1d1a32a15833fb7580e3ef2a glibc"
+"glibc-gconv-extra" = "2.39-147.el10_3.2.alma.1 x86_64_v2 16a2114cb555d9ccb228590d8c9579d8108d64d8cad2a8d9eb7192648682f97c glibc"
+"glibc-langpack-en" = "2.39-147.el10_3.2.alma.1 x86_64_v2 5c329f71283846ec08affbbf8aa3047d10e5063b9891ea977cc2f16a7db7c77c glibc"
+"glibc-minimal-langpack" = "2.39-147.el10_3.2.alma.1 x86_64_v2 af9386b1f4bba7c2635e8dfdfd45bfe794e52fc172d95a743117ac2eaccee12a glibc"
+"glibc-static" = "2.39-147.el10_3.2.alma.1 x86_64_v2 8f1804b41c80cd80cd6a0eff59955ce62f3f194171a06d8f0aa9c42bb50755c3 glibc"
 "gmp" = "1:6.2.1-12.el10 x86_64_v2 81105d98e319cb61f1d350a6e3f46dd085d0ef3bffd0cd455d28b02383da854f gmp"
 "gmp-c++" = "1:6.2.1-12.el10 x86_64_v2 a3c97fda4b8450dc9d779398959e9d7e857502c07c60ef107e263edaa905c035 gmp"
 "gmp-devel" = "1:6.2.1-12.el10 x86_64_v2 f86a87bd8f4ba994bc2ab26428cb8367aa5259dd36d98ef804d6669719e46cdb gmp"
@@ -1858,16 +1856,16 @@ version = 4
 "go-filesystem" = "3.8.0-1.el10 x86_64_v2 24ebdbde4115f2b53c6136e83686797ecb4939ff7e6dda5a4fb243122a126a56 go-rpm-macros"
 "go-srpm-macros" = "3.8.0-1.el10 noarch 9e5e87cd317a9329616ce89932e0d9c86668c820926ad28d3a55e3421290c4e2 go-rpm-macros"
 "gobject-introspection" = "1.79.1-7.el10 x86_64_v2 bdc32530f59237b4c588ea24c1817ee47c5648f49c45cf784c6ef091baeb7c87 gobject-introspection"
-"golang" = "1.27.3-1.el10_3.alma.1 x86_64_v2 464e50ef7339f101cfe9973e2089716c394b678d88d49b1d13a9089e00549ed3 golang"
-"golang-bin" = "1.27.3-1.el10_3.alma.1 x86_64_v2 cb617fd3229a7ade22b5cfacbc4f12ec91834e22d40d03224d99fedf9e96de6d golang"
-"golang-race" = "1.27.3-1.el10_3.alma.1 x86_64_v2 afc7a8034406120e87b3df535ff96a26fb9e7689425c938a6ecb5c9ced42fb7b golang"
-"golang-src" = "1.27.3-1.el10_3.alma.1 noarch e61ecbe1e0333f860393540d87c729f41daa9a5f662b0aa3d65b1a1cc9b323c7 golang"
+"golang" = "1.27.4-3.el10_3.alma.1 x86_64_v2 c90e2f9708bada6b0c227684a0dd4707d7d244cbddabd71a18b6a20018aecc10 golang"
+"golang-bin" = "1.27.4-3.el10_3.alma.1 x86_64_v2 d67d51bef6ec44dcc1b993b7f919995917947c9538bc87fb2db349f3688ee0df golang"
+"golang-race" = "1.27.4-3.el10_3.alma.1 x86_64_v2 bc15e2add7055dd9d2c75da1c4d1e922705210b19260aca96093898b58cee419 golang"
+"golang-src" = "1.27.4-3.el10_3.alma.1 noarch 64fa272b21397adfa2be9f3cecdd6cb41da4db7580012fbd0d3db88aaa76f24e golang"
 "golang-x-sys-devel" = "0.26.0-1.el10_0.alma_altarch noarch 27c29794956b83a83728291bbcc51e4a6579bad784f4861a83856d62b47d250f golang-x-sys"
 "google-droid-sans-fonts" = "20200215-22.el10 noarch fef5bcffb2f9324c00c6f5d616951698d441b9662d771edf78d7b2c7747e2e09 google-droid-fonts"
 "google-noto-fonts-common" = "20240401-5.el10 noarch 63089ee0c30df50b4a98fce875a0671da10e292a1395d5eb38e277947aabdea6 google-noto-fonts"
 "google-noto-sans-vf-fonts" = "20240401-5.el10 noarch c4f9de30e26e8f8f8db1289600e951306724dbf5e4dc6d6229229fb2c95e3b42 google-noto-fonts"
-"gpgme" = "1.23.2-6.el10.alma.1 x86_64_v2 d76f49b03971411cffd4c42baa5af3ea7e1d55da675fbcfb2e483eeff886336d gpgme"
-"gpgmepp" = "1.23.2-6.el10.alma.1 x86_64_v2 3545284869b3f2cac47785c1b589067256fb5515238676378eb87ab4bfe0f26b gpgme"
+"gpgme" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 ed64e29822842030d0ceca1fa47f9fa1c8b5a43371ff5e8c3f559dcd72feb41a gpgme"
+"gpgmepp" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 cc8f82fcd755463eb1a86d614596899837784dd6eca8c1103454a008961bd5bf gpgme"
 "graphite2" = "1.3.14-17.el10 x86_64_v2 71343dc73b8f9d334178629770459d7fc9c912e43859b68190fe469ab6a48d42 graphite2"
 "graphviz" = "9.0.0-15.el10 x86_64_v2 cd98550c7bd992fe0e3c2f3e09ec327e087eb92f66456767f1d8e6749999f23b graphviz"
 "grep" = "3.11-10.el10 x86_64_v2 b0c5ef874347ff443b763d42bbc7f102c7ed19ab01436839e163cd0f0f3a5f7a grep"
@@ -1896,8 +1894,8 @@ version = 4
 "initscripts" = "10.26-2.el10 x86_64_v2 bee6ba4dc36ccc650090ac38b51aaf0ed2fb0402d382b03a2b9eb1ada8a2a992 initscripts"
 "initscripts-rename-device" = "10.26-2.el10 x86_64_v2 c2f11bdbf98600c2c632f5207901beae3716176431bc1b97f39eed648a541c59 initscripts"
 "initscripts-service" = "10.26-2.el10 noarch dcafa01802d9e327e49f56bf3c45aaa7209f9cb9b347ffcdbc5846d91b99d951 initscripts"
-"intel-audio-firmware" = "20261026-23.5.el10_2 noarch bddb90c8e153215dd4b167d7255c3ae47251d6f929871cbecc8409fcc942c37c linux-firmware"
-"intel-gpu-firmware" = "20261026-23.5.el10_2 noarch 9ec7da26f7eb69c4442dcce8c259d97c9f606b1e20f4fc0ffc21733dfcc9893c linux-firmware"
+"intel-audio-firmware" = "20261111-26.1.el10_3 noarch 09a3511a565487b764977b9dd6c660c083ca7c1af586fd9c3241f9e767652333 linux-firmware"
+"intel-gpu-firmware" = "20261111-26.1.el10_3 noarch 12dbc2b9127cec82629e7600b442d27749821f0b44f09f3f16d4d30d5146de62 linux-firmware"
 "ioping" = "1.3-9.el10_2.alma_altarch x86_64_v2 01507cb35c43f0ed28538c476af2c196bb4eba5af840c351212cac6d512cab30 ioping"
 "iotop-c" = "1.26-4.el10 x86_64_v2 d6a412ffd288cdb14fb5fad44c148f014e2ea49172593b462098a257a0b72452 iotop-c"
 "iowatcher" = "1.3.0-13.el10 x86_64_v2 61367ec6a782131573371c0dee08dca9d68b64c874c04d1804cdbeea03e86cb8 blktrace"
@@ -1910,8 +1908,8 @@ version = 4
 "iptables-utils" = "1.8.11-16.el10_2 x86_64_v2 314eeb204a0dcb3ed80d1404fbf8619fa5169575c45ad07d094052f93c4cc6f2 iptables"
 "iputils" = "20240905-5.el10 x86_64_v2 923b62ef51f2759c5fa94300585a03ec4ceeb2c8515a1c5c4bb08b95f9210787 iputils"
 "irqbalance" = "2:1.9.4-6.el10 x86_64_v2 8515b2f40caf1ef4ecb765a6b107515f8863191078af7a2e41394ddf63d893e3 irqbalance"
-"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10 x86_64_v2 3f152ea6846741beca4243942a714540617e9fab7fb4947b5e3ca8ef35c6fed5 iscsi-initiator-utils"
-"iscsi-initiator-utils-iscsiuio" = "6.2.1.11-4.git4b3e853.el10 x86_64_v2 7c310dba49e68cb0cbe22c1f03a731da6b29af1c3d03143ff718051c8cd63cdd iscsi-initiator-utils"
+"iscsi-initiator-utils" = "6.2.1.11-4.git4b3e853.el10_3.1 x86_64_v2 1a7bb6fefef87dab1e456df2981a1ffb4490ea31277cb51602301dc216c663c3 iscsi-initiator-utils"
+"iscsi-initiator-utils-iscsiuio" = "6.2.1.11-4.git4b3e853.el10_3.1 x86_64_v2 c1fc731e599659cf5b4b03ba27e462dc24eed21826a0f4e70a236475ff638263 iscsi-initiator-utils"
 "isns-utils-libs" = "0.103-2.el10 x86_64_v2 15fb7c6e2ee9112f47263d6103ccd60cfb814dc2217b9962ee277838f8cf826d isns-utils"
 "jansson" = "2.14-3.el10 x86_64_v2 4d09bfe8a603488dd6943dd9936cd5fd16e3f9f5068516c4a982a6ff61280fa2 jansson"
 "jasper-libs" = "4.1.0-5.el10 x86_64_v2 64ef37c3a665dd79ca6edd729ad991a27e5d820872d4c51067ce0de04ec4e74f jasper"
@@ -1921,13 +1919,13 @@ version = 4
 "jemalloc-devel" = "5.3.0-10.el10_1.alma_altarch x86_64_v2 f658ec8997ecf228a86639f50311c28a116eefbbad2371a3ca30061e7c307649 jemalloc"
 "json-c" = "0.18-3.el10 x86_64_v2 5a4c0d366e18ff76af370aeb4f22b01e425fe169b189ece6f070ed9214ffed9e json-c"
 "json-c-devel" = "0.18-3.el10 x86_64_v2 0c0c1cec69b176d10ac507b2654c2c34710624da307f54f3fdacbc24ccbcacaf json-c"
-"json-glib" = "1.8.0-5.el10 x86_64_v2 0b98294e2a47b9341fe46ca49ea61bbae49e0088c3742849adc6108f922adc0f json-glib"
-"json-glib-devel" = "1.8.0-5.el10 x86_64_v2 589b72e6170166653c1bb730f69f19c7c73528fee2f70837e921fa734c3f93bd json-glib"
+"json-glib" = "1.8.0-6.el10_3 x86_64_v2 79661bbe80e92af9f5ddf72f4d45271ea558ff6e82dd029c57c8fe1c5774b961 json-glib"
+"json-glib-devel" = "1.8.0-6.el10_3 x86_64_v2 4acf8d56964c21be051e88562c588c4615079cafe1f3ecf7d360765f5fa25c76 json-glib"
 "jxl-pixbuf-loader" = "1:0.10.4-1.el10_1.alma_altarch x86_64_v2 f331640d7d233102fc35417e589af0b2bec732a578df5a00adf489b09fcced1c jpegxl"
 "kbd" = "2.6.4-8.el10_2 x86_64_v2 461bbc4c77f685550177b46b615f190c605d18f75d387f5f09ff316730f1e771 kbd"
 "kbd-legacy" = "2.6.4-8.el10_2 noarch 5cee51a736ce671b613c202d20d8e0f6a95225637cbe4d50a835bcc5ad73f7d8 kbd"
 "kbd-misc" = "2.6.4-8.el10_2 noarch dfda76f88d7916ddce2e03f78a2e971cb8b9657c8f23bc23a2a4003929e17ad0 kbd"
-"kernel-headers" = "6.12.0-264.17.1.el10_3 x86_64_v2 6559bb98d775303c21a724dd05d6042c038ae3475616d130c5cfcc1154387946 kernel"
+"kernel-headers" = "6.12.0-264.25.1.el10_3 x86_64_v2 f8a755ba16457980e183f3ff77dcee557f4c71e36bb0af5006da67ec5f07fd92 kernel"
 "kernel-srpm-macros" = "1.0-29.el10 noarch 7c901fa014f719a182cd631d6f3d18b7abb8e6ea60ac9de6649090f007505028 kernel-srpm-macros"
 "keyutils" = "1.6.3-5.el10 x86_64_v2 438d1f71ea507db0319d2a22968cc0d243b29e9ec418d9b2452c0e352818fe1c keyutils"
 "keyutils-libs" = "1.6.3-5.el10 x86_64_v2 ee3a85de8a0736af01c12c07fbe1ee43648d179a1faac9675c2269485a468c6a keyutils"
@@ -1993,6 +1991,7 @@ version = 4
 "libdwarves1" = "1.31-1.el10 x86_64_v2 72f7e5ae2f6ce9b85030417eb36d03ff11969780508ff89699c84a2cbb8042c3 dwarves"
 "libeconf" = "0.6.2-4.el10 x86_64_v2 96ae8779c56863dbc6bbec93b8ccebf101cc24fa16e516ca772eabd4d27bcf96 libeconf"
 "libedit" = "3.1-52.20230828cvs.el10 x86_64_v2 42721020101064bd8106878264cf1b547128ea705f3f8bf13434d53ded854072 libedit"
+"libedit-devel" = "3.1-52.20230828cvs.el10 x86_64_v2 d14f5adcb23a303f0828e7f4c5b11bf1abc42a92c4aca5705f9cb89eb56be0a6 libedit"
 "libev" = "4.33-15.el10 x86_64_v2 8bc95ea0dc93bf1cc97ea44f18ddafced9c64ccc0d74bbb243c7cc98997f41d3 libev"
 "libev-devel" = "4.33-15.el10 x86_64_v2 fe5988fa311f7341ea6c688934521120e9aa305be4057893388951251aec4a16 libev"
 "libevdev" = "1.13.1-6.el10 x86_64_v2 4c959c03b17c89f1ec1700d5fe2b102043f595ae170adbb8f6b67ea28527e9fb libevdev"
@@ -2006,7 +2005,7 @@ version = 4
 "libgcrypt" = "1.11.0-7.el10_2 x86_64_v2 6fce4c1d4db169d58dc1e10348c2f12dfeb7e45492a3796154c9f8c0e2486994 libgcrypt"
 "libgomp" = "14.4.1-5.el10_3.alma.3 x86_64_v2 67d8783e25a7ddaf75a8e2463ba596508bd20e63d94c180bf6e3dd65aed4bdfa gcc"
 "libgpg-error" = "1.50-2.el10 x86_64_v2 776c0fb2b4275a9aea6a8c561ff10ec325340e8282ccba9a7fffd7f2df3d8870 libgpg-error"
-"libgs" = "10.02.1-16.el10_2.3 x86_64_v2 6af466b9d56a98b5b50d3104d5ff4da7149d93963bf3cbe8c9fe65e82948f5f5 ghostscript"
+"libgs" = "10.02.1-17.el10_3.1 x86_64_v2 abbcdc79ae5196cd21cab202810ec3bcebf7ea047fe09fca617868aa09b58136 ghostscript"
 "libibumad" = "1:61.0-2.el10_2 x86_64_v2 543d14a49354769d452f583e1eb501b4ef4a558f30a9eee7f3758dc381f3af39 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 x86_64_v2 d757ee5ed4528e7fe44ffdbd3218648c394c4d652c77d2c481f062a97e267e4c rdma-core"
 "libicu" = "74.2-5.el10_0 x86_64_v2 9cfd087e77da931ea76af6a825dcb0e29a36bbe11295ad8a8994b121242f5fc8 icu"
@@ -2026,7 +2025,7 @@ version = 4
 "libkcapi-hmaccalc" = "1.5.1-1.el10_2 x86_64_v2 0e623b4ace172c46aabc35e3bc18da2b17b768da8709d69184bcb2db729fe6dc libkcapi"
 "libksba" = "1.6.7-2.el10 x86_64_v2 fc734db4e771e84015687cf90810aebf2e9c6ba7d157f12cf13b01c5c282550e libksba"
 "libldb" = "4.24.5-101.el10 x86_64_v2 dcef8069497631b0ce79405aad8e351c0f6140fad7efadfd4f61df949e58074c samba"
-"liblerc" = "4.0.0-8.el10 x86_64_v2 2db4eca04cb768112064bbbd408c76c433ad95c2743a18e147b073d130d5ab15 liblerc"
+"liblerc" = "4.3.0-1.el10_3 x86_64_v2 343ed24d8959da2ad714a9f9425cdd340836ccfaf55d61cc539440fb204ef088 liblerc"
 "liblqr-1" = "0.4.2-26.el10_0.alma_altarch x86_64_v2 7176472c717a11c74a9fa987b06cc20c52c9aed446a1128c1171069b55915c9b liblqr-1"
 "liblsan" = "14.4.1-5.el10_3.alma.3 x86_64_v2 cc90ef4306825d41cb51568777a06625a2264cbe1484eeb2da2928ba13e36bba gcc"
 "liblsan-static" = "14.4.1-5.el10_3.alma.3 x86_64_v2 dee708e068fc1735ee5a10e2bd7a48acc8f79a70ea6d1ab4513dafc53d76c84e gcc"
@@ -2034,7 +2033,7 @@ version = 4
 "libmd" = "1.3.0-1.el10_3.alma_altarch x86_64_v2 5791fcceacaf50bebd9861a2aaf71e52334254a109eee7ea4f115a9974322b01 libmd"
 "libmnl" = "1.0.5-7.el10 x86_64_v2 972ffae5b746addc46f61f79700ef1a716d257ecc226ec8e77bb9bbdee3671e4 libmnl"
 "libmnl-devel" = "1.0.5-7.el10 x86_64_v2 82c6169d3ac4fa162143118a11959257fb3c9b08f2efb0eadeda2ce210b94413 libmnl"
-"libmodulemd" = "2.15.0-12.el10 x86_64_v2 b456e569d04cf4352bf04cd32e5fb51b33f879a540b2dd312d61bc6c73a00f41 libmodulemd"
+"libmodulemd" = "2.15.0-13.el10_3 x86_64_v2 349eb8112ba3bf54f3aab642a0c3013a562645ba877fd2264bd82b97300a7039 libmodulemd"
 "libmount" = "2.40.2-24.el10_3.24 x86_64_v2 632cec4f670759b6b03a655b5a557c303e7a2b026a02ea24839b0dfd87c01c21 util-linux"
 "libmount-devel" = "2.40.2-24.el10_3.24 x86_64_v2 6941195b37d69d8965aa9f4018ae7b30e755a1f8fb157ac06582a4463f78574a util-linux"
 "libmpc" = "1.3.1-7.el10 x86_64_v2 70b3ff7fee3c35bb5fc707d627c01af302fa048172d86252b47281fde2fd5725 libmpc"
@@ -2069,8 +2068,8 @@ version = 4
 "librdmacm" = "1:61.0-2.el10_2 x86_64_v2 044861a79bb6282a9631a687515e8b4dfeeab7bad42fefc15bfceb4e1b211c22 rdma-core"
 "libref_array" = "0.1.5-58.el10 x86_64_v2 a781f443e4f9e1e18dd76268fb6d2eadf7c1cd64d1f2f16e3d1992a917295fb1 ding-libs"
 "librepo" = "1.19.0-1.el10 x86_64_v2 b874591b2410bf2da127799c8fe756081a7dfd91bf862fa4c17f25f0e8f0acf3 librepo"
-"libreswan" = "5.4.1-1.el10_3 x86_64_v2 ed24c42451e714a425a5718204b4fec4c2d611247d819b1a4e3e1b6696be4f45 libreswan"
-"libreswan-minimal" = "5.4.1-1.el10_3 x86_64_v2 c41da12af871a839f408b8614a514f1786d9d376b7229ce0eb045c987efe16d2 libreswan"
+"libreswan" = "5.4.2-1.el10_3 x86_64_v2 555db1e7c0e8759fda8e46d01b3cb0abd35aa63c44fc7277f7d58cf5fdbb3826 libreswan"
+"libreswan-minimal" = "5.4.2-1.el10_3 x86_64_v2 d24188ad79490b0c58be7b71243490a49f37987910f34ef1de5457ef4d0ce3d2 libreswan"
 "libretls" = "3.8.1-4.el10_0.alma_altarch x86_64_v2 2c4bc18d2bce24f2fe5f36f1ff0c9def3e50984122983f30e4f0f28bd8e9c823 libretls"
 "librsvg2" = "2.57.1-9.el10_3.10 x86_64_v2 f2f9f93c6d39a062e55d50c64e35fcd5c1a3a64adbd62b27b1ee4f87c90e0e78 librsvg2"
 "librsvg2-tools" = "2.57.1-9.el10_3.10 x86_64_v2 6c9a885ca99b1f3f61789758f6e09da07d967f85649630654d44a253cc8617e5 librsvg2"
@@ -2084,6 +2083,7 @@ version = 4
 "libsepol-devel" = "3.11-2.el10 x86_64_v2 311a3cda7e42b12f639539b15052012fc257e00a86dad5a19808ad613ceb5e40 libsepol"
 "libserf" = "1.3.10-7.el10 x86_64_v2 19f23e6558b0018e600e5729ee8eab2846ca385504d3db26b3262150e0eaff0e libserf"
 "libsmartcols" = "2.40.2-24.el10_3.24 x86_64_v2 2ce0cc70bf2eaa7c719dbc75b0fd8bec744da010754e68b77025ba58ef27cbc3 util-linux"
+"libsmbclient" = "4.24.5-101.el10 x86_64_v2 e94e6cf9fac7caa6795eb594e7969da867c5193b3c458933c39c2c930fca6bdf samba"
 "libsmi" = "0.4.8-43.el10 x86_64_v2 9b007e53df94dcdfa3a1b15c9a3dc7323bbe34bd2c980bf5a1611dbc6ab4a87b libsmi"
 "libsolv" = "0.7.33-5.el10_2.alma.1 x86_64_v2 e895ffa0c46f76581d290afd40baae1bc23e918e5216f18a707d4f2d3148afb2 libsolv"
 "libss" = "1.47.1-5.el10 x86_64_v2 28e7e5fd1fac104a5b523386e7d9b8bf82015160705afef0c121813207f42a5f e2fsprogs"
@@ -2140,10 +2140,10 @@ version = 4
 "libxslt" = "1.1.39-9.el10 x86_64_v2 1e7bda7311d63b3cc7d92afb4d0ce1c925f83f6b1d1f534eb0d2a6f55c2455a0 libxslt"
 "libyaml" = "0.2.5-16.el10 x86_64_v2 f28dbfcf7c545d29e434f06c493fc01010787c8a506fef05c79bb93d855809f4 libyaml"
 "libzip" = "1.10.1-5.el10 x86_64_v2 37d5e4540b6d0e79154962bd7f7a430bf48cedca6bae44fee312dccdc35adfd7 libzip"
-"libzstd" = "1.5.5-9.el10 x86_64_v2 a27ae7025623351b8afaf16c4e3a0e7c31c3777c85960662e1ff7a15da0a3126 zstd"
-"libzstd-devel" = "1.5.5-9.el10 x86_64_v2 2e0d49b33b42a5c6fb4eec21135ffddd7f00d5168bf3e6286b320148e5a143f8 zstd"
-"linux-firmware" = "20261026-23.5.el10_2 noarch 371bbc6af63a4a958229046891563f42811c3f826b74a97a69b712839160b3bb linux-firmware"
-"linux-firmware-whence" = "20261026-23.5.el10_2 noarch dbd9961b721135d48c3ee822665cca6088f37379dd98abebfc19b5f73a1b6a96 linux-firmware"
+"libzstd" = "1.5.5-9.el10_3.1 x86_64_v2 fc6a1bc756870c73be697a499bba70d91383065105f1a58f7c9f36042a155cc1 zstd"
+"libzstd-devel" = "1.5.5-9.el10_3.1 x86_64_v2 7452e701a7ded7c46a92244e844cd5862c052f89f406c95f62c40e70d36c3a06 zstd"
+"linux-firmware" = "20261111-26.1.el10_3 noarch d7eb38bd9e6eaffab1bf5e5bdae054a704d5b5be63e7c8d87d95ef8c778e7bf5 linux-firmware"
+"linux-firmware-whence" = "20261111-26.1.el10_3 noarch 2aeb0579cca665091fb53e1cdce8bd7fd4d509f56b5cb98fde94780c4ac02b46 linux-firmware"
 "lksctp-tools" = "1.0.21-1.el10 x86_64_v2 21254d6ebf7586fe11e92a01564e3fedf8a6565a2645344067fa1b144a074d01 lksctp-tools"
 "lldpad" = "1.1.1-4.gitf1dd9eb.el10 x86_64_v2 b1571b6ad358f90c891ff300d446aaab62fae586f1df6c6f242acb0a065b1513 lldpad"
 "llvm-filesystem" = "22.1.8-1.el10.alma.1 x86_64_v2 7e54bbc25c20d29e0b16678d0a4e702f8e1254d23dd83453bcd78e19e173cc6a llvm"
@@ -2157,8 +2157,6 @@ version = 4
 "ltrace" = "0.7.91-53.el10.alma.1 x86_64_v2 a0d126e5a4cdd27957e1ee96d4966306f37ad359b4da6b09580620b678be778a ltrace"
 "lua-libs" = "5.4.8-1.el10 x86_64_v2 f573267247c4b1896900ae2a128495fa8b875950571c5123103335b2d9aacb6c lua"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
-"lvm2" = "10:2.03.41-3.el10 x86_64_v2 86a159af2f0c372497efcb17800ec34508dc80f0595861e2648f52992dfebf7c lvm2"
-"lvm2-libs" = "10:2.03.41-3.el10 x86_64_v2 0100f72a1115644f488c4b7daf2b39517e792a23456d888158e72b5bd30b1d6c lvm2"
 "lz4-devel" = "1.9.4-8.el10 x86_64_v2 ed76352204f892bae207368e5bfe80ed8326d741f05c0f7adaa0055a0d1a60f0 lz4"
 "lz4-libs" = "1.9.4-8.el10 x86_64_v2 a0657ca2436584eb4457750517184b652ab4db63bf47a308cbc0a6893e48b0fd lz4"
 "lzo" = "2.10-14.el10 x86_64_v2 c877a6d9863a75c04dc9af854c17794b6ff3f2a752895f4d7979839ad5b5ad63 lzo"
@@ -2169,12 +2167,12 @@ version = 4
 "make" = "1:4.4.1-9.el10 x86_64_v2 6e1dce95ec84dd2f727abb78a936cbd754bd7ecc6c9ce63098c76f01a350121f make"
 "man-db" = "2.12.0-10.el10 x86_64_v2 60bc47bceade8e2a9431cadb3954e36b8526ed11d895613806d951a45987beba man-db"
 "mc" = "1:4.8.31-3.el10 x86_64_v2 94515aa9b364597d83742b048ff24dfc355bb6f678d2a25b9a417bab830d4f1a mc"
-"mdadm" = "4.4-4.el10_3.1 x86_64_v2 dee271f6ad3a3326be76bf40c901990bf9bb03a06a57ec2042e9fbce4b74e7e9 mdadm"
+"mdadm" = "4.4-4.el10_3.2 x86_64_v2 9ff37d59fca8030394effeb87bf702bb05b2e5938a1f9b77bb5cad3794b2c7a9 mdadm"
 "memtest86+" = "7.00-8.el10 x86_64_v2 7a9b57c0dd974319bc98478a1d868ea390985757dd4fbbca5312139a497cc84c memtest86+"
 "mercurial" = "6.8.1-2.el10_0.alma_altarch x86_64_v2 ebce46805ece0f0c26a812d5d2b8a2f8e864b1c5ff3a5655a0089d153c9b7e92 mercurial"
 "mpdecimal" = "2.5.1-12.el10 x86_64_v2 1e21e561aadc58c12e8382792f6273b8c86ebf43ccfca0216ef5866b6cf29398 mpdecimal"
 "mpfr" = "4.2.1-8.el10 x86_64_v2 8c5ca2b563b2208c401c07dd39ad4b49ac5e3db4ea5c475ce114aad4bc6302bf mpfr"
-"mt7xxx-firmware" = "20261026-23.5.el10_2 noarch 35fa1f9618dbb9934f837be2095083120d6843ee154259b99bc206571eaa34ed linux-firmware"
+"mt7xxx-firmware" = "20261111-26.1.el10_3 noarch 397296fae1154a6f6e0436d2f014202b82a53bea90d41386f2c858afa39ed16a linux-firmware"
 "mtools" = "4.0.43-7.el10 x86_64_v2 2675ebb8333b9c1746d09af7b69c614912094cfcf08d6fa22fb2f339f06d6935 mtools"
 "mtr" = "2:0.95-11.el10 x86_64_v2 b91779273e5d4f3701b16e87b04639697914b2cf75a589bc232ff3ffd816a6f8 mtr"
 "nano" = "8.1-3.el10 x86_64_v2 9d88f7c8c63102e1608303ebda4f824fff0a01cb877bb937840082c1e7763d93 nano"
@@ -2200,9 +2198,9 @@ version = 4
 "nss-util" = "3.124.0-5.el10_0 x86_64_v2 517d1b4b87533d0bfee5d8350639ace38677c4dfed922de8c197a4aa0de13f45 nss"
 "numactl" = "2.0.19-3.el10 x86_64_v2 403ffa010c28ada29a17476f4e5fd5c1524ad52b188d075aba07700399a62a65 numactl"
 "numactl-libs" = "2.0.19-3.el10 x86_64_v2 63d47a068bbbba6afaa291816b52a01e0b05c376d20da4c712db365514182235 numactl"
-"nvidia-gpu-firmware" = "20261026-23.5.el10_2 noarch 5e0b6dc6e650513568da728676642a147e4cc2b119b1f258124530aea3801bf2 linux-firmware"
+"nvidia-gpu-firmware" = "20261111-26.1.el10_3 noarch 948120eba1782e61263a22c29a42d9234b61765b6cf36455ff507ad30cf2c77a linux-firmware"
 "nvme-cli" = "2.16-2.el10 x86_64_v2 9f101ed10faacb37ba8425d7e55c1807ea1f45a688f1bdaf9b15587c47e8022a nvme-cli"
-"nxpwireless-firmware" = "20261026-23.5.el10_2 noarch c0866d53424c9d78f24a8a9ee657842a7d58016d176324c122b4bd0c5cd13917 linux-firmware"
+"nxpwireless-firmware" = "20261111-26.1.el10_3 noarch 613903f60ebdb83c010590f350e595641a0397276904f96b12f4b5530de2f9ce linux-firmware"
 "ocaml-srpm-macros" = "10-4.el10 noarch f9ee48e40c5bc2dcdd87cb85a3d69088527801cf5c309f565753f834df097cb7 ocaml-srpm-macros"
 "ocl-icd" = "2.3.2-8.el10 x86_64_v2 03892a33768d07db2f8e564650a0cc84aaa10ef1ffeb895fd5939cf579c86865 ocl-icd"
 "open-sans-fonts" = "1.10-24.el10 noarch 4211226285b5fe071f9d5d1609be60ff3cef2074ca232afdabfb367d2ee9c51d open-sans-fonts"
@@ -2211,14 +2209,14 @@ version = 4
 "openjpeg2" = "2.5.2-5.el10 x86_64_v2 ea4cf8d7c71126f672588ffa54d9009fbda46e7b21f66a53044595acd5fdb281 openjpeg2"
 "openldap" = "2.6.13-1.el10 x86_64_v2 7d9c79ccd4d5fe2968dfaef69f7f9d8d1a03d7d44529dd0fef2928e7f67e0f77 openldap"
 "openldap-devel" = "2.6.13-1.el10 x86_64_v2 ff142163fe5f8e16aa5ddd675911c460f18e129fcb59cc32cc7f596da5729857 openldap"
-"openssh" = "9.9p1-33.el10_3.alma.1 x86_64_v2 f3c032e30b87789155318e0a1040b85dbf730e1555195637cf65f9eb8414e0c1 openssh"
-"openssh-clients" = "9.9p1-33.el10_3.alma.1 x86_64_v2 fdba92e59db101df259f6e1527c60c7b8dd7e854d5796cb7e4a0b0d5eeb74ba5 openssh"
-"openssh-server" = "9.9p1-33.el10_3.alma.1 x86_64_v2 caeac2bad8f5ca48e5a72d7b35b7291ed71b49a277cdcf726b11fa40a520612e openssh"
-"openssl" = "1:3.5.9-1.el10_3.alma.1 x86_64_v2 a29905b3e4886fbbdcc13a81ad6c194253155d0f10a967f701f711cf04ef3f6e openssl"
-"openssl-devel" = "1:3.5.9-1.el10_3.alma.1 x86_64_v2 b253be4369c814ad2651419569988f4e240ee1e9544b9c5415675ae4fba43a1b openssl"
-"openssl-fips-provider" = "1:3.5.9-1.el10_3.alma.1 x86_64_v2 b0e09949673e026b0562a00dc5f14de2c24c7d9988dc3de06b53721c8bad7cb5 openssl"
-"openssl-libs" = "1:3.5.9-1.el10_3.alma.1 x86_64_v2 0beffc819861067d2e44a0e878b91a7f39ac508d075770131f6f0749a2d5ec27 openssl"
-"openssl-perl" = "1:3.5.9-1.el10_3.alma.1 x86_64_v2 6dbe1d9b8d9f94aa6c9707dc6abb99a9b90dd381e6d5782ca8e83f3cd6a7b49e openssl"
+"openssh" = "9.9p1-34.el10_3.alma.1 x86_64_v2 fa3114c2c636e541e69dc84218cced956d943639cda268431f0c71b192be9232 openssh"
+"openssh-clients" = "9.9p1-34.el10_3.alma.1 x86_64_v2 cc30e70b7fcb49b2249145a7fd58042497f8d21d5db746e2d4c4b29b7b0cf107 openssh"
+"openssh-server" = "9.9p1-34.el10_3.alma.1 x86_64_v2 95d93de42af67f6da263a3631d2410688729a34260870195151528adb4371f72 openssh"
+"openssl" = "1:3.5.10-1.el10_3.alma.1 x86_64_v2 5efbfe1a3cc659bfde30e5a2d612cb27db1432a4c51ecd87f6238d7630064829 openssl"
+"openssl-devel" = "1:3.5.10-1.el10_3.alma.1 x86_64_v2 f3f416bbb0f9c7c2a8b8d3cfc99c1512af828bae9150dcc359888a3a74e871c2 openssl"
+"openssl-fips-provider" = "1:3.5.10-1.el10_3.alma.1 x86_64_v2 4daa5a160857504580459ad8195375c1f0b26a50fd2051049e60efd69f5ed586 openssl"
+"openssl-libs" = "1:3.5.10-1.el10_3.alma.1 x86_64_v2 a1d4ffbd9cfc317031f8018421c4e5d05280af8bda9f7cddc3be8e99ffcc05f7 openssl"
+"openssl-perl" = "1:3.5.10-1.el10_3.alma.1 x86_64_v2 58cfdb29c2db599c16a2d5eaea31dc61e10744e0c686edb069f91d4504bfe322 openssl"
 "p11-kit" = "0.26.4-1.el10_2 x86_64_v2 1025e8abd13be6d7fe955361722e3f6847829bd75739b30e8d0833ecb0215727 p11-kit"
 "p11-kit-devel" = "0.26.4-1.el10_2 x86_64_v2 ef000e3ceaaa52759e9c27cc329f8fbd7fbbd18e10f8a6b277d1ca7962adea84 p11-kit"
 "p11-kit-trust" = "0.26.4-1.el10_2 x86_64_v2 8d99edaa5dd8248a33d0f4649483eb2537ebd8a59f28d9f15fd9d4ca9730b296 p11-kit"
@@ -2229,7 +2227,7 @@ version = 4
 "pango" = "1.54.0-4.el10 x86_64_v2 80aa84563732b0a4de12de8cfc9e7dd8e09eafa1097f6a96f6badf7248271b07 pango"
 "parallel" = "20261022-2.el10_3.alma_altarch noarch 129234e501b7d827b73bb3c820742c00a0d5d70fe9c53e017ac8767e2faa3225 parallel"
 "parted" = "3.6-7.el10 x86_64_v2 bdaae6eb3cea12dc4c48b6f68031fab3bf971d939e303b1a1d0f3c388b89c43f parted"
-"patch" = "2.7.6-26.el10 x86_64_v2 846bc4b572b149918471edfdfe6fbd4cf0d5174f6e262ca24aee9177f62aae9e patch"
+"patch" = "2.7.6-26.el10_3.1 x86_64_v2 ec638140eabdf78c71087b444d6170ffdde4afb6ee41953db9f85748b7ccb6a8 patch"
 "pciutils" = "3.13.0-6.el10 x86_64_v2 47284a5099a468b7927d032c9dccd1009e435b37623949c6afbb967dd9040d35 pciutils"
 "pciutils-devel" = "3.13.0-6.el10 x86_64_v2 cca6506702da408add8f114f0476a296ab59c7c38f75bacbaa486adc40d7f6d1 pciutils"
 "pciutils-libs" = "3.13.0-6.el10 x86_64_v2 d6b391e12193e213a05d9956ceca3e49f30ff797e122c8efde411e8f31d0b7b1 pciutils"
@@ -2310,10 +2308,10 @@ version = 4
 "perl-GD" = "2.86-1.el10_3.alma_altarch x86_64_v2 7d2a097ad4dbe218db44884e287d56fbf5accedf612e55019f2df0499a8822ce perl-GD"
 "perl-Getopt-Long" = "1:2.58-3.el10 noarch 0818ae10c8f3644563f58b19e11a50113fbb030a63134a3751cec0c4bd87e28b perl-Getopt-Long"
 "perl-Getopt-Std" = "1.14-515.el10_2 noarch 49e8e4357d64fff7c22f72bda9bbab91c9393e87d6b40473e2f3e03a651d79ad perl"
-"perl-Git" = "2.52.0-1.el10 noarch 66a8681b55967b0ee941c7877acfced04340c7266373fcec6ab646b66f97fe50 git"
+"perl-Git" = "2.52.1-1.el10_3 noarch af8755ea7e6706a0174408b58716afda9511804e0a555f86814323539aa5e76c git"
 "perl-HTML-Parser" = "3.82-3.el10 x86_64_v2 088faafffa2c11b55980f6633365eee657f09547c0ff448d1498bacd053d1a71 perl-HTML-Parser"
 "perl-HTML-Tagset" = "3.20-59.el10 noarch 57172b3cb26dac95dc94bad9b038b236bf892e0760b4d225438ae13f5d55a5f2 perl-HTML-Tagset"
-"perl-HTTP-Date" = "6.06-6.el10 noarch 0cc9443c4ee49bb73d67a5f4d083c1cd7be05f87844db954343c2d2b51f9972b perl-HTTP-Date"
+"perl-HTTP-Date" = "6.06-6.el10_3.1 noarch 595a5e31360bcd41605c41ca85bc4c07ab5276df071ffa8972dbd0a440fdea7e perl-HTTP-Date"
 "perl-HTTP-Message" = "6.45-5.el10 noarch 98cbcbc4df158ede628f9f78fae8e78dc2bed1757865be03eba33208e52f9173 perl-HTTP-Message"
 "perl-HTTP-Tiny" = "0.088-512.el10 noarch 2a09877a0cb847971f262574e289db1ab6011a6dae3b95252ad0abcf797146d3 perl-HTTP-Tiny"
 "perl-Hash-Util-FieldHash" = "1.27-515.el10_2 x86_64_v2 99b9cb19bb490fe38df504e81cb13d13a1085963e0caa4755d263549aa2ca488 perl"
@@ -2447,8 +2445,8 @@ version = 4
 "pyproject-srpm-macros" = "1.23.2-1.el10 noarch 2a327d92cfdfc01777296122434f70f12a360856f8bd729c5e286df0b5701ec7 pyproject-rpm-macros"
 "python-rpm-macros" = "3.12-11.el10 noarch 4de062ca2ee3a839429d82bd51bd95dec89ffb819bfdbe22abb4429285bf637e python-rpm-macros"
 "python-srpm-macros" = "3.12-11.el10 noarch 9407f3815a6838cb1cb4691d623bad32658714b15ee3d98a482741ed3dc51953 python-rpm-macros"
-"python-unversioned-command" = "3.12.16-2.el10_3 noarch c1f822d2dfe6489d06331736dee22dfcd56a38c50d27fa602308d7b6f8f537c0 python3.12"
-"python3" = "3.12.16-2.el10_3 x86_64_v2 7f7c2b118a266243d28dece3a44eeb7ad2b7809db430539d135d5fc5684ec0c6 python3.12"
+"python-unversioned-command" = "3.12.16-3.el10_3 noarch bd31ed314caf05de1deaabb83cac5f80e67b5f47b726585583dd5d55bdd4fe96 python3.12"
+"python3" = "3.12.16-3.el10_3 x86_64_v2 e6ae4809e7bcda3670b2c70101e14bbb9871d9c16b679287a317e6560a61b6d4 python3.12"
 "python3-astroid" = "3.3.8-1.el10_0.alma_altarch noarch 4ebfdd7ae20f097f01f19fa9ba3fe49da505388258a83dcceb2ec5a3e03234fb python-astroid"
 "python3-attrs" = "23.2.0-7.el10 noarch 933038f53d7726dbc49700c9a4b76fb59d14a723d115d0fadb9acb69212c46e5 python-attrs"
 "python3-babel" = "2.13.1-5.el10 noarch 29a00f11f4860646d98d838e0740902d8e9a81a7eb25c729f3cc7f0bf39e2077 babel"
@@ -2458,8 +2456,9 @@ version = 4
 "python3-cryptography" = "49.0.0-1.el10 x86_64_v2 0058ea037fac198fe705d33b998beb24522e62b6e5e7b265baa0c491947efee2 python-cryptography"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 x86_64_v2 08b7bedeb61cbd8fadc25ecadaa14a4010daf84e20ad1a8216ca60d1490656bb dbus-python"
+"python3-defusedxml" = "0.7.1-17.el10_0.alma_altarch noarch ad2325889c3039479f6f7b603aa5df5cb3ef984f9ae09cfb0d2f66f2d47cb2d3 python-defusedxml"
 "python3-deprecated" = "1.2.15-1.el10_0.alma_altarch noarch d00a70f9840605587b64993b8fb300f49777660e8419c87d3ff525cfc024be88 python-deprecated"
-"python3-devel" = "3.12.16-2.el10_3 x86_64_v2 27abe85985b08f7846ec783eef4133b3daf2eb55d95e073a7bc1cf6c0d1e02b1 python3.12"
+"python3-devel" = "3.12.16-3.el10_3 x86_64_v2 9c5653e28dfbd47d04ba9586ca08cbb7ceab47cf126b09176c55febf02303419 python3.12"
 "python3-dill" = "0.3.9-1.el10_0.alma_altarch noarch 0eda644323ea679a5574d55d27a3a2c6b4585de74ef8c087c557d72e0338c0dd python-dill"
 "python3-dnf" = "4.20.0-28.el10.alma.1 noarch 2f85d3774ebc43b763b744cfeee6637b3abc87752e5b45e341380d266006b68a dnf"
 "python3-dnf-plugins-core" = "4.7.0-12.el10 noarch f2663db1fa982d211a4b061077c92661a130f8431adf0480430694f09973470f dnf-plugins-core"
@@ -2479,7 +2478,7 @@ version = 4
 "python3-jsonschema-specifications" = "2023.11.2-6.el10 noarch 07d8bb385366ccf2260ae62f95d0e97e9f58cf8afc423ebaf08142685ba15d0e python-jsonschema-specifications"
 "python3-libcomps" = "0.1.21-3.el10 x86_64_v2 b06617fb2d8bc916f96d93a2446f425387a6c6b5d8070ef9a844a4de30d09739 libcomps"
 "python3-libdnf" = "0.73.1-17.el10.alma.1 x86_64_v2 ebc3436f13ea7d23098d09511db6f080bd17f3977a126997756b15df7426e441 libdnf"
-"python3-libs" = "3.12.16-2.el10_3 x86_64_v2 c3e1a2fdfd9b146f3112248d21eab53791aebb9cad352b03a9584ad4311de8fc python3.12"
+"python3-libs" = "3.12.16-3.el10_3 x86_64_v2 2fb450e17bf12eb0a229053660d38f26a928a4cb50ee4bde5f3498fabd8a2747 python3.12"
 "python3-markupsafe" = "2.1.3-6.el10 x86_64_v2 6178f98d1c88888f9d9ac9f125c3a80b2f8f9997ef4c56a6560f5ed35e93d54e python-markupsafe"
 "python3-mccabe" = "0.7.0-11.el10_0.alma_altarch noarch 6c05ae20e6a6e181e56249b2c8cf7b35d845ab2c580d5124c8d11498c35e8c90 python-mccabe"
 "python3-newt" = "0.52.24-5.el10 x86_64_v2 e23cf6ec6e3c681bf4b125819fcc6b13fe49474a54f711bc8fb67b73fdbc3bb6 newt"
@@ -2515,16 +2514,16 @@ version = 4
 "python3-tomli-w" = "1.0.0-12.el10 noarch ed48456c4fa73b893cafbfb10ba8d48709c0c5a3a0c851c8b374e5e15a1fdf8c python-tomli-w"
 "python3-tomlkit" = "0.13.2-1.el10_0.alma_altarch noarch f7ed0bb703e69851530d052f6c490f756d9d6f62ce0a63feebec889b7816eeaf python-tomlkit"
 "python3-typing-extensions" = "4.9.0-6.el10 noarch b323e7e183cda698488c44cd91f8fafffc78a910bc313d2d0de1a6ea5e21e040 python-typing-extensions"
-"python3-urllib3" = "1.26.19-4.el10_2.2 noarch 278ab5fe5ec5e71aa2735c82755dbca77b5af4695a10e37292d5d23a259d68a9 python-urllib3"
+"python3-urllib3" = "1.26.19-7.el10_3 noarch 38daf20df1a7175cd7178fe91f27173441e43fbbae407a4e9b074080739235a1 python-urllib3"
 "python3-wheel" = "1:0.41.2-5.el10_1.1 noarch 526834e9f1485bd54d081d53739d5af8b9041cb043cbac4c4a48f5dc15693afd python-wheel"
 "python3-wrapt" = "1.17.1-1.el10_0.alma_altarch x86_64_v2 98962abf13a61dcdcce17f153e338689e3115354470e7eb95778e3e2f93a042d python-wrapt"
-"python3-zstandard" = "0.23.0-2.el10 x86_64_v2 38b3ed8eaa3541c742573ea4b36c4ef72da61575b57b1d8d79111b0b268f57ca python-zstandard"
+"python3-zstandard" = "0.23.0-2.el10_3.1 x86_64_v2 8f74e5a3623b62fe5cb2550624d9e0c83e627e785eea98cfedac1dac2662b40f python-zstandard"
 "qt6-srpm-macros" = "6.10.1-1.el10 noarch 894de6c329420bfac338492dbd3c77c6100f22775702f395c4d212f082abd6dd qt6"
 "quota" = "1:4.09-10.el10 x86_64_v2 4108ce59627a452ba67de5989d34fd4d7a055400b7f5c3f39e9dd178d175f1ba quota"
 "quota-nls" = "1:4.09-10.el10 noarch 70902646be08b685dbe7c636092c2af98660e0891f60d8298744336c3234826c quota"
 "rdma-core-devel" = "1:61.0-2.el10_2 x86_64_v2 04aa9c2f25ceac6d4671e359798f9bcffbe5b3cdfc0950c729af10ca62ec563c rdma-core"
 "readline" = "8.2-11.el10 x86_64_v2 2f1613b41d576a6177696c3909a193a833fddb70d374ff21d6cf95d3c4ef9c5e readline"
-"realtek-firmware" = "20261026-23.5.el10_2 noarch 29cf3ebdf162af48895ea1d18950482c50ac127746a216629be7b66026b6b5c3 linux-firmware"
+"realtek-firmware" = "20261111-26.1.el10_3 noarch 7ae9174ccdb12bf316dea2d87a1960ebe64e06017bc4cfb258459d7585ee87d5 linux-firmware"
 "redhat-rpm-config" = "296-1.el10.alma.2 noarch d8a082597eedfb402afa11285fc1f765a77baa237e968d7ca97bb89091b1cef2 redhat-rpm-config"
 "redhat-text-vf-fonts" = "4.1.0-1.el10 noarch b30117cd215b8de56ce8fb9090fca9857c7dc6f4fb48494adf2dec5f92fcdb7a redhat-fonts"
 "rootfiles" = "8.1-54.el10 noarch d5ad82249e644cefb1e8c8ce64ff717a06df68e121183650ef13a104a220795d rootfiles"
@@ -2543,8 +2542,9 @@ version = 4
 "rpmlint" = "2.8.0-2.el10_2.alma_altarch noarch 4158e5ee048f188f9dc3c2ab0052d9f45e661ecc8853a37560b04212aa818636 rpmlint"
 "rpmlint-fedora-license-data" = "1.76-1.el10_3.alma_altarch noarch 8325346b381a759c38ed3cc5f71831eb627f6192da549275ecb621eefec9ab2e fedora-license-data"
 "rsvg-pixbuf-loader" = "2.57.1-9.el10_3.10 x86_64_v2 d65ff81525acbd20ead0238832d144e653c4b797582610146e4e7e1ba516dffa librsvg2"
-"rsync" = "3.5.0-3.el10_2 x86_64_v2 0ef43712db75150af848c2d4b7c0bf5afed44360f9c1e5232140fc0d819ddedf rsync"
+"rsync" = "3.5.0-4.el10_3 x86_64_v2 a93056376529c57d327f667bd2a7b20b9562d9bdc6334f8c5ed8062b5c1d3695 rsync"
 "rust-toolset-srpm-macros" = "1.97.1-5.el10_3.alma.1 noarch b9ceefdd234c924e9e2f5275157d0f3abb21804e704d2a0294b86e35ea3b50f7 rust"
+"samba-client" = "4.24.5-101.el10 x86_64_v2 97266ad2a043d336544d7010e2097f7a29f2340ec0beab0c5fdaad9bdd944c08 samba"
 "samba-client-libs" = "4.24.5-101.el10 x86_64_v2 862324bc09e43327ea11dff12573ecf5f13b7491f8fd824749c68e045e1a3ef2 samba"
 "samba-common" = "4.24.5-101.el10 noarch 7ba018ee5005fa4578002140bf3e33ae0d68f2972d35cc15c09f6853e2cc4953 samba"
 "samba-common-tools" = "4.24.5-101.el10 x86_64_v2 91877c62332003339d29995cf2fc018986c860e9eb26787c4b144ef3adaf60d7 samba"
@@ -2554,6 +2554,7 @@ version = 4
 "samba-libs" = "4.24.5-101.el10 x86_64_v2 5ce2b1ab1b0a462d0c5f5d9ec218d2d7d17801b375a85827fd033c2bb17bfff4 samba"
 "samba-ndr-libs" = "4.24.5-101.el10 x86_64_v2 2f24a399c9a8a91cc60f16c3d01c73530f084d15d89d4691eb110bf6c56e1fe2 samba"
 "samba-winbind" = "4.24.5-101.el10 x86_64_v2 21b6c2eaea1d116884783b440be62623ae98e778d5ea81297f543673ddda1374 samba"
+"samba-winbind-clients" = "4.24.5-101.el10 x86_64_v2 c0f63b103aa2341cb31f657174200922e8a9e1f50230394b7075fd955741e405 samba"
 "samba-winbind-modules" = "4.24.5-101.el10 x86_64_v2 3c87b60df88d5a727df4937f24179e4d53e91f0487e5bfed1204f85c84cc2a66 samba"
 "screen" = "5.0.1-6.el10_2.alma_altarch x86_64_v2 95d0d7f2f66bf600bcf4c9430f8b346049c555211b7665b436315966e23a2a6b screen"
 "sdl12-compat" = "1.2.68-4.el10 x86_64_v2 5cfa434312572bf2eb78a3dd0eed5b2790f46dfc76772cd7964ed196bad3cc50 sdl12-compat"
@@ -2563,8 +2564,8 @@ version = 4
 "selinux-policy" = "42.1.27-2.el10_3.2 noarch 29c2ebe2df9c6cd0687d6fc32139cd6715f8a812f01a56203a25b497e72b5c53 selinux-policy"
 "selinux-policy-targeted" = "42.1.27-2.el10_3.2 noarch 523a873163c09d5d381d6f31fa96bb351a305dff9061e582e8d2b78fc31afbcd selinux-policy"
 "setup" = "2.14.5-7.el10 noarch 4065c6f500ac20468530177b1a6012145c490c018a5d2812c951b0b7e919bc5b setup"
-"sg3_utils" = "1.48-10.el10 x86_64_v2 eb47c3d59e0978b7fa03e44ce63a6818e2a06248eb6eefd453af240ad11a70b0 sg3_utils"
-"sg3_utils-libs" = "1.48-10.el10 x86_64_v2 e5067c93ab4dc9f968d1e50ca8b9704c0dea161597b8edb067ce0ad76277869d sg3_utils"
+"sg3_utils" = "1.48-10.el10_3.1 x86_64_v2 7d7e5e522be7cbc19fe1b774b544a4bb4797ca35b04a30bf4eef3af794be938a sg3_utils"
+"sg3_utils-libs" = "1.48-10.el10_3.1 x86_64_v2 dd9f000934e5abef6903be0e36e9a9293ebf280ee52aab203b44bef24f5cac75 sg3_utils"
 "sgml-common" = "0.6.3-65.el10 noarch d7d004aec9666eadb1df40ced663a833fdc41725047ee8e736d946eb0631738e sgml-common"
 "shadow-utils" = "2:4.15.0-13.el10 x86_64_v2 ccf2b22ab1df0c58742fd7dbb5ba86878fbbfbd68cb9e145d432abb45bd7709e shadow-utils"
 "shared-mime-info" = "2.3-8.el10 x86_64_v2 8295f8ec223ac62f2dcc6065a5d6485bc0a2f3ce848611977659ebc9e314f43a shared-mime-info"
@@ -2573,7 +2574,7 @@ version = 4
 "socat" = "1.7.4.4-9.el10 x86_64_v2 f8c88ea017544f0f438e26ebb8e936273df6bd856adb2ae879258b36590cfccf socat"
 "source-highlight" = "3.1.9-25.el10 x86_64_v2 97bc57330b336358c6ec8185dd420750a33aec797fd23d9df96ddf4d2b56b03a source-highlight"
 "speexdsp" = "1.2.1-8.el10 x86_64_v2 9328ebbdc61a4af196a386e32b6eed1ddbb2715819cc91a2c8a6586d9a0a30d5 speexdsp"
-"sqlite-libs" = "3.46.1-6.el10_2 x86_64_v2 51aa6837357d2201989fe9c15654c9854c1f02a91e503a19372743ec7f00b4c2 sqlite"
+"sqlite-libs" = "3.46.1-7.el10_3 x86_64_v2 b39f03dd1b4a8ec93f19b98562eea532ce455718f5a70b1573f325822ff964db sqlite"
 "sssd-client" = "2.13.1-3.el10_3 x86_64_v2 a29b4105e36abcc2054234dde7fbc3947f12ea0960b1387598124ade10c00c17 sssd"
 "sssd-common" = "2.13.1-3.el10_3 x86_64_v2 22a62418a121ec26f989cc9994e6a8a41f60b05591e1a84ca2d85406f8b8e421 sssd"
 "sssd-kcm" = "2.13.1-3.el10_3 x86_64_v2 338a0f7ca60bc664ae275f4944586491bc23026e7ecdd7e8ceddd4b00ffeca17 sssd"
@@ -2607,7 +2608,7 @@ version = 4
 "telnet" = "1:0.17-94.el10 x86_64_v2 eb19ad3df359a98f58c082701d68d7e0dff6944265aeddabf81ea76adeaf75fe telnet"
 "texinfo" = "7.1-6.el10 x86_64_v2 b4ab93ac969dda24d027898bb9e264802d0465ced9ddd46ca45cdafeb7328fa0 texinfo"
 "theora-tools" = "1:1.1.1-39.el10 x86_64_v2 6afd3906b1032ec232630fd63965c07d97fb12b6d512a2468b7452fea1fe15ca libtheora"
-"tiwilink-firmware" = "20261026-23.5.el10_2 noarch 8a0d96db206affa285001a628ff2e201a60d22b3e75c4be7bf4385bb47d2a542 linux-firmware"
+"tiwilink-firmware" = "20261111-26.1.el10_3 noarch 2a3012acdbe48bd0dc6ca29a13ef5f3d3311b69191b21d7f8ae8f5521cceb77b linux-firmware"
 "tmux" = "3.3a-13.20230918gitb202a2f.el10 x86_64_v2 8de6cc986b38436f4a852165e7c391cb5ada15936342e67fa134e80a1d79cf47 tmux"
 "tpm2-tools" = "5.7-6.el10 x86_64_v2 711ac6146b6b47ed21614a9c97adfcb1c76be1587bcaa63d707b8f439a0fa934 tpm2-tools"
 "tpm2-tss" = "4.1.3-6.el10 x86_64_v2 d9091f6c68b93b5549b9621848f04b6e913e819b50d65d67d1aa576226befd2e tpm2-tss"
@@ -2616,9 +2617,9 @@ version = 4
 "traceroute" = "3:2.1.6-3.el10 x86_64_v2 5a8235941be33ac7dc1734bdcef4095ad5a6483d6e3eff91c5a532fda679b7e8 traceroute"
 "tree" = "2.1.0-8.el10 x86_64_v2 4c4e44b277d89c01fc9d7eadd0b5b71c28e3b512b71ee1f140e94c269b565f23 tree-pkg"
 "tzdata" = "2026f-1.el10_3 noarch 253bb3f0d3c3710ec9e708b788457ea0511a5b2af31cef890864335526dda2ca tzdata"
-"unbound-anchor" = "1.26.1-2.el10_3 x86_64_v2 bff2e16779f212e4813e0e082680e3c3f10f9502c0a509949d605d2ee3d4e13e unbound"
-"unbound-devel" = "1.26.1-2.el10_3 x86_64_v2 ee4e592f738eef29b42263f5cfa73ffc07ec124986539dcacd59d9cafea51576 unbound"
-"unbound-libs" = "1.26.1-2.el10_3 x86_64_v2 f75cd2c6201486d0f835e715366d400ff8c73e83bd9082fea6d126ffecf51397 unbound"
+"unbound-anchor" = "1.26.3-1.el10_3 x86_64_v2 bbcd797fc450c373f8241c50e4000b25f84ba6478b0ef8d0d29f7e022674b857 unbound"
+"unbound-devel" = "1.26.3-1.el10_3 x86_64_v2 072b3b831221a6c93fecb9e3d9ca514a191a7dbfd9a8fc4aae6bfe806dddd8a4 unbound"
+"unbound-libs" = "1.26.3-1.el10_3 x86_64_v2 fbac94882e8ee3c0b21e47321d52e18f4221baccafea42e27687cdfb1dc1f6eb unbound"
 "unzip" = "6.0-69.el10 x86_64_v2 59a832e1193baf91054f8c53134e683be18417ce4058ff225aea969e14e5e5e4 unzip"
 "urw-base35-bookman-fonts" = "20200910-21.el10 noarch 4a15b9b0a8530272b402e85464188b84805699f72d56c41904010a6cbfbaf19e urw-base35-fonts"
 "urw-base35-c059-fonts" = "20200910-21.el10 noarch 6686d8ea3830578a646d846c4e0604a0665b420609dd2d5472114c5a08e9a795 urw-base35-fonts"
@@ -2664,7 +2665,7 @@ version = 4
 "zlib-ng-compat" = "2.2.3-3.el10_1 x86_64_v2 eefbe56b0c95282bdc455187f0bd955435766568029bebf3fa991bbccaf163f4 zlib-ng"
 "zlib-ng-compat-devel" = "2.2.3-3.el10_1 x86_64_v2 b3a4bf4e9c7ca5d05b1c0862b9ea156c0fe735841b41edbabfe407221b037b84 zlib-ng"
 "zlib-ng-devel" = "2.2.3-3.el10_1 x86_64_v2 58400ffb84a2b914871cbfb2e1cacd32c66f34646e9b72c5b6b05d35574f841f zlib-ng"
-"zstd" = "1.5.5-9.el10 x86_64_v2 0203ada9cd01790816fed26d6597c62936d6f036b0ed9ab1262cbc948d9db1ba zstd"
+"zstd" = "1.5.5-9.el10_3.1 x86_64_v2 fa1d4eeb401aaadc2332a751fbb9909ca04e42c9797edd0719ae5373dd449486 zstd"
 
 [roots]  # the upstream binary packages of the build roots, but the root's
 "biosdevname" = [
@@ -3478,9 +3479,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "device-mapper",
-    "device-mapper-devel",
-    "device-mapper-libs",
     "emacs-filesystem",
     "expat",
     "flex",
@@ -3513,9 +3511,7 @@ version = 4
     "libmpc",
     "libpwquality",
     "libseccomp",
-    "libselinux-devel",
     "libsemanage",
-    "libsepol-devel",
     "libusb1",
     "libusb1-devel",
     "libutempter",
@@ -3531,9 +3527,6 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
-    "pcre2-devel",
-    "pcre2-utf16",
-    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -4295,6 +4288,59 @@ version = 4
     "python3-libs",
     "python3-pip-wheel",
     "tzdata",
+    "xxhash-libs",
+]
+"lvm2" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "device-mapper-persistent-data",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libedit",
+    "libedit-devel",
+    "libfdisk",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "mpdecimal",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
     "xxhash-libs",
 ]
 "nbd" = [
@@ -5521,11 +5567,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "dbus-libs",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -5567,7 +5608,6 @@ version = 4
     "libnl3",
     "libnl3-cli",
     "libnl3-devel",
-    "libnvme",
     "libpwquality",
     "libseccomp",
     "libsemanage",
@@ -5576,8 +5616,6 @@ version = 4
     "libxcrypt-devel",
     "libxkbcommon",
     "logrotate",
-    "lvm2",
-    "lvm2-libs",
     "lzo",
     "m4",
     "make",
@@ -5777,8 +5815,6 @@ version = 4
     "dbus-broker",
     "dbus-common",
     "dbus-libs",
-    "device-mapper",
-    "device-mapper-libs",
     "dmidecode",
     "dnf-data",
     "expat",
@@ -6278,6 +6314,23 @@ version = 4
     "python3-pip-wheel",
     "tzdata",
     "xxhash-libs",
+]
+"xenserver-status-report" = [
+    "expat",
+    "gdbm-libs",
+    "mpdecimal",
+    "python-rpm-macros",
+    "python-unversioned-command",
+    "python3",
+    "python3-defusedxml",
+    "python3-devel",
+    "python3-libs",
+    "python3-packaging",
+    "python3-pip",
+    "python3-pip-wheel",
+    "python3-rpm-generators",
+    "python3-rpm-macros",
+    "tzdata",
 ]
 "xo-lite" = [
     "expat",
@@ -7165,9 +7218,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "device-mapper",
-    "device-mapper-devel",
-    "device-mapper-libs",
     "emacs-filesystem",
     "expat",
     "flex",
@@ -7202,9 +7252,7 @@ version = 4
     "libmpc",
     "libpwquality",
     "libseccomp",
-    "libselinux-devel",
     "libsemanage",
-    "libsepol-devel",
     "libubsan",
     "libusb1",
     "libusb1-devel",
@@ -7221,9 +7269,6 @@ version = 4
     "openssh",
     "openssh-clients",
     "pam",
-    "pcre2-devel",
-    "pcre2-utf16",
-    "pcre2-utf32",
     "perl-AutoLoader",
     "perl-B",
     "perl-Carp",
@@ -7721,6 +7766,62 @@ version = 4
     "python3-libs",
     "python3-pip-wheel",
     "tzdata",
+    "xxhash-libs",
+]
+"lvm2" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "device-mapper-persistent-data",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libasan",
+    "libatomic",
+    "libblkid-devel",
+    "libbpf",
+    "libedit",
+    "libedit-devel",
+    "libfdisk",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libubsan",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "mpdecimal",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
     "xxhash-libs",
 ]
 "nbd" = [
@@ -8892,11 +8993,6 @@ version = 4
     "dbus",
     "dbus-broker",
     "dbus-common",
-    "dbus-libs",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -8941,7 +9037,6 @@ version = 4
     "libnl3",
     "libnl3-cli",
     "libnl3-devel",
-    "libnvme",
     "libpwquality",
     "libseccomp",
     "libsemanage",
@@ -8951,8 +9046,6 @@ version = 4
     "libxcrypt-devel",
     "libxkbcommon",
     "logrotate",
-    "lvm2",
-    "lvm2-libs",
     "m4",
     "make",
     "mpdecimal",
@@ -9141,8 +9234,6 @@ version = 4
     "dbus-broker",
     "dbus-common",
     "dbus-libs",
-    "device-mapper",
-    "device-mapper-libs",
     "dmidecode",
     "dnf-data",
     "expat",
@@ -10363,6 +10454,7 @@ version = 4
 "aarch64" = [
     "Judy",
     "SDL3",
+    "acpica-tools",
     "almalinux-gpg-keys",
     "almalinux-logos",
     "alternatives",
@@ -10434,10 +10526,6 @@ version = 4
     "dbus-common",
     "dbus-libs",
     "default-fonts-core-sans",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -10652,6 +10740,7 @@ version = 4
     "libsemanage",
     "libsepol",
     "libsmartcols",
+    "libsmbclient",
     "libsmi",
     "libsolv",
     "libss",
@@ -10705,8 +10794,6 @@ version = 4
     "ltrace",
     "lua-libs",
     "lua-srpm-macros",
-    "lvm2",
-    "lvm2-libs",
     "lz4-libs",
     "m4",
     "make",
@@ -10854,6 +10941,7 @@ version = 4
     "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
+    "python3-defusedxml",
     "python3-deprecated",
     "python3-dnf",
     "python3-dnf-plugins-core",
@@ -10906,6 +10994,7 @@ version = 4
     "rsvg-pixbuf-loader",
     "rsync",
     "rust-toolset-srpm-macros",
+    "samba-client",
     "samba-client-libs",
     "samba-common",
     "samba-common-tools",
@@ -10915,6 +11004,7 @@ version = 4
     "samba-libs",
     "samba-ndr-libs",
     "samba-winbind",
+    "samba-winbind-clients",
     "samba-winbind-modules",
     "screen",
     "sdl12-compat",
@@ -10943,6 +11033,7 @@ version = 4
     "sudo",
     "sysstat",
     "systemd",
+    "systemd-devel",
     "systemd-libs",
     "systemd-networkd",
     "systemd-pam",
@@ -10992,6 +11083,7 @@ version = 4
 "x86_64_v2" = [
     "Judy",
     "SDL3",
+    "acpica-tools",
     "almalinux-gpg-keys",
     "almalinux-logos",
     "alternatives",
@@ -11063,10 +11155,6 @@ version = 4
     "dbus-common",
     "dbus-libs",
     "default-fonts-core-sans",
-    "device-mapper",
-    "device-mapper-event",
-    "device-mapper-event-libs",
-    "device-mapper-libs",
     "device-mapper-multipath",
     "device-mapper-multipath-libs",
     "device-mapper-persistent-data",
@@ -11279,6 +11367,7 @@ version = 4
     "libsemanage",
     "libsepol",
     "libsmartcols",
+    "libsmbclient",
     "libsmi",
     "libsolv",
     "libss",
@@ -11331,8 +11420,6 @@ version = 4
     "ltrace",
     "lua-libs",
     "lua-srpm-macros",
-    "lvm2",
-    "lvm2-libs",
     "lz4-libs",
     "lzo",
     "m4",
@@ -11340,6 +11427,7 @@ version = 4
     "man-db",
     "mc",
     "mdadm",
+    "memtest86+",
     "mpdecimal",
     "mpfr",
     "mt7xxx-firmware",
@@ -11481,6 +11569,7 @@ version = 4
     "python3-cryptography",
     "python3-dateutil",
     "python3-dbus",
+    "python3-defusedxml",
     "python3-deprecated",
     "python3-dnf",
     "python3-dnf-plugins-core",
@@ -11533,6 +11622,7 @@ version = 4
     "rsvg-pixbuf-loader",
     "rsync",
     "rust-toolset-srpm-macros",
+    "samba-client",
     "samba-client-libs",
     "samba-common",
     "samba-common-tools",
@@ -11542,6 +11632,7 @@ version = 4
     "samba-libs",
     "samba-ndr-libs",
     "samba-winbind",
+    "samba-winbind-clients",
     "samba-winbind-modules",
     "screen",
     "sdl12-compat",
@@ -11570,6 +11661,7 @@ version = 4
     "sudo",
     "sysstat",
     "systemd",
+    "systemd-devel",
     "systemd-libs",
     "systemd-networkd",
     "systemd-pam",

@@ -11,60 +11,86 @@
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU Lesser General Public License for more details.
 
+# XCP-ng: update-grub generates the boot menu from /etc/grub.d/xs_settings, so
+# this script edits the arguments there, as /etc/grub.d/01_xenserver documents,
+# then runs update-grub. An edit of grub.cfg would not survive the next update.
+
+import os
+import re
+import subprocess
 import sys
 
-from xcp.bootloader import *
+SETTINGS = '/etc/grub.d/xs_settings'
+ASSIGNMENT = re.compile(r"^(XS__\w+)='([^']*)'$")
 
-labels = ['xe', 'xe-serial']
+
+def load():
+    with open(SETTINGS) as f:
+        lines = f.read().splitlines()
+    return lines, {m[1]: m[2] for m in map(ASSIGNMENT.match, lines) if m}
 
 
-def _get_menus(boot_loader):
-    return [x for x in boot_loader.menu_order if x in labels]
+def save(lines, settings):
+    for i, line in enumerate(lines):
+        m = ASSIGNMENT.match(line)
+        if m:
+            lines[i] = "%s='%s'" % (m[1], settings[m[1]])
+    with open(SETTINGS + '.new', 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+    os.rename(SETTINGS + '.new', SETTINGS)
+    # The callers, like host-cpu-tune, take any output on stderr for a failure.
+    r = subprocess.run(['/usr/sbin/update-grub'], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(r.stdout + r.stderr)
 
-def _match_arg(key, arg):
-    return arg.startswith(key + "=") or arg == key
+
+def _match_arg(keys, arg):
+    return any(arg.startswith(key + "=") or arg == key for key in keys)
 
 def _filter_args(keys, args, match=True):
-    if match:
-        return [arg for arg in args for key in keys if _match_arg(key, arg)]
-    return [arg for arg in args for key in keys if not _match_arg(key, arg)]
+    return [arg for arg in args if _match_arg(keys, arg) == match]
 
-def get_xen_args(b, keys):
-    """Get xen args matching ks"""
-    return _filter_args(keys, b.menu[b.default].getHypervisorArgs())
+def _keys(nv):
+    return [x.split('=')[0] for x in nv]
 
-def replace_xen_args(b, nv):
-    """Replace existing xen args with nv"""
-    keys = [x.split('=')[0] for x in nv]
-    for m in _get_menus(b):
-        args = _filter_args(keys, b.menu[m].getHypervisorArgs(), match=False)
-        b.menu[m].setHypervisorArgs(args + nv)
+def _serial(s):
+    return s.get('XS__MENUENTRY_DEFAULT') == '1'
 
-def delete_xen_args(b, keys):
-    """Delete existing xen args match ks"""
-    for m in _get_menus(b):
-        args = _filter_args(keys, b.menu[m].getHypervisorArgs(), match=False)
-        b.menu[m].setHypervisorArgs(args)
+def xen_args(s):
+    """The arguments of Xen in the default entry, as 01_xenserver writes them"""
+    if _serial(s):
+        com = 'com%d' % (int(s['XS__SERIAL_PORT']) + 1)
+        console = ['%s=%s,8n1' % (com, s['XS__SERIAL_BAUD']), 'console=%s,vga' % com]
+    else:
+        console = ['console=vga']
+    return s['XS__XEN_CORE'].split() + console + s['XS__XEN_SHARED'].split()
 
-def get_dom0_args(b, keys):
-    """Get dom0 kernel args"""
-    return _filter_args(keys, b.menu[b.default].getKernelArgs())
+def dom0_args(s):
+    """The arguments of the dom0 kernel in the default entry, as 01_xenserver writes them"""
+    console = ['console=tty0', 'console=hvc0'] if _serial(s) else ['console=hvc0', 'console=tty0']
+    return ['root=LABEL=' + s['XS__ROOTDISK_LABEL']] + console + s['XS__KERNEL_CORE'].split()
 
-def replace_dom0_args(b, nv):
-    """Replace dom0 kernel args with nv"""
-    keys = [x.split('=')[0] for x in nv]
-    for m in _get_menus(b):
-        args = _filter_args(keys, b.menu[m].getKernelArgs(), match=False)
-        b.menu[m].setKernelArgs(args + nv)
+def replace_xen_args(s, nv):
+    """Replace the arguments of XS__XEN_CORE in place, and the others in XS__XEN_SHARED"""
+    core = s['XS__XEN_CORE'].split()
+    core_keys = [k for k in _keys(nv) if _filter_args([k], core)]
+    new = {k: arg for k, arg in zip(_keys(nv), nv)}
+    s['XS__XEN_CORE'] = ' '.join(new[a.split('=')[0]] if _match_arg(core_keys, a) else a for a in core)
+    shared = [a for a in nv if a.split('=')[0] not in core_keys]
+    s['XS__XEN_SHARED'] = ' '.join(_filter_args(_keys(shared), s['XS__XEN_SHARED'].split(), False) + shared)
 
-def delete_dom0_args(b, keys):
-    """Delete dom0 kernel args matching keys"""
-    for m in _get_menus(b):
-        args = _filter_args(keys, b.menu[m].getKernelArgs(), match=False)
-        b.menu[m].setKernelArgs(args)
+def delete_xen_args(s, keys):
+    """Delete the arguments of XS__XEN_SHARED, as XS__XEN_CORE's cannot be removed"""
+    core = _filter_args(keys, s['XS__XEN_CORE'].split())
+    if core:
+        sys.exit('%s: cannot delete %s, as XS__XEN_CORE has them' % (sys.argv[0], ' '.join(core)))
+    s['XS__XEN_SHARED'] = ' '.join(_filter_args(keys, s['XS__XEN_SHARED'].split(), False))
 
-def list_xen_cpuid_masks(b):
-    return _filter_args(["cpuid_mask"], b.menu[b.default].getHypervisorArgs())
+def replace_dom0_args(s, nv):
+    s['XS__KERNEL_CORE'] = ' '.join(_filter_args(_keys(nv), s['XS__KERNEL_CORE'].split(), False) + nv)
+
+def delete_dom0_args(s, keys):
+    s['XS__KERNEL_CORE'] = ' '.join(_filter_args(keys, s['XS__KERNEL_CORE'].split(), False))
 
 
 if __name__ == "__main__":
@@ -73,7 +99,7 @@ if __name__ == "__main__":
     args = []
     operations = []
 
-    b = Bootloader.loadExisting()
+    lines, s = load()
 
     for arg in sys.argv[1:]:
         if arg.startswith('--') and opt and len(args):
@@ -82,7 +108,7 @@ if __name__ == "__main__":
 
         if arg == '--list-cpuid-masks':
             operations.append((arg, None))
-        elif arg in ['--set-cpuid-masks', '--delete-cpuid-masks', '--get-xen', '--get-dom0', 
+        elif arg in ['--set-cpuid-masks', '--delete-cpuid-masks', '--get-xen', '--get-dom0',
                      '--set-xen', '--set-dom0', '--delete-xen', '--delete-dom0']:
             opt = arg
         if not arg.startswith('--'):
@@ -94,25 +120,25 @@ if __name__ == "__main__":
         opt, args = op
 
         if opt == '--list-cpuid-masks':
-            print('\n'.join(list_xen_cpuid_masks(b)))
+            print('\n'.join(_filter_args(["cpuid_mask"], xen_args(s))))
         elif opt == '--get-xen':
-            print('\n'.join((get_xen_args(b, args))))
+            print('\n'.join(_filter_args(args, xen_args(s))))
         elif opt == '--get-dom0':
-            print('\n'.join((get_dom0_args(b, args))))
+            print('\n'.join(_filter_args(args, dom0_args(s))))
         elif opt in ['--set-cpuid-masks', '--set-xen']:
-            replace_xen_args(b, args)
+            replace_xen_args(s, args)
             modified = True
         elif opt in ['--delete-cpuid-masks', '--delete-xen']:
-            delete_xen_args(b, args)
+            delete_xen_args(s, args)
             modified = True
         elif opt == '--set-dom0':
-            replace_dom0_args(b, args)
+            replace_dom0_args(s, args)
             modified = True
         elif opt == '--delete-dom0':
-            delete_dom0_args(b, args)
+            delete_dom0_args(s, args)
             modified = True
 
     if modified:
-        b.commit()
+        save(lines, s)
 
     sys.exit(0)

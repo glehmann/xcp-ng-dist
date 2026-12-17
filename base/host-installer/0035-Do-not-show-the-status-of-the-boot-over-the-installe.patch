@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
-Date: Wed, 2 Dec 2026 12:00:00 +0100
-Subject: [PATCH] Do not show the status of the boot over the installer's dialogs
+Date: Tue, 8 Dec 2026 21:37:09 +0100
+Subject: [PATCH] Do not show the status of the boot over the installer's
+ dialogs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -13,9 +14,9 @@ it. Do not show it, as preinit does already for the messages of the
 kernel: the journal still has it, for the shell of tty2.
 
 Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
----
+
 diff --git a/Makefile b/Makefile
-index fa3f47c227..4d04107642 100644
+index fa3f47c..4d04107 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -58,7 +58,8 @@ install:
@@ -38,10 +39,10 @@ index fa3f47c227..4d04107642 100644
   # the blacklist and blacklist_exception sections.
 diff --git a/startup/systemd-installer.conf b/startup/systemd-installer.conf
 new file mode 100644
-index 0000000000..3b2671d45e
+index 0000000..3b2671d
 --- /dev/null
 +++ b/startup/systemd-installer.conf
-@@ -0,0 +1,3 @@ [Manager]
+@@ -0,0 +1,3 @@
 +# no status of the boot over the dialogs of the installer, on the console: the journal has it
 +[Manager]
 +ShowStatus=no
