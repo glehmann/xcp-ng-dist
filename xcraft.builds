@@ -51,7 +51,7 @@ edk2.reused = "identical"
 edk2.evr = "202608-1.1"
 
 # grub
-grub.build = 1
+grub.build = "0.0.splash.1"
 grub.key = "701effdbf36fbe84b29018c3b20c0bca1ecfa162ee8cee2d9e1bcdb23bc48ee8"
 grub.evr = "2:2.12-17.3.2.1"
 grub.requires."grub" = ["grub-efi"]
@@ -70,7 +70,7 @@ guest-templates-json.requires."guest-templates-json-data-pv" = ["guest-templates
 guest-templates-json.requires."guest-templates-json-data-windows" = ["guest-templates-json"]
 
 # host-installer
-host-installer.build = 1
+host-installer.build = "0.0.splash.1"
 host-installer.key = "18fd9515ec11361e8ad7ba1944de316ea8503f98ebb19302ff12830b6f01c711"
 host-installer.evr = "11.2.0-1.1.13.1"
 host-installer.requires."host-installer" = ["bash", "python3"]
@@ -79,7 +79,7 @@ host-installer.requires."host-installer-startup" = ["bash"]
 # iptables-epel
 iptables-epel.build = 5
 iptables-epel.key = "5fcc9107d71d2467736129c77da2242613df73af5220d9330ae4b91f6606fb11"
-iptables-epel.accepts = "79185d7484daeb70e52c8e26c1825038fdf1d2e1d8f2688afecd98237ae1d962"
+iptables-epel.accepts = "9237498b31044a278f90dcb43ae6fb94c8b2cc99efda1dc8be94bc34318a5c32"
 iptables-epel.reused = "identical"
 iptables-epel.evr = "1.8.11-7.1.1"
 iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "iptables-libs"]
@@ -97,7 +97,7 @@ ipxe.reused = "identical"
 ipxe.evr = "2.0.0-3"
 
 # kernel
-kernel.build = 1
+kernel.build = "0.0.splash.1"
 kernel.key = "832d22ad90c2cdaf4140f63ae3ce95fb7ebd7b8f43d9d707b15a22e9cf330012"
 kernel.evr = "6.12.0-11.1"
 kernel.requires."perf-xcpng" = ["bash", "elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "perl-interpreter", "python3-libs", "xz-libs", "zlib-ng-compat"]
@@ -333,7 +333,7 @@ xcp-ng-config.evr = "0-3.1"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
 
 # xcp-ng-deps
-xcp-ng-deps.build = 1
+xcp-ng-deps.build = "0.0.splash.1"
 xcp-ng-deps.key = "2b764f63b5526f01393bb792f45a0b0139b69cb09b6ad8e03c8b715986b542fc"
 xcp-ng-deps.evr = "8.99-9.1"
 
@@ -347,7 +347,7 @@ xcp-ng-generic-lib.requires."xcp-ng-generic-lib" = ["glibc", "zlib-ng-compat"]
 xcp-ng-generic-lib.requires."xcp-ng-generic-lib-devel" = ["cmake-filesystem", "xcp-ng-generic-lib"]
 
 # xcp-ng-plymouth-theme
-xcp-ng-plymouth-theme.build = 1
+xcp-ng-plymouth-theme.build = "0.0.splash.1"
 xcp-ng-plymouth-theme.key = "055dd542a5053274ecd79bd4286d4404c05c1f90018bb5bdd88e502077ceee8b"
 xcp-ng-plymouth-theme.evr = "1.1.0-5.2"
 
@@ -433,7 +433,7 @@ xs-opam-src.reused = "identical"
 xs-opam-src.evr = "5.1.0-5.1"
 
 # xsconsole
-xsconsole.build = 1
-xsconsole.key = "fc8813f54cfc7bb9bfcbd707443453a92dbdaac5c2247d223447d7e05b943059"
-xsconsole.evr = "11.1.4-1.1.5"
+xsconsole.build = "0.0.splash.1"
+xsconsole.key = "83871f05fd27552f34f8a9d04e09917d11c034059cbecb268c15f8255e360376"
+xsconsole.evr = "11.1.4-1.1.6"
 xsconsole.requires."xsconsole" = ["bash"]

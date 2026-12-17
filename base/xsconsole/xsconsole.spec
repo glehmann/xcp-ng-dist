@@ -5,7 +5,7 @@
 Summary: XCP-ng Host Configuration Console
 Name: xsconsole
 Version: 11.1.4
-Release: %{?xsrel}.1.5%{?dist}
+Release: %{?xsrel}.1.6%{?dist}
 License: GPL2
 Group: Administration/System
 Source0: xsconsole-11.1.4.tar.gz
@@ -84,6 +84,9 @@ Console tool for configuring a XCP-ng installation.
 %{_unitdir}/plymouth-quit.service.d/xsconsole.conf
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.1.6
+- Run without the reset of tty1, after which systemd asked for its size, and waited for an answer plymouth could take
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.1.5
 - Start behind the splash of plymouth, with xapi, and quit it once ready to draw, rather than start once it quit,
   half a minute before xapi was available: the consoles set up again then, and plymouth-quit.service skipped

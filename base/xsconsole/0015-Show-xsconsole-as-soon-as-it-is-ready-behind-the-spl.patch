@@ -17,13 +17,18 @@ systemd-vconsole-setup skipped while plymouth held them. A drop-in skips
 plymouth-quit.service while xsconsole is installed: Esc shows the
 messages of the boot.
 
+The unit no longer resets tty1: systemd then asks for the size of the
+terminal, with an ANSI query, and blocks until it reads the answer.
+plymouth, which still holds tty1, read it first in half of the boots,
+and xsconsole never started then, nor quit plymouth.
+
 Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
 ---
  Makefile                     |  2 ++
  XSConsoleTerm.py             | 12 ++++++++++++
  plymouth-quit-xsconsole.conf |  4 ++++
- xsconsole.service            |  2 +-
- 4 files changed, 19 insertions(+), 1 deletion(-)
+ xsconsole.service            |  6 ++++--
+ 4 files changed, 22 insertions(+), 2 deletions(-)
  create mode 100644 plymouth-quit-xsconsole.conf
 
 diff --git a/Makefile b/Makefile
@@ -80,7 +85,7 @@ index 0000000..b3f39ea
 +[Unit]
 +ConditionPathExists=!/usr/bin/xsconsole
 diff --git a/xsconsole.service b/xsconsole.service
-index 587f67f..91259e8 100644
+index 308cf73..c61cb0a 100644
 --- a/xsconsole.service
 +++ b/xsconsole.service
 @@ -1,6 +1,6 @@
@@ -91,3 +96,14 @@ index 587f67f..91259e8 100644
  Wants=xapi.service
  
  [Service]
+@@ -13,7 +13,9 @@ ExecStopPost=-/usr/bin/kill -s RTMIN+20 1
+ StandardInput=tty
+ StandardOutput=tty
+ TTYPath=/dev/tty1
+-TTYReset=yes
++# Without the reset of tty1, after which systemd asks for the size of the terminal, and blocks until it reads the
++# answer: plymouth, which still holds tty1 when xsconsole starts behind its splash, may read it first.
++TTYReset=no
+ TTYVHangup=yes
+ Restart=always
+ 
