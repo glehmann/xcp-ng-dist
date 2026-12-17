@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.9%{?dist}
+Release: 2%{?xsrel}.10%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -74,6 +74,9 @@ Patch1007: 0007-xcp-ng-xapi.conf-Switch-to-optimized-data-cluster-fo.patch
 Patch1008: 0008-xenopsd-common.py-run-should-log-stderr-content.patch
 Patch1009: 0009-xenopsd-add-unit-tests-for-common.py-run.patch
 Patch1010: 0010-fix-ovs-vsctl-calls-on-openvswitch-3.6.0.patch
+
+# the test of the concurrent consumptions of tokens failed on loaded machines
+Patch1013: 0012-rate-limit-test-the-concurrent-consumptions-at-a-fix.patch
 
 # the dates of the builds from SOURCE_DATE_EPOCH: the same builds for the same sources
 Patch1011: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
@@ -1500,6 +1503,9 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.10
+- Test the concurrent consumptions of tokens at a fixed time, which failed on loaded machines
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.9
 - Merge 26.19.0-2.5 of xcp-ng-rpms, as the bitbake prototype has it: require swtpm-xcpng, and fix xapi with
   openvswitch 3.6.0
