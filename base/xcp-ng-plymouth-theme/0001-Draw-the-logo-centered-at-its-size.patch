@@ -1,0 +1,85 @@
+From 608bc7c73edbc664b2b0a3258bd1f058488f0029 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 21:52:20 +0100
+Subject: [PATCH] Draw the logo centered at its size, and the progress bar
+ below it
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The background was a picture of 640x480, stretched to the screen. The
+logo is now drawn at its size, at the center of the screen, on the
+color of its background. GRUB draws it at the same place with
+background_image -m center, so the splash replaces the image of GRUB
+without a change on the screen. The progress bar is halfway between
+the logo and the bottom of the screen, and the messages below it.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ xcp-ng.script | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/xcp-ng.script b/xcp-ng.script
+index 143f691..005863e 100644
+--- a/xcp-ng.script
++++ b/xcp-ng.script
+@@ -1,25 +1,31 @@
+ # This is the XCP-ng plymouth theme script
+ 
+-Window.SetBackgroundTopColor(0.234, 0.43, 0.705);
+-Window.SetBackgroundBottomColor(0.16, 0.25, 0.44);
+-
+-logo_image = Image("background.png");
+-logo.opacity_angle = 0;
+-big_logo = logo_image.Scale (Window.GetWidth() , Window.GetHeight ());
+-logo.sprite = Sprite(big_logo);
+-
++# The color of the background of the logo, which GRUB draws around it too: 26.25 rather than 26, to get 26 whether
++# plymouth rounds or truncates.
++Window.SetBackgroundTopColor(26.25 / 255, 27.25 / 255, 56.25 / 255);
++Window.SetBackgroundBottomColor(26.25 / 255, 27.25 / 255, 56.25 / 255);
++
++# The logo at its size, at the place where GRUB draws it with background_image -m center: the splash replaces the
++# image of GRUB without a change on the screen.
++logo.image = Image("logo.png");
++logo.sprite = Sprite(logo.image);
++logo.x = Window.GetX() + Math.Int((Window.GetWidth() - logo.image.GetWidth()) / 2);
++logo.y = Window.GetY() + Math.Int((Window.GetHeight() - logo.image.GetHeight()) / 2);
++logo.sprite.SetPosition(logo.x, logo.y, 0);
++
++# The progress bar halfway between the logo and the bottom of the screen.
+ progress_box.image = Image("progress_box.png");
+ progress_box.sprite = Sprite(progress_box.image);
+ 
+ progress_box.x = Window.GetX() + Window.GetWidth() / 2 - progress_box.image.GetWidth() / 2;
+-progress_box.y = Window.GetY() + Window.GetHeight() /2 * 1.25 - progress_box.image.GetHeight() / 2;
++progress_box.y = Math.Int((logo.y + logo.image.GetHeight() + Window.GetY() + Window.GetHeight()) / 2);
+ progress_box.sprite.SetPosition(progress_box.x, progress_box.y, 0);
+ 
+ progress_bar.original_image = Image("progress_bar.png");
+ progress_bar.sprite = Sprite();
+ 
+ progress_bar.x = Window.GetX() + Window.GetWidth()  / 2 -        progress_bar.original_image.GetWidth() / 2;
+-progress_bar.y = Window.GetY() + Window.GetHeight() / 2 * 1.25  - progress_box.image.GetHeight() / 2 + (progress_box.image.GetHeight() - progress_bar.original_image.GetHeight()) / 2;
++progress_bar.y = progress_box.y + (progress_box.image.GetHeight() - progress_bar.original_image.GetHeight()) / 2;
+ progress_bar.sprite.SetPosition(progress_bar.x, progress_bar.y, 1);
+ 
+ fun progress_callback (duration, progress)
+@@ -59,7 +65,7 @@ fun display_message_callback (text)
+ 
+   message_x = (Window.GetWidth() /2) - (my_image.GetWidth() /2);
+ 
+-  message_sprites[message_sprite_count].SetPosition(message_x, message_sprite_y+(Window.GetHeight() * 0.7), 10000);
++  message_sprites[message_sprite_count].SetPosition(message_x, message_sprite_y+(progress_box.y + 3 * progress_box.image.GetHeight()), 10000);
+   message_sprites[message_sprite_count].text = text;
+ 
+ 
+@@ -67,7 +73,7 @@ fun display_message_callback (text)
+     for (i = 0; i < 8; i++)
+       {
+       message_sprites[i]=message_sprites[i+1];
+-      message_sprites[i].SetPosition( message_sprites[i].GetX(), i*my_image.GetHeight() +(Window.GetHeight() * 0.7), 10000);
++      message_sprites[i].SetPosition( message_sprites[i].GetX(), i*my_image.GetHeight() +(progress_box.y + 3 * progress_box.image.GetHeight()), 10000);
+       }
+     } else {
+       message_sprite_count++;

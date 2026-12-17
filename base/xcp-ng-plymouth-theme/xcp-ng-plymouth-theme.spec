@@ -1,11 +1,16 @@
 Summary:        A plymouth theme for XCP-ng
 Name:           xcp-ng-plymouth-theme
 Version:        1.1.0
-Release:        5.2%{?dist}
+Release:        5.3%{?dist}
 License:        GPLv2+
 Group:          System Environment/Base
 URL:            https://github.com/xcp-ng/xcp-ng-plymouth-theme
 Source0:        https://github.com/xcp-ng/xcp-ng-plymouth-theme/archive/v%{version}/xcp-ng-plymouth-theme-%{version}.tar.gz
+# The full logo of XCP-ng, white, without its baseline, from the marketing assets of Vates
+# (https://vates.tech/en/about-vates/marketing-assets-and-brand-guidelines), on the color of its background, Spatial
+# Blue, 400 pixels high
+Source1:        logo.png
+Patch0:         0001-Draw-the-logo-centered-at-its-size.patch
 
 BuildArch:      noarch
 Requires:       plymouth, plymouth-plugin-script, plymouth-graphics-libs
@@ -23,7 +28,7 @@ The %{name} package contains the XCP-ng theme for plymouth.
 
 install -m 755 -d %{buildroot}/%{themedir}
 install -m 755 -p -D xcp-ng.plymouth xcp-ng.script -t %{buildroot}/%{themedir}
-install -m 755 -p -D background.png progress_bar.png progress_box.png -t %{buildroot}/%{themedir}
+install -m 755 -p -D %{SOURCE1} progress_bar.png progress_box.png -t %{buildroot}/%{themedir}
 
 # the theme of the next initrds, built right after by the installer, or at the next kernel update, rather than one more
 # dracut run here
@@ -60,11 +65,15 @@ fi
 %files
 %{themedir}/xcp-ng.plymouth
 %{themedir}/xcp-ng.script
-%{themedir}/background.png
+%{themedir}/logo.png
 %{themedir}/progress_bar.png
 %{themedir}/progress_box.png
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1.1.0-5.3
+- Draw the current logo of XCP-ng centered at its size, rather than an image of 640x480 stretched to the screen
+- Draw the progress bar halfway between the logo and the bottom of the screen
+
 * Mon Dec 07 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 1.1.0-5.2
 - The splash on the framebuffer after 0.5 s, rather than after the 8 s plymouth waits for a DRM device, which dom0
   does not have under Xen
