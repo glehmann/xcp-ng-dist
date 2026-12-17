@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 22:14:11 +0100
+Subject: [PATCH] Make fbcon take over the console before drawing
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+With the deferred takeover of fbcon, the console keeps the splash
+until it shows text. Until then, it has the size of the dummy console,
+80x25, and setfont fails. xsconsole ran setfont after quitting
+plymouth: setfont printed its error above xsconsole, and this first
+text made fbcon take over.
+
+Once xsconsole quits plymouth, it now shows a no-break space, with
+color 0 set to the color of the background of the splash, and waits
+for fbcon to take over. curses then gets the size of the screen, and
+setfont works.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ XSConsoleTerm.py | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/XSConsoleTerm.py b/XSConsoleTerm.py
+index 11a9210..c58ea0a 100644
+--- a/XSConsoleTerm.py
++++ b/XSConsoleTerm.py
+@@ -13,7 +13,7 @@
+ # with this program; if not, write to the Free Software Foundation, Inc.,
+ # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ 
+-import sys, os, time, string
++import sys, os, time, string, glob
+ import curses
+ 
+ from XSConsoleAuth import *
+@@ -172,8 +172,30 @@ class App:
+         keymap systemd-vconsole-setup skipped while plymouth held them."""
+         if os.system('/usr/bin/plymouth --ping >/dev/null 2>&1') == 0:
+             os.system('/usr/bin/plymouth quit')
++            App.TakeOverConsole()
+             os.system('/usr/bin/systemctl restart systemd-vconsole-setup.service')
+ 
++    @staticmethod
++    def DummyConsoleBound():
++        for path in glob.glob('/sys/class/vtconsole/vtcon*'):
++            with open(path + '/name') as name, open(path + '/bind') as bind:
++                if 'dummy' in name.read() and bind.read().strip() == '1':
++                    return True
++        return False
++
++    @classmethod
++    def TakeOverConsole(cls):
++        """Make fbcon take over the console, which it defers until the console shows text, to keep the splash on the
++        screen. Until then, the console has the size of the dummy console, 80x25, which curses would take, and setfont
++        fails. The text is a no-break space, drawn with color 0, set to the color of the background of the splash."""
++        if cls.DummyConsoleBound():
++            os.write(sys.stdout.fileno(), b'\033]P01a1b38\033[30m\xc2\xa0\033[0m\r')
++            # fbcon takes over in a work queue of the kernel
++            for _ in range(100):
++                if not cls.DummyConsoleBound():
++                    break
++                time.sleep(0.01)
++
+     def HandleKeypress(self, inKeypress):
+         handled = True
+         Auth.Inst().KeepAlive()

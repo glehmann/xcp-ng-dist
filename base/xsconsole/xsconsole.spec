@@ -5,7 +5,7 @@
 Summary: XCP-ng Host Configuration Console
 Name: xsconsole
 Version: 11.1.4
-Release: %{?xsrel}.1.6%{?dist}
+Release: %{?xsrel}.1.7%{?dist}
 License: GPL2
 Group: Administration/System
 Source0: xsconsole-11.1.4.tar.gz
@@ -50,6 +50,7 @@ Patch1011: 0012-Retry-the-xapi-connection-instead-of-latching-it-bro.patch
 Patch1012: 0013-Run-xsconsole-on-tty1-directly-without-agetty.patch
 Patch1013: 0014-Turn-the-status-of-the-units-off-while-xsconsole-run.patch
 Patch1014: 0015-Show-xsconsole-as-soon-as-it-is-ready-behind-the-spl.patch
+Patch1015: 0016-Make-fbcon-take-over-the-console-before-drawing.patch
 
 %description
 Console tool for configuring a XCP-ng installation.
@@ -84,6 +85,9 @@ Console tool for configuring a XCP-ng installation.
 %{_unitdir}/plymouth-quit.service.d/xsconsole.conf
 
 %changelog
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.1.7
+- Make fbcon take over the console before drawing, rather than after the error of setfont
+
 * Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.1.4-1.1.6
 - Run without the reset of tty1, after which systemd asked for its size, and waited for an answer plymouth could take
 
