@@ -19,7 +19,7 @@ uv run xcraft build     # all the packages, or the ones given
 
 ## Installer development
 
-The [installer-vm agent skill](.agents/skills/installer-vm/SKILL.md) installs the ISO in a VM with `xcraft boot`,
+The [installer-vm agent skill](.agents/skills/installer-vm/SKILL.md) installs the ISO in a VM with `xcraft vm boot-iso`,
 checks the installed host, drives the installer's UI and collects the logs.
 
 ## Signing uploads

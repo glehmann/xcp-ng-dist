@@ -1,6 +1,6 @@
 # Installer VM runbook
 
-The reference of the [installer-vm skill](../SKILL.md). `uv run xcraft boot --help` and `uv run xcraft vm --help`
+The reference of the [installer-vm skill](../SKILL.md). `uv run xcraft vm boot-iso --help` and `uv run xcraft vm --help`
 document all the options.
 
 ## Sessions
@@ -22,11 +22,11 @@ session. `vm start` keeps the options of `boot`, but those it is given, like `--
 ## Installation
 
 ```sh
-uv run xcraft vm destroy                 # a previous VM: its firmware boots the installed host first
-uv run xcraft boot --unattended --fast   # builds the ISO, installs it, reports the result
-uv run xcraft vm start                   # boots the installed disk, and returns
-uv run xcraft vm wait                    # until the boot finished
-uv run xcraft vm ssh                     # root, password xcp-ng
+uv run xcraft vm destroy                       # a previous VM: its firmware boots the installed host first
+uv run xcraft vm boot-iso --unattended --fast  # builds the ISO, installs it, reports the result
+uv run xcraft vm start                         # boots the installed disk, and returns
+uv run xcraft vm wait                          # until the boot finished
+uv run xcraft vm ssh                           # root, password xcp-ng
 ```
 
 `--unattended` serves `unattended.xml`, at the top of the repository, to the installer: XCP-ng on sda, a local SR,
@@ -40,8 +40,9 @@ installed host about 40 seconds.
 
 ### Another ISO
 
-`uv run xcraft boot --iso <path> --unattended` installs an ISO built elsewhere, like one of the bitbake prototype.
-For an ISO whose repository isn't signed with our keys, add `--answer .gpgcheck=false --answer .repo-gpgcheck=false`.
+`uv run xcraft vm boot-iso --iso <path> --unattended` installs an ISO built elsewhere, like one of the bitbake
+prototype. For an ISO whose repository isn't signed with our keys, add
+`--answer .gpgcheck=false --answer .repo-gpgcheck=false`.
 
 - If its boot entry has `no-repo-gpgcheck` on the kernel command line, the installer refuses it with an answer file.
   Install a copy of the ISO where these bytes are replaced by as many spaces.
@@ -65,7 +66,7 @@ To check that a host installed from master updates to the packages of a branch:
 ```sh
 git switch master
 uv run xcraft vm destroy
-uv run xcraft boot --unattended --fast             # a host installed from master
+uv run xcraft vm boot-iso --unattended --fast      # a host installed from master
 uv run xcraft vm start
 uv run xcraft vm wait
 uv run xcraft vm ssh-copy-id
@@ -110,7 +111,7 @@ uv run xcraft vm screenshot /var/tmp/console.png
 Only when the UI itself is under test:
 
 ```sh
-uv run xcraft boot                                  # interactive installation
+uv run xcraft vm boot-iso                           # interactive installation
 uv run xcraft vm console --wait 'Select Keymap' --timeout 90
 uv run xcraft vm text --escape '\t\r'               # serial input: Tab, then Enter
 uv run xcraft vm key ctrl alt f2                    # the diagnostic shell, on tty2
