@@ -1,3 +1,4 @@
+preview = "splash"
 base_image = "ghcr.io/almalinux/10-base:10.3@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd"
 platforms = ["linux/amd64/v2", "linux/arm64"]
 # AlmaLinux rebuilds EPEL for x86_64_v2: the locks of the architectures have the same versions but for it
@@ -11,7 +12,7 @@ packages = [
     "util-linux-core", "which", "xz",
 ]
 # the packages of the same archive, which xcraft bump --version updates together
-# the branches of the fixes of the releases, numbered +b<n>.<m> after the release's +b<n>, see xcraft maint start
+# the branches of the fixes of the releases, numbered +b<n>.<m> after the release's +b<n>, see xcraft branch maint
 maintenance_branches = ["maint/*", "embargo/*"]
 # those of the fixes under embargo: their builds go to remote.private only, once it is configured
 embargo_branches = ["embargo/*"]

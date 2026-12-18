@@ -88,8 +88,6 @@ iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "ip
 iptables-epel.requires."iptables-legacy-devel" = ["iptables-legacy-libs", "pkgconf-pkg-config"]
 iptables-epel.requires."iptables-legacy-libs" = ["glibc"]
 iptables-epel.requires."iptables-services" = ["bash", "iptables-legacy"]
-iptables-epel.provides."iptables-legacy-devel" = ["pkgconfig(libip4tc) = %{version}", "pkgconfig(libip6tc) = %{version}"]
-iptables-epel.provides."iptables-legacy-libs" = ["libip4tc.so.2()(64bit)", "libip6tc.so.2()(64bit)"]
 
 # ipxe
 ipxe.build = 2
@@ -133,8 +131,7 @@ lvm2.requires."lvm2" = ["bash", "glibc", "libaio", "libblkid", "libedit", "lvm2-
 lvm2.requires."lvm2-devel" = ["device-mapper-devel", "lvm2", "lvm2-libs"]
 lvm2.requires."lvm2-libs" = ["glibc", "libaio", "libblkid", "systemd-libs"]
 lvm2.provides."device-mapper-devel" = ["pkgconfig(devmapper) = %{version}"]
-lvm2.provides."device-mapper-libs" = ["libdevmapper.so.1.02()(64bit)", "libdevmapper.so.1.02(Base)(64bit)", "libdevmapper.so.1.02(DM_1_02_100)(64bit)", "libdevmapper.so.1.02(DM_1_02_101)(64bit)", "libdevmapper.so.1.02(DM_1_02_103)(64bit)", "libdevmapper.so.1.02(DM_1_02_104)(64bit)", "libdevmapper.so.1.02(DM_1_02_105)(64bit)", "libdevmapper.so.1.02(DM_1_02_106)(64bit)", "libdevmapper.so.1.02(DM_1_02_107)(64bit)", "libdevmapper.so.1.02(DM_1_02_110)(64bit)", "libdevmapper.so.1.02(DM_1_02_113)(64bit)", "libdevmapper.so.1.02(DM_1_02_128)(64bit)", "libdevmapper.so.1.02(DM_1_02_129)(64bit)", "libdevmapper.so.1.02(DM_1_02_131)(64bit)", "libdevmapper.so.1.02(DM_1_02_133)(64bit)", "libdevmapper.so.1.02(DM_1_02_135)(64bit)", "libdevmapper.so.1.02(DM_1_02_138)(64bit)", "libdevmapper.so.1.02(DM_1_02_141)(64bit)", "libdevmapper.so.1.02(DM_1_02_172)(64bit)", "libdevmapper.so.1.02(DM_1_02_181)(64bit)", "libdevmapper.so.1.02(DM_1_02_197)(64bit)", "libdevmapper.so.1.02(DM_1_02_97)(64bit)", "libdevmapper.so.1.02(DM_1_02_98)(64bit)"]
-lvm2.provides."lvm2-libs" = ["liblvm2cmd.so.2.03()(64bit)"]
+lvm2.provides."device-mapper-libs" = ["libdevmapper.so.1.02()(64bit)", "libdevmapper.so.1.02(Base)(64bit)", "libdevmapper.so.1.02(DM_1_02_104)(64bit)", "libdevmapper.so.1.02(DM_1_02_107)(64bit)", "libdevmapper.so.1.02(DM_1_02_110)(64bit)", "libdevmapper.so.1.02(DM_1_02_129)(64bit)", "libdevmapper.so.1.02(DM_1_02_135)(64bit)", "libdevmapper.so.1.02(DM_1_02_197)(64bit)", "libdevmapper.so.1.02(DM_1_02_97)(64bit)", "libdevmapper.so.1.02(DM_1_02_98)(64bit)"]
 
 # nbd
 nbd.build = 4
@@ -238,7 +235,6 @@ swtpm.requires."swtpm" = ["glibc", "libtpms", "swtpm-libs"]
 swtpm.requires."swtpm-devel" = ["swtpm"]
 swtpm.requires."swtpm-libs" = ["glib2", "glibc", "libcurl-minimal", "libseccomp", "libtpms", "openssl-libs"]
 swtpm.requires."swtpm-tools" = ["bash", "glib2", "glibc", "gnutls", "json-glib", "libgcc", "libtasn1", "openssl-libs", "swtpm"]
-swtpm.provides."swtpm-libs" = ["libswtpm_libtpms.so.0()(64bit)"]
 
 # varstored
 varstored.build = 3
@@ -274,8 +270,8 @@ vncterm.evr = "10.2.2-1.3"
 vncterm.requires."vncterm" = ["bash", "glibc", "xen-libs"]
 
 # xapi
-xapi.build = "1.0.splash.2"
-xapi.key = "d759edef3b41d6eed37f1a037af9376e3db138fcc42cff649c2025c124ba9b3e"
+xapi.build = "1.0.splash.3"
+xapi.key = "93fcf08b90ae52cb369da7256e50e1646dd0be40aa2be03b6c965368868ddf66"
 xapi.evr = "26.19.0-2.11"
 xapi.requires."forkexecd" = ["glibc"]
 xapi.requires."forkexecd-devel" = ["forkexecd", "ocaml", "ocaml-runtime", "xapi-idl-devel", "xapi-libs-devel", "xs-opam-repo"]
@@ -333,15 +329,13 @@ xcp-emu-manager.evr = "1.2.1-5"
 xcp-emu-manager.requires."xcp-emu-manager" = ["glibc", "json-c", "libempserver", "xcp-ng-generic-lib"]
 
 # xcp-featured
-xcp-featured.build = 7
-xcp-featured.key = "e77dc1d82b635e1eb839e098bca3679eea4bd5d739cf14d4206a6c9f53f92160"
-xcp-featured.accepts = "fb9365776c4c22c74458fa5ce037983589451bd44ee2f9aadf22b19f602fb02d"
-xcp-featured.reused = "identical"
+xcp-featured.build = "7.0.splash.1"
+xcp-featured.key = "2a1dbe219be5645bc21a2cbe77287bfec5ffe4d7a78e6469d4d1530150a23319"
 xcp-featured.evr = "1.2.2-1.1"
 xcp-featured.requires."xcp-featured" = ["glibc"]
 
 # xcp-ng-config
-xcp-ng-config.build = "0.0.splash.1"
+xcp-ng-config.build = "0.0.splash.2"
 xcp-ng-config.key = "de339b0bbe2c108ba358628c4194df502b25f992ae0d74ad2c3d349cec6e6121"
 xcp-ng-config.evr = "0-3.2"
 xcp-ng-config.requires."xcp-ng-config" = ["bash", "python3"]
