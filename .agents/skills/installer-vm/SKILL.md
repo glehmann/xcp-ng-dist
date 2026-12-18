@@ -1,19 +1,19 @@
 ---
 name: installer-vm
-description: Install XCP-ng in a disposable QEMU VM with xcraft boot, boot and check the installed host, drive the installer's UI, and collect logs. Use when testing changes of the installer, the ISO or the packages of a host, when testing an ISO built elsewhere, or when diagnosing a failed installation or boot.
+description: Install XCP-ng in a disposable QEMU VM with xcraft vm boot-iso, boot and check the installed host, drive the installer's UI, and collect logs. Use when testing changes of the installer, the ISO or the packages of a host, when testing an ISO built elsewhere, or when diagnosing a failed installation or boot.
 ---
 
 # Installer VM
 
-`xcraft boot` installs the ISO in a VM; `xcraft vm` controls it. Each VM is a session directory,
-`.xcraft/vm/<arch>/` by default, with its disk, UEFI variables, sockets and logs. The
+`xcraft vm boot-iso` installs the ISO in a VM; the other commands of `xcraft vm` control it. Each VM is a session
+directory, `.xcraft/vm/<arch>/` by default, with its disk, UEFI variables, sockets and logs. The
 [runbook](references/runbook.md) has the commands, the checks and the pitfalls.
 
 ## Workflow
 
 1. **Check the existing VM** with `uv run xcraft vm status`. To install again, remove it first with
    `uv run xcraft vm destroy`: its firmware would boot the previous installation.
-2. **Install unattended**, unless the installer's UI is under test: `uv run xcraft boot --unattended --fast`. It
+2. **Install unattended**, unless the installer's UI is under test: `uv run xcraft vm boot-iso --unattended --fast`. It
    builds the ISO of the checkout, installs it, and reports the installer's success or failure.
 3. **Boot the installed host** with `uv run xcraft vm start`, which returns once QEMU runs, then wait for its boot
    with `uv run xcraft vm wait`. Log in with `uv run xcraft vm ssh`, as root, with the password `xcp-ng`.

@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.9%{?dist}
+Release: 2%{?xsrel}.11%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -74,6 +74,9 @@ Patch1007: 0007-xcp-ng-xapi.conf-Switch-to-optimized-data-cluster-fo.patch
 Patch1008: 0008-xenopsd-common.py-run-should-log-stderr-content.patch
 Patch1009: 0009-xenopsd-add-unit-tests-for-common.py-run.patch
 Patch1010: 0010-fix-ovs-vsctl-calls-on-openvswitch-3.6.0.patch
+
+# the test of the concurrent consumptions of tokens failed on loaded machines
+Patch1013: 0012-rate-limit-test-the-concurrent-consumptions-at-a-fix.patch
 
 # the dates of the builds from SOURCE_DATE_EPOCH: the same builds for the same sources
 Patch1011: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
@@ -692,6 +695,9 @@ mkdir -p %{buildroot}%{_tmpfilesdir}
 
 # Set server certificate file gid 204 (certusers)
 sed -i -E 's#(ExecStart=.+/xapi-ssl.pem) +-1 #\1 204 #g' %{buildroot}%{_unitdir}/gencert.service
+# xcp-ng-dist: gencert.service done, rather than failed, when no getty runs to show the new issue: killall fails
+# when it finds no process, like at boot, when xsconsole has tty1 without agetty and the serial getty has not started
+sed -i 's#^ExecStartPost=/usr/bin/killall #ExecStartPost=-/usr/bin/killall #' %{buildroot}%{_unitdir}/gencert.service
 
 # xcp-ng-dist: the log of the plugins, written by rsyslog, which XCP-ng 9 does not have, rotated when there is one
 sed -i '/{$/a\    missingok' %{buildroot}/etc/logrotate.d/xcp-rrdd-plugins
@@ -1500,6 +1506,12 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.11
+- Finish gencert.service at boot, rather than fail, when no getty runs for killall
+
+* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.10
+- Test the concurrent consumptions of tokens at a fixed time, which failed on loaded machines
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.9
 - Merge 26.19.0-2.5 of xcp-ng-rpms, as the bitbake prototype has it: require swtpm-xcpng, and fix xapi with
   openvswitch 3.6.0
@@ -2296,6 +2308,7 @@ Coverage files from unit tests
   - doc: update better VM revert proposal
   - CA-418960: VM with vTPM Delete doesn't remove the snapshot
  
+
 * Tue Jan 13 2026 Pau Ruiz Safont <pau.safont@vates.tech> - 25.33.1-2.3
 - Print what capabilities are missing when migration fails
 
@@ -5535,7 +5548,6 @@ nested-virt support
 * Fri Nov 19 2021 Rob Hoes <rob.hoes@citrix.com> - 21.0.0-1
 - Import message-switch, xcp-idl, xapi-storage, xapi-storage-script
 
-
 * Tue Nov 16 2021 Rob Hoes <rob.hoes@citrix.com> - 1.331.0-1
 - CA-359869: Make Sysfs.list robust against disappearing devices
 - CA-360634: Change the allowed role of host.apply_updates to pool operator
@@ -5790,7 +5802,6 @@ nested-virt support
 
 * Mon May 17 2021 Rob Hoes <rob.hoes@citrix.com> - 1.301.0-1
 - Centaurus repository APIs: merge from feature/centaurus/master-1
-
 
 * Mon May 10 2021 Rob Hoes <rob.hoes@citrix.com> - 1.300.0-1
 - CP-35523: Always accept requests from the unix socket
@@ -7088,7 +7099,6 @@ nested-virt support
 - CA-296204: Reduce stunnel RSA key length to 2048- Use PPX Xenops interface
 - database/jbuild: link only ppx_sexp_conv.runtime-lib
 
-
 * Fri Aug 31 2018 Christian Lindig <christian.lindig@citrix.com> - 1.115.0-1
 - CA-289625: Use jemalloc
 
@@ -7890,6 +7900,7 @@ nested-virt support
 - CA-268761: Trailing whitespaces are lost by the xapi database
 - CA-265413:  Disable passthrough when using MxGPU
 - Move Tools SR PBD.device_config to xapi_globs
+
 * Mon Oct 23 2017 Marcello Seri <marcello.seri@citrix.com> - 1.56.0-2
 - Add additional scripts and requires needed for USB passthrough
 

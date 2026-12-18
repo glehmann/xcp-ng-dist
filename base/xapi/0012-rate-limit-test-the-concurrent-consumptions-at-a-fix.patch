@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Thu, 17 Dec 2026 15:56:43 +0100
+Subject: [PATCH] rate-limit: test the concurrent consumptions at a fixed time
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The test of the concurrent consumptions of tokens read the time of
+the system. The bucket refills by 10 tokens a second, and the check
+allows 0.1 token: the test failed when more than 10 ms passed between
+the creation of the bucket and its last peek, as on a machine loaded
+by parallel builds, which received 40.1238 tokens rather than 40.
+
+Create, consume and peek at a fixed time, like the other tests of
+concurrent consumptions. The test of the system time versions still
+covers the functions reading the time.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ ocaml/libs/rate-limit/test/test_token_bucket.ml | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/ocaml/libs/rate-limit/test/test_token_bucket.ml b/ocaml/libs/rate-limit/test/test_token_bucket.ml
+index 988dfd07a..b552fdd92 100644
+--- a/ocaml/libs/rate-limit/test/test_token_bucket.ml
++++ b/ocaml/libs/rate-limit/test/test_token_bucket.ml
+@@ -145,7 +145,13 @@ let test_system_time_versions () =
+     "After consume, should have 7 tokens" 7.0 after_consume_peek
+ 
+ let test_concurrent_system_time () =
+-  let tb = Token_bucket.create ~burst_size:100.0 ~fill_rate:10.0 in
++  (* At a fixed time: the bucket refills by 0.1 token every 10 ms, more than
++     the precision of the check, which a loaded machine exceeds between the
++     creation of the bucket and its last peek. *)
++  let tb =
++    Token_bucket.create_with_timestamp Mtime.Span.zero ~burst_size:100.0
++      ~fill_rate:10.0
++  in
+   let num_threads = 20 in
+   let consume_per_thread = 3 in
+ 
+@@ -154,7 +160,11 @@ let test_concurrent_system_time () =
+         Thread.create
+           (fun () ->
+             for _ = 1 to consume_per_thread do
+-              ignore (Token_bucket.consume tb 1.0)
++              ignore
++                (Token_bucket.consume_with_timestamp
++                   (fun () -> Mtime.Span.zero)
++                   tb 1.0
++                )
+             done
+           )
+           ()
+@@ -162,7 +172,7 @@ let test_concurrent_system_time () =
+   in
+   Array.iter Thread.join threads ;
+ 
+-  let remaining = Token_bucket.peek tb in
++  let remaining = Token_bucket.peek_with_timestamp Mtime.Span.zero tb in
+   let expected_remaining =
+     100.0 -. float_of_int (num_threads * consume_per_thread)
+   in
+-- 
+2.54.0
+
