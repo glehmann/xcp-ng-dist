@@ -175,7 +175,7 @@ jobs:
       - if: ${{ !cancelled() && steps.images.outputs.cache-hit != 'true' }}
         id: saved-images
         run: |
-          if [ -n "$MATCHED" ]; then xcraft clean --shared; fi
+          if [ -n "$MATCHED" ]; then xcraft clean --keep-days 0; fi
           tags=$(podman images --format '{{.Repository}}:{{.Tag}}' | grep '^localhost/xcraft-' || true)
           for f in .xcraft/cache/base/*; do
             case "$f" in *.json) ;; *) if podman image exists "$(cat "$f")"; then tags="$tags $(cat "$f")"; fi ;; esac
