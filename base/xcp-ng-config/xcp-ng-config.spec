@@ -201,13 +201,19 @@ EOF
 
 # a terminal the host does not know, like kitty's xterm-kitty or ghostty's xterm-ghostty, taken for xterm-256color,
 # which they all emulate, rather than a dumb one for less, systemctl or vim. Its name puts it first in profile.d, so that
-# the scripts that read TERM, like xcp-ng-prompt.sh, colorls.sh and lang.sh, see the new value.
+# the scripts that read TERM, like xcp-ng-prompt.sh, colorls.sh and lang.sh, see the new value. Only the types of xterm
+# and the terminals known to emulate it change: another terminal unknown to the host, like a serial console, may not
+# handle the escape codes of xterm.
 install -d -m 755 %{buildroot}%{_sysconfdir}/profile.d
 cat > %{buildroot}%{_sysconfdir}/profile.d/00-xcp-ng-term.sh <<'EOF'
 # This file will be overwritten on upgrade, do not modify
-if [ -n "$TERM" ] && command -v tput >/dev/null && ! tput -T "$TERM" longname >/dev/null 2>&1; then
-    export TERM=xterm-256color
-fi
+case "$TERM" in
+    xterm-*|wezterm|contour|rio)
+        if command -v tput >/dev/null && ! tput -T "$TERM" longname >/dev/null 2>&1; then
+            export TERM=xterm-256color
+        fi
+        ;;
+esac
 EOF
 
 # Apply the presets once all the packages are installed. On the first installation, apply all of them, to disable the
@@ -304,6 +310,7 @@ fi
 %changelog
 * Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.2
 - Set TERM for the unknown terminals before the other scripts of profile.d, like the prompt
+- Set TERM to xterm-256color only for the unknown types of xterm and the terminals that emulate it
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.1
 - Merge 0-3 of xcp-ng-rpms, its gln/presets, as the bitbake prototype has it: ship the presets of AlmaLinux 10
