@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        3.1%{?dist}
+Release:        3.2%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -200,9 +200,10 @@ cat > %{buildroot}%{_sysconfdir}/ssh/sshd_config.d/00-custom.conf <<'EOF'
 EOF
 
 # a terminal the host does not know, like kitty's xterm-kitty or ghostty's xterm-ghostty, taken for xterm-256color,
-# which they all emulate, rather than a dumb one for less, systemctl or vim
+# which they all emulate, rather than a dumb one for less, systemctl or vim. Its name puts it first in profile.d, so that
+# the scripts that read TERM, like xcp-ng-prompt.sh, colorls.sh and lang.sh, see the new value.
 install -d -m 755 %{buildroot}%{_sysconfdir}/profile.d
-cat > %{buildroot}%{_sysconfdir}/profile.d/xcp-ng-term.sh <<'EOF'
+cat > %{buildroot}%{_sysconfdir}/profile.d/00-xcp-ng-term.sh <<'EOF'
 # This file will be overwritten on upgrade, do not modify
 if [ -n "$TERM" ] && command -v tput >/dev/null && ! tput -T "$TERM" longname >/dev/null 2>&1; then
     export TERM=xterm-256color
@@ -261,7 +262,7 @@ fi
 %config %{_sysconfdir}/ssh/sshd_config.d/30-xcpng.conf
 %config(noreplace) %{_sysconfdir}/systemd/journald.conf.d/90-custom.conf
 %{_sysconfdir}/yum.repos.d/
-%{_sysconfdir}/profile.d/xcp-ng-term.sh
+%{_sysconfdir}/profile.d/00-xcp-ng-term.sh
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-release
 %{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-xcpng-ci
 %{_prefix}/lib/systemd/
@@ -272,7 +273,7 @@ fi
 %defattr(0644,root,root,0755)
 %config(noreplace) %{_sysconfdir}/modprobe.d/*.conf
 %config(noreplace) %{_sysconfdir}/motd.xs
-# the scripts of profile.d one by one, rather than *.sh, which would list xcp-ng-term.sh again
+# the scripts of profile.d one by one, rather than *.sh, which would list 00-xcp-ng-term.sh again
 %config(noreplace) %{_sysconfdir}/profile.d/history.sh
 %config(noreplace) %{_sysconfdir}/profile.d/xcp-ng-prompt.sh
 %config(noreplace) %{_sysconfdir}/profile.d/xs.sh
@@ -301,6 +302,9 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.2
+- Set TERM for the unknown terminals before the other scripts of profile.d, like the prompt
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.1
 - Merge 0-3 of xcp-ng-rpms, its gln/presets, as the bitbake prototype has it: ship the presets of AlmaLinux 10
   in 90-default.preset, with only what differs from them in 89-default.preset, enable iptables.service again,
