@@ -86,10 +86,6 @@ iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "ip
 iptables-epel.requires."iptables-legacy-devel" = ["iptables-legacy-libs", "pkgconf-pkg-config"]
 iptables-epel.requires."iptables-legacy-libs" = ["glibc"]
 iptables-epel.requires."iptables-services" = ["bash", "iptables-legacy"]
-iptables-epel.provides."iptables-legacy-devel" = ["pkgconfig(libip4tc) = %{version}", "pkgconfig(libip6tc) = %{version}"]
-iptables-epel.provides."iptables-legacy-libs" = ["libip4tc.so.2()(64bit)", "libip6tc.so.2()(64bit)"]
-iptables-epel.aarch64.provides."iptables-legacy-devel" = []
-iptables-epel.aarch64.provides."iptables-legacy-libs" = []
 
 # ipxe
 ipxe.build = 2
