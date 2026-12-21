@@ -10,11 +10,6 @@ packages = [
     "libcurl-minimal", "patch", "rpm-build", "redhat-rpm-config", "sed", "tar", "unzip",
     "util-linux-core", "which", "xz",
 ]
-# the packages of the same archive, which xcraft bump --version updates together
-# the branches of the fixes of the releases, numbered +b<n>.<m> after the release's +b<n>, see xcraft branch maint
-maintenance_branches = ["maint/*", "embargo/*"]
-# those of the fixes under embargo: their builds go to remote.private only, once it is configured
-embargo_branches = ["embargo/*"]
 ccache_size = { kernel = "20G" }
 logo = "https://xcp-ng.org/assets/img/mainlogo.png"
 
@@ -135,6 +130,11 @@ extra = [
     "wireshark-cli", "gdb", "ltrace",
 ]
 
+# Start maintenance branches from the signed snapshot in the release bucket.
+[publish.stable]
+stage = "release"
+storage = "release"
+
 # the publications of CI, at each push of master: its latest snapshot is the last one only, without the older versions,
 # so that a revert removes the packages it reverts; its dated snapshots, with their builds, a starting point for a fix,
 # kept 2 days for now, rather than 90, to free the disk of the test storage
@@ -153,6 +153,7 @@ snapshot_days = 90
 # the releases, in the release bucket, signed by the release key: all the versions published kept, for the hosts to go
 # back, like 8.3's base and updates together, and all the dated snapshots, which hosts can pin
 [publish.stages.release]
+withdrawals = false
 retention = {}
 
 [iso]
