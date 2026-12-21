@@ -55,20 +55,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          # the previous commit, which the build IDs of a version branch are checked against; all of them for a
-          # maintenance branch or a preview, whose commits are told from its version branch's by their first-parent
-          # chains
-          fetch-depth: ${{ !contains(github.ref_name, '/') && 2 || 0 }}
+          # Keep the history back to the previous tip and the commits of restored builds.
+          fetch-depth: 0
       - &previous
         name: Check the build IDs against the branch before the push
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          # the commit built before, rather than the first parent: a push of several commits builds only its head, so
-          # the numbers of the others were never given; zeros for a new branch, which keeps the first parent; xcraft
-          # keeps it too, with a warning, when the commit can't be fetched, like after a force push
-          [ -n "${BEFORE//0/}" ] || exit 0
-          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BEFORE" || true
+          # Zeros tell xcraft this is the first push. A force push may displace a tip outside the fetched history.
+          if [ -n "${BEFORE//0/}" ] && ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "$BEFORE"
+          fi
           printf 'XCRAFT_PREVIOUS=%s\n' "$BEFORE" >> "$GITHUB_ENV"
       - &number
         name: Number against the maintenance branch or the preview
@@ -79,7 +76,6 @@ jobs:
           main=$(python3 -c 'import tomllib as t
           print(t.load(open("xcraft.toml", "rb")).get("main_branch", "master"))')
           git fetch --no-tags "$PUBLIC_REPOSITORY" "+$main:refs/remotes/origin/$main"
-          printf 'XCRAFT_MAINTENANCE=%s\n' "$GITHUB_REF_NAME" >> "$GITHUB_ENV"
       # the private bucket, read with credentials, which the embargo branches fetch their builds from; the pushes
       # have their own, which write it
       - if: vars.XCRAFT_ROLE == 'private'
@@ -243,7 +239,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ !contains(github.ref_name, '/') && 2 || 0 }}
+          fetch-depth: 0
       - *previous
       - *number
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
