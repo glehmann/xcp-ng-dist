@@ -60,7 +60,7 @@ index 587c82e..0602aea 100644
              if len(disks) != 2:
                  raise AnswerfileException("swraid primary-disk requires exactly two physical disks")
 diff --git a/backend.py b/backend.py
-index 09f6017..88e3f59 100644
+index 07eb545..30cc0ba 100644
 --- a/backend.py
 +++ b/backend.py
 @@ -774,7 +774,7 @@ def setActiveDiskPartition(disk, boot_partnum, primary_partnum):
@@ -303,6 +303,3 @@ index db01ae6..4f87a92 100644
  
      if not need_large_block_sr_type or not constants.SR_TYPE_LARGE_BLOCK:
          srtype = answers.get('sr-type', constants.SR_TYPE_EXT)
--- 
-2.47.3
-

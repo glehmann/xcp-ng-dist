@@ -4,12 +4,15 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.13%{?xsrel}%{?dist}
+Release: 1.1.14%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
 
 BuildArch: noarch
+
+# Patches generated using:
+# git format-patch --no-numbered --no-signature --no-stat --zero-commit
 
 
 # Mandatory patches from XCP-ng 8.3
@@ -40,28 +43,31 @@ Patch0013: 0013-logging-log-full-debug-info.patch
 Patch0014: 0014-probeDisk-fix-behavior-when-selecting-a-primary-disk.patch
 Patch0015: 0015-backend-split-determineRepositories-out-of-performIn.patch
 Patch0016: 0016-backend-call-determineRepositories-before-getPrepSeq.patch
-Patch0017: 0017-Add-helper-function-is_rootfs_uefi.patch
-Patch0018: 0018-Ignore-backup-if-boot-modes-don-t-match.patch
-Patch0019: 0019-Always-show-Supplemental-Packs-dialog-if-Driver-Disk.patch
-Patch0020: 0020-Clarify-Supplemental-Packs-dialog-in-presence-of-Dri.patch
-Patch0021: 0021-Add-support-for-globally-disabling-repo_gpgcheck.patch
-Patch0022: 0022-Add-support-for-globally-disabling-gpgcheck.patch
-Patch0023: 0023-answerfile-support-gpgcheck-override-for-each-source.patch
-Patch0024: 0024-Fix-interactive-install-to-honor-no-gpgcheck-from-co.patch
-Patch0025: 0025-Import-XCP-ng-GPG-key-to-yum-and-rpm-post-install.patch
-Patch0026: 0026-kernel-alt-support.patch
-Patch0027: 0027-Upgrade-send-users-to-XCP-ng-9.0-relnotes-for-detail.patch
-Patch0028: 0028-Remove-mention-of-Technical-Support-Representative-i.patch
-Patch0029: 0029-Add-a-netinstall-boot-option.patch
-Patch0030: 0030-Update-URL-for-netinstall-in-9.0.patch
-Patch0031: 0031-Local-SR-use-a-RadioBar-for-LVM-EXT-choice.patch
-Patch0032: 0032-Local-SR-make-EXT-the-default-and-first-option-inste.patch
-Patch0033: 0033-answerfile-change-installation-s-sr-type-default-to-.patch
-Patch0034: 0034-yum-fail-when-a-package-for-install-is-not-found.patch
-Patch0035: 0035-Do-not-show-the-status-of-the-boot-over-the-installe.patch
-Patch0036: 0036-swraid-only-create-the-raid-as-degraded-for-only-one.patch
-Patch0037: 0037-raid-add-backend-support-for-more-than-2-disks.patch
-Patch0038: 0038-Add-software-RAID-support-TUI-support-and-legacy-XCP.patch
+Patch0017: 0017-Ignore-backup-if-boot-modes-don-t-match.patch
+Patch0018: 0018-Always-show-Supplemental-Packs-dialog-if-Driver-Disk.patch
+Patch0019: 0019-Clarify-Supplemental-Packs-dialog-in-presence-of-Dri.patch
+Patch0020: 0020-Add-support-for-globally-disabling-repo_gpgcheck.patch
+Patch0021: 0021-Add-support-for-globally-disabling-gpgcheck.patch
+Patch0022: 0022-answerfile-support-gpgcheck-override-for-each-source.patch
+Patch0023: 0023-Fix-interactive-install-to-honor-no-gpgcheck-from-co.patch
+Patch0024: 0024-Import-XCP-ng-GPG-key-to-dnf-and-rpm-post-install.patch
+Patch0025: 0025-kernel-alt-support.patch
+Patch0026: 0026-Upgrade-send-users-to-XCP-ng-9.0-relnotes-for-detail.patch
+Patch0027: 0027-Remove-mention-of-Technical-Support-Representative-i.patch
+Patch0028: 0028-Add-a-netinstall-boot-option.patch
+Patch0029: 0029-Update-URL-for-netinstall-in-9.0.patch
+Patch0030: 0030-Local-SR-use-a-RadioBar-for-LVM-EXT-choice.patch
+Patch0031: 0031-Local-SR-make-EXT-the-default-and-first-option-inste.patch
+Patch0032: 0032-answerfile-change-installation-s-sr-type-default-to-.patch
+Patch0033: 0033-yum-fail-when-a-package-for-install-is-not-found.patch
+Patch0034: 0034-Do-not-show-the-status-of-the-boot-over-the-installe.patch
+Patch0035: 0035-swraid-only-create-the-raid-as-degraded-for-only-one.patch
+Patch0036: 0036-raid-add-backend-support-for-more-than-2-disks.patch
+Patch0037: 0037-Add-software-RAID-support-TUI-support-and-legacy-XCP.patch
+# https://github.com/xenserver/host-installer/pull/351
+Patch0038: 0038-Use-raw-strings-for-regexps.patch
+# temporary until we switch to firewalld
+Patch0039: 0039-Create-overwrite-ip6-tables.service-initial-config.patch
 
 # XCP-ng: arm64 and the log of the installer to con too
 Patch1010: 0010-Install-on-aarch64-the-options-of-Xen-of-arm64-the-b.patch
@@ -269,6 +275,10 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.14
+- Merge the bitbake prototype's branch again, with its patches renumbered: write the initial configuration of iptables
+  and ip6tables, import the key of XCP-ng for dnf, and use raw strings for the regular expressions
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.13
 - Merge the bitbake prototype's branch again, with its patches renumbered: fail when a package to install is
   missing, create the software RAID degraded with one disk only, and on more than 2 disks
@@ -321,6 +331,7 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 - Update to v11.2.0-1 xenserver release
 - Add (temporary) patch to apply final workarounds to installed system
 - Add patch for proper console unicode display (pr#278)
+- Create ip6?tables.services at install time
 - TEMP HACK remove dependency on device-mapper-multipath, which needs work
 - TEMP HACK depend on lvm2 not xenserver-lvm2, which needs work
 - TEMP HACK point to some multipath.conf so "make install" passes
