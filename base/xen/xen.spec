@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.11%{?dist}
+Release: %{?xsrel}.12%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -194,6 +194,8 @@ Patch145: public-abi.patch
 Patch1000: xcpng-no-default-lockdown.patch
 # Fix xenguest EMP path (xg_emu.c) to accept mem_pnode from emu-manager
 Patch1001: xenguest-xg_emu-mem_pnode.patch
+# XCPNG-4183: SecureBoot wrongly seen as enabled on some old firmware
+Patch1006: xcpng-efi-secure-boot-ignore-auth-write-attr.patch
 %endif
 
 # Viridian for >64 vCPUs
@@ -205,7 +207,7 @@ Patch1004: xsa542-4.22.patch
 Patch1005: xsa543.patch
 
 # the same xen.efi for the same sources: strip wrote the current time in its PE header
-Patch1006: xcpng-strip-efi-keep-timestamp.patch
+Patch1007: xcpng-strip-efi-keep-timestamp.patch
 
 # ARM patches
 Patch2001: 0001-xen-numa-fix-the-per-node-NUMA-additions-for-non-NUM.patch
@@ -1246,6 +1248,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.12
+- Merge 4.21.2-3.6 of xcp-ng-rpms: do not assume Secure Boot is enabled when the firmware sets the
+  authenticated-write attribute on the SecureBoot variable
+- Number xcpng-strip-efi-keep-timestamp.patch 1007, after the new patch of upstream
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 4.21.2-3.11
 - Merge 4.21.2-3.5 of xcp-ng-rpms, as the bitbake prototype has it: fixes for XSA-542 and XSA-543
 - Number xcpng-strip-efi-keep-timestamp.patch 1006, after the patches of the XSAs, which take 1004 and 1005
