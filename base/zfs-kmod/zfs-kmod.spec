@@ -3,21 +3,20 @@
 
 Name:           zfs-kmod
 Version:        2.2.12
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 
 Summary:        Kernel module(s)
 Group:          System Environment/Kernel
 License:        CDDL
 URL:            https://github.com/openzfs/zfs
-BuildRequires:  %kernel_module_package_buildreqs
+# not %%kernel_module_package_buildreqs, whose kernel-devel is AlmaLinux's
+BuildRequires:  kernel-xcpng-devel
+BuildRequires:  dwarves
+BuildRequires:  elfutils-libelf-devel
+BuildRequires:  gcc
+BuildRequires:  make
 Source0:        zfs-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-
-# Additional dependency information for the kmod sub-package must be specified
-# by generating a preamble text file which kmodtool can append to the spec file.
-%(/bin/echo -e "\
-Requires:       zfs = %{version}\n\
-Conflicts:      zfs-dkms" > %{_sourcedir}/kmod-preamble)
 
 # LDFLAGS are not sanitized by arch/*/Makefile for these architectures.
 %ifarch ppc ppc64 ppc64le aarch64
@@ -29,9 +28,22 @@ This package contains the ZFS kernel modules.
 
 %define kmod_name zfs
 
-%kernel_module_package -n %{kmod_name} -p %{_sourcedir}/kmod-preamble
+# not %%kernel_module_package, which builds for the kernels of AlmaLinux
+%package -n kmod-%{kmod_name}
+Summary:        ZFS kernel module(s)
+Group:          System Environment/Kernel
+Provides:       %{name} = %{version}-%{release}
+Requires:       zfs = %{version}
+Conflicts:      zfs-dkms
+# kernel-xcpng-devel defines the macro: it is only known in the build root
+%{?kernel_version:Requires: kernel-uname-r = %{kernel_version}}
+Requires(post): kmod
+Requires(postun): kmod
 
-%define ksrc %{_usrsrc}/kernels/%{kverrel}
+%description -n kmod-%{kmod_name}
+This package contains the ZFS kernel modules, for the kernel of XCP-ng.
+
+%define ksrc %{_usrsrc}/kernels/%{kernel_version}-%{_arch}
 %define kobj %{ksrc}
 
 %package -n kmod-%{kmod_name}-devel
@@ -59,7 +71,8 @@ fi
 %define debuginfo --disable-debuginfo
 %endif
 
-%setup -n %{kmod_name}-%{version}
+%autosetup -p1 -n %{kmod_name} -C
+
 %build
 %configure \
         --with-config=kernel \
@@ -72,43 +85,35 @@ fi
         %{?kernel_llvm} \
         %{?kernel_cross_compile} \
         %{?kernel_arch}
-make %{?_smp_mflags}
-
-# Module signing (modsign)
-#
-# This must be run _after_ find-debuginfo.sh runs, otherwise that will strip
-# the signature off of the modules.
-# (Based on Fedora's kernel.spec workaround)
-%define __modsign_install_post \
-        sign_pem="%{ksrc}/certs/signing_key.pem"; \
-        sign_x509="%{ksrc}/certs/signing_key.x509"; \
-        if [ -f "${sign_x509}" ]\
-        then \
-            echo "Signing kernel modules ..."; \
-            for kmod in $(find %{buildroot}/lib/modules/%{kverrel}/extra/ -name \*.ko); do \
-                    %{ksrc}/scripts/sign-file sha256 ${sign_pem} ${sign_x509} ${kmod}; \
-            done \
-        fi \
-%{nil}
-
-# hack to ensure signing happens after find-debuginfo.sh runs
-%define __spec_install_post \
-        %{?__debug_package:%{__debug_install_post}}\
-        %{__arch_install_post}\
-        %{__os_install_post}\
-        %{__modsign_install_post}
+%make_build
 
 %install
 make install \
         DESTDIR=${RPM_BUILD_ROOT} \
         INSTALL_MOD_DIR=extra/%{kmod_name}
-%{__rm} -f %{buildroot}/lib/modules/%{kverrel}/modules.*
+%{__rm} -f %{buildroot}/lib/modules/%{kernel_version}/modules.*
 
 # find-debuginfo.sh only considers executables
-%{__chmod} u+x  %{buildroot}/lib/modules/%{kverrel}/extra/*/*
+%{__chmod} u+x  %{buildroot}/lib/modules/%{kernel_version}/extra/*/*
 
-%clean
-rm -rf $RPM_BUILD_ROOT
+%post -n kmod-%{kmod_name}
+/usr/sbin/depmod %{kernel_version}
+
+%postun -n kmod-%{kmod_name}
+# its directory is gone when the kernel was removed with it
+if [ -d /lib/modules/%{kernel_version}/kernel ]; then
+    /usr/sbin/depmod %{kernel_version}
+fi
+
+%files -n kmod-%{kmod_name}
+%license COPYRIGHT LICENSE NOTICE
+/lib/modules/%{kernel_version}/extra/%{kmod_name}
 
 %files -n kmod-%{kmod_name}-devel
 %{_usrsrc}/%{kmod_name}-%{version}
+
+%changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.2.12-1.1
+- Build against kernel-xcpng-devel, for the kernel of XCP-ng only, and require it
+- Don't sign the modules
+- Unpack the sources in a directory without the version, for the compiler cache
