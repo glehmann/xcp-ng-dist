@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        3.1%{?dist}
+Release:        3.2%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -301,6 +301,9 @@ fi
 
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.2
+- Disable xs-fcoe and the units of FCoE
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.1
 - Merge 0-3 of xcp-ng-rpms, its gln/presets, as the bitbake prototype has it: ship the presets of AlmaLinux 10
   in 90-default.preset, with only what differs from them in 89-default.preset, enable iptables.service again,
