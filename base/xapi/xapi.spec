@@ -15,7 +15,7 @@
 Summary: xapi - xen toolstack for XCP
 Name:    xapi
 Version: 26.19.0
-Release: 2%{?xsrel}.11%{?dist}
+Release: 2%{?xsrel}.12%{?dist}
 Group:   System/Hypervisor
 License: LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:  http://www.xen.org
@@ -75,11 +75,15 @@ Patch1008: 0008-xenopsd-common.py-run-should-log-stderr-content.patch
 Patch1009: 0009-xenopsd-add-unit-tests-for-common.py-run.patch
 Patch1010: 0010-fix-ovs-vsctl-calls-on-openvswitch-3.6.0.patch
 
+# Fix for Quicktest_vdi with xcp-ng 9's blktap
+# Posted upstream: https://github.com/xapi-project/xen-api/pull/7494
+Patch1011: 0011-quicktest_vdi-Fix-device-existence-check-for-xcp-ng-.patch
+
 # the test of the concurrent consumptions of tokens failed on loaded machines
 Patch1013: 0012-rate-limit-test-the-concurrent-consumptions-at-a-fix.patch
 
 # the dates of the builds from SOURCE_DATE_EPOCH: the same builds for the same sources
-Patch1011: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
+Patch1012: 0008-xcp-ng-dates-of-the-build-from-SOURCE_DATE_EPOCH.patch
 
 # Xapi compiles to a baseline of Xen 4.21
 
@@ -1506,6 +1510,10 @@ Coverage files from unit tests
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.12
+- Merge 26.19.0-2.6 of xcp-ng-rpms: fix Quicktest_vdi with the blktap of XCP-ng 9
+- Number our patch of the dates of the build 1012, after the new patch of upstream
+
 * Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 26.19.0-2.11
 - Finish gencert.service at boot, rather than fail, when no getty runs for killall
 
