@@ -1,6 +1,6 @@
 Name:           xcp-ng-config
 Version:        0
-Release:        3.2%{?dist}
+Release:        3.1.1%{?dist}
 
 Summary:        XCP-ng configuration files
 Group:          System Environment/Base
@@ -308,7 +308,7 @@ fi
 
 
 %changelog
-* Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.2
+* Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 0-3.1.1
 - Set TERM for the unknown terminals before the other scripts of profile.d, like the prompt
 - Set TERM to xterm-256color only for the unknown types of xterm and the terminals that emulate it
 
