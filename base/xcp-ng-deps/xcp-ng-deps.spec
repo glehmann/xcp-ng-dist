@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -19,9 +19,14 @@ Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
 Requires: smartmontools
+Requires: tar
 Requires: usbutils
 Requires: wget
 Requires: which
+
+## legacy core distro, somewhat deprecated?
+# hostnamectl is the systemd-world way
+Requires: hostname
 
 # core XCP-ng distro
 Requires: xcp-ng-config
@@ -130,6 +135,8 @@ Requires: irqbalance
 Requires: vcputune
 # a noarch package: %ifarch tests the noarch target, %{_arch} the architecture of the build
 %if "%{_arch}" == "x86_64"
+# the microcode of Intel, which linux-firmware doesn't recommend
+Requires: microcode_ctl
 # the UEFI variables of the x86 HVM guests
 Requires: varstored
 Requires: varstored-tools
@@ -188,6 +195,9 @@ fi
 %files
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-10
+- Require microcode_ctl, tar and hostname
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9
 - Merge the master of xcp-ng-rpms, as the bitbake prototype has it: require xenserver-status-report, file, nano,
   e2fsprogs, irqbalance, samba-client and samba-winbind-clients, and grub2-efi rather than the boot packages of
