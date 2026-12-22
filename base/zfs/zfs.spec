@@ -91,7 +91,7 @@
 
 Name:           zfs
 Version:        2.2.12
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 Summary:        Commands to control the kernel modules and libraries
 
 Group:          System Environment/Kernel
@@ -390,7 +390,7 @@ support for unlocking datasets on user login.
     %define pam --disable-pam
 %endif
 
-%setup -q
+%autosetup -p1 -n %{name} -C
 
 %build
 %configure \
@@ -587,3 +587,7 @@ systemctl --system daemon-reload >/dev/null || true
 %{_libdir}/security/*
 %{_datadir}/pam-configs/*
 %endif
+
+%changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.2.12-1.1
+- Unpack the sources in a directory without the version, for the compiler cache
