@@ -1,6 +1,10 @@
 %global package_speccommit ccb8ee3c01ade60b0ee7a22436d4b25d84702ae4
 %global usver 6.12.0
-%define uname 6.12.0
+# XCP-ng: uname -r must be unique per released package: anything providing "kernel" is
+# install only for dnf, so an update is installed alongside the running kernel
+# and the two must not share any file.
+# The release has the build number, +b<n>, for two builds of the same release to be installed side by side too.
+%define uname %{usver}-%{release}
 %define short_uname 6.12
 %define srcpath /usr/src/kernels/%{uname}-%{_arch}
 
@@ -54,7 +58,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 11%{dist}
+Release: 12%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -232,6 +236,8 @@ Provides: python3-perf
 # the year of the copyright in the msm headers that of the changelog, not of the build
 sed -i 's/datetime\.date\.today()\.year/datetime.datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), datetime.timezone.utc).year/' \
     drivers/gpu/drm/msm/registers/gen_header.py
+# XCP-ng: make the built kernel report the uname above
+sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}/' Makefile
 %{?_cov_prepare}
 
 %build
@@ -467,8 +473,10 @@ fi
 
 %files
 /boot/vmlinuz-%{uname}
-/boot/vmlinuz-%{short_uname}-xen
-/boot/initrd-%{short_uname}-xen.img
+# XCP-ng: shared by all installed kernels; grub's /boot file trigger (update-grub)
+# points them to the newest one
+%ghost /boot/vmlinuz-%{short_uname}-xen
+%ghost /boot/initrd-%{short_uname}-xen.img
 %ghost /boot/initrd-%{uname}.img
 /boot/System.map-%{uname}
 /boot/config-%{uname}
@@ -524,6 +532,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-12
+- Merge 6.12.0-5 of xcp-ng-rpms: use the version and the release as uname, with the build number, so several
+  kernels can be installed side by side
+- Make the /boot/*-6.12-xen symlinks %%ghost, they are managed by grub's update-grub trigger
+
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11
 - On aarch64, the drivers of virtio-gpu and of ASPEED's BMCs: Xen on arm64 does not give dom0 the framebuffer
   of EFI, so dom0 had no display
