@@ -21,8 +21,8 @@ macro_files = ["base/xcp-ng-release/macros.dist"]
 _binary_payload = "w19T.zstdio"
 # the same files for the same sources, whatever the release, so that xcraft can keep the build a rebuild reproduces:
 # no release in the build IDs and the names of the debug files and sources, which only matter for several versions
-# installed side by side, and no package note, which only names the package of a crashing binary without the rpm
-# database
+# installed side by side, like the kernels, whose spec moves the links of the build IDs to the debuginfo packages, and
+# no package note, which only names the package of a crashing binary without the rpm database
 _unique_build_ids = false
 _unique_debug_names = false
 _unique_debug_srcs = false

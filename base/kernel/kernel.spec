@@ -39,6 +39,9 @@
 # Resolve trivial relocations in debug sections.
 # This reduces the size of debuginfo.
 %define _find_debuginfo_opts -r
+# The links of the build IDs in the debuginfo packages, as Fedora does: vdso64.so is the same in several kernels, whose
+# links to it, in their own /lib/modules, would conflict when they are installed side by side.
+%global _build_id_links alldebug
 
 # RPM tries to bytecompile Python sources files it finds in /usr/src and fails
 # since some of them are for Python 3 only. Just ignore the errors.
@@ -536,6 +539,7 @@ fi
 - Merge 6.12.0-5 of xcp-ng-rpms: use the version and the release as uname, with the build number, so several
   kernels can be installed side by side
 - Make the /boot/*-6.12-xen symlinks %%ghost, they are managed by grub's update-grub trigger
+- Move the links of the build IDs to the debuginfo packages, as those of vdso64.so conflicted between kernels
 
 * Sat Dec 05 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11
 - On aarch64, the drivers of virtio-gpu and of ASPEED's BMCs: Xen on arm64 does not give dom0 the framebuffer
