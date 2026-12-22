@@ -79,6 +79,7 @@ Patch2001: 0023-Show-the-stable-id-and-path-of-the-disks-for-the-ans.patch
 Patch2003: 0025-Resolve-the-single-label-names-through-DNS-in-the-ins.patch
 Patch2004: 0026-Build-the-host-s-and-the-fallback-initrds-at-the-sam.patch
 Patch2005: 0027-answerfile-fallback-false-on-bootloader-for-faster-t.patch
+Patch2006: 0028-Import-the-keys-of-xcp-ng-config-in-the-rpm-database.patch
 
 # This is where we get 'multipath.conf' from
 BuildRequires: device-mapper-multipath
@@ -278,6 +279,7 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 * Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.14
 - Merge the bitbake prototype's branch again, with its patches renumbered: write the initial configuration of iptables
   and ip6tables, import the key of XCP-ng for dnf, and use raw strings for the regular expressions
+- Import the keys xcp-ng-config ships in the rpm database
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.13
 - Merge the bitbake prototype's branch again, with its patches renumbered: fail when a package to install is
