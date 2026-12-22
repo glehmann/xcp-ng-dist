@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.2%{?dist}
+Release: %{?xsrel}.3.3%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -351,6 +351,9 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3
+- Use XCP-ng instead of XenServer in the boot menu entries
+
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2
 - Merge XCPNG-3614/master of xcp-ng-rpms, as the bitbake prototype has it, rather than cop/9-Modules-Loading:
   installer-use-update-grub for host-installer, the update of grub.cfg by the triggers of grub-efi, and the version
@@ -367,6 +370,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 - Add grub subpackage depending on grub-efi for XCP-ng 9+
 - Reintroduce grub-efi package for create-install-image
 - Override alma packages: grub2-*, efi-filesystem, shim-x64.
+- Use XCP-ng instead of XenServer in boot menu entries
 
 * Tue Nov 24 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 2.12-17.1
 - Sync with XenServer 2.12-17
