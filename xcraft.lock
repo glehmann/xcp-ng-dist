@@ -96,7 +96,6 @@ version = 4
 "expat" = "2.7.3-2.el10_3.11"
 "expect" = "5.45.4-25.el10"
 "fakeroot" = "1.37-1.el10_0"
-"fcoe-utils" = "1.0.34-11.gitb233050.el10"
 "fedora-license-data" = "1.76-1.el10_3"
 "fftw" = "3.3.11-1.el10.alma.1"
 "figlet" = "2.2.5-38.el10_2"
@@ -213,7 +212,6 @@ version = 4
 "libcbor" = "0.11.0-3.el10"
 "libcgroup" = "3.0-10.el10_2"
 "libcomps" = "0.1.21-3.el10"
-"libconfig" = "1.7.3-10.el10"
 "libdatrie" = "0.2.13-11.el10"
 "libdnf" = "0.73.1-17.el10.alma.1"
 "libeconf" = "0.6.2-4.el10"
@@ -296,7 +294,6 @@ version = 4
 "libzip" = "1.10.1-5.el10"
 "linux-firmware" = "20261111-26.1.el10_3"
 "lksctp-tools" = "1.0.21-1.el10"
-"lldpad" = "1.1.1-4.gitf1dd9eb.el10"
 "llvm" = "22.1.8-1.el10.alma.1"
 "lm_sensors" = "3.6.0-20.el10"
 "lmdb" = "0.9.32-4.el10"
@@ -318,6 +315,7 @@ version = 4
 "mdadm" = "4.4-4.el10_3.2"
 "memtest86+" = "7.00-8.el10"
 "mercurial" = "6.8.1-2.el10_0"
+"microcode_ctl" = "20260812-1.el10"
 "mpdecimal" = "2.5.1-12.el10"
 "mpfr" = "4.2.1-8.el10"
 "mtools" = "4.0.43-7.el10"
@@ -781,7 +779,6 @@ version = 4
 "expect" = "5.45.4-25.el10 aarch64 5ebec9c28f8bfb9f008b053ea65e08d8a73420f1e5968fea368d07cfb0199ade expect"
 "fakeroot" = "1.37-1.el10_0 aarch64 29110e615547e9ac705bd8f22b624d481c0317b0a72513acb474de87c8b8f2ba fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0 aarch64 2f92d7a517f0278da551e61033c43dd36a56bf6809c2f1d5b3f1731d0fc4c3d4 fakeroot"
-"fcoe-utils" = "1.0.34-11.gitb233050.el10 aarch64 015c7ec24b2bc5db736d8eadeb9556ddac751001de5fb5de41b37e7b247bc2b8 fcoe-utils"
 "fftw-libs-double" = "3.3.11-1.el10.alma.1 aarch64 c0477a86a27e9d3e01a8c64b4f38103115e84254c9400e151a1d1a8e0638bf6d fftw"
 "figlet" = "2.2.5-38.el10_2 aarch64 d759615d0ee897ff72903f77bfb130883732f826a66b8a05f354f5f2f359c6d2 figlet"
 "file" = "5.45-12.el10 aarch64 00a72f2cf62090dcb795bb316465045b9593bb0fed11c895cf2038bdb58bc12f file"
@@ -972,7 +969,6 @@ version = 4
 "libcom_err" = "1.47.1-5.el10 aarch64 d413398f035fae85184c3b6d321865f675c6daf3437671e15fdd47988d1ecd2b e2fsprogs"
 "libcom_err-devel" = "1.47.1-5.el10 aarch64 74f96c9f7c958423f5cd7b4f002917d892bd314a1064912c28e965dbea03c1cc e2fsprogs"
 "libcomps" = "0.1.21-3.el10 aarch64 dbda46039f36293808a9f39d3dc5cf22ca40aad5e4d130dda52f4a3dae8f6e5d libcomps"
-"libconfig" = "1.7.3-10.el10 aarch64 86f7976ead40da2cafbd8235bdbd155722954ec4fbb1dbf2974a35f4b92392ef libconfig"
 "libcurl" = "8.12.1-9.el10_3 aarch64 3d25ae5e2f521b9b8f0342a864e57dc470c54bbb60e6828e9572bee94ed7fe71 curl"
 "libcurl-devel" = "8.12.1-9.el10_3 aarch64 ed2cb5244a4589b6dc888d5a6137e305bf3e5a2fffe3ff9772274290b7325abb curl"
 "libcurl-minimal" = "8.12.1-9.el10_3 aarch64 fe2bffa17332d81f706d64c618513bab82a311192a0e2ea3ca1a76d944e27f36 curl"
@@ -1136,7 +1132,6 @@ version = 4
 "linux-firmware" = "20261111-26.1.el10_3 noarch d7eb38bd9e6eaffab1bf5e5bdae054a704d5b5be63e7c8d87d95ef8c778e7bf5 linux-firmware"
 "linux-firmware-whence" = "20261111-26.1.el10_3 noarch 2aeb0579cca665091fb53e1cdce8bd7fd4d509f56b5cb98fde94780c4ac02b46 linux-firmware"
 "lksctp-tools" = "1.0.21-1.el10 aarch64 fa751cfaaa989304bc6f8f8f3454e4218127e7c0f0c2cee7b98c287403d2c471 lksctp-tools"
-"lldpad" = "1.1.1-4.gitf1dd9eb.el10 aarch64 07ced24b4c88519f55810bd7f0094f3968a6df1b0771ff1a428e0521de97dd2f lldpad"
 "llvm-filesystem" = "22.1.8-1.el10.alma.1 aarch64 6e8922e30531d3917bb64c4d701596d03aaa50f0f98537e6937e2c562fd1df99 llvm"
 "llvm-libs" = "22.1.8-1.el10.alma.1 aarch64 a294333b818f47c97adbc807a4e3f9c81b24b9fc45ddb8e03353a077fa584a4e llvm"
 "lm_sensors-libs" = "3.6.0-20.el10 aarch64 5f006075d668db4e0103c165407430c4928c0d755dcc9a0354682cc5dc617e7e lm_sensors"
@@ -1778,7 +1773,6 @@ version = 4
 "expect" = "5.45.4-25.el10 x86_64_v2 d606f0bd7b28984e132562971f0f29a094ade44b34be401820da2c8f19cbbc25 expect"
 "fakeroot" = "1.37-1.el10_0.alma_altarch x86_64_v2 5b084dc53aafe54e8e38755b3c643aafa2542e0e710cebd13eddf24cce2ffef6 fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0.alma_altarch x86_64_v2 efb7e9a8c6cfa50220e38bb0e9ca3d88ec45638ded225923a9b13891ebfa5930 fakeroot"
-"fcoe-utils" = "1.0.34-11.gitb233050.el10 x86_64_v2 661afab72c730521d09b1fb708a6fe2f461e5b0631dd17a06c31d7c98e03996a fcoe-utils"
 "fftw-libs-double" = "3.3.11-1.el10.alma.1 x86_64_v2 27f6e2c595777eee6653c425d89bcf485c44534da825253916c31d06bd4ced4a fftw"
 "figlet" = "2.2.5-38.el10_2.alma_altarch x86_64_v2 8d4e358496688f0f3620e96795405d363ad0f4803d972731e83f4b04557611ca figlet"
 "file" = "5.45-12.el10 x86_64_v2 47164bc6bc555901792a0ad61afc1e693b1b998f00999da83b5ea462d68a11e6 file"
@@ -1967,7 +1961,6 @@ version = 4
 "libcom_err" = "1.47.1-5.el10 x86_64_v2 9f3787ee879bd0e1c421c14f0ab27e96e2dffd5f50fa0670667e0a80fd961729 e2fsprogs"
 "libcom_err-devel" = "1.47.1-5.el10 x86_64_v2 c0709142f67d6696c9b64ac9003b07726fdb7d6676e2a622e2fdac177d4513be e2fsprogs"
 "libcomps" = "0.1.21-3.el10 x86_64_v2 1f32a13fcfe5a9acd65cd89bdb852aca9632943fe6cc94e805ab7af20c522a12 libcomps"
-"libconfig" = "1.7.3-10.el10 x86_64_v2 1cde43f4f490fe36a3036444e58e3f22d7b9fdcbf6564ca2201811d51cc23e7a libconfig"
 "libcurl" = "8.12.1-9.el10_3 x86_64_v2 b49a48422d5cf1376503c86790c50b86e6e112931f7503ce4071b8dca4567fe4 curl"
 "libcurl-devel" = "8.12.1-9.el10_3 x86_64_v2 2969cadd07e4f8ea6510fc17309bcebf20fbe324207b6a3051fbef347fd97bf2 curl"
 "libcurl-minimal" = "8.12.1-9.el10_3 x86_64_v2 b1ab1f37cde7eff0d3162f6197c01fe73f01004df4939f6f888a64586392857c curl"
@@ -2130,7 +2123,6 @@ version = 4
 "linux-firmware" = "20261111-26.1.el10_3 noarch d7eb38bd9e6eaffab1bf5e5bdae054a704d5b5be63e7c8d87d95ef8c778e7bf5 linux-firmware"
 "linux-firmware-whence" = "20261111-26.1.el10_3 noarch 2aeb0579cca665091fb53e1cdce8bd7fd4d509f56b5cb98fde94780c4ac02b46 linux-firmware"
 "lksctp-tools" = "1.0.21-1.el10 x86_64_v2 21254d6ebf7586fe11e92a01564e3fedf8a6565a2645344067fa1b144a074d01 lksctp-tools"
-"lldpad" = "1.1.1-4.gitf1dd9eb.el10 x86_64_v2 b1571b6ad358f90c891ff300d446aaab62fae586f1df6c6f242acb0a065b1513 lldpad"
 "llvm-filesystem" = "22.1.8-1.el10.alma.1 x86_64_v2 7e54bbc25c20d29e0b16678d0a4e702f8e1254d23dd83453bcd78e19e173cc6a llvm"
 "llvm-libs" = "22.1.8-1.el10.alma.1 x86_64_v2 5ff8e8a4a326d47cd82d02dc60c93c6a500a7f46b17d49e6ec2e1320954a840c llvm"
 "lm_sensors-libs" = "3.6.0-20.el10 x86_64_v2 f4c4159d0f1ab7dfed80caa83cece9cb7193ada1cffd24ec585b02190249f9f4 lm_sensors"
@@ -2155,6 +2147,7 @@ version = 4
 "mdadm" = "4.4-4.el10_3.2 x86_64_v2 9ff37d59fca8030394effeb87bf702bb05b2e5938a1f9b77bb5cad3794b2c7a9 mdadm"
 "memtest86+" = "7.00-8.el10 x86_64_v2 7a9b57c0dd974319bc98478a1d868ea390985757dd4fbbca5312139a497cc84c memtest86+"
 "mercurial" = "6.8.1-2.el10_0.alma_altarch x86_64_v2 ebce46805ece0f0c26a812d5d2b8a2f8e864b1c5ff3a5655a0089d153c9b7e92 mercurial"
+"microcode_ctl" = "4:20260812-1.el10 noarch be9b5a39c9702acde43d247a218021cf381c851445c295e540cfba265a34b034 microcode_ctl"
 "mpdecimal" = "2.5.1-12.el10 x86_64_v2 1e21e561aadc58c12e8382792f6273b8c86ebf43ccfca0216ef5866b6cf29398 mpdecimal"
 "mpfr" = "4.2.1-8.el10 x86_64_v2 8c5ca2b563b2208c401c07dd39ad4b49ac5e3db4ea5c475ce114aad4bc6302bf mpfr"
 "mt7xxx-firmware" = "20261111-26.1.el10_3 noarch 397296fae1154a6f6e0436d2f014202b82a53bea90d41386f2c858afa39ed16a linux-firmware"
@@ -5409,6 +5402,37 @@ version = 4
     "unbound-anchor",
     "unbound-libs",
     "util-linux",
+    "xxhash-libs",
+    "zlib-ng-compat-devel",
+]
+"test-ring0" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cmake-filesystem",
+    "cpp",
+    "dwarves",
+    "elfutils-libelf-devel",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kmod",
+    "libdwarves1",
+    "libmpc",
+    "libxcrypt-devel",
+    "libzstd-devel",
+    "m4",
+    "make",
+    "mpdecimal",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "tzdata",
     "xxhash-libs",
     "zlib-ng-compat-devel",
 ]
@@ -8898,6 +8922,7 @@ version = 4
     "xxhash-libs",
     "zlib-ng-compat-devel",
 ]
+"test-ring0" = []
 "varstored" = []
 "vncterm" = [
     "annobin-docs",
@@ -10519,7 +10544,6 @@ version = 4
     "elfutils-libs",
     "ethtool",
     "expat",
-    "fcoe-utils",
     "file",
     "file-libs",
     "filesystem",
@@ -10643,7 +10667,6 @@ version = 4
     "libcollection",
     "libcom_err",
     "libcomps",
-    "libconfig",
     "libcurl",
     "libcurl-minimal",
     "libdatrie",
@@ -10748,7 +10771,6 @@ version = 4
     "linux-firmware",
     "linux-firmware-whence",
     "lksctp-tools",
-    "lldpad",
     "llvm-filesystem",
     "llvm-libs",
     "lm_sensors-libs",
@@ -11138,7 +11160,6 @@ version = 4
     "elfutils-libs",
     "ethtool",
     "expat",
-    "fcoe-utils",
     "file",
     "file-libs",
     "filesystem",
@@ -11260,7 +11281,6 @@ version = 4
     "libcollection",
     "libcom_err",
     "libcomps",
-    "libconfig",
     "libcurl",
     "libcurl-minimal",
     "libdatrie",
@@ -11364,7 +11384,6 @@ version = 4
     "linux-firmware",
     "linux-firmware-whence",
     "lksctp-tools",
-    "lldpad",
     "llvm-filesystem",
     "llvm-libs",
     "lm_sensors-libs",
@@ -11384,6 +11403,7 @@ version = 4
     "mc",
     "mdadm",
     "memtest86+",
+    "microcode_ctl",
     "mpdecimal",
     "mpfr",
     "mt7xxx-firmware",
