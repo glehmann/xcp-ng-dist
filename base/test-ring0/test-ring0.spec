@@ -4,17 +4,21 @@ Name: test-ring0
 Group: System Environment/Kernel
 License: GPLv2
 Version: 2.0.1
-Release: 8%{?xsrel}.2%{?dist}
+Release: 8%{?xsrel}.3%{?dist}
 Summary: Ring0 Tests
+# the tests of the page tables of a PV dom0, and of the memory types, are those of x86
+ExclusiveArch: %{x86_64}
 BuildRequires: module-init-tools, patch >= 2.5.4, bash >= 2.03, tar
 BuildRequires: bzip2, findutils, gzip, m4, make >= 3.78
 BuildRequires: gcc >= 2.96-98, binutils >= 2.12
-BuildRequires: kernel-devel
+# not kernel-devel, which is AlmaLinux's
+BuildRequires: kernel-xcpng-devel
 BuildRequires: xen-libs-devel
 BuildRequires: elfutils-libelf-devel
 BuildRequires: dwarves
 %{?_cov_buildrequires}
-Requires: kernel-uname-r = %{kernel_version}
+# kernel-xcpng-devel defines the macro: it is only known in the build root
+%{?kernel_version:Requires: kernel-uname-r = %{kernel_version}}
 Requires(post): /usr/sbin/depmod
 Source0: test-ring0-2.0.1.tar.gz
 Patch0: fix-pte-set-clear.patch
@@ -27,7 +31,7 @@ tests may be installed by XenRT test cases as part of the Ring0 BST
 and performance of various bits of the Linux kernel.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 %{?_cov_prepare}
 
 %build
@@ -53,6 +57,11 @@ cd linux
 %{?_cov_results_package}
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.0.1-8.3
+- Build against kernel-xcpng-devel, rather than the kernel-devel of AlmaLinux
+- Build for x86_64 only, whose memory types and page tables the tests use
+- Unpack the sources in a directory without the version, for the compiler cache
+
 * Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.0.1-8.2
 - Rebuild against kernel 6.12.0-5, whose modules are in /lib/modules/6.12.0-5
 - Require the kernel the modules are built for
