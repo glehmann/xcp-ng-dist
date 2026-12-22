@@ -454,3 +454,23 @@ xsconsole.build = 4
 xsconsole.key = "11d73e8ff8e1f6a236cbc29f4c97ba3f7207f52a2684e25ff7ee9dce199d1f5c"
 xsconsole.evr = "11.1.4-1.1.4"
 xsconsole.requires."xsconsole" = ["bash"]
+
+# zfs
+zfs.build = 1
+zfs.key = "1c9e256d0b7f209b3a7bd5506226fd643dc4fcf824bf1c7e1431763c0e739ecc"
+zfs.evr = "2.2.12-1.1"
+zfs.requires."libnvpair3" = ["glibc", "libtirpc"]
+zfs.requires."libuutil3" = ["glibc"]
+zfs.requires."libzfs5" = ["glibc", "libblkid", "libgcc", "libnvpair3", "libtirpc", "libuuid", "libuutil3", "openssl-libs", "systemd-libs", "zlib-ng-compat"]
+zfs.requires."libzfs5-devel" = ["libnvpair3", "libuutil3", "libzfs5", "libzpool5"]
+zfs.requires."libzpool5" = ["glibc", "libblkid", "libgcc", "libnvpair3", "libtirpc", "libuuid", "systemd-libs", "zlib-ng-compat"]
+zfs.requires."python3-pyzfs" = ["libnvpair3", "libzfs5", "python3", "python3-cffi"]
+zfs.requires."zfs" = ["bash", "glibc", "libblkid", "libnvpair3", "libuuid", "libuutil3", "libzfs5", "libzpool5", "openssl-libs", "python3", "systemd-libs"]
+zfs.requires."zfs-dracut" = ["bash"]
+zfs.requires."zfs-test" = ["zfs"]
+
+# zfs-kmod
+zfs-kmod.build = 1
+zfs-kmod.key = "5d8053ac698dfb79a81ba0272d28efaa67644070a1849e5eb3a70b8e739feb97"
+zfs-kmod.evr = "2.2.12-1.1"
+zfs-kmod.requires."kmod-zfs" = ["kernel-xcpng"]

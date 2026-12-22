@@ -185,6 +185,7 @@ version = 4
 "kmod" = "31-13.el10"
 "kpatch" = "0.9.10-20.el10"
 "krb5" = "1.21.3-11.el10_3.2"
+"ksh" = "1.0.10-12.el10"
 "langpacks" = "4.1-3.el10"
 "lcms2" = "2.16-6.el10"
 "lcov" = "2.0-5.el10_1"
@@ -311,6 +312,7 @@ version = 4
 "mailcap" = "2.1.54-8.el10"
 "make" = "4.4.1-9.el10"
 "man-db" = "2.12.0-10.el10"
+"man-pages" = "6.06-13.el10_2"
 "mc" = "4.8.31-3.el10"
 "mdadm" = "4.4-4.el10_3.2"
 "memtest86+" = "7.00-8.el10"
@@ -637,6 +639,7 @@ version = 4
 "Judy" = "1.0.5-38.el10 aarch64 aaba368c2e1709126ea60eb672dfcdd15ba9f57ad49567f53eb2144df9d19488 Judy"
 "LibRaw" = "0.21.3-1.el10_0 aarch64 0e1d43f0cc21aaa811029c363fa3aac75dbe9d5eb76b7538c7589ccf87662ad6 LibRaw"
 "SDL3" = "3.2.4-1.el10 aarch64 5943232f1ab6930ce55483d85b02bc406d72a3fe6f8e5e41e8b9acecf3b24001 SDL3"
+"acl" = "2.4.0-2.el10 aarch64 f27712974ec04d0244a01ce88be6518111142d7ec078e9238a9116c91efd76d1 acl"
 "acpica-tools" = "20240322-1.el10 aarch64 87de53ad38c7c9503c27510b381b14680a4c8a87634d048148f6a7997421c885 acpica-tools"
 "adobe-mappings-cmap" = "20230622-5.el10 noarch efb0594b06750f5e85693f8074f785671cf1c54689017d24b09bd1392f04201c adobe-mappings-cmap"
 "adobe-mappings-cmap-deprecated" = "20230622-5.el10 noarch 079ac0cfa475b1a1269d19172d486847e50e517ea6f20882947d8be7164aac4d adobe-mappings-cmap"
@@ -924,6 +927,7 @@ version = 4
 "kpatch-dnf" = "0.9.10_0.5-20.el10 noarch b1ef9f278ba293d58de28a6472c55b029a1de6bdd8f3590d42c2d4d0d81e2db1 kpatch"
 "krb5-devel" = "1.21.3-11.el10_3.2 aarch64 04d5ed9c1865622e449f0fed2ae89888b6da9ce4447af8bdf7b080b5ec9d4034 krb5"
 "krb5-libs" = "1.21.3-11.el10_3.2 aarch64 6433614f58b1caf973b89ddb25ae792d60b470c04b6561ac275eb67e9abd914b krb5"
+"ksh" = "3:1.0.10-12.el10 aarch64 3cf071fd0d02de4a48d65d8393c3a4fad38847a2f055b0135ac9825f730b92ec ksh"
 "lcms2" = "2.16-6.el10 aarch64 84cf956461037789157b9a20385b44ee9bcd9d80e37e739beaa3ca805e5dbb4c lcms2"
 "lcov" = "2.0-5.el10_1 noarch 80a35d87226c45767be7365a9f0bf76a1debf1c14c872831111aa265d66f2066 lcov"
 "ldns" = "1.8.3-18.el10_2.1 aarch64 82094e59548b876f97fc8f220aadda9ca8820f1a31886fc80efeaa29e3b57e12 ldns"
@@ -948,6 +952,7 @@ version = 4
 "libassuan" = "2.5.6-6.el10 aarch64 9bd7e3ee9cc2d9f7f287f1f852a1404b50843acb31f6957e92545b6497bd0bad libassuan"
 "libatomic" = "14.4.1-5.el10_3.alma.3 aarch64 11abd7699bb53a72854d783735c94ee315fbd9b04b9b755f088f306ead2090ac gcc"
 "libattr" = "2.6.0-2.el10 aarch64 ec2670f222579df85a0b15696e85dae87187e8af860e1b41b99cbc3f6c4e5b30 attr"
+"libattr-devel" = "2.6.0-2.el10 aarch64 78955f7790e2625f759c5c1c9b118599e1b1aacbe2736b1f9ae8471af360ad88 attr"
 "libbabeltrace" = "1.5.11-9.el10 aarch64 33f181198ec498c8126aa23caa58e5326a85da983463314e2f7b81bd827f0499 babeltrace"
 "libbasicobjects" = "0.1.1-58.el10 aarch64 250352d2e9d21454c8fa62b21f5bceb79e45113a3bb1bfa024af7d817e1262e0 ding-libs"
 "libblkid" = "2.40.2-24.el10_3.24 aarch64 bc3c8e2b95c16b0bac1b64d49ddea24341e7bf53c9d21e0a0446c9240261386e util-linux"
@@ -1093,6 +1098,7 @@ version = 4
 "libtheora" = "1:1.1.1-39.el10 aarch64 b2601286c65edae588f477418293a4665f941b9bb92166dd79000b6004b4e0ab libtheora"
 "libtiff" = "4.6.0-11.el10 aarch64 c2296e257dd6a266219c16b03a4cf85390c1a97034be93475b7db4cf6ebd4e20 libtiff"
 "libtirpc" = "1.3.5-1.el10 aarch64 7ce766b21df250e0aa5ba55a12b3da7046a02b5b89de75f5905da7c46e696804 libtirpc"
+"libtirpc-devel" = "1.3.5-1.el10 aarch64 17da10b5d34c090c744f958295b10c7357959ae0aed142f1f1e9a2a6825fc829 libtirpc"
 "libtool" = "2.4.7-13.el10 aarch64 45c679b073a0066c2d1ac65e1cdeb9b2b074f0400ead847a6c62e759a87b5cc5 libtool"
 "libtool-ltdl" = "2.4.7-13.el10 aarch64 a2f63650fdb2993401858ca6bcf4d0693bd52320389d8f60adf298bf8e9df1a6 libtool"
 "libtpms" = "0.9.6-11.el10_0 aarch64 60e410fe9550074aa3bc0e68fb022b100bf0ff4f871473d8a23267f91f8aa2f6 libtpms"
@@ -1152,6 +1158,7 @@ version = 4
 "mailcap" = "2.1.54-8.el10 noarch 0e6cccb4b9e61ea5384b81ed9cd4b45e862393effd979307105d84f9cd8acd26 mailcap"
 "make" = "1:4.4.1-9.el10 aarch64 9bb0bfca468d3bf7235efa7c79fe6734f1c7f875c3aa0e31e02f9fd5d09dfccb make"
 "man-db" = "2.12.0-10.el10 aarch64 a1376c34dee8d5535ef6874f90d0de33b8e6a7100474f636064875278e3a0b45 man-db"
+"man-pages" = "6.06-13.el10_2 noarch cea91657ee2618c1e3790ffda2533d3d943f838f14cc54ab0d14b4071663d4c3 man-pages"
 "mc" = "1:4.8.31-3.el10 aarch64 5415c86a0f2bc5ac1e4bb9520bec566b9a76075575da24c70962dfab12cae01b mc"
 "mdadm" = "4.4-4.el10_3.2 aarch64 dad0bfc71fb633ba247ec4e45bc8834dd74e8ad1297b37319116762c68c3d42e mdadm"
 "mercurial" = "6.8.1-2.el10_0 aarch64 048a63bca00d72e98bdca7a87f2f02151a29a5eac488a497701feffa3feb675f mercurial"
@@ -1631,6 +1638,7 @@ version = 4
 "Judy" = "1.0.5-38.el10 x86_64_v2 860fe7c6a748b945c37038454ff7fab7812c95306679e89a9b60b304c3bfe2dd Judy"
 "LibRaw" = "0.21.3-1.el10_0.alma_altarch x86_64_v2 28e3c929f1bfc4d2ee7dece9890c8f79849f0ac38c83ce17804066bf6f9a467e LibRaw"
 "SDL3" = "3.2.4-1.el10 x86_64_v2 3553c4b8bf6d7627c0885cfcb4efa668c54544d41695866e24579f2f4b7994ff SDL3"
+"acl" = "2.4.0-2.el10 x86_64_v2 8fad6443bfab384c8e353af1818c0d6708c3947948dcf6e3cb7ed733f0e0007a acl"
 "acpica-tools" = "20240322-1.el10 x86_64_v2 7f5bcf3a8fe0f0246b5a618f31f054c24297a5397d04722a27d35d224d7422ab acpica-tools"
 "adobe-mappings-cmap" = "20230622-5.el10 noarch efb0594b06750f5e85693f8074f785671cf1c54689017d24b09bd1392f04201c adobe-mappings-cmap"
 "adobe-mappings-cmap-deprecated" = "20230622-5.el10 noarch 079ac0cfa475b1a1269d19172d486847e50e517ea6f20882947d8be7164aac4d adobe-mappings-cmap"
@@ -1918,6 +1926,7 @@ version = 4
 "kpatch-dnf" = "0.9.10_0.5-20.el10 noarch b1ef9f278ba293d58de28a6472c55b029a1de6bdd8f3590d42c2d4d0d81e2db1 kpatch"
 "krb5-devel" = "1.21.3-11.el10_3.2 x86_64_v2 aece3f4c1db1042afb8998ffbf52646dde59b17897540e9258205cba72e00b6a krb5"
 "krb5-libs" = "1.21.3-11.el10_3.2 x86_64_v2 f7c9e7fc039bfd96a26239ffa654be9c4063d56b1108126590ffb99757686f18 krb5"
+"ksh" = "3:1.0.10-12.el10 x86_64_v2 c8bee29e7bc4dd79b03449d28a4813447f6919abbf98f3aebc468c372f7add1f ksh"
 "lcms2" = "2.16-6.el10 x86_64_v2 8b2f789aa79e8af5664cf061b649e57e664c7a629beef02e2a807fdd47ff0440 lcms2"
 "lcov" = "2.0-5.el10_1.alma_altarch noarch 32fa4de6c0849b8c30486ed645e025de215ea55f29140b92dc9baea8794d7889 lcov"
 "ldns" = "1.8.3-18.el10_2.1 x86_64_v2 54132f86ac2afad31d6c23a0256b23e3447dc295ba347fbaf724b7307212f63e ldns"
@@ -1940,6 +1949,7 @@ version = 4
 "libarchive" = "3.7.7-11.el10_2 x86_64_v2 92bbcc0e7db1aee3ab3b3364d50aa29cd55fcb51419a693455b63b01b650579d libarchive"
 "libassuan" = "2.5.6-6.el10 x86_64_v2 973a9407ad42671e06b77c224f71b136a214f3e7e490e2085834226e7ff135cd libassuan"
 "libattr" = "2.6.0-2.el10 x86_64_v2 eb843d7878e4f7cf34c6031a826a371ed7254ee05dff013198a10dedf04774ed attr"
+"libattr-devel" = "2.6.0-2.el10 x86_64_v2 8e5d19a15f393c7fef85f9db042d4e6323dec3e1993119262bce17bfbf5305c9 attr"
 "libbabeltrace" = "1.5.11-9.el10 x86_64_v2 9aa05d297ac2140ccd73c3fe4cd54546472a79616fe0c6b4c60a0ce0bcba2f5f babeltrace"
 "libbasicobjects" = "0.1.1-58.el10 x86_64_v2 e65c6957c022be2150e69e07066e42fcfa8fc85d119e14a49766b3152b77fda8 ding-libs"
 "libblkid" = "2.40.2-24.el10_3.24 x86_64_v2 a9b98ee5c744ed750cb79a8199433857814bc2f2a333c7ffa34806a491409c5f util-linux"
@@ -2084,6 +2094,7 @@ version = 4
 "libtheora" = "1:1.1.1-39.el10 x86_64_v2 d05a3efac62fd4a950e48afc3f63c0dbf0ef70a047ef286385ea6cb56e536c7d libtheora"
 "libtiff" = "4.6.0-11.el10 x86_64_v2 ef82d92e21ccd0d34e87224e71fca85b8bf00a51e9798ab118e3b2460ae87cf9 libtiff"
 "libtirpc" = "1.3.5-1.el10 x86_64_v2 9f2b051efd3d299bfe9fb2646d1fcc7ff7eac96a71bdb2e7b1c75f702e00371d libtirpc"
+"libtirpc-devel" = "1.3.5-1.el10 x86_64_v2 d5060ef88477266237e163472b42b9bbf7333eb5b9e528c143fa8525a1d1f3eb libtirpc"
 "libtool" = "2.4.7-13.el10 x86_64_v2 d85fee04e2c38f3ba2116df73eee1f472a37e9221bf5b22e645c8cd8dbfcb6bd libtool"
 "libtool-ltdl" = "2.4.7-13.el10 x86_64_v2 a1b3828d0be607e463eb8afe5e77e31a800133b641e7cdaffeb332a5dd47a670 libtool"
 "libtpms" = "0.9.6-11.el10_0 x86_64_v2 2a2609c94d85fb6857d4b2635db4b9f694adb51394f355d8adce8cccec322d4c libtpms"
@@ -2143,6 +2154,7 @@ version = 4
 "mailcap" = "2.1.54-8.el10 noarch 0e6cccb4b9e61ea5384b81ed9cd4b45e862393effd979307105d84f9cd8acd26 mailcap"
 "make" = "1:4.4.1-9.el10 x86_64_v2 6e1dce95ec84dd2f727abb78a936cbd754bd7ecc6c9ce63098c76f01a350121f make"
 "man-db" = "2.12.0-10.el10 x86_64_v2 60bc47bceade8e2a9431cadb3954e36b8526ed11d895613806d951a45987beba man-db"
+"man-pages" = "6.06-13.el10_2 noarch cea91657ee2618c1e3790ffda2533d3d943f838f14cc54ab0d14b4071663d4c3 man-pages"
 "mc" = "1:4.8.31-3.el10 x86_64_v2 94515aa9b364597d83742b048ff24dfc355bb6f678d2a25b9a417bab830d4f1a mc"
 "mdadm" = "4.4-4.el10_3.2 x86_64_v2 9ff37d59fca8030394effeb87bf702bb05b2e5938a1f9b77bb5cad3794b2c7a9 mdadm"
 "memtest86+" = "7.00-8.el10 x86_64_v2 7a9b57c0dd974319bc98478a1d868ea390985757dd4fbbca5312139a497cc84c memtest86+"
@@ -6544,6 +6556,101 @@ version = 4
     "tzdata",
     "xkeyboard-config",
 ]
+"zfs" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cmake-filesystem",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libattr-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libfdisk",
+    "libffi-devel",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libtirpc",
+    "libtirpc-devel",
+    "libuuid-devel",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "man-pages",
+    "mpdecimal",
+    "openssl-devel",
+    "python-rpm-macros",
+    "python-unversioned-command",
+    "python3",
+    "python3-cffi",
+    "python3-devel",
+    "python3-libs",
+    "python3-packaging",
+    "python3-pip",
+    "python3-pip-wheel",
+    "python3-ply",
+    "python3-pycparser",
+    "python3-rpm-generators",
+    "python3-rpm-macros",
+    "python3-setuptools",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
+    "xxhash-libs",
+    "zlib-ng-compat-devel",
+]
+"zfs-kmod" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cmake-filesystem",
+    "cpp",
+    "dwarves",
+    "elfutils-libelf-devel",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "libdwarves1",
+    "libmpc",
+    "libxcrypt-devel",
+    "libzstd-devel",
+    "make",
+    "mpdecimal",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "tzdata",
+    "xxhash-libs",
+    "zlib-ng-compat-devel",
+]
 
 [roots.aarch64]
 "biosdevname" = [
@@ -9806,6 +9913,107 @@ version = 4
     "zlib-ng-compat-devel",
     "zlib-ng-devel",
 ]
+"zfs" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cmake-filesystem",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-libs",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "device-mapper",
+    "device-mapper-libs",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "kernel-headers",
+    "kmod-libs",
+    "libaio",
+    "libaio-devel",
+    "libasan",
+    "libatomic",
+    "libattr-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libfdisk",
+    "libffi-devel",
+    "libmpc",
+    "libpwquality",
+    "libseccomp",
+    "libtirpc",
+    "libtirpc-devel",
+    "libubsan",
+    "libuuid-devel",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "make",
+    "man-pages",
+    "mpdecimal",
+    "openssl-devel",
+    "python-rpm-macros",
+    "python-unversioned-command",
+    "python3",
+    "python3-cffi",
+    "python3-devel",
+    "python3-libs",
+    "python3-packaging",
+    "python3-pip",
+    "python3-pip-wheel",
+    "python3-ply",
+    "python3-pycparser",
+    "python3-rpm-generators",
+    "python3-rpm-macros",
+    "python3-setuptools",
+    "rpm-plugin-syslog",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "tzdata",
+    "xkeyboard-config",
+    "xxhash-libs",
+    "zlib-ng-compat-devel",
+]
+"zfs-kmod" = [
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "ccache",
+    "cmake-filesystem",
+    "cpp",
+    "dwarves",
+    "elfutils-libelf-devel",
+    "expat",
+    "fmt",
+    "gcc",
+    "gcc-plugin-annobin",
+    "gdbm-libs",
+    "glibc-devel",
+    "hiredis",
+    "libasan",
+    "libatomic",
+    "libdwarves1",
+    "libmpc",
+    "libubsan",
+    "libxcrypt-devel",
+    "libzstd-devel",
+    "make",
+    "mpdecimal",
+    "python-unversioned-command",
+    "python3",
+    "python3-libs",
+    "python3-pip-wheel",
+    "tzdata",
+    "xxhash-libs",
+    "zlib-ng-compat-devel",
+]
 
 [image]  # the upstream binary packages of the build environment image
 "aarch64" = [
@@ -10449,6 +10657,7 @@ version = 4
 "aarch64" = [
     "Judy",
     "SDL3",
+    "acl",
     "acpica-tools",
     "almalinux-gpg-keys",
     "alternatives",
@@ -10637,6 +10846,7 @@ version = 4
     "kpartx",
     "kpatch",
     "krb5-libs",
+    "ksh",
     "ldns",
     "ledmon",
     "less",
@@ -11065,6 +11275,7 @@ version = 4
 "x86_64_v2" = [
     "Judy",
     "SDL3",
+    "acl",
     "acpica-tools",
     "almalinux-gpg-keys",
     "alternatives",
@@ -11253,6 +11464,7 @@ version = 4
     "kpartx",
     "kpatch",
     "krb5-libs",
+    "ksh",
     "ldns",
     "ledmon",
     "less",
