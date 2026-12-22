@@ -124,7 +124,8 @@ Requires: xsconsole
 
 # XAPI stack dependencies (most should instead be Req'd by other packages)
 Requires: e2fsprogs
-Requires: fcoe-utils
+# used by xs-fcoe (not functional today) and pulls lldpad
+#Requires: fcoe-utils
 Requires: nfs-utils
 Requires: samba-client
 Requires: samba-winbind-clients
@@ -197,6 +198,7 @@ fi
 %changelog
 * Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-10
 - Require microcode_ctl, tar and hostname
+- Stop requiring fcoe-utils, as xs-fcoe is disabled
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9
 - Merge the master of xcp-ng-rpms, as the bitbake prototype has it: require xenserver-status-report, file, nano,
