@@ -148,16 +148,31 @@
 %bcond_with pypkg
 %endif
 
+# only the client is built by default: --with server also builds the servers, with their conditions above
+%bcond_with server
+%if %{without server}
+%undefine with_ceph_test_package
+%undefine with_tcmalloc
+%undefine with_rbd_rwl_cache
+%undefine with_system_pmdk
+%undefine with_selinux
+%undefine with_amqp_endpoint
+%undefine with_kafka_endpoint
+%undefine with_ocf
+%undefine with_lua_packages
+%undefine with_crimson
+%undefine with_jaeger
+%undefine with_cephfs_shell
+%undefine with_system_arrow
+%undefine with_system_utf8proc
+%undefine with_system_qat
+%endif
+
 %{!?_udevrulesdir: %global _udevrulesdir /lib/udev/rules.d}
 %{!?tmpfiles_create: %global tmpfiles_create systemd-tmpfiles --create}
-%{!?python3_version_nodots: %global python3_version_nodots 3}
-%{!?python3_version: %global python3_version 3}
-
-%if ! 0%{?suse_version}
-# use multi-threaded xz compression: xz level 7 using ncpus threads
-%global _source_payload w7T%{_smp_build_ncpus}.xzdio
-%global _binary_payload w7T%{_smp_build_ncpus}.xzdio
-%endif
+%{!?python3_version_nodots: %global python3_version_nodots 312}
+# the version of AlmaLinux 10, for the names of the packages to be the same when its macros are missing
+%{!?python3_version: %global python3_version 3.12}
 
 %define smp_limit_mem_per_job() %( \
   kb_per_job=%1 \
@@ -201,7 +216,7 @@ fi
 #################################################################################
 Name:		ceph
 Version:	21.2.1
-Release:	1%{?dist}
+Release:	1.1%{?dist}
 %if 0%{?fedora} || 0%{?rhel}
 Epoch:		2
 %endif
@@ -233,6 +248,7 @@ Patch:		0043_src_common_crc32c_ppc_asm.S.patch
 Patch:		0053-src-test-neorados-common_tests.h.patch
 Patch:		0065-src-os-memstore-CMakelists.txt.patch
 Patch:		0067-src-os-CMakeLists.txt.patch
+Patch1000:	1000-cmake-add-WITH_SERVER-to-only-build-the-clients.patch
 
 # ceph 14.0.1 does not support 32-bit architectures, bugs #1727788, #1727787
 ExcludeArch:	i686 armv7hl
@@ -260,7 +276,9 @@ BuildRequires:	selinux-policy-devel
 BuildRequires:	gperf
 BuildRequires:	cmake > 3.5
 BuildRequires:	pkgconfig(fuse3)
+%if %{with server}
 BuildRequires:	pkgconfig(grpc++)
+%endif
 %if 0%{with ld_mold}
 BuildRequires:  mold
 %endif
@@ -289,12 +307,16 @@ BuildRequires:	pkgconfig(libudev)
 BuildRequires:	pkgconfig(nss)
 BuildRequires:	pkgconfig(libkeyutils)
 BuildRequires:	pkgconfig(openssl)
+%if %{with server}
 BuildRequires:	pkgconfig(ldap)
+%endif
 BuildRequires:	pkgconfig(libibverbs)
 BuildRequires:	pkgconfig(librdmacm)
 BuildRequires:	pkgconfig(liblz4) >= 1.7
 BuildRequires:	pkgconfig(libnl-3.0)
+%if %{with server}
 BuildRequires:	pkgconfig(liboath)
+%endif
 BuildRequires:	libtool
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	make
@@ -322,7 +344,9 @@ BuildRequires:	xfsprogs-devel
 BuildRequires:	xmlstarlet
 BuildRequires:	nasm
 BuildRequires:	pkgconfig(lua)
+%if %{with server}
 BuildRequires:	pkgconfig(lmdb)
+%endif
 %if 0%{with crimson} || 0%{with jaeger}
 BuildRequires:	pkgconfig(yaml-cpp) >= 0.6
 %endif
@@ -349,12 +373,14 @@ BuildRequires:	socat
 BuildRequires:	python3dist(asyncssh)
 BuildRequires:	python3dist(natsort)
 %endif
+%if %{with server}
 %if 0%{?suse_version}
 BuildRequires:	libthrift-devel >= 0.13.0
 %else
 BuildRequires:	thrift-devel >= 0.13.0
 %endif
 BuildRequires:	pkgconfig(re2)
+%endif
 %if 0%{with jaeger}
 BuildRequires:	bison
 BuildRequires:	flex
@@ -479,8 +505,10 @@ BuildRequires:	libnuma-devel
 %endif
 %endif
 BuildRequires:	python-rpm-macros
+%if %{with server}
 # Catch2 v3 is catch in Fedora and EPEL. Crazy
 BuildRequires:	catch-devel
+%endif
 
 %description
 Ceph is a massively scalable, open-source, distributed storage system that runs
@@ -490,6 +518,7 @@ on commodity hardware and delivers object, block and file system storage.
 #################################################################################
 # subpackages
 #################################################################################
+%if %{with server}
 %package base
 Summary:	Ceph Base Package
 %if 0%{?suse_version}
@@ -555,6 +584,7 @@ Requires:	python3dist(pyyaml)
 %description -n cephadm
 Utility to bootstrap a Ceph cluster and manage Ceph daemons deployed
 with systemd and podman.
+%endif
 
 %package common
 Summary:	Ceph Common
@@ -567,7 +597,9 @@ Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_version}-rados = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_version}-rbd = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_version}-cephfs = %{_epoch_prefix}%{version}-%{release}
+%if %{with server}
 Requires:	python%{python3_version}-rgw = %{_epoch_prefix}%{version}-%{release}
+%endif
 Requires:	python%{python3_version}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_version}-ceph-common = %{_epoch_prefix}%{version}-%{release}
 Requires:	python3dist(prettytable)
@@ -582,6 +614,7 @@ Requires(pre):	pwdutils
 Common utilities to mount and interact with a ceph storage cluster.
 Comprised of files that are common to Ceph clients and servers.
 
+%if %{with server}
 %package mds
 Summary:	Ceph Metadata Server Daemon
 %if 0%{?suse_version}
@@ -1048,6 +1081,7 @@ Obsoletes:      ceph-mgr-modules-core < %{_epoch_prefix}%{version}-%{release}
 %description mgr-test-orchestrator
 ceph-mgr-test-orchestrator is a ceph-mgr module used for testing the
 orchestrator framework.
+%endif
 
 %package fuse
 Summary:	Ceph fuse-based client
@@ -1059,6 +1093,7 @@ Requires:	python%{python3_version}
 %description fuse
 FUSE based client for Ceph distributed network file system
 
+%if %{with server}
 %package -n cephfs-mirror
 Summary:	Ceph daemon for mirroring CephFS snapshots
 %if 0%{?suse_version}
@@ -1078,6 +1113,7 @@ Group:		System/Filesystems
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 %description -n ceph-exporter
 Daemon for exposing perf counters as Prometheus metrics
+%endif
 
 %package -n rbd-fuse
 Summary:	Ceph fuse-based client
@@ -1089,6 +1125,7 @@ Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 %description -n rbd-fuse
 FUSE based client to map Ceph rbd images to files
 
+%if %{with server}
 %package -n rbd-mirror
 Summary:	Ceph daemon for mirroring RBD images
 %if 0%{?suse_version}
@@ -1110,6 +1147,7 @@ Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %description immutable-object-cache
 Daemon for immutable object cache.
+%endif
 
 %package -n rbd-nbd
 Summary:	Ceph RBD client base on NBD
@@ -1121,6 +1159,7 @@ Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 %description -n rbd-nbd
 NBD based client to map Ceph rbd images to local device
 
+%if %{with server}
 %package radosgw
 Summary:	Rados REST gateway
 %if 0%{?suse_version}
@@ -1244,6 +1283,7 @@ Requires:	python%{python3_version}-ceph-common = %{_epoch_prefix}%{version}-%{re
 This package contains a tool to deploy OSD with different devices like
 lvm or physical disks, and trying to follow a predictable, and robust
 way of preparing, activating, and starting the deployed OSD.
+%endif
 
 %package -n librados2
 Summary:	RADOS distributed object store client library
@@ -1283,6 +1323,7 @@ Requires:	librados-devel = %{_epoch_prefix}%{version}-%{release}
 This package contains C++ libraries and headers needed to develop programs
 that use RADOS object store.
 
+%if %{with server}
 %package -n librgw2
 Summary:	RADOS gateway client library
 %if 0%{?suse_version}
@@ -1319,6 +1360,7 @@ Obsoletes:	python-rgw < %{_epoch_prefix}%{version}-%{release}
 %description -n python%{python3_version}-rgw
 This package contains Python 3 libraries for interacting with Ceph RADOS
 gateway.
+%endif
 
 %package -n python%{python3_version}-rados
 Summary:	Python 3 libraries for the RADOS object store
@@ -1334,6 +1376,7 @@ Obsoletes:	python-rados < %{_epoch_prefix}%{version}-%{release}
 This package contains Python 3 libraries for interacting with Ceph RADOS
 object store.
 
+%if %{with server}
 %package -n libcephsqlite
 Summary:	SQLite3 VFS for Ceph
 %if 0%{?suse_version}
@@ -1359,6 +1402,7 @@ Obsoletes:	libcephsqlite-devel < %{_epoch_prefix}%{version}-%{release}
 %description -n libcephsqlite-devel
 A SQLite3 VFS for storing and manipulating databases stored on Ceph's RADOS
 distributed object store.
+%endif
 
 %if 0%{with libradosstriper}
 %package -n libradosstriper1
@@ -1519,7 +1563,9 @@ Summary:	Python 3 utility libraries for Ceph
 Requires:	python3dist(pyyaml)
 %if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %if %{with pypkg}
+%if %{with server}
 Recommends:	python3-ceph-smb-ctl
+%endif
 %endif
 %endif
 %if 0%{?suse_version}
@@ -1530,6 +1576,7 @@ Group:		Development/Libraries/Python
 This package contains data structures, classes and functions used by Ceph.
 It also contains utilities used for the cephadm orchestrator.
 
+%if %{with server}
 %if 0%{with cephfs_shell}
 %package -n cephfs-shell
 Summary:	Interactive shell for Ceph file system
@@ -1679,12 +1726,13 @@ This package provides a tool to interact with Ceph's SMB Service Remote-Control
 gRPC API as a client.
 %endif
 %dnl end package python%{python3_version}-ceph-smb-ctl
+%endif
 
 #################################################################################
 # common
 #################################################################################
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name} -C
 
 %build
 
@@ -1834,6 +1882,21 @@ env | sort
 %ifarch aarch64
     -DWITH_UADK:BOOL=OFF \
 %endif
+%if %{without server}
+    -DWITH_SERVER:BOOL=OFF \
+    -DWITH_CEPHFS:BOOL=OFF \
+    -DWITH_MGR:BOOL=OFF \
+    -DWITH_RADOSGW:BOOL=OFF \
+    -DWITH_CEPHADM:BOOL=OFF \
+    -DWITH_LIBCEPHSQLITE:BOOL=OFF \
+    -DWITH_NVMEOF_GATEWAY_MONITOR_CLIENT:BOOL=OFF \
+    -DWITH_OPENLDAP:BOOL=OFF \
+    -DWITH_QATLIB:BOOL=OFF \
+    -DWITH_QATZIP:BOOL=OFF \
+    -DWITH_CATCH2:BOOL=OFF \
+    -DWITH_GRAFANA:BOOL=OFF \
+    -DALLOCATOR=libc \
+%endif
 %if 0%{with cephadm_bundling}
 %if 0%{with cephadm_pip_deps}
     -DCEPHADM_BUNDLED_DEPENDENCIES=pip
@@ -1852,7 +1915,7 @@ cat ./%{__cmake_builddir}/CMakeFiles/CMakeError.log
 export VERBOSE=1
 export V=1
 export GCC_COLORS=
-%cmake_build -j8
+%cmake_build
 
 %if 0%{with make_check}
 %check
@@ -1866,10 +1929,12 @@ export GCC_COLORS=
 # we have dropped sysvinit bits
 rm -f %{buildroot}/%{_sysconfdir}/init.d/ceph
 
+%if %{with server}
 %if 0%{with crimson}
 mv %{buildroot}%{_bindir}/crimson-osd %{buildroot}%{_bindir}/ceph-osd-crimson
 %endif
 mv %{buildroot}%{_bindir}/ceph-osd %{buildroot}%{_bindir}/ceph-osd-classic
+%endif
 
 install -m 0644 -D src/etc-rbdmap %{buildroot}%{_sysconfdir}/ceph/rbdmap
 %if 0%{?fedora} || 0%{?rhel}
@@ -1933,6 +1998,7 @@ mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-mgr
 mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-rbd
 mkdir -p %{buildroot}%{_localstatedir}/lib/ceph/bootstrap-rbd-mirror
 
+%if %{with server}
 # prometheus alerts
 install -m 644 -D monitoring/ceph-mixin/prometheus_alerts.yml %{buildroot}/etc/prometheus/ceph/ceph_default_alerts.yml
 
@@ -1941,6 +2007,21 @@ install -m 644 -D monitoring/ceph-mixin/dashboards_out/* %{buildroot}/etc/grafan
 
 # SNMP MIB
 install -m 644 -D -t %{buildroot}%{_datadir}/snmp/mibs monitoring/snmp/CEPH-MIB.txt
+%endif
+
+%if %{without server}
+# what is installed whatever the options, and belongs to the packages of the servers
+rm -r %{buildroot}%{_bindir}/ceph-{clsinfo,crash,diff-sorted,run,smb-ctl} %{buildroot}%{_sbindir}/ceph-create-keys \
+    %{buildroot}%{_libexecdir}/ceph %{buildroot}%{_presetdir} %{buildroot}%{_sysctldir} \
+    %{buildroot}%{_sysconfdir}/{logrotate.d,sudoers.d,sysconfig} %{buildroot}%{_sysusersdir}/cephadm.conf \
+    %{buildroot}%{_sharedstatedir}/cephadm %{buildroot}%{_includedir}/{rados/objclass.h,libcephsqlite.h}
+rm -f %{buildroot}%{_libdir}/lib{os,osd,mgr_op,rgw_op,rgw_rados}_tp.so*
+find %{buildroot}%{_unitdir} -type f ! -name 'ceph-fuse*' ! -name rbdmap.service -delete
+find %{buildroot}%{_mandir}/man8 -type f ! -name 'ceph.8*' ! -name 'ceph-authtool.8*' ! -name 'ceph-conf.8*' \
+    ! -name 'ceph-fuse.8*' ! -name 'ceph-post-file.8*' ! -name 'ceph-rbdnamer.8*' \
+    ! -name 'ceph-syn.8*' ! -name 'librados-config.8*' ! -name 'mount.*' ! -name 'rados.8*' ! -name 'rbd*' -delete
+rm -f %{buildroot}%{_mandir}/man8/rbd-mirror.8*
+%endif
 
 %if 0%{?suse_version}
 # create __pycache__ directories and their contents
@@ -1952,6 +2033,7 @@ install -m 644 -D -t %{buildroot}%{_datadir}/snmp/mibs monitoring/snmp/CEPH-MIB.
 #################################################################################
 # files and systemd scriptlets
 #################################################################################
+%if %{with server}
 %files
 
 %files base
@@ -2056,6 +2138,7 @@ exit 0
 %attr(0700,cephadm,cephadm) %dir %{_sharedstatedir}/cephadm/.ssh
 %config(noreplace) %attr(0600,cephadm,cephadm) %{_sharedstatedir}/cephadm/.ssh/authorized_keys
 %{_sysusersdir}/cephadm.conf
+%endif
 
 %files common
 %dir %{_docdir}/ceph
@@ -2064,27 +2147,37 @@ exit 0
 %{_bindir}/ceph
 %{_bindir}/ceph-authtool
 %{_bindir}/ceph-conf
+%if %{with server}
 %{_bindir}/ceph-dencoder
+%endif
+%if %{with server}
 %{_bindir}/ceph-diff-sorted
+%endif
 %{_bindir}/ceph-rbdnamer
 %{_bindir}/ceph-syn
+%if %{with server}
 %{_bindir}/cephfs-data-scan
 %{_bindir}/cephfs-journal-tool
 %{_bindir}/cephfs-table-tool
 %{_bindir}/cephfs-tool
 %{_bindir}/crushdiff
+%endif
 %{_bindir}/rados
+%if %{with server}
 %{_bindir}/radosgw-admin
+%endif
 %{_bindir}/rbd
 %{_bindir}/rbd-replay
 %{_bindir}/rbd-replay-many
 %{_bindir}/rbdmap
+%if %{with server}
 %{_bindir}/rgw-gap-list
 %{_bindir}/rgw-gap-list-comparator
 %{_bindir}/rgw-orphan-list
 %{_bindir}/rgw-policy-check
 %{_bindir}/rgw-policy-test
 %{_bindir}/rgw-restore-bucket-index
+%endif
 %{_sbindir}/mount.ceph
 %if 0%{?suse_version} && !0%{?usrmerged}
 /sbin/mount.ceph
@@ -2093,32 +2186,44 @@ exit 0
 %{_bindir}/rbd-replay-prep
 %endif
 %{_bindir}/ceph-post-file
+%if %{with server}
 %dir %{_libdir}/ceph/denc
 %{_libdir}/ceph/denc/denc-mod-*.so
+%endif
 %{_tmpfilesdir}/ceph-common.conf
 %{_mandir}/man8/ceph-authtool.8*
 %{_mandir}/man8/ceph-conf.8*
+%if %{with server}
 %{_mandir}/man8/ceph-dencoder.8*
+%endif
+%if %{with server}
 %{_mandir}/man8/ceph-diff-sorted.8*
+%endif
 %{_mandir}/man8/ceph-rbdnamer.8*
 %{_mandir}/man8/ceph-syn.8*
 %{_mandir}/man8/ceph-post-file.8*
 %{_mandir}/man8/ceph.8*
+%if %{with server}
 %{_mandir}/man8/crushdiff.8*
+%endif
 %{_mandir}/man8/mount.ceph.8*
 %{_mandir}/man8/rados.8*
+%if %{with server}
 %{_mandir}/man8/radosgw-admin.8*
+%endif
 %{_mandir}/man8/rbd.8*
 %{_mandir}/man8/rbdmap.8*
 %{_mandir}/man8/rbd-replay.8*
 %{_mandir}/man8/rbd-replay-many.8*
 %{_mandir}/man8/rbd-replay-prep.8*
+%if %{with server}
 %{_mandir}/man8/rgw-orphan-list.8*
 %{_mandir}/man8/rgw-gap-list.8*
 %{_mandir}/man8/rgw-restore-bucket-index.8*
 %{_mandir}/man8/rgw-policy-check.8*
 %{_mandir}/man8/rgw-policy-test.8*
 %{_mandir}/man8/rgw-restore-bucket-index.8*
+%endif
 %dir %{_datadir}/ceph/
 %{_datadir}/ceph/known_hosts_drop.ceph.com
 %{_datadir}/ceph/id_rsa_drop.ceph.com
@@ -2127,7 +2232,9 @@ exit 0
 %config %{_sysconfdir}/bash_completion.d/ceph
 %config %{_sysconfdir}/bash_completion.d/rados
 %config %{_sysconfdir}/bash_completion.d/rbd
+%if %{with server}
 %config %{_sysconfdir}/bash_completion.d/radosgw-admin
+%endif
 %config(noreplace) %{_sysconfdir}/ceph/rbdmap
 %{_unitdir}/rbdmap.service
 %dir %{_udevrulesdir}
@@ -2163,6 +2270,7 @@ exit 0
 %post common
 %tmpfiles_create %{_tmpfilesdir}/ceph-common.conf
 
+%if %{with server}
 %files mds
 %{_bindir}/ceph-mds
 %{_mandir}/man8/ceph-mds.8*
@@ -2436,6 +2544,7 @@ fi
 
 %files mon-client-nvmeof
 %{_bindir}/ceph-nvmeof-monitor-client
+%endif
 
 %files fuse
 %{_bindir}/ceph-fuse
@@ -2445,6 +2554,7 @@ fi
 %{_unitdir}/ceph-fuse@.service
 %{_unitdir}/ceph-fuse.target
 
+%if %{with server}
 %files -n cephfs-mirror
 %{_bindir}/cephfs-mirror
 %{_mandir}/man8/cephfs-mirror.8*
@@ -2489,11 +2599,13 @@ fi
 %files exporter
 %{_bindir}/ceph-exporter
 %{_unitdir}/ceph-exporter@.service
+%endif
 
 %files -n rbd-fuse
 %{_bindir}/rbd-fuse
 %{_mandir}/man8/rbd-fuse.8*
 
+%if %{with server}
 %files -n rbd-mirror
 %{_bindir}/rbd-mirror
 %{_mandir}/man8/rbd-mirror.8*
@@ -2575,6 +2687,7 @@ if [ $1 -ge 1 ] ; then
     /usr/bin/systemctl try-restart ceph-immutable-object-cache@.service > /dev/null 2>&1 || :
   fi
 fi
+%endif
 
 %files -n rbd-nbd
 %{_bindir}/rbd-nbd
@@ -2582,6 +2695,7 @@ fi
 %dir %{_libexecdir}/rbd-nbd
 %{_libexecdir}/rbd-nbd/rbd-nbd_quiesce
 
+%if %{with server}
 %files radosgw
 %{_bindir}/radosgw
 %{_bindir}/radosgw-token
@@ -2755,6 +2869,7 @@ fi
 %attr(0755,-,-) %{_prefix}/lib/ocf/resource.d/ceph/rbd
 
 %endif
+%endif
 
 %files -n librados2
 %{_libdir}/librados.so.*
@@ -2797,6 +2912,7 @@ fi
 %{python3_sitearch}/rados.cpython*.so
 %{python3_sitearch}/rados-*.dist-info
 
+%if %{with server}
 %files -n libcephsqlite
 %{_libdir}/libcephsqlite.so
 
@@ -2806,6 +2922,7 @@ fi
 
 %files -n libcephsqlite-devel
 %{_includedir}/libcephsqlite.h
+%endif
 
 %if 0%{with libradosstriper}
 %files -n libradosstriper1
@@ -2844,6 +2961,7 @@ fi
 %{_libdir}/librbd_tp.so
 %endif
 
+%if %{with server}
 %files -n librgw2
 %{_libdir}/librgw.so.*
 %if %{with lttng}
@@ -2868,6 +2986,7 @@ fi
 %files -n python%{python3_version}-rgw
 %{python3_sitearch}/rgw.cpython*.so
 %{python3_sitearch}/rgw-*.dist-info
+%endif
 
 %files -n python%{python3_version}-rbd
 %{python3_sitearch}/rbd.cpython*.so
@@ -2918,6 +3037,7 @@ fi
 %{python3_sitelib}/ceph
 %{python3_sitelib}/ceph-*.%{?with_pypkg:dist}%{!?with_pypkg:egg}-info
 
+%if %{with server}
 %if 0%{with cephfs_shell}
 %files -n cephfs-shell
 %{python3_sitelib}/cephfs_shell-*.egg-info
@@ -3117,8 +3237,14 @@ exit 0
 %files -n python%{python3_version}-ceph-smb-ctl
 %{_bindir}/ceph-smb-ctl
 %endif
+%endif
 
 %changelog
+* Wed Dec 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:21.2.1-1.1
+- Only build the client, unless --with server is given
+- Unpack the sources in a directory without the version, for the compiler cache
+- Use the compression of the distribution for the packages
+
 * Wed Dec 16 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.1-1
 - ceph-21.2.1 GA
 
