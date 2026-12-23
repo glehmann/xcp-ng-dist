@@ -28,7 +28,10 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     name: build (${{ matrix.arch }})
-    if: vars.XCRAFT_ROLE == 'public' || (vars.XCRAFT_ROLE == 'private' && startsWith(github.base_ref, 'embargo/'))
+    # not those of the import branches, which have no lock: the branch merging one is built instead
+    if: >-
+      !startsWith(github.head_ref, 'import/')
+      && (vars.XCRAFT_ROLE == 'public' || (vars.XCRAFT_ROLE == 'private' && startsWith(github.base_ref, 'embargo/')))
     runs-on: ${{ matrix.runner }}
     permissions:
       # the runs of the pull request, which number its builds

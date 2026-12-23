@@ -1,7 +1,10 @@
 name: Checks
 
-# on the pushes of the repository; those of the forks' pull requests are checked by their builds, see pull-request.yml
-on: push
+# on the pushes of the repository; those of the forks' pull requests are checked by their builds, see pull-request.yml;
+# not on the import branches, which hold the history of the imported packages, without the lock
+on:
+  push:
+    branches-ignore: ["import/**"]
 
 permissions: {}
 
