@@ -1,0 +1,60 @@
+From 11a17ba79b39add6a0ce9778398da5dbb81c6b1d Mon Sep 17 00:00:00 2001
+From: Ilya Dryomov <idryomov@redhat.com>
+Date: Thu, 12 Mar 2026 12:34:02 +0100
+Subject: [PATCH] libceph: Remove unused ceph_crypto_key_encode
+
+JIRA: https://issues.redhat.com/browse/RHEL-155461
+
+commit 3e0f59f09e3f319b6652e5b4523fe02d965515a5
+Author: Dr. David Alan Gilbert <linux@treblig.org>
+Date:   Sun Oct 6 02:19:55 2024 +0100
+
+    libceph: Remove unused ceph_crypto_key_encode
+
+    ceph_crypto_key_encode() was added in 2010's commit
+    8b6e4f2d8b21 ("ceph: aes crypto and base64 encode/decode helpers")
+
+    but has remained unused (the decode is used).
+
+    Remove it.
+
+    Signed-off-by: Dr. David Alan Gilbert <linux@treblig.org>
+    Reviewed-by: Ilya Dryomov <idryomov@gmail.com>
+    Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+
+Signed-off-by: Ilya Dryomov <idryomov@redhat.com>
+---
+
+diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
+--- a/net/ceph/crypto.c
++++ b/net/ceph/crypto.c
+@@ -71,18 +71,6 @@ int ceph_crypto_key_clone(struct ceph_cr
+ 	return set_secret(dst, src->key);
+ }
+ 
+-int ceph_crypto_key_encode(struct ceph_crypto_key *key, void **p, void *end)
+-{
+-	if (*p + sizeof(u16) + sizeof(key->created) +
+-	    sizeof(u16) + key->len > end)
+-		return -ERANGE;
+-	ceph_encode_16(p, key->type);
+-	ceph_encode_copy(p, &key->created, sizeof(key->created));
+-	ceph_encode_16(p, key->len);
+-	ceph_encode_copy(p, key->key, key->len);
+-	return 0;
+-}
+-
+ int ceph_crypto_key_decode(struct ceph_crypto_key *key, void **p, void *end)
+ {
+ 	int ret;
+diff --git a/net/ceph/crypto.h b/net/ceph/crypto.h
+--- a/net/ceph/crypto.h
++++ b/net/ceph/crypto.h
+@@ -21,7 +21,6 @@ struct ceph_crypto_key {
+ 
+ int ceph_crypto_key_clone(struct ceph_crypto_key *dst,
+ 			  const struct ceph_crypto_key *src);
+-int ceph_crypto_key_encode(struct ceph_crypto_key *key, void **p, void *end);
+ int ceph_crypto_key_decode(struct ceph_crypto_key *key, void **p, void *end);
+ int ceph_crypto_key_unarmor(struct ceph_crypto_key *key, const char *in);
+ void ceph_crypto_key_destroy(struct ceph_crypto_key *key);
