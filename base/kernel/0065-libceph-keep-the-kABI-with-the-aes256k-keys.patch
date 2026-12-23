@@ -1,0 +1,39 @@
+From: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+Date: Wed, 23 Dec 2026 12:00:00 +0100
+Subject: [PATCH] libceph: keep the kABI with the aes256k keys
+
+The support of the aes256k keys changes struct ceph_crypto_key, so the
+checksums of the 24 exported symbols of libceph which reach it changed.
+
+The structure is defined in a private header of libceph, and the other
+modules only have pointers to it. Hide its new members from genksyms, so
+that the checksums stay the same.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+
+diff --git a/net/ceph/crypto.h b/net/ceph/crypto.h
+--- a/net/ceph/crypto.h
++++ b/net/ceph/crypto.h
+@@ -18,6 +18,13 @@ struct ceph_crypto_key {
+ 	int len;
+ 	void *key;
+ 
++#ifdef __GENKSYMS__
++	/*
++	 * The other modules only have pointers to this structure: keep it as
++	 * it was for the checksums of the symbols, for the kABI.
++	 */
++	struct crypto_sync_skcipher *tfm;
++#else
+ 	union {
+ 		struct crypto_sync_skcipher *aes_tfm;
+ 		struct {
+@@ -26,6 +33,7 @@ struct ceph_crypto_key {
+ 			struct crypto_aead *krb5_tfms[3];
+ 		};
+ 	};
++#endif
+ };
+ 
+ int ceph_crypto_key_prepare(struct ceph_crypto_key *key,

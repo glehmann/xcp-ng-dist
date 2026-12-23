@@ -1,0 +1,248 @@
+From 85aaacf355191dcfc7f935c9c058b92bf42fcc52 Mon Sep 17 00:00:00 2001
+From: Ilya Dryomov <idryomov@redhat.com>
+Date: Thu, 12 Mar 2026 12:34:24 +0100
+Subject: [PATCH] libceph: adapt ceph_x_challenge_blob hashing and msgr1
+ message signing
+
+JIRA: https://issues.redhat.com/browse/RHEL-155461
+Conflicts:
+- HMAC-SHA256 library functions (hmac_sha256_preparekey(),
+  hmac_sha256(), etc) aren't in RHEL, reverted to crypto_shash
+
+commit 8356b4b1103b8c970648c94bab724aa30e42d869
+Author: Ilya Dryomov <idryomov@gmail.com>
+Date:   Sat Jul 12 17:11:55 2025 +0200
+
+    libceph: adapt ceph_x_challenge_blob hashing and msgr1 message signing
+
+    The existing approach where ceph_x_challenge_blob is encrypted with the
+    client's secret key and then the digest derived from the ciphertext is
+    used for the test doesn't work with CEPH_CRYPTO_AES256KRB5 because the
+    confounder randomizes the ciphertext: the client and the server get two
+    different ciphertexts and therefore two different digests.
+
+    msgr1 signatures are affected the same way: a digest derived from the
+    ciphertext for the message's "sigblock" is what becomes a signature and
+    the two sides disagree on the expected value.
+
+    For CEPH_CRYPTO_AES256KRB5 (and potential future encryption schemes),
+    switch to HMAC-SHA256 function keyed in the same way as the existing
+    encryption.  For CEPH_CRYPTO_AES, everything is preserved as is.
+
+    Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+
+Signed-off-by: Ilya Dryomov <idryomov@redhat.com>
+---
+
+diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
+--- a/net/ceph/auth_x.c
++++ b/net/ceph/auth_x.c
+@@ -553,8 +553,7 @@ static int ceph_x_build_request(struct c
+ 	if (need & CEPH_ENTITY_TYPE_AUTH) {
+ 		struct ceph_x_authenticate *auth = (void *)(head + 1);
+ 		void *enc_buf = xi->auth_authorizer.enc_buf;
+-		struct ceph_x_challenge_blob *blob = enc_buf +
+-					     ceph_x_encrypt_offset(&xi->secret);
++		struct ceph_x_challenge_blob *blob;
+ 		u64 *u;
+ 
+ 		p = auth + 1;
+@@ -564,15 +563,32 @@ static int ceph_x_build_request(struct c
+ 		dout(" get_auth_session_key\n");
+ 		head->op = cpu_to_le16(CEPHX_GET_AUTH_SESSION_KEY);
+ 
+-		/* encrypt and hash */
++		if (xi->secret.type == CEPH_CRYPTO_AES) {
++			blob = enc_buf + ceph_x_encrypt_offset(&xi->secret);
++		} else {
++			BUILD_BUG_ON(SHA256_DIGEST_SIZE + sizeof(*blob) >
++				     CEPHX_AU_ENC_BUF_LEN);
++			blob = enc_buf + SHA256_DIGEST_SIZE;
++		}
++
+ 		get_random_bytes(&auth->client_challenge, sizeof(u64));
+ 		blob->client_challenge = auth->client_challenge;
+ 		blob->server_challenge = cpu_to_le64(xi->server_challenge);
+-		ret = ceph_x_encrypt(&xi->secret, 0 /* dummy */,
+-				     enc_buf, CEPHX_AU_ENC_BUF_LEN,
+-				     sizeof(*blob));
+-		if (ret < 0)
+-			return ret;
++
++		if (xi->secret.type == CEPH_CRYPTO_AES) {
++			ret = ceph_x_encrypt(&xi->secret, 0 /* dummy */,
++					     enc_buf, CEPHX_AU_ENC_BUF_LEN,
++					     sizeof(*blob));
++			if (ret < 0)
++				return ret;
++		} else {
++			ret = ceph_hmac_sha256(&xi->secret, blob, sizeof(*blob),
++					       enc_buf);
++			if (ret)
++				return ret;
++
++			ret = SHA256_DIGEST_SIZE;
++		}
+ 
+ 		auth->struct_v = 3;  /* nautilus+ */
+ 		auth->key = 0;
+@@ -1060,11 +1076,19 @@ static int calc_signature(struct ceph_x_
+ 			__le32 data_crc;
+ 			__le32 data_len;
+ 			__le32 seq_lower_word;
+-		} __packed *sigblock = enc_buf;
++		} __packed *sigblock;
+ 		struct {
+ 			__le64 a, b, c, d;
+ 		} __packed *penc = enc_buf;
+-		int ciphertext_len;
++
++		if (au->session_key.type == CEPH_CRYPTO_AES) {
++			/* no leading len, no ceph_x_encrypt_header */
++			sigblock = enc_buf;
++		} else {
++			BUILD_BUG_ON(SHA256_DIGEST_SIZE + sizeof(*sigblock) >
++				     CEPHX_AU_ENC_BUF_LEN);
++			sigblock = enc_buf + SHA256_DIGEST_SIZE;
++		}
+ 
+ 		sigblock->header_crc = msg->hdr.crc;
+ 		sigblock->front_crc = msg->footer.front_crc;
+@@ -1075,12 +1099,20 @@ static int calc_signature(struct ceph_x_
+ 		sigblock->data_len = msg->hdr.data_len;
+ 		sigblock->seq_lower_word = *(__le32 *)&msg->hdr.seq;
+ 
+-		/* no leading len, no ceph_x_encrypt_header */
+-		ret = ceph_crypt(&au->session_key, 0 /* dummy */,
+-				 true, enc_buf, CEPHX_AU_ENC_BUF_LEN,
+-				 sizeof(*sigblock), &ciphertext_len);
+-		if (ret)
+-			return ret;
++		if (au->session_key.type == CEPH_CRYPTO_AES) {
++			int ciphertext_len; /* unused */
++
++			ret = ceph_crypt(&au->session_key, 0 /* dummy */,
++					 true, enc_buf, CEPHX_AU_ENC_BUF_LEN,
++					 sizeof(*sigblock), &ciphertext_len);
++			if (ret)
++				return ret;
++		} else {
++			ret = ceph_hmac_sha256(&au->session_key, sigblock,
++					       sizeof(*sigblock), enc_buf);
++			if (ret)
++				return ret;
++		}
+ 
+ 		*psig = penc->a ^ penc->b ^ penc->c ^ penc->d;
+ 	}
+diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
+--- a/net/ceph/crypto.c
++++ b/net/ceph/crypto.c
+@@ -7,6 +7,7 @@
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <crypto/aes.h>
++#include <crypto/hash.h>
+ #include <crypto/krb5.h>
+ #include <crypto/skcipher.h>
+ #include <linux/key-type.h>
+@@ -75,6 +76,28 @@ out_flag:
+ 	return ret;
+ }
+ 
++static int set_hmac_and_krb5_tfms(struct ceph_crypto_key *key,
++				  const u32 *key_usages, int key_usage_cnt)
++{
++	unsigned int noio_flag;
++	int ret;
++
++	noio_flag = memalloc_noio_save();
++	key->hmac_tfm = crypto_alloc_shash("hmac(sha256)", 0, 0);
++	memalloc_noio_restore(noio_flag);
++	if (IS_ERR(key->hmac_tfm)) {
++		ret = PTR_ERR(key->hmac_tfm);
++		key->hmac_tfm = NULL;
++		return ret;
++	}
++
++	ret = crypto_shash_setkey(key->hmac_tfm, key->key, key->len);
++	if (ret)
++		return ret;
++
++	return set_krb5_tfms(key, key_usages, key_usage_cnt);
++}
++
+ int ceph_crypto_key_prepare(struct ceph_crypto_key *key,
+ 			    const u32 *key_usages, int key_usage_cnt)
+ {
+@@ -84,7 +107,7 @@ int ceph_crypto_key_prepare(struct ceph_
+ 	case CEPH_CRYPTO_AES:
+ 		return set_aes_tfm(key);
+ 	case CEPH_CRYPTO_AES256KRB5:
+-		return set_krb5_tfms(key, key_usages, key_usage_cnt);
++		return set_hmac_and_krb5_tfms(key, key_usages, key_usage_cnt);
+ 	default:
+ 		return -ENOTSUPP;
+ 	}
+@@ -178,6 +201,10 @@ void ceph_crypto_key_destroy(struct ceph
+ 			key->aes_tfm = NULL;
+ 		}
+ 	} else if (key->type == CEPH_CRYPTO_AES256KRB5) {
++		if (key->hmac_tfm) {
++			crypto_free_shash(key->hmac_tfm);
++			key->hmac_tfm = NULL;
++		}
+ 		for (i = 0; i < ARRAY_SIZE(key->krb5_tfms); i++) {
+ 			if (key->krb5_tfms[i]) {
+ 				crypto_free_aead(key->krb5_tfms[i]);
+@@ -434,6 +461,22 @@ int ceph_crypt_buflen(const struct ceph_
+ 	default:
+ 		BUG();
+ 	}
++}
++
++int ceph_hmac_sha256(const struct ceph_crypto_key *key, const void *buf,
++		     int buf_len, u8 hmac[SHA256_DIGEST_SIZE])
++{
++	switch (key->type) {
++	case CEPH_CRYPTO_NONE:
++	case CEPH_CRYPTO_AES:
++		memset(hmac, 0, SHA256_DIGEST_SIZE);
++		return 0;
++	case CEPH_CRYPTO_AES256KRB5:
++		return crypto_shash_tfm_digest(key->hmac_tfm, buf, buf_len,
++					       hmac);
++	default:
++		BUG();
++	}
+ }
+ 
+ static int ceph_key_preparse(struct key_preparsed_payload *prep)
+diff --git a/net/ceph/crypto.h b/net/ceph/crypto.h
+--- a/net/ceph/crypto.h
++++ b/net/ceph/crypto.h
+@@ -2,6 +2,7 @@
+ #ifndef _FS_CEPH_CRYPTO_H
+ #define _FS_CEPH_CRYPTO_H
+ 
++#include <crypto/sha2.h>
+ #include <linux/ceph/types.h>
+ #include <linux/ceph/buffer.h>
+ 
+@@ -20,6 +21,7 @@ struct ceph_crypto_key {
+ 	union {
+ 		struct crypto_sync_skcipher *aes_tfm;
+ 		struct {
++			struct crypto_shash *hmac_tfm;
+ 			const struct krb5_enctype *krb5_type;
+ 			struct crypto_aead *krb5_tfms[3];
+ 		};
+@@ -39,6 +41,8 @@ int ceph_crypt(const struct ceph_crypto_
+ 	       void *buf, int buf_len, int in_len, int *pout_len);
+ int ceph_crypt_data_offset(const struct ceph_crypto_key *key);
+ int ceph_crypt_buflen(const struct ceph_crypto_key *key, int data_len);
++int ceph_hmac_sha256(const struct ceph_crypto_key *key, const void *buf,
++		     int buf_len, u8 hmac[SHA256_DIGEST_SIZE]);
+ int ceph_crypto_init(void);
+ void ceph_crypto_shutdown(void);
+ 

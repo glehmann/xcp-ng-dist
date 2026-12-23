@@ -1,0 +1,58 @@
+From 571ecd2a7c10e3731d49a0cfbb3e6b1fd1a33269 Mon Sep 17 00:00:00 2001
+From: Paulo Alcantara <paalcant@redhat.com>
+Date: Tue, 16 Dec 2025 14:39:32 -0300
+Subject: [PATCH] crypto/krb5: Fix change to use SG miter to use offset
+
+JIRA: https://issues.redhat.com/browse/RHEL-116054
+
+commit eed848871c96d4b5a7b06307755b75abd0cc7a06
+Author: David Howells <dhowells@redhat.com>
+Date:   Mon Apr 28 11:22:06 2025 +0100
+
+    crypto/krb5: Fix change to use SG miter to use offset
+
+    The recent patch to make the rfc3961 simplified code use sg_miter rather
+    than manually walking the scatterlist to hash the contents of a buffer
+    described by that scatterlist failed to take the starting offset into
+    account.
+
+    This is indicated by the selftests reporting:
+
+        krb5: Running aes128-cts-hmac-sha256-128 mic
+        krb5: !!! TESTFAIL crypto/krb5/selftest.c:446
+        krb5: MIC mismatch
+
+    Fix this by calling sg_miter_skip() before doing the loop to advance
+    by the offset.
+
+    This only affects packet signing modes and not full encryption in RxGK
+    because, for full encryption, the message digest is handled inside the
+    authenc and krb5enc drivers.
+
+    Note: Nothing in linus/master uses the krb5lib, though the bug is there.
+    It is used by AF_RXRPC's RxGK implementation in -next, no need to backport.
+
+    Fixes: da6f9bf40ac2 ("crypto: krb5 - Use SG miter instead of doing it by hand")
+    Reported-by: Marc Dionne <marc.dionne@auristor.com>
+    Signed-off-by: David Howells <dhowells@redhat.com>
+    cc: Chuck Lever <chuck.lever@oracle.com>
+    cc: Simon Horman <horms@kernel.org>
+    cc: linux-afs@lists.infradead.org
+    Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
+    Link: https://patch.msgid.link/3824017.1745835726@warthog.procyon.org.uk
+    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+Signed-off-by: Paulo Alcantara <paalcant@redhat.com>
+---
+
+diff --git a/crypto/krb5/rfc3961_simplified.c b/crypto/krb5/rfc3961_simplified.c
+--- a/crypto/krb5/rfc3961_simplified.c
++++ b/crypto/krb5/rfc3961_simplified.c
+@@ -89,6 +89,7 @@ int crypto_shash_update_sg(struct shash_
+ 
+ 	sg_miter_start(&miter, sg, sg_nents(sg),
+ 		       SG_MITER_FROM_SG | SG_MITER_ATOMIC);
++	sg_miter_skip(&miter, offset);
+ 	for (i = 0; i < len; i += n) {
+ 		sg_miter_next(&miter);
+ 		n = min(miter.length, len - i);

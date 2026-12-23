@@ -61,7 +61,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 12%{dist}
+Release: 13%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -170,6 +170,38 @@ Patch45: 0034-CP-46343-reserve-cpuid-leaves-for-future-use.patch
 
 #XCP-ng patches
 Patch101: 0035-Force-py2-compatible-scripts-to-use-py3-interpreter.patch
+
+# The aes256k keys of Ceph, backported by CentOS Stream 10: the Kerberos crypto library they use, then libceph
+Patch102: 0036-crypto-krb5-Add-some-constants-out-of-sunrpc-headers.patch
+Patch103: 0037-crypto-Add-krb5enc-hash-and-cipher-AEAD-algorithm.patch
+Patch104: 0038-crypto-krb5-Implement-Kerberos-crypto-core.patch
+Patch105: 0039-crypto-krb5-Add-an-API-to-query-the-layout-of-the-crypto-sec.patch
+Patch106: 0040-crypto-krb5-Add-an-API-to-alloc-and-prepare-a-crypto-object.patch
+Patch107: 0041-crypto-krb5-Add-an-API-to-perform-requests.patch
+Patch108: 0042-crypto-krb5-Provide-infrastructure-and-key-derivation.patch
+Patch109: 0043-crypto-krb5-Implement-the-Kerberos5-rfc3961-key-derivation.patch
+Patch110: 0044-crypto-krb5-Provide-RFC3961-setkey-packaging-functions.patch
+Patch111: 0045-crypto-krb5-Implement-the-Kerberos5-rfc3961-encrypt-and-decr.patch
+Patch112: 0046-crypto-krb5-Implement-the-Kerberos5-rfc3961-get-mic-and-veri.patch
+Patch113: 0047-crypto-krb5-Implement-the-AES-enctypes-from-rfc3962.patch
+Patch114: 0048-crypto-krb5-Implement-the-AES-enctypes-from-rfc8009.patch
+Patch115: 0049-crypto-krb5-Implement-the-Camellia-enctypes-from-rfc6803.patch
+Patch116: 0050-crypto-krb5-Implement-crypto-self-testing.patch
+Patch117: 0051-crypto-krb5-Use-SG-miter-instead-of-doing-it-by-hand.patch
+Patch118: 0052-crypto-krb5-Fix-change-to-use-SG-miter-to-use-offset.patch
+Patch119: 0053-crypto-krb5-Fix-memory-leak-in-krb5-test-one-prf.patch
+Patch120: 0054-crypto-krb5enc-fix-sleepable-flag-handling-in-encrypt-dispat.patch
+Patch121: 0055-crypto-krb5enc-fix-async-decrypt-skipping-hash-verification.patch
+Patch122: 0056-crypto-krb5-filter-out-async-aead-implementations-at-alloc.patch
+Patch123: 0057-crypto-krb5-rxrpc-Fix-lack-of-pre-decrypt-pre-verify-length.patch
+Patch124: 0058-crypto-krb5-use-kfree-sensitive-for-derived-key-buffers.patch
+Patch125: 0059-libceph-Remove-unused-ceph-crypto-key-encode.patch
+Patch126: 0060-libceph-generalize-ceph-x-encrypt-offset-and-ceph-x-encrypt.patch
+Patch127: 0061-libceph-introduce-ceph-crypto-key-prepare.patch
+Patch128: 0062-libceph-add-support-for-CEPH-CRYPTO-AES256KRB5.patch
+Patch129: 0063-libceph-adapt-ceph-x-challenge-blob-hashing-and-msgr1-messag.patch
+Patch130: 0064-libceph-Fix-potential-out-of-bounds-access-in-ceph-x-decrypt.patch
+Patch131: 0065-libceph-keep-the-kABI-with-the-aes256k-keys.patch
 
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
@@ -535,6 +567,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Wed Dec 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-13
+- Support the aes256k keys of Ceph, with the backports of CentOS Stream 10
+
 * Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-12
 - Merge 6.12.0-5 of xcp-ng-rpms: use the version and the release as uname, with the build number, so several
   kernels can be installed side by side
