@@ -228,7 +228,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ !contains(github.base_ref, '/') && 2 || 0 }}
+          # all the history, as xcraft only publishes what it can tell is not under embargo
+          fetch-depth: 0
       # numbered as the build jobs, for the keys of the development builds they made
       - if: env.PUBLISH == 'true'
         env:
