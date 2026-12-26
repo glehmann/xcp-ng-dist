@@ -1,6 +1,10 @@
 %global package_speccommit ccb8ee3c01ade60b0ee7a22436d4b25d84702ae4
 %global usver 6.12.0
-%define uname 6.12.0
+# XCP-ng: uname -r must be unique per released package: anything providing "kernel" is
+# install only for dnf, so an update is installed alongside the running kernel
+# and the two must not share any file.
+# The release has the build number, +b<n>, for two builds of the same release to be installed side by side too.
+%define uname %{usver}-%{release}
 %define short_uname 6.12
 %define srcpath /usr/src/kernels/%{uname}-%{_arch}
 
@@ -35,6 +39,9 @@
 # Resolve trivial relocations in debug sections.
 # This reduces the size of debuginfo.
 %define _find_debuginfo_opts -r
+# The links of the build IDs in the debuginfo packages, as Fedora does: vdso64.so is the same in several kernels, whose
+# links to it, in their own /lib/modules, would conflict when they are installed side by side.
+%global _build_id_links alldebug
 
 # RPM tries to bytecompile Python sources files it finds in /usr/src and fails
 # since some of them are for Python 3 only. Just ignore the errors.
@@ -54,7 +61,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 11.2%{dist}
+Release: 12.1%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -232,6 +239,8 @@ Provides: python3-perf
 # the year of the copyright in the msm headers that of the changelog, not of the build
 sed -i 's/datetime\.date\.today()\.year/datetime.datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), datetime.timezone.utc).year/' \
     drivers/gpu/drm/msm/registers/gen_header.py
+# XCP-ng: make the built kernel report the uname above
+sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}/' Makefile
 %{?_cov_prepare}
 
 %build
@@ -467,8 +476,10 @@ fi
 
 %files
 /boot/vmlinuz-%{uname}
-/boot/vmlinuz-%{short_uname}-xen
-/boot/initrd-%{short_uname}-xen.img
+# XCP-ng: shared by all installed kernels; grub's /boot file trigger (update-grub)
+# points them to the newest one
+%ghost /boot/vmlinuz-%{short_uname}-xen
+%ghost /boot/initrd-%{short_uname}-xen.img
 %ghost /boot/initrd-%{uname}.img
 /boot/System.map-%{uname}
 /boot/config-%{uname}
@@ -524,9 +535,15 @@ fi
 %{?_cov_results_package}
 
 %changelog
-* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11.2
+* Sat Dec 26 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-12.1
 - Defer the takeover of the framebuffer by fbcon until text shows: the image of GRUB stays until the splash of
   plymouth
+
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-12
+- Merge 6.12.0-5 of xcp-ng-rpms: use the version and the release as uname, with the build number, so several
+  kernels can be installed side by side
+- Make the /boot/*-6.12-xen symlinks %%ghost, they are managed by grub's update-grub trigger
+- Move the links of the build IDs to the debuginfo packages, as those of vdso64.so conflicted between kernels
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 6.12.0-11.1
 - The devices of the framebuffers, /dev/fb*, like in 8.3's 4.19, where CONFIG_FB gave them: plymouth draws on efifb's,

@@ -39,7 +39,7 @@ Name:           grub
 # XCP-ng: 2, after the grub of AlmaLinux, 1:2.12-22, which we had
 Epoch:          2
 Version:        2.12
-Release: %{?xsrel}.3.2.2%{?dist}
+Release: %{?xsrel}.3.3.1%{?dist}
 Summary:        Bootloader with support for Linux, Multiboot and more
 
 Group:          System Environment/Base
@@ -369,7 +369,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 %{_sbindir}/update-grub || :
 
 %changelog
-* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.2
+* Sat Dec 26 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3.1
 - Draw the image of the splash while GRUB waits to boot the default entry, and show the menu on Esc
 - Add the center mode to background_image, to draw the logo of plymouth where plymouth draws it
 - Draw the menu on the color of the splash after Esc, with the ASCII fallback font built from unifont
@@ -378,6 +378,9 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 - Keep the screen of GRUB in Xen with -basevideo and -quiet
 - Draw nothing from Xen on the screen in the default entry, with console=none
 - Show the status of the units only on failures in the default entry, with systemd.show_status=error
+
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.3
+- Use XCP-ng instead of XenServer in the boot menu entries
 
 * Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2:2.12-17.3.2.1
 - The splash of plymouth on the default boot entry, with quiet and plymouth.ignore-serial-consoles, like in XCP-ng 8.3
@@ -398,6 +401,7 @@ install -D -m 755 %{SOURCE6} $RPM_BUILD_ROOT%{_sysconfdir}/grub.d/02_memtest86
 - Add grub subpackage depending on grub-efi for XCP-ng 9+
 - Reintroduce grub-efi package for create-install-image
 - Override alma packages: grub2-*, efi-filesystem, shim-x64.
+- Use XCP-ng instead of XenServer in boot menu entries
 
 * Tue Nov 24 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 2.12-17.1
 - Sync with XenServer 2.12-17

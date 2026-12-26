@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        9.1%{?dist}
+Release:        10.1%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -19,9 +19,14 @@ Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
 Requires: smartmontools
+Requires: tar
 Requires: usbutils
 Requires: wget
 Requires: which
+
+## legacy core distro, somewhat deprecated?
+# hostnamectl is the systemd-world way
+Requires: hostname
 
 # core XCP-ng distro
 Requires: xcp-ng-config
@@ -119,7 +124,8 @@ Requires: xsconsole
 
 # XAPI stack dependencies (most should instead be Req'd by other packages)
 Requires: e2fsprogs
-Requires: fcoe-utils
+# used by xs-fcoe (not functional today) and pulls lldpad
+#Requires: fcoe-utils
 Requires: nfs-utils
 Requires: samba-client
 Requires: samba-winbind-clients
@@ -130,6 +136,8 @@ Requires: irqbalance
 Requires: vcputune
 # a noarch package: %ifarch tests the noarch target, %{_arch} the architecture of the build
 %if "%{_arch}" == "x86_64"
+# the microcode of Intel, which linux-firmware doesn't recommend
+Requires: microcode_ctl
 # the UEFI variables of the x86 HVM guests
 Requires: varstored
 Requires: varstored-tools
@@ -188,8 +196,12 @@ fi
 %files
 
 %changelog
-* Thu Dec 17 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9.1
+* Sat Dec 26 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-10.1
 - Require xcp-ng-plymouth-theme again, for the logo of XCP-ng with a progress bar at boot, like in 8.3
+
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-10
+- Require microcode_ctl, tar and hostname
+- Stop requiring fcoe-utils, as xs-fcoe is disabled
 
 * Sun Dec 13 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 8.99-9
 - Merge the master of xcp-ng-rpms, as the bitbake prototype has it: require xenserver-status-report, file, nano,

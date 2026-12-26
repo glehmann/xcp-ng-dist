@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABtan=20Lehmann?= <gaetan.lehmann@vates.tech>
+Date: Tue, 22 Dec 2026 22:00:00 +0100
+Subject: [PATCH] Import the keys of xcp-ng-config in the rpm database
+
+RPM-GPG-KEY-xcpng9 does not exist: xcp-ng-config ships the key of the
+releases, RPM-GPG-KEY-xcpng-release, and that of the stages before them,
+RPM-GPG-KEY-xcpng-ci.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+ backend.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/backend.py
++++ b/backend.py
+@@ -1833,7 +1833,7 @@
+     util.bindMount('/dev', "%s/dev" % mounts['root'])
+     try:
+         util.runCmd2(['chroot', mounts['root'], 'python', internal_tmp_filepath])
+-        util.runCmd2(['chroot', mounts['root'], 'rpmkeys', '--import', '/etc/pki/rpm-gpg/RPM-GPG-KEY-xcpng9'])
++        util.runCmd2(['chroot', mounts['root'], 'sh', '-c', 'rpmkeys --import /etc/pki/rpm-gpg/RPM-GPG-KEY-xcpng-*'])
+     finally:
+         util.umount("%s/dev" % mounts['root'])
+         os.unlink(external_tmp_filepath)

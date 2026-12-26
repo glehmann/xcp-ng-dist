@@ -4,7 +4,7 @@
 Summary:        A program that generates status reports for a XenServer host
 Name:           xenserver-status-report
 Version: 2.1.2
-Release: 1%{?xsrel}.2.2%{?dist}
+Release: 1%{?xsrel}.2.3%{?dist}
 License:        GPLv2+
 Source0: xenserver-status-report-2.1.2.tar.gz
 # XCP-ng patches. We keep rebasing on XenServer's package: these patches
@@ -18,6 +18,9 @@ Patch1002: 0002-Collect-all-the-rotated-log-files-not-only-the-first.patch
 Patch1003: 0003-Stop-calling-driver-tool.patch
 # Stop calling nft and firewall-cmd
 Patch1004: 0004-Stop-calling-nft-and-firewall-cmd.patch
+# journald logs
+Patch1005: journal.patch
+
 BuildArch:      noarch
 %if 0%{?xenserver} < 9
 BuildRequires:  help2man
@@ -136,6 +139,9 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 %endif
 
 %changelog
+* Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.1.2-1.2.3
+- Collect the logs of journald
+
 * Tue Dec 15 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.1.2-1.2.2
 - Run xen-bugtool with python3 rather than env python3
 
@@ -144,6 +150,7 @@ ln %{buildroot}/%{_mandir}/man1/%{bin0_name}.1 \
 
 * Fri Dec 04 2026 Yann Dirson <yann.dirson@vates.tech> - 2.1.2-1.2
 - Comment out hwloc-bugtool-plugin dependency
+- Add collection of journald logs
 
 * Thu Oct 15 2026 Seb Hinderer <sebastien.hinderer@vates.tech> - 2.1.2-1.1
 - Update to upstream 2.1.2-1

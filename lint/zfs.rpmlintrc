@@ -1,0 +1,3 @@
+# the test suite of ZFS: a file one of its scripts sources, and its helpers, which drop their privileges
+addFilter("script-without-shebang /usr/share/zfs/zfs-tests/")
+addFilter("missing-call-to-setgroups-before-setuid /usr/share/zfs/zfs-tests/bin/")
