@@ -4,7 +4,7 @@
 Summary: XenServer Installer
 Name: host-installer
 Version: 11.2.0
-Release: 1.1.14%{?xsrel}%{?dist}
+Release: 1.1.15%{?xsrel}%{?dist}
 License: GPLv2
 Group: Applications/System
 Source0: host-installer-%{version}.tar.gz
@@ -80,6 +80,10 @@ Patch2003: 0025-Resolve-the-single-label-names-through-DNS-in-the-ins.patch
 Patch2004: 0026-Build-the-host-s-and-the-fallback-initrds-at-the-sam.patch
 Patch2005: 0027-answerfile-fallback-false-on-bootloader-for-faster-t.patch
 Patch2006: 0028-Import-the-keys-of-xcp-ng-config-in-the-rpm-database.patch
+Patch2007: 0028-Use-Btrfs-for-host-filesystems.patch
+Patch2008: 0029-Use-snapshot-ready-Btrfs-root-subvolumes.patch
+Patch2009: 0030-Install-private-live-system-snapshot-and-restore-com.patch
+Patch2010: 0031-Create-answerfile-requested-system-snapshots-using-p.patch
 
 # This is where we get 'multipath.conf' from
 BuildRequires: device-mapper-multipath
@@ -94,7 +98,7 @@ Requires: systemd-networkd
 Requires: systemd-resolved
 
 # partitioning tools
-Requires: gdisk kpartx e2fsprogs dosfstools
+Requires: gdisk kpartx e2fsprogs dosfstools btrfs-progs
 
 # CUI interface
 Requires: python3-newt
@@ -276,6 +280,9 @@ echo %{large_block_capable_sr_type} > %{buildroot}/%{feature_flag_dir}/large-blo
 /usr/bin/systemctl disable lvm2-monitor
 
 %changelog
+* Wed Dec 23 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.15
+- Use Btrfs for host filesystems, with answerfile-requested system snapshots
+
 * Tue Dec 22 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 11.2.0-1.1.14
 - Merge the bitbake prototype's branch again, with its patches renumbered: write the initial configuration of iptables
   and ip6tables, import the key of XCP-ng for dnf, and use raw strings for the regular expressions
