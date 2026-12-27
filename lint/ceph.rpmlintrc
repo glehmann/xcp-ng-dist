@@ -1,0 +1,2 @@
+# upstream's --setuser and --setgroup, which every program of ceph has, keep the groups of root: only the daemons use them
+addFilter("missing-call-to-setgroups-before-setuid ")

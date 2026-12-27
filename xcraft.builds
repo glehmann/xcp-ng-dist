@@ -24,6 +24,34 @@ branding-xcp-ng.reused = "identical"
 branding-xcp-ng.evr = "8.99.0-5.50287bb"
 branding-xcp-ng.requires."branding-xcp-ng" = ["python3"]
 
+# ceph
+ceph.build = 1
+ceph.key = "b55cf01e8ec2a6e7cbf3802e09db3ccb2a0d35d236ff2357d3f5cfabe697574c"
+ceph.evr = "2:21.2.1-1.1"
+ceph.requires."ceph-common" = ["bash", "glibc", "keyutils-libs", "libbabeltrace", "libblkid", "libcap-ng", "libcephfs2", "libgcc", "libicu", "librados2", "libradosstriper1", "librbd1", "libstdc++", "ncurses-libs", "openssl-libs", "python3", "python3.12-ceph-argparse", "python3.12-ceph-common", "python3.12-cephfs", "python3.12-rados", "python3.12-rbd", "systemd-libs"]
+ceph.requires."ceph-fuse" = ["fuse3-libs", "glibc", "libgcc", "libicu", "librados2", "libstdc++", "openssl-libs", "python3"]
+ceph.requires."libcephfs-daemon" = ["glibc", "libcephfs2", "openssl-libs"]
+ceph.requires."libcephfs-devel" = ["libcephfs-proxy2", "libcephfs2", "librados-devel", "pkgconf-pkg-config"]
+ceph.requires."libcephfs-proxy2" = ["glibc"]
+ceph.requires."libcephfs2" = ["glibc", "libgcc", "libicu", "librados2", "libstdc++", "openssl-libs"]
+ceph.requires."librados-devel" = ["glibc", "libgcc", "librados2", "libstdc++"]
+ceph.requires."librados2" = ["glibc", "libblkid", "libgcc", "libibverbs", "librdmacm", "libstdc++", "lttng-ust", "openssl-libs", "systemd-libs", "zlib-ng-compat"]
+ceph.requires."libradospp-devel" = ["librados-devel", "librados2"]
+ceph.requires."libradosstriper-devel" = ["librados-devel", "libradospp-devel", "libradosstriper1"]
+ceph.requires."libradosstriper1" = ["glibc", "libgcc", "librados2", "libstdc++"]
+ceph.requires."librbd-devel" = ["librados-devel", "libradospp-devel", "librbd1"]
+ceph.requires."librbd1" = ["cryptsetup-libs", "glibc", "libaio", "libcap", "libgcc", "libnbd", "librados2", "libstdc++", "liburing", "lttng-ust", "openssl-libs"]
+ceph.requires."python3.12-ceph-argparse" = ["python3"]
+ceph.requires."python3.12-ceph-common" = ["python3", "python3-pyyaml"]
+ceph.requires."python3.12-cephfs" = ["glibc", "libcephfs2", "python3", "python3.12-ceph-argparse", "python3.12-rados"]
+ceph.requires."python3.12-rados" = ["glibc", "librados2", "python3"]
+ceph.requires."python3.12-rbd" = ["glibc", "librbd1", "python3", "python3.12-rados"]
+ceph.requires."rbd-fuse" = ["fuse3-libs", "glibc", "libgcc", "librados2", "librbd1", "libstdc++"]
+ceph.requires."rbd-nbd" = ["bash", "glibc", "libgcc", "libnl3", "librados2", "librbd1", "libstdc++"]
+ceph.provides."libcephfs2" = ["libcephfs.so.2()(64bit)"]
+ceph.provides."librados2" = ["libceph-common.so.2()(64bit)", "librados.so.2()(64bit)", "librados.so.2(LIBRADOS_14.2.0)(64bit)"]
+ceph.provides."librbd1" = ["librbd.so.1()(64bit)"]
+
 # dev86
 dev86.build = 2
 dev86.key = "dfe9975bffdd1e940adcaf6a7326d89b042f8fee4ea4b3433a88c5c1cdbf06b9"
@@ -83,7 +111,7 @@ host-installer.requires."host-installer-startup" = ["bash"]
 # iptables-epel
 iptables-epel.build = 6
 iptables-epel.key = "cba4ec076e23928c2fac37a9a216348bd25a3158c547b940f23b4056048c5107"
-iptables-epel.accepts = "66823ee7efcc324c4bea34bd343463e612963ae6cdcb1d7409cb81b5b1f5098a"
+iptables-epel.accepts = "91bf68f2bab7b47aeb41e61ec7ec29da697fb30f0d1f7f6d79e52dedee20ec23"
 iptables-epel.reused = "identical"
 iptables-epel.evr = "1.8.11-7.1.1"
 iptables-epel.requires."iptables-legacy" = ["glibc", "iptables-legacy-libs", "iptables-libs"]
@@ -100,9 +128,10 @@ ipxe.evr = "2.0.0-3"
 
 # kernel
 kernel.build = 1
-kernel.key = "e5ad28bc1d47bcb47e72da1bde2b8fa32a64b81e53bce8b92db37f64470d58c9"
-kernel.evr = "6.12.0-12"
+kernel.key = "ae807869f143312af69d8b7a061ef3212d4670796b94b7f34210ab8ba809b0c5"
+kernel.evr = "6.12.0-13"
 kernel.previous."6.12.0-11" = 3
+kernel.previous."6.12.0-12" = 1
 kernel.requires."perf-xcpng" = ["bash", "elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "perl-interpreter", "python3-libs", "xz-libs", "zlib-ng-compat"]
 kernel.requires."python3-perf-xcpng" = ["elfutils-libelf", "elfutils-libs", "glibc", "libtraceevent", "libunwind", "libzstd", "python3", "python3-libs", "xz-libs", "zlib-ng-compat"]
 
@@ -240,8 +269,8 @@ swtpm.requires."swtpm-libs" = ["glib2", "glibc", "libcurl-minimal", "libseccomp"
 swtpm.requires."swtpm-tools" = ["bash", "glib2", "glibc", "gnutls", "json-glib", "libgcc", "libtasn1", "openssl-libs", "swtpm"]
 
 # test-ring0
-test-ring0.build = 1
-test-ring0.key = "1b5bdd2059923a492862b0868d9ee05df9ce0a33d9e75b2e6fd62337ce6401ce"
+test-ring0.build = 2
+test-ring0.key = "fcf87ec8a69e7bd0cc5dde3b624fc2226094f6b5646b50b7e86746c31585e20e"
 test-ring0.evr = "2.0.1-8.3"
 test-ring0.requires."test-ring0" = ["glibc", "kernel-xcpng", "xen-libs"]
 
@@ -470,7 +499,7 @@ zfs.requires."zfs-dracut" = ["bash"]
 zfs.requires."zfs-test" = ["zfs"]
 
 # zfs-kmod
-zfs-kmod.build = 1
-zfs-kmod.key = "5d8053ac698dfb79a81ba0272d28efaa67644070a1849e5eb3a70b8e739feb97"
+zfs-kmod.build = 2
+zfs-kmod.key = "639dc66c138a6d9cca12f33c5cd5b48af9d532046060366420af697b7c808865"
 zfs-kmod.evr = "2.2.12-1.1"
 zfs-kmod.requires."kmod-zfs" = ["kernel-xcpng"]

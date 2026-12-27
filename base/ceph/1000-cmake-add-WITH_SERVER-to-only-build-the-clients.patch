@@ -1,0 +1,208 @@
+From: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+Subject: [PATCH] cmake: add WITH_SERVER, to only build the clients
+
+The monitor, the OSD, their libraries and their tools were always built.
+WITH_SERVER=OFF leaves them out, and the options of the other servers
+already exist: WITH_CEPHFS, for the MDS, WITH_MGR and WITH_RADOSGW.
+
+Signed-off-by: Gaëtan Lehmann <gaetan.lehmann@vates.tech>
+---
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -318,6 +318,12 @@ if(WITH_TESTS)
+     ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/ceph-debugpack @ONLY)
+ endif()
+ 
++option(WITH_SERVER "build the daemons and the tools of the servers" ON)
++if(NOT WITH_SERVER)
++  # only build what the clients need of these directories, and install nothing of them
++  set(SERVER_ONLY EXCLUDE_FROM_ALL)
++endif()
++
+ option(WITH_OCF "build OCF-compliant cluster resource agent" OFF)
+ if(WITH_OCF)
+   add_subdirectory(ocf)
+@@ -580,7 +586,7 @@ add_subdirectory(common)
+ add_subdirectory(crush)
+ add_subdirectory(msg)
+ add_subdirectory(arch)
+-add_subdirectory(extblkdev)
++add_subdirectory(extblkdev ${SERVER_ONLY})
+ 
+ set(ceph_common_objs
+   $<TARGET_OBJECTS:common-auth-objs>
+@@ -744,7 +750,7 @@ if(WITH_CEPHFS OR WITH_RADOSGW)
+ endif()
+ 
+ # rados object classes
+-add_subdirectory(cls)
++add_subdirectory(cls ${SERVER_ONLY})
+ 
+ # RADOS client/library
+ add_subdirectory(osdc)
+@@ -768,10 +774,10 @@ endif()
+ 
+ # make rocksdb statically
+ 
+-if(NOT WITH_SYSTEM_ROCKSDB)
++if(WITH_SERVER AND NOT WITH_SYSTEM_ROCKSDB)
+   include(BuildRocksDB)
+   build_rocksdb()
+-endif(NOT WITH_SYSTEM_ROCKSDB)
++endif()
+ 
+ if(WITH_MGR)
+   add_subdirectory(mgr)
+@@ -796,14 +802,17 @@ option(WITH_PYPKG "Build using PEP517 & PEP518 packaging when possible" OFF)
+ 
+ if(NOT WIN32)
+ add_subdirectory(pybind)
++if(WITH_SERVER)
+ add_subdirectory(ceph-volume)
+ add_subdirectory(ceph-node-proxy)
++endif()
+ add_subdirectory(python-common)
+   if(WITH_CEPHADM)
+     add_subdirectory(cephadm)
+   endif()
+ endif(NOT WIN32)
+ 
++if(WITH_SERVER)
+ # Monitor
+ add_subdirectory(mon)
+ set(ceph_mon_srcs
+@@ -817,6 +826,7 @@ target_link_libraries(ceph-mon mon os global-static ceph-common
+   ${CMAKE_DL_LIBS}
+   ${GSSAPI_LIBRARIES})
+ install(TARGETS ceph-mon DESTINATION bin)
++endif()
+ 
+ # OSD/ObjectStore
+ 
+@@ -826,11 +836,14 @@ if(NOT CEPH_BIG_ENDIAN)
+   set(CEPH_LITTLE_ENDIAN 1)
+ endif()
+ 
++if(WITH_SERVER)
+ add_subdirectory(kv)
+ add_subdirectory(os)
++endif()
+ 
+ if(NOT WIN32)
+-add_subdirectory(blk)
++add_subdirectory(blk ${SERVER_ONLY})
++if(WITH_SERVER)
+ add_subdirectory(osd)
+ 
+ set(ceph_osd_srcs
+@@ -852,6 +865,7 @@ set_target_properties(ceph-osd PROPERTIES
+   POSITION_INDEPENDENT_CODE ${EXE_LINKER_USE_PIE}
+   INSTALL_RPATH "")
+ install(TARGETS ceph-osd DESTINATION bin)
++endif()
+ 
+ endif(NOT WIN32)
+ 
+@@ -866,7 +880,7 @@ if (WITH_CEPHFS)
+   install(TARGETS ceph-mds DESTINATION bin)
+ endif()
+ 
+-add_subdirectory(erasure-code)
++add_subdirectory(erasure-code ${SERVER_ONLY})
+ 
+ # Support/Tools
+ if(WITH_TESTS)
+@@ -904,7 +918,7 @@ if(WITH_TESTS AND WITH_DMCLOCK_TESTS)
+ endif()
+ add_subdirectory(dmclock)
+ 
+-add_subdirectory(compressor)
++add_subdirectory(compressor ${SERVER_ONLY})
+ 
+ add_subdirectory(tools)
+ 
+@@ -1204,6 +1218,7 @@ configure_file(
+   ${CMAKE_BINARY_DIR}/include/acconfig.h
+ )
+ 
++if(WITH_SERVER)
+ # Everything you need to spin up a cluster with vstart.sh
+ add_custom_target(vstart-base DEPENDS
+     ceph-osd
+@@ -1253,6 +1268,7 @@ add_custom_target(cephfs_testing DEPENDS
+     cephfs-meta-injection
+     cephfs-data-scan
+     cephfs-table-tool)
++endif()
+ 
+ if (IS_DIRECTORY "${PROJECT_SOURCE_DIR}/.git")
+   add_custom_target(
+--- a/src/tools/CMakeLists.txt
++++ b/src/tools/CMakeLists.txt
+@@ -42,6 +42,7 @@ install(PROGRAMS
+   DESTINATION ${CMAKE_INSTALL_LIBDIR}/ceph)
+ endif(WITH_TESTS)
+ 
++if(WITH_SERVER)
+ add_executable(ceph-monstore-tool
+   ceph_monstore_tool.cc
+   ../mgr/mgr_commands.cc)
+@@ -57,6 +58,7 @@ if(WITH_FUSE)
+   target_link_libraries(ceph-objectstore-tool FUSE::FUSE)
+ endif(WITH_FUSE)
+ install(TARGETS ceph-objectstore-tool DESTINATION bin)
++endif()
+ 
+ if(WITH_LIBCEPHFS)
+ if(WITH_TESTS)
+@@ -66,6 +68,7 @@ if(WITH_TESTS)
+ endif(WITH_TESTS)
+ endif(WITH_LIBCEPHFS)
+ 
++if(WITH_SERVER)
+ add_executable(ceph-kvstore-tool
+   kvstore_tool.cc
+   ceph_kvstore_tool.cc)
+@@ -73,12 +76,14 @@ target_link_libraries(ceph-kvstore-tool
+   legacy-option-headers
+   os global)
+ install(TARGETS ceph-kvstore-tool DESTINATION bin)
++endif()
+ 
+ set(ceph_conf_srcs ceph_conf.cc)
+ add_executable(ceph-conf ${ceph_conf_srcs})
+ target_link_libraries(ceph-conf global)
+ install(TARGETS ceph-conf DESTINATION bin)
+ 
++if(WITH_SERVER)
+ set(crushtool_srcs crushtool.cc)
+ add_executable(crushtool ${crushtool_srcs})
+ target_link_libraries(crushtool
+@@ -97,6 +102,7 @@ target_link_libraries(osdmaptool global)
+ install(TARGETS osdmaptool DESTINATION bin)
+ 
+ install(PROGRAMS crushdiff DESTINATION bin)
++endif()
+ 
+ set(ceph-diff-sorted_srcs ceph-diff-sorted.cc)
+ add_executable(ceph-diff-sorted ${ceph-diff-sorted_srcs})
+@@ -124,7 +130,7 @@ endif(WITH_CEPHFS)
+ 
+ if(WITH_RBD)
+   add_subdirectory(rbd)
+-  add_subdirectory(rbd_mirror)
++  add_subdirectory(rbd_mirror ${SERVER_ONLY})
+   if(LINUX)
+     add_subdirectory(rbd_nbd)
+   endif()
+@@ -136,7 +142,9 @@ if(WITH_RBD)
+   endif()
+ endif(WITH_RBD)
+ 
+-add_subdirectory(immutable_object_cache)
++add_subdirectory(immutable_object_cache ${SERVER_ONLY})
++if(WITH_SERVER)
+ add_subdirectory(ceph-dencoder)
+ add_subdirectory(erasure-code)
+ add_subdirectory(ceph_dedup)
++endif()

@@ -3,9 +3,12 @@
 version = 4
 
 [sources]
+"CUnit" = "2.1.3-34.el10"
+"Cython" = "3.0.9-8.el10"
 "ImageMagick" = "7.1.2.36-1.el10_3"
 "Judy" = "1.0.5-38.el10"
 "LibRaw" = "0.21.3-1.el10_0"
+"PyYAML" = "6.0.1-19.el10"
 "SDL3" = "3.2.4-1.el10"
 "acl" = "2.4.0-2.el10"
 "acpica-tools" = "20240322-1.el10"
@@ -135,6 +138,7 @@ version = 4
 "golang-x-sys" = "0.26.0-1.el10_0"
 "google-droid-fonts" = "20200215-22.el10"
 "google-noto-fonts" = "20240401-5.el10"
+"gperf" = "3.1-21.el10"
 "gpgme" = "1.23.2-6.el10_3.1.alma.1"
 "graphite2" = "1.3.14-17.el10"
 "graphviz" = "9.0.0-15.el10"
@@ -238,6 +242,7 @@ version = 4
 "libmnl" = "1.0.5-7.el10"
 "libmodulemd" = "2.15.0-13.el10_3"
 "libmpc" = "1.3.1-7.el10"
+"libnbd" = "1.25.7-1.el10"
 "libnetfilter_conntrack" = "1.0.9-12.el10"
 "libnfnetlink" = "1.0.2-3.el10"
 "libnftnl" = "1.3.0-3.el10"
@@ -278,6 +283,7 @@ version = 4
 "libtracefs" = "1.8.2-1.el10"
 "libunistring" = "1.1-10.el10"
 "libunwind" = "1.8.0-4.el10_0"
+"liburing" = "2.12-1.el10"
 "libusb1" = "1.0.30-1.el10_2"
 "libuser" = "0.64-11.el10"
 "libutempter" = "1.2.1-15.el10"
@@ -303,6 +309,7 @@ version = 4
 "lsof" = "4.98.0-7.el10"
 "lsscsi" = "0.32-17.el10"
 "ltrace" = "0.7.91-53.el10.alma.1"
+"lttng-ust" = "2.13.7-5.el10"
 "lua" = "5.4.8-1.el10"
 "lua-rpm-macros" = "1-15.el10"
 "lvm2" = "2.03.41-3.el10"
@@ -356,7 +363,12 @@ version = 4
 "pcp" = "7.1.5-7.el10_3"
 "pcre2" = "10.44-1.5.el10_2"
 "perl" = "5.40.2-515.el10_2"
+"perl-Algorithm-Diff" = "1.2010-14.el10"
+"perl-Archive-Tar" = "3.02-512.el10_2.2"
+"perl-Archive-Zip" = "1.68-17.el10"
 "perl-B-Hooks-EndOfScope" = "0.28-1.el10_0"
+"perl-CPAN" = "2.36-514.el10_0"
+"perl-CPAN-DistnameInfo" = "0.12-32.el10"
 "perl-CPAN-Meta" = "2.150010-511.el10"
 "perl-CPAN-Meta-Requirements" = "2.143-11.el10"
 "perl-CPAN-Meta-YAML" = "0.018-512.el10"
@@ -368,10 +380,14 @@ version = 4
 "perl-Class-Singleton" = "1.6-8.el10_0"
 "perl-Class-XSAccessor" = "1.19-37.el10"
 "perl-Clone" = "0.46-10.el10"
+"perl-Compress-Bzip2" = "2.28-21.el10"
 "perl-Compress-Raw-Bzip2" = "2.212-512.el10"
+"perl-Compress-Raw-Lzma" = "2.212-3.el10"
 "perl-Compress-Raw-Zlib" = "2.212-513.el10"
+"perl-Config-Perl-V" = "0.36-512.el10"
 "perl-Data-Dumper" = "2.189-512.el10"
 "perl-Data-OptList" = "0.114-7.el10"
+"perl-Data-Section" = "0.200008-8.el10"
 "perl-Date-ISO8601" = "0.005-17.el10_0"
 "perl-DateTime" = "1.65-1.el10_0"
 "perl-DateTime-Locale" = "1.43-1.el10_0"
@@ -382,6 +398,7 @@ version = 4
 "perl-Devel-Caller" = "2.07-1.el10_0"
 "perl-Devel-LexAlias" = "0.05-32.el10_0"
 "perl-Devel-PPPort" = "3.72-512.el10"
+"perl-Devel-Size" = "0.84-3.el10"
 "perl-Devel-StackTrace" = "2.05-6.el10"
 "perl-Digest" = "1.20-511.el10"
 "perl-Digest-MD5" = "2.59-6.el10"
@@ -390,18 +407,25 @@ version = 4
 "perl-DynaLoader-Functions" = "0.004-5.el10_0"
 "perl-Encode" = "3.21-511.el10"
 "perl-Encode-Locale" = "1.05-31.el10"
+"perl-Env" = "1.06-511.el10"
 "perl-Error" = "0.17029-18.el10"
 "perl-Eval-Closure" = "0.14-20.el10_0"
 "perl-Exception-Class" = "1.45-7.el10_0"
 "perl-Exporter" = "5.78-511.el10"
 "perl-Exporter-Tiny" = "1.006002-7.el10"
+"perl-ExtUtils-CBuilder" = "0.280240-511.el10"
 "perl-ExtUtils-Install" = "2.22-511.el10"
 "perl-ExtUtils-MakeMaker" = "7.70-513.el10"
 "perl-ExtUtils-Manifest" = "1.75-511.el10"
 "perl-ExtUtils-ParseXS" = "3.51-512.el10"
+"perl-File-Fetch" = "1.04-511.el10"
+"perl-File-HomeDir" = "1.006-15.el10"
 "perl-File-Path" = "2.18-512.el10"
 "perl-File-ShareDir" = "1.118-14.el10"
 "perl-File-Temp" = "0.231.100-512.el10"
+"perl-File-Which" = "1.27-14.el10"
+"perl-Filter" = "1.64-512.el10"
+"perl-Filter-Simple" = "0.96-511.el10"
 "perl-GD" = "2.86-1.el10_3"
 "perl-Getopt-Long" = "2.58-3.el10"
 "perl-HTML-Parser" = "3.82-3.el10"
@@ -410,10 +434,14 @@ version = 4
 "perl-HTTP-Message" = "6.45-5.el10"
 "perl-HTTP-Tiny" = "0.088-512.el10"
 "perl-IO-Compress" = "2.212-512.el10_2.1"
+"perl-IO-Compress-Lzma" = "2.206-8.el10"
 "perl-IO-HTML" = "1.004-14.el10"
 "perl-IO-Socket-IP" = "0.42-512.el10"
 "perl-IO-Socket-SSL" = "2.085-3.el10"
+"perl-IO-Zlib" = "1.15-511.el10"
 "perl-IPC-Cmd" = "1.04-512.el10"
+"perl-IPC-SysV" = "2.09-512.el10"
+"perl-IPC-System-Simple" = "1.30-16.el10"
 "perl-JSON" = "4.10-7.el10"
 "perl-JSON-PP" = "4.16-513.el10"
 "perl-JSON-XS" = "4.04-1.el10_0"
@@ -424,15 +452,21 @@ version = 4
 "perl-List-MoreUtils-XS" = "0.430-18.el10"
 "perl-Locale-Maketext" = "1.33-512.el10"
 "perl-MIME-Base64" = "3.16-511.el10"
+"perl-MIME-Charset" = "1.013.1-8.el10"
 "perl-MRO-Compat" = "0.15-12.el10"
 "perl-Math-BigInt" = "2.0030.03-3.el10"
+"perl-Math-BigInt-FastCalc" = "0.501.800-511.el10"
+"perl-Module-Build" = "0.42.34-7.el10"
 "perl-Module-CoreList" = "5.20260119-1.el10"
 "perl-Module-Implementation" = "0.09-36.el10_0"
 "perl-Module-Load" = "0.36-511.el10"
 "perl-Module-Load-Conditional" = "0.74-511.el10"
 "perl-Module-Metadata" = "1.000038-512.el10"
+"perl-Module-Pluggable" = "5.2-24.el10_0"
 "perl-Module-Runtime" = "0.016-24.el10"
+"perl-Module-Signature" = "0.88-12.el10"
 "perl-Mozilla-CA" = "20231213-5.el10"
+"perl-Net-Ping" = "2.76-511.el10"
 "perl-Net-SSLeay" = "1.94-9.el10"
 "perl-Package-Generator" = "1.106-34.el10"
 "perl-Package-Stash" = "0.40-4.el10_0"
@@ -443,6 +477,9 @@ version = 4
 "perl-Params-Util" = "1.102-19.el10"
 "perl-Params-ValidationCompiler" = "0.31-1.el10_0"
 "perl-PathTools" = "3.91-512.el10"
+"perl-Perl-OSType" = "1.010-512.el10"
+"perl-PerlIO-via-QuotedPrint" = "0.10-511.el10"
+"perl-Pod-Checker" = "1.77-511.el10"
 "perl-Pod-Escapes" = "1.07-511.el10"
 "perl-Pod-Perldoc" = "3.28.01-512.el10"
 "perl-Pod-Simple" = "3.45-511.el10"
@@ -452,36 +489,56 @@ version = 4
 "perl-Role-Tiny" = "2.002004-14.el10"
 "perl-Scalar-List-Utils" = "1.63-511.el10"
 "perl-Socket" = "2.038-511.el10"
+"perl-Software-License" = "0.104006-4.el10"
 "perl-Specio" = "0.48-5.el10_0"
 "perl-Storable" = "3.32-511.el10"
 "perl-Sub-Exporter" = "0.991-7.el10"
 "perl-Sub-Exporter-Progressive" = "0.001013-27.el10"
 "perl-Sub-Install" = "0.929-8.el10"
+"perl-Sys-Syslog" = "0.36-512.el10"
 "perl-Term-ANSIColor" = "5.01-512.el10"
 "perl-Term-Cap" = "1.18-511.el10"
+"perl-Term-Size-Any" = "0.002-45.el10"
+"perl-Term-Size-Perl" = "0.031-22.el10"
+"perl-Term-Table" = "0.018-513.el10"
 "perl-TermReadKey" = "2.38-24.el10"
 "perl-Test-Harness" = "3.48-512.el10"
+"perl-Test-Simple" = "1.302199-513.el10"
+"perl-Test2-Suite" = "0.000163-4.el10"
+"perl-Text-Balanced" = "2.06-511.el10"
+"perl-Text-Diff" = "1.45-25.el10"
+"perl-Text-Glob" = "0.11-26.el10"
 "perl-Text-ParseWords" = "3.31-511.el10"
 "perl-Text-Tabs+Wrap" = "2024.001-511.el10"
+"perl-Text-Template" = "1.61-8.el10"
 "perl-Text-Unidecode" = "1.30-27.el10"
 "perl-Thread-Queue" = "3.14-511.el10"
+"perl-Tie-RefHash" = "1.40-511.el10"
 "perl-Time-HiRes" = "1.9777-511.el10"
 "perl-Time-Local" = "1.350-511.el10"
 "perl-TimeDate" = "2.33-16.el10"
 "perl-Try-Tiny" = "0.31-12.el10"
 "perl-Types-Serialiser" = "1.01-14.el10"
 "perl-URI" = "5.27-4.el10_3"
+"perl-Unicode-Collate" = "1.31-511.el10"
 "perl-Unicode-EastAsianWidth" = "12.0-16.el10"
+"perl-Unicode-LineBreak" = "2019.001-24.el10"
 "perl-Unicode-Normalize" = "1.32-511.el10"
 "perl-Variable-Magic" = "0.64-1.el10_0"
 "perl-XString" = "0.005-16.el10"
+"perl-autodie" = "2.37-512.el10"
+"perl-bignum" = "0.67-512.el10"
 "perl-common-sense" = "3.7.5-20.el10"
 "perl-constant" = "1.33-512.el10"
+"perl-experimental" = "0.032-511.el10"
+"perl-inc-latest" = "0.500-30.el10"
 "perl-libintl-perl" = "1.33-11.el10"
 "perl-libnet" = "3.15-512.el10"
+"perl-local-lib" = "2.000029-9.el10"
 "perl-namespace-autoclean" = "0.31-1.el10_0"
 "perl-namespace-clean" = "0.27-23.el10_0"
 "perl-parent" = "0.241-512.el10"
+"perl-perlfaq" = "5.20240218-511.el10"
 "perl-podlators" = "5.01-511.el10"
 "perl-srpm-macros" = "1-57.el10"
 "perl-threads" = "2.40-511.el10"
@@ -531,6 +588,7 @@ version = 4
 "python-pip" = "23.3.2-11.el10_2"
 "python-platformdirs" = "4.2.2-2.el10_0"
 "python-ply" = "3.11-25.el10"
+"python-prettytable" = "3.6.0-10.el10"
 "python-pycparser" = "2.20-16.el10"
 "python-pygments" = "2.18.0-1.el10"
 "python-pyudev" = "0.24.1-10.el10"
@@ -549,6 +607,7 @@ version = 4
 "python-tomlkit" = "0.13.2-1.el10_0"
 "python-typing-extensions" = "4.9.0-6.el10"
 "python-urllib3" = "1.26.19-7.el10_3"
+"python-wcwidth" = "0.2.13-1.el10"
 "python-wheel" = "0.41.2-5.el10_1.1"
 "python-wrapt" = "1.17.1-1.el10_0"
 "python-zstandard" = "0.23.0-2.el10_3.1"
@@ -582,7 +641,9 @@ version = 4
 "shared-mime-info" = "2.3-8.el10"
 "slang" = "2.3.3-8.el10"
 "smartmontools" = "7.4-9.el10"
+"snappy" = "1.1.10-7.el10"
 "socat" = "1.7.4.4-9.el10"
+"sombok" = "2.4.0-23.el10"
 "source-highlight" = "3.1.9-25.el10"
 "speexdsp" = "1.2.1-8.el10"
 "sqlite" = "3.46.1-7.el10_3"
@@ -619,6 +680,7 @@ version = 4
 "userspace-rcu" = "0.14.0-7.el10"
 "utf8proc" = "2.7.0-9.el10"
 "util-linux" = "2.40.2-24.el10_3.24"
+"valgrind" = "3.27.1-2.el10_3"
 "vim" = "9.1.083-26.el10_3"
 "virt-what" = "1.27-3.el10"
 "wget" = "1.24.5-8.el10_2"
@@ -626,6 +688,7 @@ version = 4
 "wireshark" = "4.4.2-10.el10_3.8"
 "xfsprogs" = "6.16.0-2.el10_3"
 "xkeyboard-config" = "2.41-3.el10"
+"xmlstarlet" = "1.6.1-27.el10"
 "xmlto" = "0.0.28-25.el10"
 "xxhash" = "0.8.4-2.el10_3"
 "xz" = "5.6.2-5.el10"
@@ -634,6 +697,8 @@ version = 4
 "zstd" = "1.5.5-9.el10_3.1"
 
 [binaries.aarch64]  # <evr> <arch> <sha256> <source>
+"CUnit" = "2.1.3-34.el10 aarch64 193fc98d95ed83df00d9f56679173b0ce8c5b67698ccdf9cbd2f3b525b0e92c6 CUnit"
+"CUnit-devel" = "2.1.3-34.el10 aarch64 e31876e052396390dcedb75ba53c53476652ae405b7d5693545d7724efc08e04 CUnit"
 "ImageMagick" = "1:7.1.2.36-1.el10_3 aarch64 3566489d5b53b4b4447c4c94b8e7c00f07c1bc0e75b8405babbd9473171bd59f ImageMagick"
 "ImageMagick-libs" = "1:7.1.2.36-1.el10_3 aarch64 3432a823c094e122936441574960bd80b44353dfe6c20a2145de7a63a4491bf9 ImageMagick"
 "Judy" = "1.0.5-38.el10 aarch64 aaba368c2e1709126ea60eb672dfcdd15ba9f57ad49567f53eb2144df9d19488 Judy"
@@ -681,6 +746,7 @@ version = 4
 "blktrace" = "1.3.0-13.el10 aarch64 077ae3a1afe483d68b89993b6df534ac1696e4c3bfd66fec1ec4f9023a8aec90 blktrace"
 "boost-atomic" = "1.83.0-8.el10 aarch64 037436d3d74175564cc7c26fbecf30dd0b9e3682eb57d89ba4166276b8342255 boost"
 "boost-filesystem" = "1.83.0-8.el10 aarch64 661a1836544aaba4f6e76294537782c36a517b5f9ba3ec2e2cf33b226401c8c1 boost"
+"boost-random" = "1.83.0-8.el10 aarch64 39d44193dea7d5803be85c2b9c4448b6ff59ee13417a0206369b35c39202096b boost"
 "boost-regex" = "1.83.0-8.el10 aarch64 c34c420da1316727cccdfafd3196a72971fa2d578005d15c11d74e6fdd2085d5 boost"
 "boost-system" = "1.83.0-8.el10 aarch64 c530fac64c84b6f2c7de4595fe009ae22873ddc260a80be21155db2ade6ac6a5 boost"
 "boost-thread" = "1.83.0-8.el10 aarch64 e18f09267ea4ebcc1748c39272688f85c8b74750a046694100d41dd6b52f1da3 boost"
@@ -723,6 +789,7 @@ version = 4
 "crypto-policies" = "20260811-1.git4dcd294.el10.alma.1 noarch 5e0618d86f7dbffa950430e363518c72019b3fbb24dacb5705e932152b5be756 crypto-policies"
 "crypto-policies-scripts" = "20260811-1.git4dcd294.el10.alma.1 noarch 1b4417d700609d007b969ffc5527d1429fe8266143e5d3e6df9dd616993c163d crypto-policies"
 "cryptsetup" = "2.8.6-2.el10 aarch64 08780daf2a947047acf4d4a1f9fe77bcdd35d3e79b4dc65df583f905ffa2e666 cryptsetup"
+"cryptsetup-devel" = "2.8.6-2.el10 aarch64 7dcf68e3a6133a0360da50904bb7e11cafa67c70a4a09489498f99a3490521f6 cryptsetup"
 "cryptsetup-libs" = "2.8.6-2.el10 aarch64 4bc5a6a8d549f6823292a0fddba9c300d82d2e9e2e4279c1fdcf3857efe8ecba cryptsetup"
 "cups-filesystem" = "1:2.4.10-21.el10_3 noarch 7169cf3227158e40bf657351f46225defb249acda0c54ca69301092e98c9930b cups"
 "cups-libs" = "1:2.4.10-21.el10_3 aarch64 39d8dcda7f404f5c2f3e27d3a331cbfcc1009b812ee141d1cc00f29a7e642abf cups"
@@ -739,6 +806,7 @@ version = 4
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 aarch64 185cb8b3a800aaa57f5b12a14a5581730064eb36edb0a21ee34dc4769016dfb5 desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 aarch64 9ecd8d0dfc83bb9e2a5e1a11fd22246b6db392c15cfe4eb0458ee7c2009dfefd lvm2"
+"device-mapper-devel" = "10:1.02.215-3.el10 aarch64 28675a577e3201fe2979879d408fef173181e4dbb44a1cd293eb10ee5b23c81d lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 aarch64 51a68c5f63d70aaef87ed614a6e3d008c91095e4a2030c6a260350f8c0b49dac lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 aarch64 72d06ac5f4b9ddca44b2944394c1bf50acce858e125eb488a4d50b2d5b8f0f33 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 aarch64 032df291c5db79883528c65809c7301823cdf66929b159d88bb7fbc9b7558954 device-mapper-multipath"
@@ -779,6 +847,7 @@ version = 4
 "enchant2" = "2.6.9-1.el10 aarch64 2379ebb8c8670ee606125313a361a3d8945fb83894fb3eb786410262677f98fe enchant2"
 "ethtool" = "2:6.19-1.el10 aarch64 f4830aef2d6b1f3534f0ebb8055c3a77e649225bc1a4ed16eb441bc7e0def82e ethtool"
 "expat" = "2.7.3-2.el10_3.11 aarch64 700f6550fb5144a260541e4a0a13a15ba0fa25b2ec0df92f5249ac1d94400006 expat"
+"expat-devel" = "2.7.3-2.el10_3.11 aarch64 8a3dacf3a0cf385b71e3b21e0329c361391469f336283090848dbf5272582b6f expat"
 "expect" = "5.45.4-25.el10 aarch64 5ebec9c28f8bfb9f008b053ea65e08d8a73420f1e5968fea368d07cfb0199ade expect"
 "fakeroot" = "1.37-1.el10_0 aarch64 29110e615547e9ac705bd8f22b624d481c0317b0a72513acb474de87c8b8f2ba fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0 aarch64 2f92d7a517f0278da551e61033c43dd36a56bf6809c2f1d5b3f1731d0fc4c3d4 fakeroot"
@@ -793,6 +862,7 @@ version = 4
 "firewalld-filesystem" = "2.4.3-4.el10_2 noarch e06163c486be0d18b840a03a604ca734b588e22687a876bf7c906423da1266c2 firewalld"
 "flex" = "2.6.4-19.el10 aarch64 dd953c85148380cf67fc33eb90568415fab617c687c8b62d6ab88a96368274db flex"
 "fmt" = "11.0.2-1.el10_0 aarch64 949134527021226492381163c6a11b278df1cc62d0de201af2cc0b3eabb9867f fmt"
+"fmt-devel" = "11.0.2-1.el10_0 aarch64 3fa2eb1075d012e3278738d6de6259cc5fa50b02cc80d095600363de848aab8f fmt"
 "fontconfig" = "2.15.0-7.el10 aarch64 5003431f136d7469839941320a62d3791d240bfb90ba78ac67daa34955201408 fontconfig"
 "fonts-filesystem" = "1:2.0.5-18.el10 noarch da1d69f35d4fcc937ac3c1ac56ed083c5f067a6344fc6316fff580771ab42b83 fonts-rpm-macros"
 "fonts-srpm-macros" = "1:2.0.5-18.el10 noarch 1c4eda423634a984d4976c2e9b4ef071aee2a3e60a16f148f1b83fcd64e05e96 fonts-rpm-macros"
@@ -800,6 +870,9 @@ version = 4
 "freetype" = "2.13.2-8.el10 aarch64 1e717bc6502d00cfe9e7655236860d93bb2aa02ccdfceb1de294c86c3dfbe1c8 freetype"
 "fribidi" = "1.0.14-4.el10 aarch64 1608425d32bdcc5ea4bd5721ffe53b2d2ec1ce5905071f37a35fd01d344eee72 fribidi"
 "fstrm" = "0.6.1-12.el10 aarch64 f614ed8d76c927638f228a6f58479808c40ed94c9a0f2927db96b1af01f28610 fstrm"
+"fuse-common" = "3.16.2-5.el10 aarch64 a4da63d2e903ba8c58ee6269b3440a787f4cd676d1e78db4f0d12f950ee770c9 fuse3"
+"fuse3" = "3.16.2-5.el10 aarch64 d42afbfc340bf3091dec51d678fe3a4e8bd7372b2e11e857c5e601e464c6c6ba fuse3"
+"fuse3-devel" = "3.16.2-5.el10 aarch64 84b5a51e26f9643c3e6d67021b687265b67a2c261efb09551f32f3bad7ba63dc fuse3"
 "fuse3-libs" = "3.16.2-5.el10 aarch64 a18b434322a492cc8283c91f94f0a4ca684645eb87c98865dc41e2ce40a2c359 fuse3"
 "gawk" = "5.3.0-7.el10 aarch64 2220a1d2b6ac22e0fb8db2e93bc84df73865acc61612d5804ca56057c42ab506 gawk"
 "gcc" = "14.4.1-5.el10_3.alma.3 aarch64 5a725e63def5a480fab9ecea5eb89590d2230c47d3dea007a02fdd3fad32b2b6 gcc"
@@ -854,6 +927,7 @@ version = 4
 "google-droid-sans-fonts" = "20200215-22.el10 noarch fef5bcffb2f9324c00c6f5d616951698d441b9662d771edf78d7b2c7747e2e09 google-droid-fonts"
 "google-noto-fonts-common" = "20240401-5.el10 noarch 63089ee0c30df50b4a98fce875a0671da10e292a1395d5eb38e277947aabdea6 google-noto-fonts"
 "google-noto-sans-vf-fonts" = "20240401-5.el10 noarch c4f9de30e26e8f8f8db1289600e951306724dbf5e4dc6d6229229fb2c95e3b42 google-noto-fonts"
+"gperf" = "3.1-21.el10 aarch64 9e5b8fc85ac6caccecc5ef282688e00e819d018e3266a932f83b8d68e1c87f28 gperf"
 "gpgme" = "1.23.2-6.el10_3.1.alma.1 aarch64 3ad0207d196ee14e8e276149349cc2b28a12c5b9878d6763861e68ebb34b3e7c gpgme"
 "gpgmepp" = "1.23.2-6.el10_3.1.alma.1 aarch64 b90d281cc3aaab7ea3a9014e684b5af1e6417939fe86f68a56880f6a89803514 gpgme"
 "graphite2" = "1.3.14-17.el10 aarch64 5c3dbe7e362e639e748223686db20043acc9942ec4cf641805df2f47b32a75d7 graphite2"
@@ -954,6 +1028,7 @@ version = 4
 "libattr" = "2.6.0-2.el10 aarch64 ec2670f222579df85a0b15696e85dae87187e8af860e1b41b99cbc3f6c4e5b30 attr"
 "libattr-devel" = "2.6.0-2.el10 aarch64 78955f7790e2625f759c5c1c9b118599e1b1aacbe2736b1f9ae8471af360ad88 attr"
 "libbabeltrace" = "1.5.11-9.el10 aarch64 33f181198ec498c8126aa23caa58e5326a85da983463314e2f7b81bd827f0499 babeltrace"
+"libbabeltrace-devel" = "1.5.11-9.el10 aarch64 d3ef79eb2d602fbea08fbb083d3e709a3506013de97a8b4614b2b9491f36139f babeltrace"
 "libbasicobjects" = "0.1.1-58.el10 aarch64 250352d2e9d21454c8fa62b21f5bceb79e45113a3bb1bfa024af7d817e1262e0 ding-libs"
 "libblkid" = "2.40.2-24.el10_3.24 aarch64 bc3c8e2b95c16b0bac1b64d49ddea24341e7bf53c9d21e0a0446c9240261386e util-linux"
 "libblkid-devel" = "2.40.2-24.el10_3.24 aarch64 0f0480624fe1ca2ce1fa99e51b2977df6f4e6e3f914176b4259fc6d56bcbb98b util-linux"
@@ -963,6 +1038,7 @@ version = 4
 "libbsd" = "0.12.2-4.el10_0 aarch64 5c83367c81a9bd1968cdd68dca839a393dc597c32fb3ee4f8397f6fddbbac292 libbsd"
 "libburn" = "1.5.6-6.el10 aarch64 d10af8731cafe5e4a732260167807c46fc3c60295bf5c47af61c86db144566c6 libburn"
 "libcap" = "2.69-7.el10_2.1 aarch64 0e7692819c86e6366dcf8fdca9c77c37d97ebe394643e4fbe30b39cf78098d85 libcap"
+"libcap-devel" = "2.69-7.el10_2.1 aarch64 ce239618bdb70ab5c7493e799eff383abf6c97613bb46ddd785d0694ae4aa684 libcap"
 "libcap-ng" = "0.9.3-2.el10 aarch64 b35f16eafc478a46526a6f790c54a418b4ab6812fa471f4efb62ef5db9dae484 libcap-ng"
 "libcap-ng-devel" = "0.9.3-2.el10 aarch64 9e02b5731842872b676d8d28b1eb8c96715c11e8307436ef2414093db96a7184 libcap-ng"
 "libcbor" = "0.11.0-3.el10 aarch64 6d15c441dfbf91987861df7f0440767053b7a0234ed9b018d8fd81c717dc33db libcbor"
@@ -1002,6 +1078,7 @@ version = 4
 "libibumad" = "1:61.0-2.el10_2 aarch64 9ccefc2552f8b6800f179482e7c74eecd9ef8ab59bf80467949209414878da25 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 aarch64 cc4972fa6b8c7c55fff29099c349fed22900f25e5b1aa4e52279400915a99632 rdma-core"
 "libicu" = "74.2-5.el10_0 aarch64 0b5ddcb9dd4a62967a8c9017188d83c916721c6c8f13549d57a58aa8b7fbe55f icu"
+"libicu-devel" = "74.2-5.el10_0 aarch64 f033d7e4b608e30a8ad470f73e78628e6fa9a9e21bdbce5d69a73f85921a2cbb icu"
 "libidn2" = "2.3.7-3.el10 aarch64 c1b303786923dadf259477d2f09e716b9f747c8b7ab1277f32f5c4cd0d537990 libidn2"
 "libidn2-devel" = "2.3.7-3.el10 aarch64 4c60ac591483d49deec95ad9180aafcc2f80809a4072b2c9bed0419688a0baae libidn2"
 "libijs" = "0.35-24.el10 aarch64 7122af1de06191dff3c73f3f3969f75c1d3fb23b44b5729a2735f32d70ecc743 libijs"
@@ -1029,6 +1106,8 @@ version = 4
 "libmount" = "2.40.2-24.el10_3.24 aarch64 48928d51a70b1473920085656c1c6ce6faef557c0968c187fb13d01bb02cc3f3 util-linux"
 "libmount-devel" = "2.40.2-24.el10_3.24 aarch64 e2bc5290bc20506f18371a7b233a79cfcbfeb1e091bdb446df8869a87e5b6260 util-linux"
 "libmpc" = "1.3.1-7.el10 aarch64 733a04fe8fbcd0d22d8d378a880009d73cdafbf529469abe14aff2ff6d8f1d17 libmpc"
+"libnbd" = "1.25.7-1.el10 aarch64 145f8a904a0a7f037a168c3eff9c21bdb6e880ce2e28612a4435d3138cf2f024 libnbd"
+"libnbd-devel" = "1.25.7-1.el10 aarch64 bdf103353f73ae66e06876d614a643f2428c32177a52cdcf7f1b34e9d1bfc53c libnbd"
 "libnetapi" = "4.24.5-101.el10 aarch64 cb791ec479322751ca579dac32c041da0d8717455c08a61953c3c9a44d2628e0 samba"
 "libnetfilter_conntrack" = "1.0.9-12.el10 aarch64 5d11f7981001820672506fbb1f630eba73f734e6d7d78b29345915c41ebc53ea libnetfilter_conntrack"
 "libnetfilter_conntrack-devel" = "1.0.9-12.el10 aarch64 08701d93efb783ff41c25b3b6a562223fd1e4e56bc0e353e5e901be2009909c4 libnetfilter_conntrack"
@@ -1110,6 +1189,8 @@ version = 4
 "libunistring" = "1.1-10.el10 aarch64 301f645effa68cb92be0e379ca7ff406cc7cdbde17715b7dae09022a2b13e40b libunistring"
 "libunwind" = "1.8.0-4.el10_0 aarch64 3ba564dfd3c3993778b7e71a756a5e702f919a607104b9505feb260ad42fa9fc libunwind"
 "libunwind-devel" = "1.8.0-4.el10_0 aarch64 23a9f0198b024ee02d876c20cf3d3522a3fe9880f2e558e5e2ad896d45658248 libunwind"
+"liburing" = "2.12-1.el10 aarch64 22a11e758e6317acdbb1db9f6a61dbbe51fb8a76abafa8e7d1f0f29e0624d4a2 liburing"
+"liburing-devel" = "2.12-1.el10 aarch64 ac442cd6c38bbd8ef0e730726d8dd8444b505048b9dab0317a9cdcfee620182f liburing"
 "libusb1" = "1.0.30-1.el10_2 aarch64 af444342b798030c4f15d2f1d2f987dba39e1475ba8ebef52fb986682f7a5e19 libusb1"
 "libusb1-devel" = "1.0.30-1.el10_2 aarch64 73577443a728ce2030ba66fc000d38f46162ed27f8cbd01d62c901709aee3983 libusb1"
 "libuser" = "0.64-11.el10 aarch64 b80b5ecd28a767e6fae3af80f755fecf389ee3d434baaa14316f831db9fd1632 libuser"
@@ -1130,6 +1211,7 @@ version = 4
 "libxcrypt-static" = "4.4.36-10.el10 aarch64 c99e404e46fe1f4630abf51d1bde72482f3fdecc566e3a35b07221db6d9b785a libxcrypt"
 "libxkbcommon" = "1.7.0-4.el10 aarch64 3cf06b8dc99ec8660497a4b9d93b37b69d73ff187162f4e7e84e38fc405d65ee libxkbcommon"
 "libxml2" = "2.12.5-15.el10_3.2 aarch64 bc7fbca049d06123d7d168331fc83acd19ffc6e97449bc34f91911cc6be22e0a libxml2"
+"libxml2-devel" = "2.12.5-15.el10_3.2 aarch64 d7177ac144d519e63135f73fc798f53b6b463d0072624229e07bebadcb8df64f libxml2"
 "libxslt" = "1.1.39-9.el10 aarch64 dfebcbda20d348fd98a9f47c7600497be43e948bbddcef592cf35ca26eac520d libxslt"
 "libyaml" = "0.2.5-16.el10 aarch64 5b435f7a651f21853a06eb2f6f1f2be44305b3cf3bb5f7067ff15d49a0e918a9 libyaml"
 "libzip" = "1.10.1-5.el10 aarch64 afd1494e8ec7fdce57f529e56bb160ec22cdefa057737cd29dee02b60d988c67 libzip"
@@ -1147,7 +1229,12 @@ version = 4
 "lsof" = "4.98.0-7.el10 aarch64 9d11380e2c04e605f4502d93c587243364a72a908a645787193d40c89336e6a2 lsof"
 "lsscsi" = "0.32-17.el10 aarch64 a43e0a311926f9e8c1628e0d2773788a2e6a1bfcabd6e7be26a76aa01ccf8a73 lsscsi"
 "ltrace" = "0.7.91-53.el10.alma.1 aarch64 c7de75aed8a44ffafbadd0b3383224a291bcbc6fe1c529f68f991c1ce2635e68 ltrace"
+"lttng-ust" = "2.13.7-5.el10 aarch64 f1f781d609fee9be54f6e520bdd2688b5516db94536cd1f5ddd452dc178b2163 lttng-ust"
+"lttng-ust-devel" = "2.13.7-5.el10 aarch64 2153dd49b925f2ca1a0c945a65229feec1b6583bac45559852c9ffea7a571223 lttng-ust"
+"lua" = "5.4.8-1.el10 aarch64 d15edd00d8da536aa7439b45c572a297057d9e256115b9c90ee28ee391e3b5dc lua"
+"lua-devel" = "5.4.8-1.el10 aarch64 f916c0fc7f4bd627ba0ef3b073c777d243a028fc3aca17aa45d63f78b2f6942a lua"
 "lua-libs" = "5.4.8-1.el10 aarch64 d0eed609100dd19a4b1fa1d31bf0d5c2e11d0cf200fc27f6182f9d735138e9d5 lua"
+"lua-rpm-macros" = "1-15.el10 noarch d828b280afb9ee6e2ad06b26ac7da9d8e5086b14c82a79e1d8d0407e29a87f29 lua-rpm-macros"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
 "lz4-devel" = "1.9.4-8.el10 aarch64 aab6c52225e8b33d3bf0d72c9989bfe180d8eabd3377060e1c3a2667c7b372e0 lz4"
 "lz4-libs" = "1.9.4-8.el10 aarch64 f5a4df096215c09262d42d83cecc83d1980f803e0172c6495f82a6c90d292f12 lz4"
@@ -1168,6 +1255,7 @@ version = 4
 "mtools" = "4.0.43-7.el10 aarch64 d677a15fd40522c59dfef1ae2bff47386f4e3d8b53d0657cff0380550a88e784 mtools"
 "mtr" = "2:0.95-11.el10 aarch64 9e8e9568be027ee00abf87132c03a60b0e7ba027edfff7934ee5f5fec6b31a0e mtr"
 "nano" = "8.1-3.el10 aarch64 3c4d2328a3cbdc1f7856ffb749486f78028d7b3309627a64b64e91cdb61109c3 nano"
+"nasm" = "2.16.01-9.el10 aarch64 105afe0c162292aa520989b8564d5d3f22c5ea4c2b95d6ff58676b6481a16e09 nasm"
 "ncurses" = "6.4-15.20240127.el10_1 aarch64 887130c42a0bb08a3102ad6837d75a7382ecd2e204b3a33e4575070f563d0cc1 ncurses"
 "ncurses-base" = "6.4-15.20240127.el10_1 noarch efc7cace8436b8383bb62c7689de692ca32cfb54f07d50b4c8255faf9d34b82d ncurses"
 "ncurses-c++-libs" = "6.4-15.20240127.el10_1 aarch64 e696b5f0f7cf31d7e3a4f62b9d7a9506ad701eab2671bce98f000b3da92b2d74 ncurses"
@@ -1181,13 +1269,19 @@ version = 4
 "ninja-build" = "1.11.1-9.el10 aarch64 f23c2fe3aa0103d509610674da3415fe7652eeaca34cd0949f5683088702e48f ninja-build"
 "npth" = "1.6-21.el10 aarch64 4604fcaddb5b141a70d87575f51ebbb4cfe992be5fd31c6b086888a97b627e95 npth"
 "nspr" = "4.39.0-5.el10_0 aarch64 20900c35c07f1e9adb998149ea027219980cc6056f7b0de8cc1b5f8838778ebd nss"
+"nspr-devel" = "4.39.0-5.el10_0 aarch64 6fd439f950c953c2fc83320ce797626b7e1c76a4312e554f9eeceb97873e4e73 nss"
 "nss" = "3.124.0-5.el10_0 aarch64 c8c64b17cfe3e4de364bea45f9f60ee0193ca50795b1edc8ac87e9e2ad30cc65 nss"
+"nss-devel" = "3.124.0-5.el10_0 aarch64 8072896482d0f9c9e08402b5aa3bc41e8a3a3af3d358bcc53fc7d51ab57f9028 nss"
 "nss-softokn" = "3.124.0-5.el10_0 aarch64 a8c7ffbfe335a3ba23460ca80800836179619bc27f1eb4ef81ba7be16156b3c0 nss"
+"nss-softokn-devel" = "3.124.0-5.el10_0 aarch64 72294f74e00447649a23ca674fec089cea57fc0893153837bf93972d0ab49139 nss"
 "nss-softokn-freebl" = "3.124.0-5.el10_0 aarch64 443a4b063a726168a3535c340b6b203f3b327fcf738806589b99c4a25875ed23 nss"
+"nss-softokn-freebl-devel" = "3.124.0-5.el10_0 aarch64 5a6ab5992f3167f194f71b84c05cb0b1e3837a2fba692298cff4a06cfcba923a nss"
 "nss-sysinit" = "3.124.0-5.el10_0 aarch64 9b035c1dc666435a2092c3c7b85d54c1d8013965583136a31a2150b02681d299 nss"
 "nss-tools" = "3.124.0-5.el10_0 aarch64 110a5b58551c57d283d33b1bc2a32bda2bf24e84f98558426754fe2c7660491b nss"
 "nss-util" = "3.124.0-5.el10_0 aarch64 ed80c24fdf18b11b4c228174ac3b11b516686409d2781daf5f5a616f2403730b nss"
+"nss-util-devel" = "3.124.0-5.el10_0 aarch64 1eb0d84e878628333e2ebee99148cf3f05c7020e3c6a082f0184ecc6a2291e06 nss"
 "numactl" = "2.0.19-3.el10 aarch64 e0514fc88927b59e83fdf23454ea38cd206765e58f37cade7d2b2deeb6031a05 numactl"
+"numactl-devel" = "2.0.19-3.el10 aarch64 fa3f41bc367058596251a924e6f757edca8fb02ff25a52a8d878a23e5d6f3569 numactl"
 "numactl-libs" = "2.0.19-3.el10 aarch64 8960d2b6ab8f03b383d435bd83448797ea03d9c9d24a83142a165e2c3f9fa804 numactl"
 "nvidia-gpu-firmware" = "20261111-26.1.el10_3 noarch 948120eba1782e61263a22c29a42d9234b61765b6cf36455ff507ad30cf2c77a linux-firmware"
 "nvme-cli" = "2.16-2.el10 aarch64 39ef498ec6aae12c8c1b620d1d8eda062b0814000e9f881c3de51c25f715cade nvme-cli"
@@ -1231,9 +1325,21 @@ version = 4
 "pcre2-syntax" = "10.44-1.5.el10_2 noarch 7069da1b3476490225e93c2511e42b906d7e14b52ae1bd11187ec5cef7f93316 pcre2"
 "pcre2-utf16" = "10.44-1.5.el10_2 aarch64 e4b2939734a79ece2652b2c297cea619ddb97955bf397a36ba9a6f31057a52d3 pcre2"
 "pcre2-utf32" = "10.44-1.5.el10_2 aarch64 2f05d4ea20db78164b5c399731eb90a7375bf430455c6ed3789601f33907fce4 pcre2"
+"perl" = "4:5.40.2-515.el10_2 aarch64 b9cee31a15b41ba2209263b0ad6a186c8709ebf36974aea50996a14d7190a3a3 perl"
+"perl-Algorithm-Diff" = "1.2010-14.el10 noarch cee8d71f19e1436d8474f3b018a3f4acb73b6c68a72f9d72ae8dfe3d351f99de perl-Algorithm-Diff"
+"perl-Archive-Tar" = "3.02-512.el10_2.2 noarch d2c6df33777b5bff8ce63f4a073d414a7c9afac6e1da152d7b5a41393951e548 perl-Archive-Tar"
+"perl-Archive-Zip" = "1.68-17.el10 noarch ce9feae604b05530be7795a673c1594b0e001a71fe59c13f5b9a52ff76c4cb5f perl-Archive-Zip"
+"perl-Attribute-Handlers" = "1.03-515.el10_2 noarch 77b3940fa81302f640a8fc18a554e27c5a3788da8a3c05b1f3e1bc3d75795a37 perl"
 "perl-AutoLoader" = "5.74-515.el10_2 noarch 1b540d06f1b3584f80113b6c546b8864cd617dffbb8513045b03d7132e826012 perl"
+"perl-AutoSplit" = "5.74-515.el10_2 noarch 6b59cf08fb7286fb3f4198e45cd3d4f5006406267051a10617fb5304cd5266d1 perl"
 "perl-B" = "1.89-515.el10_2 aarch64 8b9cf479d8b5888a95e8abc987ef252d09baae97312a79b046060a50bc701b9c perl"
 "perl-B-Hooks-EndOfScope" = "0.28-1.el10_0 noarch 04ddaf6857f382362a7debb808f560aedcae136835593cac2a8152152893e1e2 perl-B-Hooks-EndOfScope"
+"perl-Benchmark" = "1.25-515.el10_2 noarch b7973b40a45771d3dfd56138ebae057d2fbaf20fda1998e379b0210fd9be01a1 perl"
+"perl-CPAN" = "2.36-514.el10_0 noarch e4d75af4f7a7842ffcd64d919c7b569ab36d79b10910fc26c80083897258df7a perl-CPAN"
+"perl-CPAN-DistnameInfo" = "0.12-32.el10 noarch 1493c0e5b3fd60ff14881976927cb8f4e6299886f1c6bb748591c357d49fcdf9 perl-CPAN-DistnameInfo"
+"perl-CPAN-Meta" = "2.150010-511.el10 noarch c42daa47e93bbc7b6ca5c636178949ae4331ce3050d981c017ea27b4cbdb079c perl-CPAN-Meta"
+"perl-CPAN-Meta-Requirements" = "2.143-11.el10 noarch cbc09bf15c43597169d02fe51d9b9842bc1d57e3bffcad81c2653a696b27e558 perl-CPAN-Meta-Requirements"
+"perl-CPAN-Meta-YAML" = "0.018-512.el10 noarch 8af7c7f0d072f10486e525ab5c90eb091e7b963a48767afe58f6e043ce9c44b4 perl-CPAN-Meta-YAML"
 "perl-Capture-Tiny" = "0.48-23.el10 noarch ab4c3a78c468a19f14ae22aeeee3e9c44e214e145ab5b4ef0d35e8438f8585d2 perl-Capture-Tiny"
 "perl-Carp" = "1.54-511.el10 noarch f8ba8f4202ecfc9efb5bd7040d44690e5ad7f3bfe284325a4b8b65bdb26d5e77 perl-Carp"
 "perl-Class-Data-Inheritable" = "0.09-5.el10_0 noarch 0e85ae9d326141db94b29fdbd06d19074628830a3ed094661829db5998154365 perl-Class-Data-Inheritable"
@@ -1243,10 +1349,16 @@ version = 4
 "perl-Class-Struct" = "0.68-515.el10_2 noarch f67705171349b9de0f487263220dbf6cb9e59eb628540da756ce686222c81324 perl"
 "perl-Class-XSAccessor" = "1.19-37.el10 aarch64 4f16acd42966983d672a474dc0eb667a21d4492e276e85515fb8bd260e900bfd perl-Class-XSAccessor"
 "perl-Clone" = "0.46-10.el10 aarch64 28295be0ef259f42d9dd2cab8523548e0eba8a7195b44be5c184dc6502627262 perl-Clone"
+"perl-Compress-Bzip2" = "2.28-21.el10 aarch64 383b82b9200c414474525722d71bd7713fdd8207d5241f6759f5395efe14f08e perl-Compress-Bzip2"
 "perl-Compress-Raw-Bzip2" = "2.212-512.el10 aarch64 238aab7156df14aadcabcf46a7c199a3080341f8d8fa787f9855023b85662114 perl-Compress-Raw-Bzip2"
+"perl-Compress-Raw-Lzma" = "2.212-3.el10 aarch64 f05412d224136d3761ae70c381c64d7730fba50e18ac953b6f56407d8fb49719 perl-Compress-Raw-Lzma"
 "perl-Compress-Raw-Zlib" = "2.212-513.el10 aarch64 4eb1c4bc4b51d6b2a146c17833fda4f2d29658b0b5416db50f136f79a277b0d1 perl-Compress-Raw-Zlib"
+"perl-Config-Extensions" = "0.03-515.el10_2 noarch 735ba0cc433b5cf1e24d38cde1b3370a929cb3d7e9d19a4191862d988e7e06f2 perl"
+"perl-Config-Perl-V" = "0.36-512.el10 noarch 762b3771c54f9523b873f07e5b034be70f92a09c9db386a99ed8212aae9c608e perl-Config-Perl-V"
+"perl-DBM_Filter" = "0.06-515.el10_2 noarch 9c44ff926043c1465c2b3f769f5d460af437848027936af2885671f71c45b6c3 perl"
 "perl-Data-Dumper" = "2.189-512.el10 aarch64 da023169c49f0a4cd85a3c27204c1e6abd6d081e43ccfb307ac75d8f62340756 perl-Data-Dumper"
 "perl-Data-OptList" = "0.114-7.el10 noarch 17d77bab02dba929a5be184e62880e37c910c973863d679a3de19a385296d919 perl-Data-OptList"
+"perl-Data-Section" = "0.200008-8.el10 noarch f03962d409f41c18e84f178b7155440dd5ac6ecab1a6feafa4a2ca6e6732f6e0 perl-Data-Section"
 "perl-Date-ISO8601" = "0.005-17.el10_0 noarch 7020227bd04656fe9e2e713b5f693fd2311ef513c59a0db8175f789bc2a7a90b perl-Date-ISO8601"
 "perl-DateTime" = "2:1.65-1.el10_0 aarch64 993c34d2461836ce8bd658f9ffde5c30945356a877ad806fc171f300fdcb04c1 perl-DateTime"
 "perl-DateTime-Locale" = "1.43-1.el10_0 noarch 878b730e9bd80102d2ecb1b050c4030ad8d50111eda3c94b739a8f113d8ebe6d perl-DateTime-Locale"
@@ -1256,33 +1368,60 @@ version = 4
 "perl-Devel-CallChecker" = "0.009-7.el10_0 aarch64 ada1e23607c385d478148d40536475f083436b35755d1083e20b82726f3176e8 perl-Devel-CallChecker"
 "perl-Devel-Caller" = "2.07-1.el10_0 aarch64 9def8eb15accbff9232bf4b0c00141f0d456adee64f7c77d52fd62cc90b31ee2 perl-Devel-Caller"
 "perl-Devel-LexAlias" = "0.05-32.el10_0 aarch64 495cca667ee57562d795f27664a29cc729932343f7d019db34a46a3f0369390e perl-Devel-LexAlias"
+"perl-Devel-PPPort" = "3.72-512.el10 aarch64 3791517dc6f9b7f4cf30dbf7eae3d23e7411ab7687e81d4086d3b7ae593ed9be perl-Devel-PPPort"
+"perl-Devel-Peek" = "1.34-515.el10_2 aarch64 a9d45bf2a19103841d46d665ebf37bdb387e0456a11575e9a264a0e29f451246 perl"
+"perl-Devel-SelfStubber" = "1.06-515.el10_2 noarch 9bf0cebe98e3c5d7c7391fc556d152673f3f4ac637e62559e72f00322c9665ae perl"
+"perl-Devel-Size" = "0.84-3.el10 aarch64 fa9e02f243e24ce5b60644e94b3366a89da0f3079aa64a8f54eaf43d35fe14d2 perl-Devel-Size"
 "perl-Devel-StackTrace" = "1:2.05-6.el10 noarch 4090588db2038c9173c4b8f48b52a3b7d89a4b5c8291710f89831677eb698542 perl-Devel-StackTrace"
 "perl-Digest" = "1.20-511.el10 noarch 9f3f1c35ecaac233cd58aa91c4ab0426738d01ed848b2d324c8c313bf39b114b perl-Digest"
 "perl-Digest-MD5" = "2.59-6.el10 aarch64 79bcd22d72ab1371f5017c777ec4aa8b24d37bc8005177d03127b9f842c7ea7e perl-Digest-MD5"
 "perl-Digest-SHA" = "1:6.04-512.el10 aarch64 f1fe2731e441356b0637e31022a442b7e1c15f8303050cc9fb2b20147b8c03f6 perl-Digest-SHA"
+"perl-DirHandle" = "1.05-515.el10_2 noarch c74ec5ab698006562d3ebd6b4dcbd879c336390d3e5cca29cb4cce85b85b5a7d perl"
 "perl-Dist-CheckConflicts" = "0.11-27.el10_0 noarch d1dbf0a69c8c92590fd0ad9c1add3c62235b3bb6fa0595b4b85debe3ed970315 perl-Dist-CheckConflicts"
+"perl-Dumpvalue" = "2.27-515.el10_2 noarch 5c387af29496631904e0e4512b0042204cdfe1760561da0a1a7779cd1b9432c1 perl"
 "perl-DynaLoader" = "1.56-515.el10_2 aarch64 6c63a74ec8194c328ca2396b615da2adace95aa6f423c1d71d53f859db4b434c perl"
 "perl-DynaLoader-Functions" = "0.004-5.el10_0 noarch f784290e8fee98d81dea18499a644cc89f5b5646c9473229a02d3abf4de72ba0 perl-DynaLoader-Functions"
 "perl-Encode" = "4:3.21-511.el10 aarch64 17787f520927add0d2c90dc14022ff1b2ad18199377e7ac2e7d13149cc9abeae perl-Encode"
 "perl-Encode-Locale" = "1.05-31.el10 noarch 1a7846226ee2dcb29ae55648f9f991b81c784771583e5d0fbcd7e56eff95cfbf perl-Encode-Locale"
+"perl-Encode-devel" = "4:3.21-511.el10 aarch64 62f37b168af7ff93e7cc1a8efe5c62a91e0652aa2bc2f8900ad098cb83ee862b perl-Encode"
 "perl-English" = "1.11-515.el10_2 noarch a81d60d0b8acf592731701a57479d115867187afff5573bd5a82fe8b130972a1 perl"
+"perl-Env" = "1.06-511.el10 noarch 453a4f4fa555ba7b5c99d836e4f38fa5ebd22157066a159dfcd7052ff7fd8d96 perl-Env"
 "perl-Errno" = "1.38-515.el10_2 aarch64 ef0c42ff86bf23bf0ea740d7365bb2680727c5c8fc613368448567835c855593 perl"
 "perl-Error" = "1:0.17029-18.el10 noarch a9e4f3346a6e8f4ff9b023039a50321727d3d6c11136de389e154ef3ed817f39 perl-Error"
 "perl-Eval-Closure" = "0.14-20.el10_0 noarch 7efb79a59159b2b3079e6d970da043bbe83596d866ca7bd23bbe538089c88427 perl-Eval-Closure"
 "perl-Exception-Class" = "1.45-7.el10_0 noarch d797d6a1e3a6f43f208bbfe6a5c02658cfbe58e90be7a21ea302c0f21e46817c perl-Exception-Class"
 "perl-Exporter" = "5.78-511.el10 noarch 3c23ebc3c23a498244aabebf0f6ca0257daf33423885f615b3602700823e6c7b perl-Exporter"
 "perl-Exporter-Tiny" = "1.006002-7.el10 noarch 33475d272936f28913a9cd2301c347ad0cb0bc68f330fad356b6c849dc510ad7 perl-Exporter-Tiny"
+"perl-ExtUtils-CBuilder" = "1:0.280240-511.el10 noarch 4fad62492a7d30e88767901a6098be78700d597e2700b503802a5427067ae418 perl-ExtUtils-CBuilder"
+"perl-ExtUtils-Command" = "2:7.70-513.el10 noarch 1177483446c28371176a66dc2c7e9c3f94c4b358c37dbffea3ac9b0da69ea5d1 perl-ExtUtils-MakeMaker"
+"perl-ExtUtils-Constant" = "0.25-515.el10_2 noarch 873bb09b54d407b9bf5ff9c9e00e0c0053f12ca3a38e094acf6fe08c2101501e perl"
+"perl-ExtUtils-Embed" = "1.35-515.el10_2 noarch 68dcc2966462f39ae38c5ebcae4c337dc9e0b06c3ea981844a143d3995c06753 perl"
+"perl-ExtUtils-Install" = "2.22-511.el10 noarch c82c47f529f62334177947d1db392eb4119e8ef1debbdb7de26d6a5f84c702f3 perl-ExtUtils-Install"
+"perl-ExtUtils-MM-Utils" = "2:7.70-513.el10 noarch dee9c8ba2297fa3f6b2959e5a2632ce74672511e41456a37634ee658cdbf63ca perl-ExtUtils-MakeMaker"
+"perl-ExtUtils-MakeMaker" = "2:7.70-513.el10 noarch a0f0d1a419fbc64ed59a119758a83bde1ba4a052b6bf5130d9cfc3bffb03d9e6 perl-ExtUtils-MakeMaker"
+"perl-ExtUtils-Manifest" = "1:1.75-511.el10 noarch 27053445326eab81de33b4c5a8a5c2d26a3a7e4009ba6706c417aa2f87034421 perl-ExtUtils-Manifest"
+"perl-ExtUtils-Miniperl" = "1.14-515.el10_2 noarch 2b7283b3c5536e3fd89917266b3465b22de4dfbf604834e918ccc589888a8a26 perl"
+"perl-ExtUtils-ParseXS" = "1:3.51-512.el10 noarch 08653f50841f2c5ac8a07edbf93665304cae988b6fbf6e7ce680d07803ca0322 perl-ExtUtils-ParseXS"
 "perl-Fcntl" = "1.18-515.el10_2 aarch64 f14f7b9997cea96e7ec7a16971e4655ba3596fdadf04f0cac914e0d28d2d3f6f perl"
 "perl-File-Basename" = "2.86-515.el10_2 noarch 20a9f2b8c608e5b9882e2d7cc64546b067e53ccd2148bbfee2b72c0bfae4b16b perl"
 "perl-File-Compare" = "1.100.800-515.el10_2 noarch 4812e8816160f70feaec391bd210415bca4a44a5155b126c3fb1ef14674b80d2 perl"
 "perl-File-Copy" = "2.41-515.el10_2 noarch 52be131ea7d5f9df8f083bcaadde9c8b8cf8165b5dbba326c37eee56e9525871 perl"
+"perl-File-DosGlob" = "1.12-515.el10_2 aarch64 57770f3d8fcffb0ea0b4e009241c471d85418c780468b09294f2a765ad0a2522 perl"
+"perl-File-Fetch" = "1.04-511.el10 noarch 8c3b277c9c859cff9c7df36c6e58f76b2007a60df736e966bcb674d07a0736dd perl-File-Fetch"
 "perl-File-Find" = "1.44-515.el10_2 noarch d2938662e54a406e838d0dd5c4ea5832760add3e33b8ef1251185069975d53a6 perl"
+"perl-File-HomeDir" = "1.006-15.el10 noarch eeeed0c4996e6bc6c9a3d6f43a7eee2612cc1cd2672a6367c489c2de78d22b73 perl-File-HomeDir"
 "perl-File-Path" = "2.18-512.el10 noarch 28f643273a72c297e9f68c3f8cb8018852c7bcd97ac7cd974198a673e7fbdc14 perl-File-Path"
 "perl-File-ShareDir" = "1.118-14.el10 noarch 1ff1c7353917dc893b2dec1826b4f4c334ab228730e369db92b1f55a8eb8561f perl-File-ShareDir"
 "perl-File-Temp" = "1:0.231.100-512.el10 noarch f75fdad502e0d6efe61c5831dcf11f1fea523e167ccba431eb05d0600365722f perl-File-Temp"
+"perl-File-Which" = "1.27-14.el10 noarch 0da102b77913fa5a2ab14160ea1df00cf4edefc16602543eefe3ceac1077f61d perl-File-Which"
 "perl-File-stat" = "1.14-515.el10_2 noarch f31ab167489a383653e674718b8132503908c89658587c11e60a45911165c658 perl"
+"perl-FileCache" = "1.10-515.el10_2 noarch 30820f41d03438df0a89b8dea91241e253b67eacf1cf81d8fff01551dd83ab5e perl"
 "perl-FileHandle" = "2.05-515.el10_2 noarch fb1ce05e33fb4e041f6807b80f5895d12700cc578bc662ee3681533d04d61e27 perl"
+"perl-Filter" = "2:1.64-512.el10 aarch64 73d8913854f208ae5d2ca93a7eb987373b453388e3353aae0858aa380a8938d1 perl-Filter"
+"perl-Filter-Simple" = "0.96-511.el10 noarch bfdca3dad67fb50197b5952b5658c0e786efb5430d9cee78e69c2c9bd6bc4bd7 perl-Filter-Simple"
+"perl-FindBin" = "1.54-515.el10_2 noarch 541141d26cff39e511d41ad2e104dbedff7ae004eb7b60a75f1d264f0da639e7 perl"
 "perl-GD" = "2.86-1.el10_3 aarch64 f9552bcd4f8cb172caa5a31137d94208e5a93c3e9e2af02d42fae4190c6a4885 perl-GD"
+"perl-GDBM_File" = "1:1.24-515.el10_2 aarch64 9914eae9d9181518f66e879219114cbf3ffdfb91028f59b329f3ed22020403b8 perl"
 "perl-Getopt-Long" = "1:2.58-3.el10 noarch 0818ae10c8f3644563f58b19e11a50113fbb030a63134a3751cec0c4bd87e28b perl-Getopt-Long"
 "perl-Getopt-Std" = "1.14-515.el10_2 noarch 49e8e4357d64fff7c22f72bda9bbab91c9393e87d6b40473e2f3e03a651d79ad perl"
 "perl-Git" = "2.52.1-1.el10_3 noarch af8755ea7e6706a0174408b58716afda9511804e0a555f86814323539aa5e76c git"
@@ -1291,16 +1430,24 @@ version = 4
 "perl-HTTP-Date" = "6.06-6.el10_3.1 noarch 595a5e31360bcd41605c41ca85bc4c07ab5276df071ffa8972dbd0a440fdea7e perl-HTTP-Date"
 "perl-HTTP-Message" = "6.45-5.el10 noarch 98cbcbc4df158ede628f9f78fae8e78dc2bed1757865be03eba33208e52f9173 perl-HTTP-Message"
 "perl-HTTP-Tiny" = "0.088-512.el10 noarch 2a09877a0cb847971f262574e289db1ab6011a6dae3b95252ad0abcf797146d3 perl-HTTP-Tiny"
+"perl-Hash-Util" = "0.32-515.el10_2 aarch64 0a7062968938aaf7fb0dc2f2432546929a84d5c83cf307c5115c0ee550386768 perl"
 "perl-Hash-Util-FieldHash" = "1.27-515.el10_2 aarch64 aaae01bacd203c64df110c7fb68251b3797d114782af470bc2b8ef576fc5611e perl"
+"perl-I18N-Collate" = "1.02-515.el10_2 noarch 680f8b26caf1903d88f8d96263ad903bc239369406b6895e6bc27ed923fbae59 perl"
 "perl-I18N-LangTags" = "0.45-515.el10_2 noarch 069d8a8848580110635885e2c251c7423daaed882265d3fe5c2f4465f09dd325 perl"
 "perl-I18N-Langinfo" = "0.24-515.el10_2 aarch64 1d9e867b6e3fbc94c9cc1005038100b6e7185e1a1f29ae293d33d391f6befc7f perl"
 "perl-IO" = "1.55-515.el10_2 aarch64 4e5ae4f09808e570cdcd0c04f520b80eecd42cf1d8ede04de964fbbb081ebd00 perl"
 "perl-IO-Compress" = "2.212-512.el10_2.1 noarch 741508f5ad1fac081838f6f573ee7ee5aed1ab60be165fde7eab4c556b6b2f28 perl-IO-Compress"
+"perl-IO-Compress-Lzma" = "2.206-8.el10 noarch a330c74d059049fc1772e46c23e671640b6a7409af3db815b90d0a3784738948 perl-IO-Compress-Lzma"
 "perl-IO-HTML" = "1.004-14.el10 noarch 6e23241b69a11f5cbd6ce534def5dfe5492982991c61e77d105ca01a31d66448 perl-IO-HTML"
 "perl-IO-Socket-IP" = "0.42-512.el10 noarch e17497fb60842857e947028e41da4b669ca261b7c187442e39d3ebd7473534f7 perl-IO-Socket-IP"
 "perl-IO-Socket-SSL" = "2.085-3.el10 noarch 7f673ad99f77da322add6a1a696d8d359b935db3da78ff503b224907f7d5ec06 perl-IO-Socket-SSL"
+"perl-IO-Zlib" = "1:1.15-511.el10 noarch 737006cd553813bd89a4aa7525c57f3b4eda977a41f7ea3d2e67c661251088c1 perl-IO-Zlib"
+"perl-IPC-Cmd" = "2:1.04-512.el10 noarch 3ccc494901ce2e9d8962854853f53c1ea8dbd03f865bb03e411d68b87a6d1123 perl-IPC-Cmd"
 "perl-IPC-Open3" = "1.22-515.el10_2 noarch 2fe04d10b167fa28ece32046dc240d5132475190736ac8dda602198c8b51e0ae perl"
+"perl-IPC-SysV" = "2.09-512.el10 aarch64 315b37284dbf8d9af83b81e4b268e612cf6210e903bd34d4233920bf08f4e40c perl-IPC-SysV"
+"perl-IPC-System-Simple" = "1.30-16.el10 noarch 70520e27709978cb886d9d07fd16d59ee5b8849317974e0d52986083481e188b perl-IPC-System-Simple"
 "perl-JSON" = "4.10-7.el10 noarch ae083a79d5a059143a0b86a3c5e2788895f41e6833b5553b70440b4875e62c53 perl-JSON"
+"perl-JSON-PP" = "1:4.16-513.el10 noarch e9eab12ca03efdb593634d51d5b3c5a75ecfdba6d4f09bb92a1db588e317eed1 perl-JSON-PP"
 "perl-JSON-XS" = "1:4.04-1.el10_0 aarch64 1338766ed3eac925ad250e530e255fc7f9afc568389a1dbe7fd22905fd667355 perl-JSON-XS"
 "perl-LWP-MediaTypes" = "6.04-19.el10 noarch 3f6a08f7163022c3e27d16fbf10e27d256ac5341940267d3259a65fb9638372f perl-LWP-MediaTypes"
 "perl-Lexical-SealRequireHints" = "0.012-1.el10_0 aarch64 d22312a77692ce5cc4217b18abed6d041d8aa2018620cf4d316ddeb2dae0f447 perl-Lexical-SealRequireHints"
@@ -1310,18 +1457,31 @@ version = 4
 "perl-Locale-Maketext" = "1.33-512.el10 noarch 29ae938b0e5100d904d8762ef4fa21f3d6e1ee9c8afec19e01f9698fed8c9157 perl-Locale-Maketext"
 "perl-Locale-Maketext-Simple" = "1:0.21-515.el10_2 noarch ae46f3e2dc6318944c86ec74827ce3532cdb6a197c6944b69e880923c4c65136 perl"
 "perl-MIME-Base64" = "3.16-511.el10 aarch64 57953c7b222f50d367df7365dc2148ecd5c014e7e16bbcce3a72c473b3804acd perl-MIME-Base64"
+"perl-MIME-Charset" = "1.013.1-8.el10 noarch a455fc8190c4fb739a0c71f291057acb8799bd5238fe84b8170609a29b7821de perl-MIME-Charset"
 "perl-MRO-Compat" = "0.15-12.el10 noarch 9075cd518291789985bede42efb324c2bd850796236e995e427123a874ce71c1 perl-MRO-Compat"
 "perl-Math-BigInt" = "1:2.0030.03-3.el10 noarch 02876f2380f250e93434934b2e57ddc0b29a744039ab8906c96c25625ac6c076 perl-Math-BigInt"
+"perl-Math-BigInt-FastCalc" = "0.501.800-511.el10 aarch64 b88a4d4e349f4bcbe54354394e1d46cb2e4351b2a7d2b83a68dae7cef9ca015a perl-Math-BigInt-FastCalc"
 "perl-Math-Complex" = "1.62-515.el10_2 noarch 8dc64964e85a19776cd9190076559c2f76282a5d55cc10f9dcdfe14dae924e30 perl"
+"perl-Memoize" = "1.16-515.el10_2 noarch 568f92b74173236bcdb6ffd602c20f30d5ce36ddc15a9ef60bdd9531791e5d38 perl"
+"perl-Module-Build" = "2:0.42.34-7.el10 noarch 5a3ae36574d432531f5738b4db075b970b352014c25de2347c7346fa9f032ac1 perl-Module-Build"
 "perl-Module-CoreList" = "1:5.20260119-1.el10 noarch e7cb5df7b068a1140cbce550a2a4409e0a3bf9cde28c78eaa16b6601ef1e431f perl-Module-CoreList"
+"perl-Module-CoreList-tools" = "1:5.20260119-1.el10 noarch c0edcbc8fa4251294f3d411afa57db41a51091db5633402cc4ea0d4772c348d2 perl-Module-CoreList"
 "perl-Module-Implementation" = "0.09-36.el10_0 noarch 13bf2d45bb767bf97cb3992a5ab74f134f483021384f2b1a7f650d187d93dd5a perl-Module-Implementation"
 "perl-Module-Load" = "1:0.36-511.el10 noarch 04b36e1069ef8dee690a71ae89c7c9c900d61ed5a26a15329effede65cb8b680 perl-Module-Load"
 "perl-Module-Load-Conditional" = "0.74-511.el10 noarch ae72e90cfed7b2e8245b59bc59615e1eaadb238415ac3222403dd50f4633b2c2 perl-Module-Load-Conditional"
+"perl-Module-Loaded" = "1:0.08-515.el10_2 noarch 5ec1d001a8904f13be93731dc3ee10d52fea7b19718e01dde887e892f9d59e9b perl"
 "perl-Module-Metadata" = "1.000038-512.el10 noarch a71f44b490196cc1ce6e2064923e7669722cfe8215234d2d44b5e88476bb48bb perl-Module-Metadata"
+"perl-Module-Pluggable" = "2:5.2-24.el10_0 noarch 712da2e8fd4575f701d7c381b5ce6936d189566e75b9ed23601ca7a297e743b6 perl-Module-Pluggable"
 "perl-Module-Runtime" = "0.016-24.el10 noarch 12207527d7822fa2bf80666543990efe8ff1773a0f5e77517287a120704c873b perl-Module-Runtime"
+"perl-Module-Signature" = "0.88-12.el10 noarch 4735784aedbbf84b047d4a7e41773d9333dbeeae535386b7daf4cbd4f754b2d7 perl-Module-Signature"
 "perl-Mozilla-CA" = "20231213-5.el10 noarch 4eaa9fd20bb34e0f137061322ff6b023abe7db9276da1dd9a6687eefe0d98e57 perl-Mozilla-CA"
 "perl-NDBM_File" = "1.17-515.el10_2 aarch64 989c0a7456bab192415e25e18688852a75871d04d2f66b27ec11adfcca215772 perl"
+"perl-NEXT" = "0.69-515.el10_2 noarch b9d74ebb73608e7ae8a41f1845f6ddffbde82b348053bf57d772c4cf1298e2f4 perl"
+"perl-Net" = "1.04-515.el10_2 noarch 32c8b627ee7e2970b1dabfa3c1024adbd59dd604b26059aa8c2dd768f3843337 perl"
+"perl-Net-Ping" = "2.76-511.el10 noarch 66a6fa92b3749c8996de606bc1c6d19fbd9819ee5301fbf5abfff310128ac6a3 perl-Net-Ping"
 "perl-Net-SSLeay" = "1.94-9.el10 aarch64 c6566757c38be5e0c5f0f46ce7209e19c4276a70236c65ef99736009b71ff40d perl-Net-SSLeay"
+"perl-ODBM_File" = "1.18-515.el10_2 aarch64 c2feba06842302b3d79e32377bd64bc42eac980470d7afe4363a31849f135685 perl"
+"perl-Opcode" = "1.65-515.el10_2 aarch64 aef813c80160064f0a8fb077d8c369e6c96dfc4626c9a1e710a88b7dfa6b6a57 perl"
 "perl-POSIX" = "2.20-515.el10_2 aarch64 b5a948abcd4b0a1ce906a96de90ee1db256d3248392968439cff9c753be46161 perl"
 "perl-Package-Generator" = "1.106-34.el10 noarch be2738fd1b0a14b5b170ccbf076391568d764bef5e6330cb9a361fa81ae006f9 perl-Package-Generator"
 "perl-Package-Stash" = "0.40-4.el10_0 noarch 1693ef4d9399a77be284cada1825605000debd49f3cc575cf5d1b0c542a67c90 perl-Package-Stash"
@@ -1332,7 +1492,11 @@ version = 4
 "perl-Params-Util" = "1.102-19.el10 aarch64 56fdb00d29a519ef41171f1351980cb53153906bf552345dd81d538efc29d462 perl-Params-Util"
 "perl-Params-ValidationCompiler" = "0.31-1.el10_0 noarch ff6cc8adc0d59d92b76ae4734db07ad74b229fc898493c4075d8b73e7576a355 perl-Params-ValidationCompiler"
 "perl-PathTools" = "3.91-512.el10 aarch64 4f96faa1b89613df3f31a70c23d6db5abd738767ebaa80cfa879b8b2b196f8c2 perl-PathTools"
+"perl-Perl-OSType" = "1.010-512.el10 noarch 046d05fcff956d8c1a27e330da854acc6f53c3813ae884b4213140f8d0e9d610 perl-Perl-OSType"
+"perl-PerlIO-via-QuotedPrint" = "0.10-511.el10 noarch 9ada7dfa5482247b7a3b596f8f4cb802450a4366a817730c8560bb7a8a780611 perl-PerlIO-via-QuotedPrint"
+"perl-Pod-Checker" = "4:1.77-511.el10 noarch a822d46b937093eba8b8f9b03d5ded24c66cee0d32b0534c0d6341d158618c23 perl-Pod-Checker"
 "perl-Pod-Escapes" = "1:1.07-511.el10 noarch a52f78ce58e47008e138a7ab77516abf7376cc800f399d57b22e6e600d4e90be perl-Pod-Escapes"
+"perl-Pod-Functions" = "1.14-515.el10_2 noarch ac655c5595560dcb46f735702ea26b21b12051be8238ba0d5e0a38ab6f6b598d perl"
 "perl-Pod-Html" = "1.35-515.el10_2 noarch cde6d99dc6bedf83080168ce89ab7278dbae79370c09def2315c05a847acf9dc perl"
 "perl-Pod-Perldoc" = "3.28.01-512.el10 noarch 260f92316899b869ad998cb9df861b26d2fb69da37ca4fdaceb77416b74cfb5e perl-Pod-Perldoc"
 "perl-Pod-Simple" = "1:3.45-511.el10 noarch 1c80846cd751a8d0cd6779e19acc2e9f93c627caa548522928abb64d7fcd4b59 perl-Pod-Simple"
@@ -1340,23 +1504,49 @@ version = 4
 "perl-Ref-Util" = "0.204-17.el10_0 noarch 180a0a467b7ceef09b9d4b23b29ff0181a01fe559023383366cbe2924ffe3f73 perl-Ref-Util"
 "perl-Ref-Util-XS" = "0.117-18.el10_0 aarch64 3fec75a9f12c68c2ce257310ded187bdc4ebe66fbb50d522a9457b5cb70d5d95 perl-Ref-Util-XS"
 "perl-Role-Tiny" = "2.002004-14.el10 noarch afcfcba8a92363855d47d0746a69623015f33283f572855381d4c79a6b3d74a1 perl-Role-Tiny"
+"perl-Safe" = "2.46-515.el10_2 noarch 72689b14d3ed67db6d8a591e812f40b77b791b19725266586057351632e00fd1 perl"
 "perl-Scalar-List-Utils" = "5:1.63-511.el10 aarch64 7b465a1852e465c70261319fca7f0b2587a3e1f830fd7d6ae65b5f413fa84743 perl-Scalar-List-Utils"
+"perl-Search-Dict" = "1.07-515.el10_2 noarch 1a7a937662f78d99a2dc924c7f668c42980aca692656cf16a5a5d1e21e6a4315 perl"
 "perl-SelectSaver" = "1.02-515.el10_2 noarch 7b99d763a3936e28b58fa9304fed7b558d8c71ad7e808a5751f3969dac867a76 perl"
+"perl-SelfLoader" = "1.27-515.el10_2 noarch 4d9f02c0fedb9b29b19bc90d97045e6d723657d1f214c7e2f2490390a781c3a3 perl"
 "perl-Socket" = "4:2.038-511.el10 aarch64 763bcccaf2b4e95a1a75a4c1e0eed77620319994576b53a75246e60ab7f4645b perl-Socket"
+"perl-Software-License" = "0.104006-4.el10 noarch 49ecab75d298e1915645c6424db88bef49de93edb84f530ffd8b1f00988fc171 perl-Software-License"
 "perl-Specio" = "0.48-5.el10_0 noarch 65e3045dab5f9329bda08776ffb513c05d2abf4685f656564794cc2c5579d43f perl-Specio"
 "perl-Storable" = "1:3.32-511.el10 aarch64 d048b53c1d52a33af2142e1a57c78ba05d8c799324fbe29b33723663613b975b perl-Storable"
 "perl-Sub-Exporter" = "0.991-7.el10 noarch d72c51eca8d144757e48a55c76d1c9135ccc49e69d0f3079542f15949d2e10ba perl-Sub-Exporter"
 "perl-Sub-Exporter-Progressive" = "0.001013-27.el10 noarch d2351f70c32b95e0fd397c3084f033284a3db6651512bc0cc947d04ae9e97b39 perl-Sub-Exporter-Progressive"
 "perl-Sub-Install" = "0.929-8.el10 noarch 92cb80f1f0a99a083dfa317fc12b0af726536ae91a0f07a11d4ac62b760d81d7 perl-Sub-Install"
 "perl-Symbol" = "1.09-515.el10_2 noarch 6812dec84019716837e33bae8700473e5b2e874091c1a288a8dbb1726153c5c2 perl"
+"perl-Sys-Hostname" = "1.25-515.el10_2 aarch64 0a0a4be91e2055cf4505e33020f5980af74c4dc8a34fedcd6af6ae24cfc82235 perl"
+"perl-Sys-Syslog" = "0.36-512.el10 aarch64 eab87f1e197e10dd2a11c1bff2759c39fe8f18f8ca37d988e55bccae26ffd68a perl-Sys-Syslog"
 "perl-Term-ANSIColor" = "5.01-512.el10 noarch c757e16b96fdca79291ff666856b382e77f79e771346bdca9d1506c3fae8453b perl-Term-ANSIColor"
 "perl-Term-Cap" = "1.18-511.el10 noarch e6c0e01f8d0170d762de6f3d481c064186b35aafb2afefa8218708b637e4ecb6 perl-Term-Cap"
+"perl-Term-Complete" = "1.403-515.el10_2 noarch f79ccfdef83bcc3d0425411387915ed8065e98f2ceb6fe02965034b5ade87dbc perl"
+"perl-Term-ReadLine" = "1.17-515.el10_2 noarch 41bde263dee0557bb68f9f1d2baa8d57c8d3df3fba08a5d94ecdde225220d3b2 perl"
+"perl-Term-Size-Any" = "0.002-45.el10 noarch 64117b34781488da7872adb50d6c4922eaf2eb4c1c0361d0545530e7258955b5 perl-Term-Size-Any"
+"perl-Term-Size-Perl" = "0.031-22.el10 aarch64 ab8402c7068d911343962ce2cf4216e888656a6059f8554f3b44c58160c30a61 perl-Term-Size-Perl"
+"perl-Term-Table" = "0.018-513.el10 noarch 54d4b0d6a536a56a7e70c80cc43760684f43fcd140e3127d329e2a831f35d9bf perl-Term-Table"
 "perl-TermReadKey" = "2.38-24.el10 aarch64 c83b244fc17525944d74d07627656e91790d938bf8030b7b47bd0b6b017760a2 perl-TermReadKey"
+"perl-Test" = "1.31-515.el10_2 noarch c070ca356ba1f71ae941a4b48c70eb6eea140fb8851e89fe70b444e7c15c5a25 perl"
+"perl-Test-Harness" = "1:3.48-512.el10 noarch 4f95d7364a0d07a80da4d923104c661dee34ac09ec600bd4ce092569a36049fd perl-Test-Harness"
+"perl-Test-Simple" = "3:1.302199-513.el10 noarch f7ad13060a6ce8c7350f38ac58bf877d7d3a5a044cbeb996be20ef71442458cf perl-Test-Simple"
+"perl-Test2-Suite" = "0.000163-4.el10 noarch d407092af2e0551d68c5322def158e0c2186de661b7d4ba55c200fff3d027efc perl-Test2-Suite"
+"perl-Text-Abbrev" = "1.02-515.el10_2 noarch 43665b451f519dbeb4b8a05f066cc6481f8b6c143cf3e594852598a3a6b222ee perl"
+"perl-Text-Balanced" = "2.06-511.el10 noarch e71870819c5c42fd438d7d953882ad7590f485fa203f6ffd126fa80ce23d5ad1 perl-Text-Balanced"
+"perl-Text-Diff" = "1.45-25.el10 noarch e00ee70dd4ceabced699fbd177a1a29415a76edd245c4e0a8848c1e42b5f2d79 perl-Text-Diff"
+"perl-Text-Glob" = "0.11-26.el10 noarch 310cfa9b6f4c386904656354c718e82a8ee8c2b24da4d6822024529409bd05f6 perl-Text-Glob"
 "perl-Text-ParseWords" = "3.31-511.el10 noarch 371701469ff48ff7c2fd9fa1903bdf1d449513352f8e8e26fec7c7f9f8f2585c perl-Text-ParseWords"
 "perl-Text-Tabs+Wrap" = "2024.001-511.el10 noarch f65456625bbdb4d7e02f8795ff00f2026f716382178d6a768f76dec7e6e638ca perl-Text-Tabs+Wrap"
+"perl-Text-Template" = "1.61-8.el10 noarch 6c777da05ff3a242770e64e19d09508de4eb157e33cd58f9f98c5c9ca6ecaa71 perl-Text-Template"
 "perl-Text-Unidecode" = "1.30-27.el10 noarch 8f76f780674c4194d22862c6623ae92319b567e4a3956e64791882dc5fdff9e4 perl-Text-Unidecode"
+"perl-Thread" = "3.05-515.el10_2 noarch 342387b69d0d36619df2041b925e664c5a207142020f6c17137a4ef5e7f9f184 perl"
 "perl-Thread-Queue" = "3.14-511.el10 noarch d797fbefb163376189a49252c6cb0f7a53f6a66d31c5fece7e6039fa36d6b703 perl-Thread-Queue"
+"perl-Thread-Semaphore" = "2.13-515.el10_2 noarch 2d138bc731d07a757d3301cd9d65f224ad3c2a96be63b1b60cd24e1c3ddfd0e5 perl"
 "perl-Tie" = "4.6-515.el10_2 noarch e7694d6af15a4e0a27f0f2619e94bf0671e47509e7b2fadd52f4f6e193ada11c perl"
+"perl-Tie-File" = "1.09-515.el10_2 noarch 8a33b58207a8349608b744f83eb4dc94995c8d4315559c15ba26bfd0793fac03 perl"
+"perl-Tie-Memoize" = "1.1-515.el10_2 noarch a59eb6b1ae8899f296df3fcf49cd61046571493289821a2c792002f2a31c4027 perl"
+"perl-Tie-RefHash" = "1.40-511.el10 noarch 7f6c20d84ee7b8ab89a05c23d3933a20671230751af20162b0cf55c53b1f0534 perl-Tie-RefHash"
+"perl-Time" = "1.04-515.el10_2 noarch 648dff6e0b21d2c42534adf498ff6f73ddc53f26c65c64ad56180a18d42fc119 perl"
 "perl-Time-HiRes" = "4:1.9777-511.el10 aarch64 4d9efaaa85e93e7bd81637a404f9f9ec3a752b47d1d9af1071803e5b64d8c5bd perl-Time-HiRes"
 "perl-Time-Local" = "2:1.350-511.el10 noarch 3a4cb41e150dc2f774c690fc8257b7f5064a3b5b1f4f40cb5438e1d125224347 perl-Time-Local"
 "perl-Time-Piece" = "1.3401-515.el10_2 aarch64 e3a2f0cb2d876be19ee41cf599b0c04cba8d797dabd054c02b558a8cd9eee7f0 perl"
@@ -1364,32 +1554,64 @@ version = 4
 "perl-Try-Tiny" = "0.31-12.el10 noarch 8ab071ef81c3f4815ec28d6572ac357f03176dd4b1bd32a70ed50de9d5bf3c9d perl-Try-Tiny"
 "perl-Types-Serialiser" = "1.01-14.el10 noarch 53df8a6210e8d02641bf1a2baf7e4e270ce112c2b1fe91c60e26212a66365583 perl-Types-Serialiser"
 "perl-URI" = "5.27-4.el10_3 noarch cd8a57fa43ea29a6919c642ac73c7c9646aa7f92161c4fe8c3ca71196381cbdf perl-URI"
+"perl-Unicode-Collate" = "1.31-511.el10 aarch64 ed214d91797237099884fc73754cd360f95a5a9b7b5d3bc9613ce06465e52ca9 perl-Unicode-Collate"
 "perl-Unicode-EastAsianWidth" = "12.0-16.el10 noarch c60aa2d67915135bfdfadbc706f0c7b46910334614fadd8f2ed12cf45b83040d perl-Unicode-EastAsianWidth"
+"perl-Unicode-LineBreak" = "2019.001-24.el10 aarch64 1aff7fadb0ee3f50a922ee0ab8f2e1e504ca9b49c3dd048700a91fd119a2f315 perl-Unicode-LineBreak"
 "perl-Unicode-Normalize" = "1.32-511.el10 aarch64 2335a7a8e232b0564c39e74cef30f0341d07bc30c44357899324128c58a81e87 perl-Unicode-Normalize"
+"perl-Unicode-UCD" = "0.78-515.el10_2 noarch 4307fa601ecd6edee189194d08a35b90113a9dc2e1e1c6a6a66195ec18e8d8ce perl"
+"perl-User-pwent" = "1.05-515.el10_2 noarch 116856c6ec904a94c4b9e26465c0f24d542f6ac279c1065c986de45686011ec0 perl"
 "perl-Variable-Magic" = "0.64-1.el10_0 aarch64 1fb4c6a05fdcfee38aaa408334bfbef1208d468305c31735d5aa6f36a5f82ed6 perl-Variable-Magic"
 "perl-XString" = "0.005-16.el10 aarch64 b9723f712e4544efa1334dad903b9c786b1453e042bbbaa84c535fa8b0699e46 perl-XString"
+"perl-autodie" = "2.37-512.el10 noarch eaef9a8864dab0bb3e507f4dad0bc90c3bd75037ce8262fd32a8642b578210e1 perl-autodie"
+"perl-autouse" = "1.11-515.el10_2 noarch c92493fe5c4a3219b4b5313325c3ff68fc3d174cbe86b442e42cb89e470aac60 perl"
 "perl-base" = "2.27-515.el10_2 noarch 9be41847f8862fdbf8b1e5c6e81cd416a80f62bffde4ab2cddf02837e9ce25ff perl"
+"perl-bignum" = "0.67-512.el10 noarch 93cc32a35c0b74c751bd1351dc9547f34cb5ac6d6b0fe78631b33bb29192a0e1 perl-bignum"
+"perl-blib" = "1.07-515.el10_2 noarch cc2a05ecd7afe0c7472aafc23a4ebe0fc7d88f744f8db7f22c533cb55779d38a perl"
 "perl-common-sense" = "3.7.5-20.el10 aarch64 9e8d5afeccba3202d299dd7424000912f5f1c832f772e059f8452e4aaf520c02 perl-common-sense"
 "perl-constant" = "1.33-512.el10 noarch 00221c59085f4a9ec4ebc5d547bcf5e3d9ec2ab3a057a0b351b4f0d029ecff74 perl-constant"
+"perl-debugger" = "1.60-515.el10_2 noarch fb02e587b5524c489f54e76bb0796c696e9a08765198c33a0f44aa81847457a2 perl"
+"perl-deprecate" = "0.04-515.el10_2 noarch c05f4aa40a78c4f09380639cbcbbbd486d773026ea9acccf16495fcdb03be30f perl"
+"perl-devel" = "4:5.40.2-515.el10_2 aarch64 14d4ddafe55134e2c40f620277fe2e9e7f92bf8f12d49a2f2b4c9d5fae4fc4ca perl"
+"perl-diagnostics" = "1.40-515.el10_2 noarch c8f1dc682cb1f2bf17efbda24578b0e02926b13a3e818a6d145dd4265d6ece39 perl"
+"perl-doc" = "5.40.2-515.el10_2 noarch 6cad19426ac95604a5cd8d62f8a8ffb5a38b8e8d807a982102a412825683beb8 perl"
+"perl-encoding" = "4:3.00-511.el10 aarch64 54963c577c1b4e713ee297b7433ccda27da15828875f57a43136da0f784b0697 perl-Encode"
+"perl-encoding-warnings" = "0.14-515.el10_2 noarch b8ecd57b3ebe7a0915a2932be16e7cefb2daa9d9c21ab1bc51e41bc4b14f252f perl"
+"perl-experimental" = "0.032-511.el10 noarch df3ccd55d1cdaf5ccd090abed5605e8579ebb0f572768badfd59f1837f3284d9 perl-experimental"
+"perl-fields" = "2.27-515.el10_2 noarch e70d012a4965534f70adb38c3bada5c20cbb42fc8ab2e8b685cba1d6ae51ac75 perl"
+"perl-filetest" = "1.03-515.el10_2 noarch 5ea84443d067654a9188b0fbdea88de0a413a87cca469418d8a7a2c81a63eb47 perl"
 "perl-if" = "0.61.000-515.el10_2 noarch d81719bd35a08f147b531c2c7251abb2fdd658f32d157ad322f18d5db317b398 perl"
+"perl-inc-latest" = "2:0.500-30.el10 noarch 82d28276df1122d6ea851410a69a8d2b3a197ff21f611421e075d5182be7e42b perl-inc-latest"
 "perl-interpreter" = "4:5.40.2-515.el10_2 aarch64 56b32580dd5f2bd6aabde67758890a09f48495a8693a83633255590db51ab119 perl"
+"perl-less" = "0.03-515.el10_2 noarch aff27fa71a37ec8dd7133ac6cfe955671da4baaa92fd1ce496e7930d188a4556 perl"
 "perl-lib" = "0.65-515.el10_2 aarch64 e57d01df82a99384d1cad5492494e2634c3fdfa1754fe0988ff9521ede96a231 perl"
 "perl-libintl-perl" = "1.33-11.el10 aarch64 11b9ad35a6d4edd71a657b99769a9628b6b0e6cbcb9b6c4742cd87c235c84e1f perl-libintl-perl"
 "perl-libnet" = "3.15-512.el10 noarch 1c7a64f05cf253c039ec909729408925c259d751fa764b47af823a4b5fac0ca1 perl-libnet"
+"perl-libnetcfg" = "4:5.40.2-515.el10_2 noarch b6dd427dc290c38944e15a0c841f529374558fd9cc21cdb584dd0c8fe7bf32f7 perl"
 "perl-libs" = "4:5.40.2-515.el10_2 aarch64 6fda6a46419145c51701248f49031b932ef24a75021bbfffea54170c4dae2949 perl"
+"perl-local-lib" = "2.000029-9.el10 noarch e69645d8c4e0b66033073578e788b58478e21260a6e3509e2ab8b06429b43d6c perl-local-lib"
 "perl-locale" = "1.12-515.el10_2 noarch c17fc22826e6adf2289f1e63d4d28f43d7938df26a23fabca9f891cd7a93313e perl"
+"perl-macros" = "4:5.40.2-515.el10_2 noarch fc7b48c861b581799e1c2bfb69697896fbacdd6dc84be691b3671b469cbd76bc perl"
+"perl-meta-notation" = "5.40.2-515.el10_2 noarch fe5a31ee08cb8e227798d7a83e589736648047ac72ce10ce68043d70bf3bd8f0 perl"
 "perl-mro" = "1.29-515.el10_2 aarch64 299d2596cebdf6b60d6d86e5f30429439a2d3b3eaad6647cfad4c7a2cb65b00c perl"
 "perl-namespace-autoclean" = "0.31-1.el10_0 noarch 9e3644b285afff9b7b4131289e13457f58a92b746a10b6f9e0d603dcff769b81 perl-namespace-autoclean"
 "perl-namespace-clean" = "0.27-23.el10_0 noarch 59bad1293980d7625127f81c5420d8c9da00996db26e6cf3a4db187aba7454ef perl-namespace-clean"
+"perl-open" = "1.13-515.el10_2 noarch ef32423ccb9fb8aadb65d75956ca93b17f2d48ad869a00265d5b18e074f9e67d perl"
 "perl-overload" = "1.37-515.el10_2 noarch d3c7074b151fa50dc7404bf110e451f8a9847525e8e29fd17009086ae4ebb2e4 perl"
 "perl-overloading" = "0.02-515.el10_2 noarch 7696783c9ba2e5642cd1a30e303621daf02bf97a44f97abb2711b7d17befd20b perl"
 "perl-parent" = "1:0.241-512.el10 noarch 48d35217133b3b82b86419803e6e0f4b62e5f7eedc987e3c52ade2c541c6b8a9 perl-parent"
+"perl-perlfaq" = "5.20240218-511.el10 noarch 6faef71d77d814ed09b4ff2478987a6c79d2da894214e7ddb190f82917844482 perl-perlfaq"
+"perl-ph" = "5.40.2-515.el10_2 aarch64 feb84908e79d966c8c74c1a607a00cf461955757739615873c08c31100dcc5d9 perl"
 "perl-podlators" = "1:5.01-511.el10 noarch 0a91f03c8a56457bb7d9a11eebc0a6cbe714d2ba3db9a5c7b38e8895d59934a0 perl-podlators"
+"perl-sigtrap" = "1.10-515.el10_2 noarch c4a150e1b3c392d2bb8602ece64c0a1216c248abcea67c2a9379cb46a1911ce8 perl"
+"perl-sort" = "2.05-515.el10_2 noarch f00ca350e4e5d6843b1ed839dabd26abfce7f303dffa9b76559b86b7160eef9c perl"
 "perl-srpm-macros" = "1-57.el10 noarch c36cdcd1cb756cfddedd26684ee17c6b160abb0b3fffe845457b3191a322d881 perl-srpm-macros"
+"perl-subs" = "1.04-515.el10_2 noarch a45bb41b5f9be010da79ffbb237a445e115026b6a66594ff029d7993071754f8 perl"
 "perl-threads" = "1:2.40-511.el10 aarch64 ef9a5552aea3d9bceb63616674dec195ff5dd68b33bdf9f2cef6b6637e2dbdc2 perl-threads"
 "perl-threads-shared" = "1.69-511.el10 aarch64 b7ca76bbc9f6435180a3bd22fd96a22c224afdea5576998154e993583195f4a4 perl-threads-shared"
+"perl-utils" = "5.40.2-515.el10_2 noarch 9cf990e411b795dac07fb0e455ab88d72d70095974d3606451d554b1a89ed148 perl"
 "perl-vars" = "1.05-515.el10_2 noarch 93da3932faa665745d14ccf5a9ddd860f562d08fbe184619cd4a7b8b274fe012 perl"
 "perl-version" = "8:0.99.32-4.el10 aarch64 60be5e5b2fe3dc9c3c28a838301e8f868578ba31d627d445a2f7f149b69463d5 perl-version"
+"perl-vmsish" = "1.04-515.el10_2 noarch 114d1690b48e176ae300aa8758eb208c31d1b490b24d8ee9e87ba6f5d21cc209 perl"
 "perltidy" = "20240511-1.el10_0 noarch d6ed1d9d27fbf9afb613c0fa38b7d096396b8854b82e34cf56882aeac80dcf5c perltidy"
 "pigz" = "2.8-7.el10 aarch64 e1edb013809012d6255af13a0ca5cfea1f6ef0cf96d0b6f6e4652701e3cc5a98 pigz"
 "pixman" = "0.43.4-2.el10 aarch64 d1f06cde35b758f64e32085cfe156bbfaaf2e0527a8a20f889355dd5255280ef pixman"
@@ -1402,6 +1624,7 @@ version = 4
 "poppler-data" = "0.4.11-9.el10 noarch a6048df0dca87ed697faf114059df0b717c36d72dadeeab4870e68e1b60229ea poppler-data"
 "poppler-glib" = "24.02.0-10.el10 aarch64 dfd896ccd8ef477605d286b1dc0271c1f849777b77f4ee7b9fcab5ca0188ad46 poppler"
 "popt" = "1.19-8.el10 aarch64 675764511e80bf3e9515b824072389d7a658ce2b7f513dde6f516122496cfd25 popt"
+"popt-devel" = "1.19-8.el10 aarch64 8f0b16204c547205071e3b3bcf3f55d97521444db5a9c56760212156d90b7907 popt"
 "procps-ng" = "4.0.4-13.el10 aarch64 e35b166fd5c18352c18142015b380f73c17934a5c40d0a0354d575d95e79383e procps-ng"
 "protobuf" = "3.19.6-15.el10_1 aarch64 9a4b6f502ae4987e937ca5ab6734c347876c85ffeab60281aa0787ba680cd49d protobuf"
 "protobuf-c" = "1.5.0-6.el10 aarch64 20c1d6ddc6e1f4dcccc1e3480f6ef0a8fbbabe43f87571e22b0ac3bb67d56b2a protobuf-c"
@@ -1421,6 +1644,7 @@ version = 4
 "python3-charset-normalizer" = "3.4.2-1.el10 noarch b84531608508ff1f8acc646e47aebace24ef8e463803a5623d684224603eb50c python-charset-normalizer"
 "python3-coverage" = "7.3.2-5.el10_0 aarch64 570da3eb7b4c8574da45a12362c7eac62eba257db67f326e42c8a75dc41a1cdf python-coverage"
 "python3-cryptography" = "49.0.0-1.el10 aarch64 4036778df29839c5d71dea23550f0d55382c2586ae6cfd8865e432be3c6f06e5 python-cryptography"
+"python3-cython" = "3.0.9-8.el10 aarch64 47ed988205f97a102de1520c1db7083efb74d98997e346521fd7ad17aa449641 Cython"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 aarch64 0335fdd866a82a04e2e9149b61eb54f1046a764af4c0e7d21a9f08452f7be881 dbus-python"
 "python3-defusedxml" = "0.7.1-17.el10_0 noarch 413152d8fa8757c60414a2b391eed43a103cc419c0f66db3b69d69f2c0abaf82 python-defusedxml"
@@ -1457,6 +1681,7 @@ version = 4
 "python3-pip-wheel" = "23.3.2-11.el10_2 noarch 38af4bb101b0f4c095687c2234ab5fc35f0656c5fda22767489e960bed454472 python-pip"
 "python3-platformdirs" = "4.2.2-2.el10_0 noarch a2df000703daa151df42e1e16db80e5c151d28c883f54bbf839f75aa53dac37e python-platformdirs"
 "python3-ply" = "3.11-25.el10 noarch 61025082f63457b66205a4894e078296c117ab4d0878dcc3b8ab0bdc54cda23a python-ply"
+"python3-prettytable" = "3.6.0-10.el10 noarch 01e517e250ae095cc1669f33c262f96c909db4c90a4e5edf2ea4584251cfa221 python-prettytable"
 "python3-protobuf" = "3.19.6-15.el10_1 aarch64 4501d9892661503b617796d4d7054f215382a696959f6e55aaa18fca95f3f0f5 protobuf"
 "python3-pyOpenSSL" = "26.3.0-1.el10_3 noarch 49bbc828d8dd9d9ae13d8b931c6d71af23c3d73ac6de6d1d875ed70c273f08d3 pyOpenSSL"
 "python3-pycparser" = "2.20-16.el10 noarch f8f1d7d507602407a6b2fe002d833b3cd5fd8baf64f6ff3d12bfb7db4edb4fad python-pycparser"
@@ -1465,6 +1690,7 @@ version = 4
 "python3-pyparsing" = "3.1.1-7.el10 noarch bddd7ddda39e05a7ce9430b7407eaf7f832f9145aaa1380acfafb31b927fc904 pyparsing"
 "python3-pyudev" = "0.24.1-10.el10 noarch 8d90d8b87c4cbf1e45c7138e15167897ac0189610d1d8c32b08adcfb90d91301 python-pyudev"
 "python3-pyxdg" = "0.27-13.el10 noarch edbb6fdef77f8bff9d8166f431d1c88d453d12a6274a13d6fe2fe9435dfdf2a7 pyxdg"
+"python3-pyyaml" = "6.0.1-19.el10 aarch64 523cf2b70aca11112b3214723a56cceacb2412458ea1529101d10338cc3151fa PyYAML"
 "python3-referencing" = "0.31.1-6.el10 noarch cc0682bf02b5d92a2caa806af0bc7c16ce22ea1c1ba6402cc92abfb383bebd47 python-referencing"
 "python3-requests" = "2.32.4-1.el10_0 noarch 253070a37db5b8ff613e84511cdf80fb0d04910edb7bcfcec2c4b24125c1fa1a python-requests"
 "python3-rpds-py" = "0.17.1-6.el10 aarch64 b515d285e544b41e2bb72f7fd1d2fa229180b046182158357dbd80a536dc8b3b python-rpds-py"
@@ -1482,6 +1708,7 @@ version = 4
 "python3-tomlkit" = "0.13.2-1.el10_0 noarch 853a7dec31adf83a33f03f4bc88a0fb14b3cf623464b0fcf7e1398d9b6462c28 python-tomlkit"
 "python3-typing-extensions" = "4.9.0-6.el10 noarch b323e7e183cda698488c44cd91f8fafffc78a910bc313d2d0de1a6ea5e21e040 python-typing-extensions"
 "python3-urllib3" = "1.26.19-7.el10_3 noarch 38daf20df1a7175cd7178fe91f27173441e43fbbae407a4e9b074080739235a1 python-urllib3"
+"python3-wcwidth" = "0.2.13-1.el10 noarch d4f8d2382eb30e310f5a14e79c1a2e4d6133a9abf43c790572881bf9163fead2 python-wcwidth"
 "python3-wheel" = "1:0.41.2-5.el10_1.1 noarch 526834e9f1485bd54d081d53739d5af8b9041cb043cbac4c4a48f5dc15693afd python-wheel"
 "python3-wrapt" = "1.17.1-1.el10_0 aarch64 9ef7f00ef7392846b756a28edef0be6f4bfa0873abb1229dfc8ca3e343c02c60 python-wrapt"
 "python3-zstandard" = "0.23.0-2.el10_3.1 aarch64 ebbcce283cf7d3332cc3b9e13ad9a20a988b260ff0e5f5dbed4a40a296f280f9 python-zstandard"
@@ -1538,9 +1765,14 @@ version = 4
 "shared-mime-info" = "2.3-8.el10 aarch64 643cc71d86e510238226bd6939032481129e2ead3bf200e5d0a8cbc82e710b46 shared-mime-info"
 "slang" = "2.3.3-8.el10 aarch64 f1d35ec4a3d99fd52bfdf1d103b3528ca1385c1c664160132be7014f33bcc1df slang"
 "smartmontools" = "1:7.4-9.el10 aarch64 9488f927e53eafa99a130617cfdb6c901708b6bc3514a36a10c0d2617630d64b smartmontools"
+"snappy" = "1.1.10-7.el10 aarch64 905f5eceefa786f15050a989a3199d8804afc15df001dc3c262d633899337f86 snappy"
+"snappy-devel" = "1.1.10-7.el10 aarch64 2e4d7664b5c136a8fa84c7cfe52cc95f7ac4ed048d1de2d1dde245ae7e2fd5f9 snappy"
 "socat" = "1.7.4.4-9.el10 aarch64 b34887984cd65311345e85da890b17a01777ad86f043ce0f7711bdad60af913f socat"
+"sombok" = "2.4.0-23.el10 aarch64 1934a105df744a5baa9584c3666b192c1e711e0abaa9ed0517e52582682a8099 sombok"
 "source-highlight" = "3.1.9-25.el10 aarch64 dd7219af99f2a7e7a885e15c4baa259552c68963a040f6564d60c24607fe4406 source-highlight"
 "speexdsp" = "1.2.1-8.el10 aarch64 57df623db900723cc7b56219ac359202959dd49ba78a12ef99f41ceb6b6bf533 speexdsp"
+"sqlite" = "3.46.1-7.el10_3 aarch64 4750ac03acfa39506be8121cf99d1bb8f608e43c5834113d829196e8e6ce64df sqlite"
+"sqlite-devel" = "3.46.1-7.el10_3 aarch64 7facad5e6105acb7f7669c53011397405d828af19ead07eeb6c92d562ac02028 sqlite"
 "sqlite-libs" = "3.46.1-7.el10_3 aarch64 6eb744537d229d0326431b3ad4faca8ae23eebc2fc9dcf8c64ead4d47fd0f2ba sqlite"
 "sssd-client" = "2.13.1-3.el10_3 aarch64 394633eab8a0ae80330ff20a61c8588f67a88a590c2ea7611134376ad910a02d sssd"
 "sssd-common" = "2.13.1-3.el10_3 aarch64 d83ac3f70632fe37f19c9fc661a0cf80ae5e677ab3032f6b3852dcb7cc248769 sssd"
@@ -1601,9 +1833,15 @@ version = 4
 "usbutils" = "018-1.el10 aarch64 f1dc02550f2f0117c99ff68b25eef4974d62ad34386db862fd107b096f7a5ad0 usbutils"
 "usermode" = "1.114-14.el10 aarch64 bde9a22b03eae6e810ccfc4e5d013f792b12305b9fddf014b7ddccff01024f27 usermode"
 "userspace-rcu" = "0.14.0-7.el10 aarch64 98c7ec07c8188dec0b8afa378f33fd19df08451dda264b1206ce8c5d8d512358 userspace-rcu"
+"userspace-rcu-devel" = "0.14.0-7.el10 aarch64 51fee1f255f2fc9067c137ecbb156774ba974215cd064cc1003b46b6086f8a7b userspace-rcu"
 "utf8proc" = "2.7.0-9.el10 aarch64 322025452cf8431e8f514e4a65b336e32f0bc980d0875d4293905e7e22a5bc54 utf8proc"
 "util-linux" = "2.40.2-24.el10_3.24 aarch64 c4506575e09d371e16bd93e2bebdb413022044ea67bab322a951a55d85ada6ce util-linux"
 "util-linux-core" = "2.40.2-24.el10_3.24 aarch64 fac23db61aeddd29ea8fb9df3c0faa7bfb9617af13646e6bb715a0d6746c68c4 util-linux"
+"valgrind" = "1:3.27.1-2.el10_3 aarch64 5ba5e45ba00e6356efc0628401838a25529f4cbb0a80001340d09b64c7a98c8e valgrind"
+"valgrind-devel" = "1:3.27.1-2.el10_3 aarch64 87cb04e40e69cc04a47e43f3b0fca7927048b4b556b12d3ddaf1e6e0836d1a57 valgrind"
+"valgrind-docs" = "1:3.27.1-2.el10_3 aarch64 d335519793ada871f8328a765511d821c459b410ed7124422d17fd11eba2bc7d valgrind"
+"valgrind-gdb" = "1:3.27.1-2.el10_3 aarch64 a0aefdfa50eae7aef5d5949ec0809d6de0ce40007d0e0482eb43f853e33ed4de valgrind"
+"valgrind-scripts" = "1:3.27.1-2.el10_3 aarch64 c18cc55f464d80a4fbc7870fb90e2d4d5c2d81b6dd6b32cf100ea90dda78b2ea valgrind"
 "vim-common" = "2:9.1.083-26.el10_3 aarch64 6cbfaa40e66df18f428544c6285e87383d87e84405ad00724d5fc58f3a205635 vim"
 "vim-data" = "2:9.1.083-26.el10_3 noarch f97d272a894b383205e3870926396437e1a6af1769c18a36ba91a234e1660acd vim"
 "vim-enhanced" = "2:9.1.083-26.el10_3 aarch64 5a4713f91d1d6f54fb69f2ecbfdbb5ec5da2f1af123a377abc2cfdaab721e200 vim"
@@ -1614,8 +1852,10 @@ version = 4
 "which" = "2.21-44.el10_0 aarch64 f54bce405945abbce9a7c8b2ab947b92186acd70d871d8f401ab6c25ebc46a40 which"
 "wireshark-cli" = "1:4.4.2-10.el10_3.8 aarch64 41083b7a51945f04262b83eed4f2ddf030a4776879898447361fd54a71e0e61a wireshark"
 "xfsprogs" = "6.16.0-2.el10_3 aarch64 f34e5c09fe93c3408dade6dfb115b598f401a8af007d75c03bdb7b5508f64163 xfsprogs"
+"xfsprogs-devel" = "6.16.0-2.el10_3 aarch64 7876ab54f0dd94c1fcc945db28f8bf406c131a14f745804e430c71c3624cd6ed xfsprogs"
 "xkeyboard-config" = "2.41-3.el10 noarch 314888f0735303e7173cbe8750947cd02b6c817f689001cde60f22887b665dff xkeyboard-config"
 "xml-common" = "0.6.3-65.el10 noarch 850cda3bbf605e45e08c33124c08b9f42eb5a3a5ce7f9947c2a124b383ebe30d sgml-common"
+"xmlstarlet" = "1.6.1-27.el10 aarch64 5c4acc6636203a6ac434fcf52aaab4cc014a257c8ca9842d6e739f402ca56d31 xmlstarlet"
 "xmlto" = "0.0.28-25.el10 aarch64 8b8bc9723f4ed3fe2c1065d723e3050516f649541e5e30f0d41d272818b32fda xmlto"
 "xorriso" = "1.5.6-6.el10 aarch64 d59c7cf5d6e9a3322f0da3391468c8d5eb699721187a327fcadb67985d1368c8 libisoburn"
 "xxd" = "2:9.1.083-26.el10_3 aarch64 6b0c3107d62cccf7f866069899be979cfcc1827b56f7670125d360badc926e7b vim"
@@ -1633,6 +1873,8 @@ version = 4
 "zstd" = "1.5.5-9.el10_3.1 aarch64 40c9ecf6d62019c2c50db7f7ed666e86968091db00abeebe99dfd4c62e961c1d zstd"
 
 [binaries.x86_64_v2]  # <evr> <arch> <sha256> <source>
+"CUnit" = "2.1.3-34.el10 x86_64_v2 7a2fa3f54979bc649887403ccf4aa853468f1d1a95e46bb20aaf7a73de610ad6 CUnit"
+"CUnit-devel" = "2.1.3-34.el10 x86_64_v2 4d58d752b933dab2a9247b7ff8c66557628e5eefa82c61f56d3914bc2b4cc7c1 CUnit"
 "ImageMagick" = "1:7.1.2.36-1.el10_3.alma_altarch x86_64_v2 d9e09c3344c317b6b9e3eb9fadea6e94fea294e910e32b03fd0afaffa3f1dfef ImageMagick"
 "ImageMagick-libs" = "1:7.1.2.36-1.el10_3.alma_altarch x86_64_v2 f2d96d6965666035586b59296e20dec0480651f763a0e2e7bbb2a456230a6b01 ImageMagick"
 "Judy" = "1.0.5-38.el10 x86_64_v2 860fe7c6a748b945c37038454ff7fab7812c95306679e89a9b60b304c3bfe2dd Judy"
@@ -1680,6 +1922,7 @@ version = 4
 "blktrace" = "1.3.0-13.el10 x86_64_v2 34ec28dbc403db1bae67e82b048f601d92c51f8c881e64424128f4b93d481ee2 blktrace"
 "boost-atomic" = "1.83.0-8.el10 x86_64_v2 25794fdc26ac9934341869d2468042c12e48c1d1ae69d18c989b21267808c63a boost"
 "boost-filesystem" = "1.83.0-8.el10 x86_64_v2 7e2e561d09d90d1eeee8192936218f490bef1c81d065625b210d318342e788f9 boost"
+"boost-random" = "1.83.0-8.el10 x86_64_v2 ce5c6060574d110c3ba3e5cf83936183c51a88ee1186bac53167d9e674398143 boost"
 "boost-regex" = "1.83.0-8.el10 x86_64_v2 13237b55e02667f662a4835c7fe7b6cb3ebdab69fe3d2bfe19e13d5113208080 boost"
 "boost-system" = "1.83.0-8.el10 x86_64_v2 fa6ca383dfd29d6cb5dca6724000584f52448558127f1ae41ef2dc2d428787ef boost"
 "boost-thread" = "1.83.0-8.el10 x86_64_v2 49ac7c4520b71a3c992b68451823adbe37bac17e2058cec70bf34ed026d9691d boost"
@@ -1722,6 +1965,7 @@ version = 4
 "crypto-policies" = "20260811-1.git4dcd294.el10.alma.1 noarch 5e0618d86f7dbffa950430e363518c72019b3fbb24dacb5705e932152b5be756 crypto-policies"
 "crypto-policies-scripts" = "20260811-1.git4dcd294.el10.alma.1 noarch 1b4417d700609d007b969ffc5527d1429fe8266143e5d3e6df9dd616993c163d crypto-policies"
 "cryptsetup" = "2.8.6-2.el10 x86_64_v2 c0797e0bc9735f8fca28ba00877d02f97c9d08f648b53b3621f97fd8ca1faf5c cryptsetup"
+"cryptsetup-devel" = "2.8.6-2.el10 x86_64_v2 4c04df8dcf4ef119bba3847ef560dc9ab04838933abc44e9c81b4d5334a5374e cryptsetup"
 "cryptsetup-libs" = "2.8.6-2.el10 x86_64_v2 207105fd1f0fde62ebc20bfd046c696864f9da2f9e9c7adb29403db8414454ac cryptsetup"
 "cups-filesystem" = "1:2.4.10-21.el10_3 noarch 7169cf3227158e40bf657351f46225defb249acda0c54ca69301092e98c9930b cups"
 "cups-libs" = "1:2.4.10-21.el10_3 x86_64_v2 f607ea83b4d99bac78f0d0d63757841fe41dca7890a609c818b1ef0f946ed439 cups"
@@ -1738,6 +1982,7 @@ version = 4
 "default-fonts-core-sans" = "4.1-3.el10 noarch 71aa2eb11070db7472ba12e571f2a891f934b80f33c6e16a40ad5b5547be6145 langpacks"
 "desktop-file-utils" = "0.26-15.el10_1 x86_64_v2 89e81e1822d413f0529f05a8ae95c85a936ca7a9c18d353775030395de4b055c desktop-file-utils"
 "device-mapper" = "10:1.02.215-3.el10 x86_64_v2 73ac067268b1e68b11d60d19cbe6016991760df3d7dd3142bbb597b812fc7253 lvm2"
+"device-mapper-devel" = "10:1.02.215-3.el10 x86_64_v2 db23d502751e41fe8b8a064c0a589c567f820bf4b210c750f54c8b7a314961e8 lvm2"
 "device-mapper-libs" = "10:1.02.215-3.el10 x86_64_v2 1f354731d6ea6ea5d9c4bfff39a0666e4b169eb1c6fc88a911c357fcda75a40c lvm2"
 "device-mapper-multipath" = "0.9.9-19.el10 x86_64_v2 f98d490514a060a10e7f3d35465e8986cb0faa93465931970aac7120129aa1d4 device-mapper-multipath"
 "device-mapper-multipath-libs" = "0.9.9-19.el10 x86_64_v2 eb299d5e3db1d2a0b85dab97000fe683d7727d9975a4213df33d0cdaaa70957c device-mapper-multipath"
@@ -1778,6 +2023,7 @@ version = 4
 "enchant2" = "2.6.9-1.el10 x86_64_v2 13f6583f624ca1795e74e6c57d2dfe04db22fb46794086e38fce1f7220e25d76 enchant2"
 "ethtool" = "2:6.19-1.el10 x86_64_v2 8127d28b1974553b3832b56c8cdd065229c24bd9cd71b7ea1748cdfa85e78e17 ethtool"
 "expat" = "2.7.3-2.el10_3.11 x86_64_v2 f03d21747db99291d54bfa53344cc8c402b2baf6d46ff57b84bd72b4ad2e5b90 expat"
+"expat-devel" = "2.7.3-2.el10_3.11 x86_64_v2 2cbe1ed98e6094b2a372975ca3b8297a4af543d1473199b7b7a7bf707e21ebe6 expat"
 "expect" = "5.45.4-25.el10 x86_64_v2 d606f0bd7b28984e132562971f0f29a094ade44b34be401820da2c8f19cbbc25 expect"
 "fakeroot" = "1.37-1.el10_0.alma_altarch x86_64_v2 5b084dc53aafe54e8e38755b3c643aafa2542e0e710cebd13eddf24cce2ffef6 fakeroot"
 "fakeroot-libs" = "1.37-1.el10_0.alma_altarch x86_64_v2 efb7e9a8c6cfa50220e38bb0e9ca3d88ec45638ded225923a9b13891ebfa5930 fakeroot"
@@ -1792,6 +2038,7 @@ version = 4
 "firewalld-filesystem" = "2.4.3-4.el10_2 noarch e06163c486be0d18b840a03a604ca734b588e22687a876bf7c906423da1266c2 firewalld"
 "flex" = "2.6.4-19.el10 x86_64_v2 ced8a8995cfcfa0ccac6da12565cd133c253ce54b8c735b74c1ec637de70a00c flex"
 "fmt" = "11.0.2-1.el10_0.alma_altarch x86_64_v2 6dbbfb99fb56a190a1318aa387744ca983087d0a1a707d51385d03830d215b0e fmt"
+"fmt-devel" = "11.0.2-1.el10_0.alma_altarch x86_64_v2 56c7abbca7ee17d5b3cf3d83afaa84fb60f2dacf0c96fbd2e470b9e735bd2b8c fmt"
 "fontconfig" = "2.15.0-7.el10 x86_64_v2 fe6f01d0e4f7096a1aa4555c3ca13c0e61082b7b008b17f9c00b6cfa3407c45a fontconfig"
 "fonts-filesystem" = "1:2.0.5-18.el10 noarch da1d69f35d4fcc937ac3c1ac56ed083c5f067a6344fc6316fff580771ab42b83 fonts-rpm-macros"
 "fonts-srpm-macros" = "1:2.0.5-18.el10 noarch 1c4eda423634a984d4976c2e9b4ef071aee2a3e60a16f148f1b83fcd64e05e96 fonts-rpm-macros"
@@ -1799,6 +2046,9 @@ version = 4
 "freetype" = "2.13.2-8.el10 x86_64_v2 7f6f20fce68c15df7068b895663ac4f7b4605bb9d20c555a4712810b8b37dd38 freetype"
 "fribidi" = "1.0.14-4.el10 x86_64_v2 196aff68e354cc2cf981fab8bb54c411dfb68373eb80c63fd7a5295aa188615a fribidi"
 "fstrm" = "0.6.1-12.el10 x86_64_v2 b9af1dd3d0f2547214a84e6c5cf57b435968a30e1111b396fcb08ed67241e9f8 fstrm"
+"fuse-common" = "3.16.2-5.el10 x86_64_v2 d9d36f172173226c7bc0b890bbb4e82985d5d16161d28160fe7bccb116f61399 fuse3"
+"fuse3" = "3.16.2-5.el10 x86_64_v2 5e372d80b6dea8665ba8f1a7f7e7b6495331413d47f16da01a04bf9c775f2fa3 fuse3"
+"fuse3-devel" = "3.16.2-5.el10 x86_64_v2 84952d98e6049994e000fb717bc580ace1007a642e452390ccdea7e045f965b0 fuse3"
 "fuse3-libs" = "3.16.2-5.el10 x86_64_v2 ac715f88060545438e4aa9009404d868e5b045905b171c7c9a269c3e1dfa894c fuse3"
 "gawk" = "5.3.0-7.el10 x86_64_v2 17ee5f21c78259ba919793c7a05e571990a13a093f39e050f1a7c71f6fbdf6a5 gawk"
 "gcc" = "14.4.1-5.el10_3.alma.3 x86_64_v2 8863a57071cb267380d0a4e694fe030c4f8f5f25a81f8f865e71c4de46b7ac1c gcc"
@@ -1853,6 +2103,7 @@ version = 4
 "google-droid-sans-fonts" = "20200215-22.el10 noarch fef5bcffb2f9324c00c6f5d616951698d441b9662d771edf78d7b2c7747e2e09 google-droid-fonts"
 "google-noto-fonts-common" = "20240401-5.el10 noarch 63089ee0c30df50b4a98fce875a0671da10e292a1395d5eb38e277947aabdea6 google-noto-fonts"
 "google-noto-sans-vf-fonts" = "20240401-5.el10 noarch c4f9de30e26e8f8f8db1289600e951306724dbf5e4dc6d6229229fb2c95e3b42 google-noto-fonts"
+"gperf" = "3.1-21.el10 x86_64_v2 cd682fcf83bc330c265f9aae45fd2e97f7a16aa7c3bd5ba5e06ece3ff5e92ed3 gperf"
 "gpgme" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 ed64e29822842030d0ceca1fa47f9fa1c8b5a43371ff5e8c3f559dcd72feb41a gpgme"
 "gpgmepp" = "1.23.2-6.el10_3.1.alma.1 x86_64_v2 cc8f82fcd755463eb1a86d614596899837784dd6eca8c1103454a008961bd5bf gpgme"
 "graphite2" = "1.3.14-17.el10 x86_64_v2 71343dc73b8f9d334178629770459d7fc9c912e43859b68190fe469ab6a48d42 graphite2"
@@ -1948,9 +2199,11 @@ version = 4
 "libappstream-glib" = "0.8.3-3.el10 x86_64_v2 089667bfc8ba6de44e2c078bc9fe1a9de064708e39225e0b2c48e25d6311c3ac libappstream-glib"
 "libarchive" = "3.7.7-11.el10_2 x86_64_v2 92bbcc0e7db1aee3ab3b3364d50aa29cd55fcb51419a693455b63b01b650579d libarchive"
 "libassuan" = "2.5.6-6.el10 x86_64_v2 973a9407ad42671e06b77c224f71b136a214f3e7e490e2085834226e7ff135cd libassuan"
+"libatomic" = "14.4.1-5.el10_3.alma.3 x86_64_v2 2157174a15cab4aa54658fdd3e239a36fff31cd5b90a7b7041c6b2aedcddf31f gcc"
 "libattr" = "2.6.0-2.el10 x86_64_v2 eb843d7878e4f7cf34c6031a826a371ed7254ee05dff013198a10dedf04774ed attr"
 "libattr-devel" = "2.6.0-2.el10 x86_64_v2 8e5d19a15f393c7fef85f9db042d4e6323dec3e1993119262bce17bfbf5305c9 attr"
 "libbabeltrace" = "1.5.11-9.el10 x86_64_v2 9aa05d297ac2140ccd73c3fe4cd54546472a79616fe0c6b4c60a0ce0bcba2f5f babeltrace"
+"libbabeltrace-devel" = "1.5.11-9.el10 x86_64_v2 eb4444709853a56f63010ecd61de5591992dbb88eb30e63fe6a94212daa42212 babeltrace"
 "libbasicobjects" = "0.1.1-58.el10 x86_64_v2 e65c6957c022be2150e69e07066e42fcfa8fc85d119e14a49766b3152b77fda8 ding-libs"
 "libblkid" = "2.40.2-24.el10_3.24 x86_64_v2 a9b98ee5c744ed750cb79a8199433857814bc2f2a333c7ffa34806a491409c5f util-linux"
 "libblkid-devel" = "2.40.2-24.el10_3.24 x86_64_v2 bdd1237b8a9209adc411e31195c34b11bf644cbcfbb0f453ff88433a7af108be util-linux"
@@ -1960,6 +2213,7 @@ version = 4
 "libbsd" = "0.12.2-4.el10_0.alma_altarch x86_64_v2 37114b48cf77053bed118e45814b6b7ac9c930d6be7e7e2c47145df7ef283883 libbsd"
 "libburn" = "1.5.6-6.el10 x86_64_v2 32b4cd57ceab528af601635aa15f84c05f5dbfd8701a1506415acdb229cdc5f5 libburn"
 "libcap" = "2.69-7.el10_2.1 x86_64_v2 a533ba80d9ae554416c1eb7369d5a2a578ef8d31457f00802878fff2c215304b libcap"
+"libcap-devel" = "2.69-7.el10_2.1 x86_64_v2 33b89e4ac6354b8a8d7e0eec840369b7e3e46737559590c75fa49af49bad5ee3 libcap"
 "libcap-ng" = "0.9.3-2.el10 x86_64_v2 9b398b4a2f7e153fb37017cc825d959a2d540c9e28cfc11aa1ed2ac03ff2bb6b libcap-ng"
 "libcap-ng-devel" = "0.9.3-2.el10 x86_64_v2 d6e1ce88979136f5c6ca107f51fa52db04134052c2f1def24cea5f4621ae1df6 libcap-ng"
 "libcbor" = "0.11.0-3.el10 x86_64_v2 8d4366ee5820ae618cd3261a412f77d6ba5fdfb0ba729c8587fc56a368cec96e libcbor"
@@ -1997,6 +2251,7 @@ version = 4
 "libibumad" = "1:61.0-2.el10_2 x86_64_v2 543d14a49354769d452f583e1eb501b4ef4a558f30a9eee7f3758dc381f3af39 rdma-core"
 "libibverbs" = "1:61.0-2.el10_2 x86_64_v2 d757ee5ed4528e7fe44ffdbd3218648c394c4d652c77d2c481f062a97e267e4c rdma-core"
 "libicu" = "74.2-5.el10_0 x86_64_v2 9cfd087e77da931ea76af6a825dcb0e29a36bbe11295ad8a8994b121242f5fc8 icu"
+"libicu-devel" = "74.2-5.el10_0 x86_64_v2 fab8ed71b550ef77f5ceb5c4f3017b6720c98548d5e287b1a0c90c8950ae0636 icu"
 "libidn2" = "2.3.7-3.el10 x86_64_v2 cf11ba9b604d4729b7c6c5d7e54eda60282412b2d9ca4b8b661c4222de146a73 libidn2"
 "libidn2-devel" = "2.3.7-3.el10 x86_64_v2 cd9451a4d2b360bac2f62dda5cb7190c13a5cff3a4eab363e4cce81695522e92 libidn2"
 "libijs" = "0.35-24.el10 x86_64_v2 bfe65e7d076b745768234d3966ccd5e45c2767cc13da6034ea55453b2656c49d libijs"
@@ -2025,6 +2280,8 @@ version = 4
 "libmount" = "2.40.2-24.el10_3.24 x86_64_v2 632cec4f670759b6b03a655b5a557c303e7a2b026a02ea24839b0dfd87c01c21 util-linux"
 "libmount-devel" = "2.40.2-24.el10_3.24 x86_64_v2 6941195b37d69d8965aa9f4018ae7b30e755a1f8fb157ac06582a4463f78574a util-linux"
 "libmpc" = "1.3.1-7.el10 x86_64_v2 70b3ff7fee3c35bb5fc707d627c01af302fa048172d86252b47281fde2fd5725 libmpc"
+"libnbd" = "1.25.7-1.el10 x86_64_v2 f83ed37c0187f4573c5e12bcc6c0faacbb19477472db5ff27eec164dbca62b50 libnbd"
+"libnbd-devel" = "1.25.7-1.el10 x86_64_v2 3ca128e2525b44798980d0a3e4e3ab6861da60aacb29b6d82a668ffd7ced08fe libnbd"
 "libnetapi" = "4.24.5-101.el10 x86_64_v2 a33a854c67d194e443af5ec04c4c147ce72d1189990b548c5478101e7a6ad712 samba"
 "libnetfilter_conntrack" = "1.0.9-12.el10 x86_64_v2 5edc0843bcddc1a12774f1b19e9d58651fcb7ebbfa65f3785cc74d8c79e035e1 libnetfilter_conntrack"
 "libnetfilter_conntrack-devel" = "1.0.9-12.el10 x86_64_v2 d5d2f9ebc611895043d976b383613ed09cfa45d5d53e9c2b1e08cd64e30dde39 libnetfilter_conntrack"
@@ -2105,6 +2362,8 @@ version = 4
 "libunistring" = "1.1-10.el10 x86_64_v2 48d79b2364d82df1ce80e97a63754cf8d340bc481ebd5ea0968a83bcf2dfab94 libunistring"
 "libunwind" = "1.8.0-4.el10_0.alma_altarch x86_64_v2 59dd3d9229640a1389ff751c12fc84b9951ba0a3b1c2927793cbdb9cb2da364c libunwind"
 "libunwind-devel" = "1.8.0-4.el10_0.alma_altarch x86_64_v2 014e0f573b9ba7a9999b3da046e81e7dd9fa218e60178ab1a74ff6738e4443b2 libunwind"
+"liburing" = "2.12-1.el10 x86_64_v2 e338655c9a3186a4eba1b28f9002f218a1e1d253401bf510d1fc685206654eb2 liburing"
+"liburing-devel" = "2.12-1.el10 x86_64_v2 c5bf6af13f39b0f578e186e9964976f7ae853d753bf59827d71cd1a460d53a5d liburing"
 "libusb1" = "1.0.30-1.el10_2 x86_64_v2 39a85df46ac7bacce066d1e357854e38146ba59a363ffe5cab16ef201da0ec17 libusb1"
 "libusb1-devel" = "1.0.30-1.el10_2 x86_64_v2 cfada5f3515925da241bd8c48cd6b1dbad6641f5449ab0483e3493730cdc9ecc libusb1"
 "libuser" = "0.64-11.el10 x86_64_v2 4a2cbb16dce8d600cb70942ae00918f9ca693c08fd54f9fc5aabb49ba84ec56e libuser"
@@ -2143,7 +2402,12 @@ version = 4
 "lsof" = "4.98.0-7.el10 x86_64_v2 a0594904788bd22158d574017e6c6fa0d5790ffcb0a54d0b224f9422a1795f7c lsof"
 "lsscsi" = "0.32-17.el10 x86_64_v2 10979a941269c7044d15a671fc06145cb4a8ccdc12a003c0ffabc702ebc73d7f lsscsi"
 "ltrace" = "0.7.91-53.el10.alma.1 x86_64_v2 a0d126e5a4cdd27957e1ee96d4966306f37ad359b4da6b09580620b678be778a ltrace"
+"lttng-ust" = "2.13.7-5.el10 x86_64_v2 f0708030e079712c7f3d2e4a9dc537931ee2c4cd95bffc0df7b5122f9c8761ee lttng-ust"
+"lttng-ust-devel" = "2.13.7-5.el10 x86_64_v2 574c72bf2ad4db7a0a12e4226095149e2fe95aad1875ef238451dbd021fdd43d lttng-ust"
+"lua" = "5.4.8-1.el10 x86_64_v2 22a54f8887d3dd760912db87726b640ff9875e88b5f733a72b3d4a28ea23b2cf lua"
+"lua-devel" = "5.4.8-1.el10 x86_64_v2 59dc4cd9ecc6358046e92e9dada1f9211e457a52b2fa0172492e889f50fb4222 lua"
 "lua-libs" = "5.4.8-1.el10 x86_64_v2 f573267247c4b1896900ae2a128495fa8b875950571c5123103335b2d9aacb6c lua"
+"lua-rpm-macros" = "1-15.el10 noarch d828b280afb9ee6e2ad06b26ac7da9d8e5086b14c82a79e1d8d0407e29a87f29 lua-rpm-macros"
 "lua-srpm-macros" = "1-15.el10 noarch fabbbdf4425d90ccd25458e3b16b0f698427be88eeefaf78b6a081daf60de2bb lua-rpm-macros"
 "lz4-devel" = "1.9.4-8.el10 x86_64_v2 ed76352204f892bae207368e5bfe80ed8326d741f05c0f7adaa0055a0d1a60f0 lz4"
 "lz4-libs" = "1.9.4-8.el10 x86_64_v2 a0657ca2436584eb4457750517184b652ab4db63bf47a308cbc0a6893e48b0fd lz4"
@@ -2180,13 +2444,19 @@ version = 4
 "ninja-build" = "1.11.1-9.el10 x86_64_v2 3da3d855bc6cba68b05bb048cb23fc04cf8ef7525c132489e02b0f6f02103940 ninja-build"
 "npth" = "1.6-21.el10 x86_64_v2 a21d4861f783e1241ba12e43492720beb4d794927909d5a23eac771e205692cb npth"
 "nspr" = "4.39.0-5.el10_0 x86_64_v2 a46e1589396f1c2b4158895b8df8dab682e8403f63b5f6c1313d41e33bf3681d nss"
+"nspr-devel" = "4.39.0-5.el10_0 x86_64_v2 561f407a89f2b8513d32959fb75334db8cc26f6d035bf45f67c5ce2b9d62ca9b nss"
 "nss" = "3.124.0-5.el10_0 x86_64_v2 42b174d2af22cda06ef06152f99ad1aa84b9db6bd645afbe8161988902586997 nss"
+"nss-devel" = "3.124.0-5.el10_0 x86_64_v2 3d8363642c7310ee858756f70128def9c34b3bba089006a999b2a62d85e7317d nss"
 "nss-softokn" = "3.124.0-5.el10_0 x86_64_v2 48cbddb9a2e14765ff8ba62f03a5309c1109bcc7f2c6d05f5b696df30298fc51 nss"
+"nss-softokn-devel" = "3.124.0-5.el10_0 x86_64_v2 184699b02a186c9725f77c8a8b0967b51c966ad1ab086f347cca2327c173a775 nss"
 "nss-softokn-freebl" = "3.124.0-5.el10_0 x86_64_v2 71cc29653a25ac6c9f4ccb1c54ecf9461c2d60a652437e528a92b45e77167511 nss"
+"nss-softokn-freebl-devel" = "3.124.0-5.el10_0 x86_64_v2 de330d74baaf2021f72f69f34276671ead3517735dc2760edce3e9f941c54f0d nss"
 "nss-sysinit" = "3.124.0-5.el10_0 x86_64_v2 e43424771a5e7a184b8a0f73e5bc114243e90759104d737d27246db7350a03e7 nss"
 "nss-tools" = "3.124.0-5.el10_0 x86_64_v2 e2a8a86eb46fc4f0eea6819bbc0b240818b3f8e28ed1881a2a6826059a8b8f69 nss"
 "nss-util" = "3.124.0-5.el10_0 x86_64_v2 517d1b4b87533d0bfee5d8350639ace38677c4dfed922de8c197a4aa0de13f45 nss"
+"nss-util-devel" = "3.124.0-5.el10_0 x86_64_v2 216a12335951ee91424b18e0d64dc14bd0ffeb0268f77e23c8855d7ac1c3f371 nss"
 "numactl" = "2.0.19-3.el10 x86_64_v2 403ffa010c28ada29a17476f4e5fd5c1524ad52b188d075aba07700399a62a65 numactl"
+"numactl-devel" = "2.0.19-3.el10 x86_64_v2 1b2f1994bd804d28a97c7f2d3ded833d6f55d1793f36ff69dd73b6f8a336fe7a numactl"
 "numactl-libs" = "2.0.19-3.el10 x86_64_v2 63d47a068bbbba6afaa291816b52a01e0b05c376d20da4c712db365514182235 numactl"
 "nvidia-gpu-firmware" = "20261111-26.1.el10_3 noarch 948120eba1782e61263a22c29a42d9234b61765b6cf36455ff507ad30cf2c77a linux-firmware"
 "nvme-cli" = "2.16-2.el10 x86_64_v2 9f101ed10faacb37ba8425d7e55c1807ea1f45a688f1bdaf9b15587c47e8022a nvme-cli"
@@ -2230,11 +2500,18 @@ version = 4
 "pcre2-syntax" = "10.44-1.5.el10_2 noarch 7069da1b3476490225e93c2511e42b906d7e14b52ae1bd11187ec5cef7f93316 pcre2"
 "pcre2-utf16" = "10.44-1.5.el10_2 x86_64_v2 29bfb4f87a731f6ac32019093d7ab9a227dca579eb3b9fbdea7bfdf6ef8f5235 pcre2"
 "pcre2-utf32" = "10.44-1.5.el10_2 x86_64_v2 df70374a1b62d64f515ac6b9dd11eed0399e12787d1fa1caffe2b9cb77fabb41 pcre2"
+"perl" = "4:5.40.2-515.el10_2 x86_64_v2 78ffbcbb5e8a829cf53cb76e409e8496553d2ea384eee3eb32e76edba0d71661 perl"
+"perl-Algorithm-Diff" = "1.2010-14.el10 noarch cee8d71f19e1436d8474f3b018a3f4acb73b6c68a72f9d72ae8dfe3d351f99de perl-Algorithm-Diff"
+"perl-Archive-Tar" = "3.02-512.el10_2.2 noarch d2c6df33777b5bff8ce63f4a073d414a7c9afac6e1da152d7b5a41393951e548 perl-Archive-Tar"
+"perl-Archive-Zip" = "1.68-17.el10 noarch ce9feae604b05530be7795a673c1594b0e001a71fe59c13f5b9a52ff76c4cb5f perl-Archive-Zip"
+"perl-Attribute-Handlers" = "1.03-515.el10_2 noarch 77b3940fa81302f640a8fc18a554e27c5a3788da8a3c05b1f3e1bc3d75795a37 perl"
 "perl-AutoLoader" = "5.74-515.el10_2 noarch 1b540d06f1b3584f80113b6c546b8864cd617dffbb8513045b03d7132e826012 perl"
 "perl-AutoSplit" = "5.74-515.el10_2 noarch 6b59cf08fb7286fb3f4198e45cd3d4f5006406267051a10617fb5304cd5266d1 perl"
 "perl-B" = "1.89-515.el10_2 x86_64_v2 c2cacf8a77e9ba4da4b5dff05893df7f59738be1b737675cc7f140d02490c73f perl"
 "perl-B-Hooks-EndOfScope" = "0.28-1.el10_0.alma_altarch noarch b1a12aac8397512962d421c15763d1004957885dd9563d507a772a87de8e2401 perl-B-Hooks-EndOfScope"
 "perl-Benchmark" = "1.25-515.el10_2 noarch b7973b40a45771d3dfd56138ebae057d2fbaf20fda1998e379b0210fd9be01a1 perl"
+"perl-CPAN" = "2.36-514.el10_0 noarch e4d75af4f7a7842ffcd64d919c7b569ab36d79b10910fc26c80083897258df7a perl-CPAN"
+"perl-CPAN-DistnameInfo" = "0.12-32.el10 noarch 1493c0e5b3fd60ff14881976927cb8f4e6299886f1c6bb748591c357d49fcdf9 perl-CPAN-DistnameInfo"
 "perl-CPAN-Meta" = "2.150010-511.el10 noarch c42daa47e93bbc7b6ca5c636178949ae4331ce3050d981c017ea27b4cbdb079c perl-CPAN-Meta"
 "perl-CPAN-Meta-Requirements" = "2.143-11.el10 noarch cbc09bf15c43597169d02fe51d9b9842bc1d57e3bffcad81c2653a696b27e558 perl-CPAN-Meta-Requirements"
 "perl-CPAN-Meta-YAML" = "0.018-512.el10 noarch 8af7c7f0d072f10486e525ab5c90eb091e7b963a48767afe58f6e043ce9c44b4 perl-CPAN-Meta-YAML"
@@ -2247,10 +2524,16 @@ version = 4
 "perl-Class-Struct" = "0.68-515.el10_2 noarch f67705171349b9de0f487263220dbf6cb9e59eb628540da756ce686222c81324 perl"
 "perl-Class-XSAccessor" = "1.19-37.el10 x86_64_v2 b6dfc35a9e226100294de385831736c0809880ecbe3b9f80d0cac9e0e8b2f144 perl-Class-XSAccessor"
 "perl-Clone" = "0.46-10.el10 x86_64_v2 0031f4eaebdec1500d629a2541a99fb63013814d75d2bc7542f22011248cdeb4 perl-Clone"
+"perl-Compress-Bzip2" = "2.28-21.el10 x86_64_v2 35d79baa95a15670513365bd03a594adb22ffaa5bb94ea9daf1d8e2c70958109 perl-Compress-Bzip2"
 "perl-Compress-Raw-Bzip2" = "2.212-512.el10 x86_64_v2 b7c35fd8ec2957fd0c3d20b19ae8584fa3423258284173bb153b32f9ab99a947 perl-Compress-Raw-Bzip2"
+"perl-Compress-Raw-Lzma" = "2.212-3.el10 x86_64_v2 173da6840df5c589ba007c94c161c99373659e70b21745aaf02822061cc38b63 perl-Compress-Raw-Lzma"
 "perl-Compress-Raw-Zlib" = "2.212-513.el10 x86_64_v2 2d3dcb6216d5eb454ffdb857106ab58c0e774529b0ab2d40fbe550bf601869c8 perl-Compress-Raw-Zlib"
+"perl-Config-Extensions" = "0.03-515.el10_2 noarch 735ba0cc433b5cf1e24d38cde1b3370a929cb3d7e9d19a4191862d988e7e06f2 perl"
+"perl-Config-Perl-V" = "0.36-512.el10 noarch 762b3771c54f9523b873f07e5b034be70f92a09c9db386a99ed8212aae9c608e perl-Config-Perl-V"
+"perl-DBM_Filter" = "0.06-515.el10_2 noarch 9c44ff926043c1465c2b3f769f5d460af437848027936af2885671f71c45b6c3 perl"
 "perl-Data-Dumper" = "2.189-512.el10 x86_64_v2 1606a885441b46aea682222c2a0c45f3ffc7e2ff1ff58d8425ca14426f135787 perl-Data-Dumper"
 "perl-Data-OptList" = "0.114-7.el10 noarch 17d77bab02dba929a5be184e62880e37c910c973863d679a3de19a385296d919 perl-Data-OptList"
+"perl-Data-Section" = "0.200008-8.el10 noarch f03962d409f41c18e84f178b7155440dd5ac6ecab1a6feafa4a2ca6e6732f6e0 perl-Data-Section"
 "perl-Date-ISO8601" = "0.005-17.el10_0.alma_altarch noarch c582d58ceca9e0a1433acb9441702ef2713175ca994f9f8d44d5df753bf9a79b perl-Date-ISO8601"
 "perl-DateTime" = "2:1.65-1.el10_0.alma_altarch x86_64_v2 2afd5ac86e7b23e67d05b9673f5b06a75d8f5307628b3676b75930670221362a perl-DateTime"
 "perl-DateTime-Locale" = "1.43-1.el10_0.alma_altarch noarch cd112d538468a0a10f4b3494278f2e8f6d17e535dd96eeb29b120c04c8d5e619 perl-DateTime-Locale"
@@ -2261,41 +2544,59 @@ version = 4
 "perl-Devel-Caller" = "2.07-1.el10_0.alma_altarch x86_64_v2 2076fc7b8eb7482efcb7ab009b1b4222842c9d45c1346b594ee4984d36ab7288 perl-Devel-Caller"
 "perl-Devel-LexAlias" = "0.05-32.el10_0.alma_altarch x86_64_v2 b416879b654f25f7710ca0f10ed48465c482b2afb915153be19c75ea9a45b2ff perl-Devel-LexAlias"
 "perl-Devel-PPPort" = "3.72-512.el10 x86_64_v2 986b1c50f96621be2d1fccce436b7f55c332c45cfbfc1534e54fa3b6d5ab2f0d perl-Devel-PPPort"
+"perl-Devel-Peek" = "1.34-515.el10_2 x86_64_v2 4281e6b6efb1a858a6b0b5d87247e3372eb2b6c052096c65396cdc537bd986f8 perl"
+"perl-Devel-SelfStubber" = "1.06-515.el10_2 noarch 9bf0cebe98e3c5d7c7391fc556d152673f3f4ac637e62559e72f00322c9665ae perl"
+"perl-Devel-Size" = "0.84-3.el10 x86_64_v2 242cd59e19bee5b440ea293acd84b2455b8bb6e947e7f11327b2f3378bc63e62 perl-Devel-Size"
 "perl-Devel-StackTrace" = "1:2.05-6.el10 noarch 4090588db2038c9173c4b8f48b52a3b7d89a4b5c8291710f89831677eb698542 perl-Devel-StackTrace"
 "perl-Digest" = "1.20-511.el10 noarch 9f3f1c35ecaac233cd58aa91c4ab0426738d01ed848b2d324c8c313bf39b114b perl-Digest"
 "perl-Digest-MD5" = "2.59-6.el10 x86_64_v2 3615b1689cb3274a2e938d68ff628c6ba67504a036a67221c4a59abafe769daa perl-Digest-MD5"
 "perl-Digest-SHA" = "1:6.04-512.el10 x86_64_v2 a4a3abd9436ebd5ccee6d131fcca0fef32ffe33b28b96c1b8d717ea9af7be934 perl-Digest-SHA"
+"perl-DirHandle" = "1.05-515.el10_2 noarch c74ec5ab698006562d3ebd6b4dcbd879c336390d3e5cca29cb4cce85b85b5a7d perl"
 "perl-Dist-CheckConflicts" = "0.11-27.el10_0.alma_altarch noarch e8f2ed7c8f9f768ff377c904ad7cd504e770c1f0205176bb388a9ff0e795da37 perl-Dist-CheckConflicts"
+"perl-Dumpvalue" = "2.27-515.el10_2 noarch 5c387af29496631904e0e4512b0042204cdfe1760561da0a1a7779cd1b9432c1 perl"
 "perl-DynaLoader" = "1.56-515.el10_2 x86_64_v2 781cff99b8d4982e4082bd9842a1762e36cc2ea6cd357e7d46f815be690ae8ab perl"
 "perl-DynaLoader-Functions" = "0.004-5.el10_0.alma_altarch noarch 652d1b268fba6e1d411e763355d1e7519f81abeee42a18e172bb94cfebe3e103 perl-DynaLoader-Functions"
 "perl-Encode" = "4:3.21-511.el10 x86_64_v2 26b5b664c8f2e479f9061afeebbb0b17e5551c59db35ce94145abcf918c03f2d perl-Encode"
 "perl-Encode-Locale" = "1.05-31.el10 noarch 1a7846226ee2dcb29ae55648f9f991b81c784771583e5d0fbcd7e56eff95cfbf perl-Encode-Locale"
+"perl-Encode-devel" = "4:3.21-511.el10 x86_64_v2 94936f2e97865102660c4bb2b7ec1d6ae61548a04c3f8e05e71ca87abe53a17c perl-Encode"
 "perl-English" = "1.11-515.el10_2 noarch a81d60d0b8acf592731701a57479d115867187afff5573bd5a82fe8b130972a1 perl"
+"perl-Env" = "1.06-511.el10 noarch 453a4f4fa555ba7b5c99d836e4f38fa5ebd22157066a159dfcd7052ff7fd8d96 perl-Env"
 "perl-Errno" = "1.38-515.el10_2 x86_64_v2 6712921f5cdcefc80245839d630ebab0599f56aa847922d607b4a2cdd7f406b7 perl"
 "perl-Error" = "1:0.17029-18.el10 noarch a9e4f3346a6e8f4ff9b023039a50321727d3d6c11136de389e154ef3ed817f39 perl-Error"
 "perl-Eval-Closure" = "0.14-20.el10_0.alma_altarch noarch 956512ce6332c76170bae941a6fb2ed008d884c81bfe4e92b91c72c0a77e7d83 perl-Eval-Closure"
 "perl-Exception-Class" = "1.45-7.el10_0.alma_altarch noarch 9a2cc1396169390a481540983ba3a60dbb8ecf2e14c64eed7b2a3b61649548af perl-Exception-Class"
 "perl-Exporter" = "5.78-511.el10 noarch 3c23ebc3c23a498244aabebf0f6ca0257daf33423885f615b3602700823e6c7b perl-Exporter"
 "perl-Exporter-Tiny" = "1.006002-7.el10 noarch 33475d272936f28913a9cd2301c347ad0cb0bc68f330fad356b6c849dc510ad7 perl-Exporter-Tiny"
+"perl-ExtUtils-CBuilder" = "1:0.280240-511.el10 noarch 4fad62492a7d30e88767901a6098be78700d597e2700b503802a5427067ae418 perl-ExtUtils-CBuilder"
 "perl-ExtUtils-Command" = "2:7.70-513.el10 noarch 1177483446c28371176a66dc2c7e9c3f94c4b358c37dbffea3ac9b0da69ea5d1 perl-ExtUtils-MakeMaker"
 "perl-ExtUtils-Constant" = "0.25-515.el10_2 noarch 873bb09b54d407b9bf5ff9c9e00e0c0053f12ca3a38e094acf6fe08c2101501e perl"
+"perl-ExtUtils-Embed" = "1.35-515.el10_2 noarch 68dcc2966462f39ae38c5ebcae4c337dc9e0b06c3ea981844a143d3995c06753 perl"
 "perl-ExtUtils-Install" = "2.22-511.el10 noarch c82c47f529f62334177947d1db392eb4119e8ef1debbdb7de26d6a5f84c702f3 perl-ExtUtils-Install"
 "perl-ExtUtils-MM-Utils" = "2:7.70-513.el10 noarch dee9c8ba2297fa3f6b2959e5a2632ce74672511e41456a37634ee658cdbf63ca perl-ExtUtils-MakeMaker"
 "perl-ExtUtils-MakeMaker" = "2:7.70-513.el10 noarch a0f0d1a419fbc64ed59a119758a83bde1ba4a052b6bf5130d9cfc3bffb03d9e6 perl-ExtUtils-MakeMaker"
 "perl-ExtUtils-Manifest" = "1:1.75-511.el10 noarch 27053445326eab81de33b4c5a8a5c2d26a3a7e4009ba6706c417aa2f87034421 perl-ExtUtils-Manifest"
+"perl-ExtUtils-Miniperl" = "1.14-515.el10_2 noarch 2b7283b3c5536e3fd89917266b3465b22de4dfbf604834e918ccc589888a8a26 perl"
 "perl-ExtUtils-ParseXS" = "1:3.51-512.el10 noarch 08653f50841f2c5ac8a07edbf93665304cae988b6fbf6e7ce680d07803ca0322 perl-ExtUtils-ParseXS"
 "perl-Fcntl" = "1.18-515.el10_2 x86_64_v2 2c54317c1c8e463201eb41c7f6323ffbad8a90883db9443318bf71ddde32b691 perl"
 "perl-File-Basename" = "2.86-515.el10_2 noarch 20a9f2b8c608e5b9882e2d7cc64546b067e53ccd2148bbfee2b72c0bfae4b16b perl"
 "perl-File-Compare" = "1.100.800-515.el10_2 noarch 4812e8816160f70feaec391bd210415bca4a44a5155b126c3fb1ef14674b80d2 perl"
 "perl-File-Copy" = "2.41-515.el10_2 noarch 52be131ea7d5f9df8f083bcaadde9c8b8cf8165b5dbba326c37eee56e9525871 perl"
+"perl-File-DosGlob" = "1.12-515.el10_2 x86_64_v2 05d423b510f75dac4de9390b089ed82e126f84acc6675fa98ff6c20dafde0e0e perl"
+"perl-File-Fetch" = "1.04-511.el10 noarch 8c3b277c9c859cff9c7df36c6e58f76b2007a60df736e966bcb674d07a0736dd perl-File-Fetch"
 "perl-File-Find" = "1.44-515.el10_2 noarch d2938662e54a406e838d0dd5c4ea5832760add3e33b8ef1251185069975d53a6 perl"
+"perl-File-HomeDir" = "1.006-15.el10 noarch eeeed0c4996e6bc6c9a3d6f43a7eee2612cc1cd2672a6367c489c2de78d22b73 perl-File-HomeDir"
 "perl-File-Path" = "2.18-512.el10 noarch 28f643273a72c297e9f68c3f8cb8018852c7bcd97ac7cd974198a673e7fbdc14 perl-File-Path"
 "perl-File-ShareDir" = "1.118-14.el10 noarch 1ff1c7353917dc893b2dec1826b4f4c334ab228730e369db92b1f55a8eb8561f perl-File-ShareDir"
 "perl-File-Temp" = "1:0.231.100-512.el10 noarch f75fdad502e0d6efe61c5831dcf11f1fea523e167ccba431eb05d0600365722f perl-File-Temp"
+"perl-File-Which" = "1.27-14.el10 noarch 0da102b77913fa5a2ab14160ea1df00cf4edefc16602543eefe3ceac1077f61d perl-File-Which"
 "perl-File-stat" = "1.14-515.el10_2 noarch f31ab167489a383653e674718b8132503908c89658587c11e60a45911165c658 perl"
+"perl-FileCache" = "1.10-515.el10_2 noarch 30820f41d03438df0a89b8dea91241e253b67eacf1cf81d8fff01551dd83ab5e perl"
 "perl-FileHandle" = "2.05-515.el10_2 noarch fb1ce05e33fb4e041f6807b80f5895d12700cc578bc662ee3681533d04d61e27 perl"
+"perl-Filter" = "2:1.64-512.el10 x86_64_v2 00f923cefe98f515a9a26cb9d55b11c33c081c2247d6d0102dfefe719fc8e764 perl-Filter"
+"perl-Filter-Simple" = "0.96-511.el10 noarch bfdca3dad67fb50197b5952b5658c0e786efb5430d9cee78e69c2c9bd6bc4bd7 perl-Filter-Simple"
 "perl-FindBin" = "1.54-515.el10_2 noarch 541141d26cff39e511d41ad2e104dbedff7ae004eb7b60a75f1d264f0da639e7 perl"
 "perl-GD" = "2.86-1.el10_3.alma_altarch x86_64_v2 7d2a097ad4dbe218db44884e287d56fbf5accedf612e55019f2df0499a8822ce perl-GD"
+"perl-GDBM_File" = "1:1.24-515.el10_2 x86_64_v2 5b1418992a073fb19e7d0c1ddaed7d1503cc40ceef3e26722c101e15acba89f2 perl"
 "perl-Getopt-Long" = "1:2.58-3.el10 noarch 0818ae10c8f3644563f58b19e11a50113fbb030a63134a3751cec0c4bd87e28b perl-Getopt-Long"
 "perl-Getopt-Std" = "1.14-515.el10_2 noarch 49e8e4357d64fff7c22f72bda9bbab91c9393e87d6b40473e2f3e03a651d79ad perl"
 "perl-Git" = "2.52.1-1.el10_3 noarch af8755ea7e6706a0174408b58716afda9511804e0a555f86814323539aa5e76c git"
@@ -2304,16 +2605,22 @@ version = 4
 "perl-HTTP-Date" = "6.06-6.el10_3.1 noarch 595a5e31360bcd41605c41ca85bc4c07ab5276df071ffa8972dbd0a440fdea7e perl-HTTP-Date"
 "perl-HTTP-Message" = "6.45-5.el10 noarch 98cbcbc4df158ede628f9f78fae8e78dc2bed1757865be03eba33208e52f9173 perl-HTTP-Message"
 "perl-HTTP-Tiny" = "0.088-512.el10 noarch 2a09877a0cb847971f262574e289db1ab6011a6dae3b95252ad0abcf797146d3 perl-HTTP-Tiny"
+"perl-Hash-Util" = "0.32-515.el10_2 x86_64_v2 a6563b916d63681632f62ef41bab439af2989a044b84e6a8ce964c081081d4c9 perl"
 "perl-Hash-Util-FieldHash" = "1.27-515.el10_2 x86_64_v2 99b9cb19bb490fe38df504e81cb13d13a1085963e0caa4755d263549aa2ca488 perl"
+"perl-I18N-Collate" = "1.02-515.el10_2 noarch 680f8b26caf1903d88f8d96263ad903bc239369406b6895e6bc27ed923fbae59 perl"
 "perl-I18N-LangTags" = "0.45-515.el10_2 noarch 069d8a8848580110635885e2c251c7423daaed882265d3fe5c2f4465f09dd325 perl"
 "perl-I18N-Langinfo" = "0.24-515.el10_2 x86_64_v2 d05e984e4cd9ad689a94203e3a4c6ded2376da6ac8207e7156cff4bc4e506a93 perl"
 "perl-IO" = "1.55-515.el10_2 x86_64_v2 b7907ee381f6e6352b90ef21b9d16917b8f14092c384ee2c757e5501471db7ae perl"
 "perl-IO-Compress" = "2.212-512.el10_2.1 noarch 741508f5ad1fac081838f6f573ee7ee5aed1ab60be165fde7eab4c556b6b2f28 perl-IO-Compress"
+"perl-IO-Compress-Lzma" = "2.206-8.el10 noarch a330c74d059049fc1772e46c23e671640b6a7409af3db815b90d0a3784738948 perl-IO-Compress-Lzma"
 "perl-IO-HTML" = "1.004-14.el10 noarch 6e23241b69a11f5cbd6ce534def5dfe5492982991c61e77d105ca01a31d66448 perl-IO-HTML"
 "perl-IO-Socket-IP" = "0.42-512.el10 noarch e17497fb60842857e947028e41da4b669ca261b7c187442e39d3ebd7473534f7 perl-IO-Socket-IP"
 "perl-IO-Socket-SSL" = "2.085-3.el10 noarch 7f673ad99f77da322add6a1a696d8d359b935db3da78ff503b224907f7d5ec06 perl-IO-Socket-SSL"
+"perl-IO-Zlib" = "1:1.15-511.el10 noarch 737006cd553813bd89a4aa7525c57f3b4eda977a41f7ea3d2e67c661251088c1 perl-IO-Zlib"
 "perl-IPC-Cmd" = "2:1.04-512.el10 noarch 3ccc494901ce2e9d8962854853f53c1ea8dbd03f865bb03e411d68b87a6d1123 perl-IPC-Cmd"
 "perl-IPC-Open3" = "1.22-515.el10_2 noarch 2fe04d10b167fa28ece32046dc240d5132475190736ac8dda602198c8b51e0ae perl"
+"perl-IPC-SysV" = "2.09-512.el10 x86_64_v2 88b7ad0e888876c45604e633fa8ecc31c0521b3f8c052d2377fe324f54a901fe perl-IPC-SysV"
+"perl-IPC-System-Simple" = "1.30-16.el10 noarch 70520e27709978cb886d9d07fd16d59ee5b8849317974e0d52986083481e188b perl-IPC-System-Simple"
 "perl-JSON" = "4.10-7.el10 noarch ae083a79d5a059143a0b86a3c5e2788895f41e6833b5553b70440b4875e62c53 perl-JSON"
 "perl-JSON-PP" = "1:4.16-513.el10 noarch e9eab12ca03efdb593634d51d5b3c5a75ecfdba6d4f09bb92a1db588e317eed1 perl-JSON-PP"
 "perl-JSON-XS" = "1:4.04-1.el10_0 x86_64_v2 a683b9fb14454a31caf736b9cb56c894c2d6d7ffd29d1a6a2f968d3779fdc729 perl-JSON-XS"
@@ -2325,18 +2632,31 @@ version = 4
 "perl-Locale-Maketext" = "1.33-512.el10 noarch 29ae938b0e5100d904d8762ef4fa21f3d6e1ee9c8afec19e01f9698fed8c9157 perl-Locale-Maketext"
 "perl-Locale-Maketext-Simple" = "1:0.21-515.el10_2 noarch ae46f3e2dc6318944c86ec74827ce3532cdb6a197c6944b69e880923c4c65136 perl"
 "perl-MIME-Base64" = "3.16-511.el10 x86_64_v2 dd00112676f4aa0aa2142d0c99f2a3b892fd9d4fbf6d6d293cc3fb08f32b7fd1 perl-MIME-Base64"
+"perl-MIME-Charset" = "1.013.1-8.el10 noarch a455fc8190c4fb739a0c71f291057acb8799bd5238fe84b8170609a29b7821de perl-MIME-Charset"
 "perl-MRO-Compat" = "0.15-12.el10 noarch 9075cd518291789985bede42efb324c2bd850796236e995e427123a874ce71c1 perl-MRO-Compat"
 "perl-Math-BigInt" = "1:2.0030.03-3.el10 noarch 02876f2380f250e93434934b2e57ddc0b29a744039ab8906c96c25625ac6c076 perl-Math-BigInt"
+"perl-Math-BigInt-FastCalc" = "0.501.800-511.el10 x86_64_v2 68b9cde3de4e49221e256bd7beb9742ccf26902f01ea59e4d6245d4ab721cfed perl-Math-BigInt-FastCalc"
 "perl-Math-Complex" = "1.62-515.el10_2 noarch 8dc64964e85a19776cd9190076559c2f76282a5d55cc10f9dcdfe14dae924e30 perl"
+"perl-Memoize" = "1.16-515.el10_2 noarch 568f92b74173236bcdb6ffd602c20f30d5ce36ddc15a9ef60bdd9531791e5d38 perl"
+"perl-Module-Build" = "2:0.42.34-7.el10 noarch 5a3ae36574d432531f5738b4db075b970b352014c25de2347c7346fa9f032ac1 perl-Module-Build"
 "perl-Module-CoreList" = "1:5.20260119-1.el10 noarch e7cb5df7b068a1140cbce550a2a4409e0a3bf9cde28c78eaa16b6601ef1e431f perl-Module-CoreList"
+"perl-Module-CoreList-tools" = "1:5.20260119-1.el10 noarch c0edcbc8fa4251294f3d411afa57db41a51091db5633402cc4ea0d4772c348d2 perl-Module-CoreList"
 "perl-Module-Implementation" = "0.09-36.el10_0.alma_altarch noarch 0bf846c6c0fe19abea1deb6b231a58c653e1b9855496840e39b1e0fc7cd78306 perl-Module-Implementation"
 "perl-Module-Load" = "1:0.36-511.el10 noarch 04b36e1069ef8dee690a71ae89c7c9c900d61ed5a26a15329effede65cb8b680 perl-Module-Load"
 "perl-Module-Load-Conditional" = "0.74-511.el10 noarch ae72e90cfed7b2e8245b59bc59615e1eaadb238415ac3222403dd50f4633b2c2 perl-Module-Load-Conditional"
+"perl-Module-Loaded" = "1:0.08-515.el10_2 noarch 5ec1d001a8904f13be93731dc3ee10d52fea7b19718e01dde887e892f9d59e9b perl"
 "perl-Module-Metadata" = "1.000038-512.el10 noarch a71f44b490196cc1ce6e2064923e7669722cfe8215234d2d44b5e88476bb48bb perl-Module-Metadata"
+"perl-Module-Pluggable" = "2:5.2-24.el10_0.alma_altarch noarch 7f628cc94c3aa7dc3f561dc12c025b4683a983a3102f7f9f59841c81d1720ea3 perl-Module-Pluggable"
 "perl-Module-Runtime" = "0.016-24.el10 noarch 12207527d7822fa2bf80666543990efe8ff1773a0f5e77517287a120704c873b perl-Module-Runtime"
+"perl-Module-Signature" = "0.88-12.el10 noarch 4735784aedbbf84b047d4a7e41773d9333dbeeae535386b7daf4cbd4f754b2d7 perl-Module-Signature"
 "perl-Mozilla-CA" = "20231213-5.el10 noarch 4eaa9fd20bb34e0f137061322ff6b023abe7db9276da1dd9a6687eefe0d98e57 perl-Mozilla-CA"
 "perl-NDBM_File" = "1.17-515.el10_2 x86_64_v2 1d31d36ffeaccfc3aaff5ab9560037107e44714a4c7fbd93a26460cb7d4b40d1 perl"
+"perl-NEXT" = "0.69-515.el10_2 noarch b9d74ebb73608e7ae8a41f1845f6ddffbde82b348053bf57d772c4cf1298e2f4 perl"
+"perl-Net" = "1.04-515.el10_2 noarch 32c8b627ee7e2970b1dabfa3c1024adbd59dd604b26059aa8c2dd768f3843337 perl"
+"perl-Net-Ping" = "2.76-511.el10 noarch 66a6fa92b3749c8996de606bc1c6d19fbd9819ee5301fbf5abfff310128ac6a3 perl-Net-Ping"
 "perl-Net-SSLeay" = "1.94-9.el10 x86_64_v2 5417c4e7d7a0fca40054e91ab614640a5206ab8d6092f51cbe53e8d9059dab80 perl-Net-SSLeay"
+"perl-ODBM_File" = "1.18-515.el10_2 x86_64_v2 efa1746c365178cf476e9efb22f80cc16b2e232eaf8c632db88cde5cbb9cdc70 perl"
+"perl-Opcode" = "1.65-515.el10_2 x86_64_v2 68cb62749f22887e84248eb8758039e084c59f81ef288669db901218b780f4bc perl"
 "perl-POSIX" = "2.20-515.el10_2 x86_64_v2 81440a2b1e08f964aac132faabeee86c3b2fc8210036ef790d569f7db73cf580 perl"
 "perl-Package-Generator" = "1.106-34.el10 noarch be2738fd1b0a14b5b170ccbf076391568d764bef5e6330cb9a361fa81ae006f9 perl-Package-Generator"
 "perl-Package-Stash" = "0.40-4.el10_0.alma_altarch noarch dc0b19e59022cf2ead2b369058350bdabaaacc328f81462da96bd4a37d1ef47a perl-Package-Stash"
@@ -2347,7 +2667,11 @@ version = 4
 "perl-Params-Util" = "1.102-19.el10 x86_64_v2 ac59bbb594b113f68799ca15ec6b53453e5a284c8e13c87db9691a21b5a017bc perl-Params-Util"
 "perl-Params-ValidationCompiler" = "0.31-1.el10_0.alma_altarch noarch efbe425c2dfdd8c7e0f22eb6ba3af80af32b455095580fd12368489c85dc0564 perl-Params-ValidationCompiler"
 "perl-PathTools" = "3.91-512.el10 x86_64_v2 7b5d53498f02c865a0860814c45f7fb9806bebd6aba1f0922315d7e233a72924 perl-PathTools"
+"perl-Perl-OSType" = "1.010-512.el10 noarch 046d05fcff956d8c1a27e330da854acc6f53c3813ae884b4213140f8d0e9d610 perl-Perl-OSType"
+"perl-PerlIO-via-QuotedPrint" = "0.10-511.el10 noarch 9ada7dfa5482247b7a3b596f8f4cb802450a4366a817730c8560bb7a8a780611 perl-PerlIO-via-QuotedPrint"
+"perl-Pod-Checker" = "4:1.77-511.el10 noarch a822d46b937093eba8b8f9b03d5ded24c66cee0d32b0534c0d6341d158618c23 perl-Pod-Checker"
 "perl-Pod-Escapes" = "1:1.07-511.el10 noarch a52f78ce58e47008e138a7ab77516abf7376cc800f399d57b22e6e600d4e90be perl-Pod-Escapes"
+"perl-Pod-Functions" = "1.14-515.el10_2 noarch ac655c5595560dcb46f735702ea26b21b12051be8238ba0d5e0a38ab6f6b598d perl"
 "perl-Pod-Html" = "1.35-515.el10_2 noarch cde6d99dc6bedf83080168ce89ab7278dbae79370c09def2315c05a847acf9dc perl"
 "perl-Pod-Perldoc" = "3.28.01-512.el10 noarch 260f92316899b869ad998cb9df861b26d2fb69da37ca4fdaceb77416b74cfb5e perl-Pod-Perldoc"
 "perl-Pod-Simple" = "1:3.45-511.el10 noarch 1c80846cd751a8d0cd6779e19acc2e9f93c627caa548522928abb64d7fcd4b59 perl-Pod-Simple"
@@ -2355,24 +2679,49 @@ version = 4
 "perl-Ref-Util" = "0.204-17.el10_0.alma_altarch noarch 70c0807be43c5003a41db85c167535495966455fe6350f3c7607a02a75d28804 perl-Ref-Util"
 "perl-Ref-Util-XS" = "0.117-18.el10_0.alma_altarch x86_64_v2 0f5a0092a2e7abae7d18a3b0349d59d05413ead7b32709b5609ed94dfcb19acd perl-Ref-Util-XS"
 "perl-Role-Tiny" = "2.002004-14.el10 noarch afcfcba8a92363855d47d0746a69623015f33283f572855381d4c79a6b3d74a1 perl-Role-Tiny"
+"perl-Safe" = "2.46-515.el10_2 noarch 72689b14d3ed67db6d8a591e812f40b77b791b19725266586057351632e00fd1 perl"
 "perl-Scalar-List-Utils" = "5:1.63-511.el10 x86_64_v2 f570882d80e86a70a99163f34ccdf0c7120fff6359be9d74bcf47dac76717974 perl-Scalar-List-Utils"
+"perl-Search-Dict" = "1.07-515.el10_2 noarch 1a7a937662f78d99a2dc924c7f668c42980aca692656cf16a5a5d1e21e6a4315 perl"
 "perl-SelectSaver" = "1.02-515.el10_2 noarch 7b99d763a3936e28b58fa9304fed7b558d8c71ad7e808a5751f3969dac867a76 perl"
+"perl-SelfLoader" = "1.27-515.el10_2 noarch 4d9f02c0fedb9b29b19bc90d97045e6d723657d1f214c7e2f2490390a781c3a3 perl"
 "perl-Socket" = "4:2.038-511.el10 x86_64_v2 f270ad7067c1825220b57124754e51babba72f0c5860176ad646bdbd62c48b5a perl-Socket"
+"perl-Software-License" = "0.104006-4.el10 noarch 49ecab75d298e1915645c6424db88bef49de93edb84f530ffd8b1f00988fc171 perl-Software-License"
 "perl-Specio" = "0.48-5.el10_0.alma_altarch noarch a6100a22331d8c3c5955b887167115621b78fdd1917878fb98597547bfee3225 perl-Specio"
 "perl-Storable" = "1:3.32-511.el10 x86_64_v2 5e98baa52f61c2f579008cb5ef0a767a8fee30d1f45d3a9f55d6c4c7d817c4b5 perl-Storable"
 "perl-Sub-Exporter" = "0.991-7.el10 noarch d72c51eca8d144757e48a55c76d1c9135ccc49e69d0f3079542f15949d2e10ba perl-Sub-Exporter"
 "perl-Sub-Exporter-Progressive" = "0.001013-27.el10 noarch d2351f70c32b95e0fd397c3084f033284a3db6651512bc0cc947d04ae9e97b39 perl-Sub-Exporter-Progressive"
 "perl-Sub-Install" = "0.929-8.el10 noarch 92cb80f1f0a99a083dfa317fc12b0af726536ae91a0f07a11d4ac62b760d81d7 perl-Sub-Install"
 "perl-Symbol" = "1.09-515.el10_2 noarch 6812dec84019716837e33bae8700473e5b2e874091c1a288a8dbb1726153c5c2 perl"
+"perl-Sys-Hostname" = "1.25-515.el10_2 x86_64_v2 f4cc44cc14d67b9c222e8851db9154f6b0c9d060857083bb134065f1a8dacc52 perl"
+"perl-Sys-Syslog" = "0.36-512.el10 x86_64_v2 71f1ab6575a812434095ab2f3d81685eaa7eef7a32d588b6134233fd612b0b97 perl-Sys-Syslog"
 "perl-Term-ANSIColor" = "5.01-512.el10 noarch c757e16b96fdca79291ff666856b382e77f79e771346bdca9d1506c3fae8453b perl-Term-ANSIColor"
 "perl-Term-Cap" = "1.18-511.el10 noarch e6c0e01f8d0170d762de6f3d481c064186b35aafb2afefa8218708b637e4ecb6 perl-Term-Cap"
+"perl-Term-Complete" = "1.403-515.el10_2 noarch f79ccfdef83bcc3d0425411387915ed8065e98f2ceb6fe02965034b5ade87dbc perl"
+"perl-Term-ReadLine" = "1.17-515.el10_2 noarch 41bde263dee0557bb68f9f1d2baa8d57c8d3df3fba08a5d94ecdde225220d3b2 perl"
+"perl-Term-Size-Any" = "0.002-45.el10 noarch 64117b34781488da7872adb50d6c4922eaf2eb4c1c0361d0545530e7258955b5 perl-Term-Size-Any"
+"perl-Term-Size-Perl" = "0.031-22.el10 x86_64_v2 e15afa47a8fd512376176045a60fa880e7f1354a8e8ecf87d1164d24d4a49bb8 perl-Term-Size-Perl"
+"perl-Term-Table" = "0.018-513.el10 noarch 54d4b0d6a536a56a7e70c80cc43760684f43fcd140e3127d329e2a831f35d9bf perl-Term-Table"
 "perl-TermReadKey" = "2.38-24.el10 x86_64_v2 19e473c79b303a8182316ca0f05e1bb65a847f867a9eacb207b9b87c96cd97d9 perl-TermReadKey"
+"perl-Test" = "1.31-515.el10_2 noarch c070ca356ba1f71ae941a4b48c70eb6eea140fb8851e89fe70b444e7c15c5a25 perl"
 "perl-Test-Harness" = "1:3.48-512.el10 noarch 4f95d7364a0d07a80da4d923104c661dee34ac09ec600bd4ce092569a36049fd perl-Test-Harness"
+"perl-Test-Simple" = "3:1.302199-513.el10 noarch f7ad13060a6ce8c7350f38ac58bf877d7d3a5a044cbeb996be20ef71442458cf perl-Test-Simple"
+"perl-Test2-Suite" = "0.000163-4.el10 noarch d407092af2e0551d68c5322def158e0c2186de661b7d4ba55c200fff3d027efc perl-Test2-Suite"
+"perl-Text-Abbrev" = "1.02-515.el10_2 noarch 43665b451f519dbeb4b8a05f066cc6481f8b6c143cf3e594852598a3a6b222ee perl"
+"perl-Text-Balanced" = "2.06-511.el10 noarch e71870819c5c42fd438d7d953882ad7590f485fa203f6ffd126fa80ce23d5ad1 perl-Text-Balanced"
+"perl-Text-Diff" = "1.45-25.el10 noarch e00ee70dd4ceabced699fbd177a1a29415a76edd245c4e0a8848c1e42b5f2d79 perl-Text-Diff"
+"perl-Text-Glob" = "0.11-26.el10 noarch 310cfa9b6f4c386904656354c718e82a8ee8c2b24da4d6822024529409bd05f6 perl-Text-Glob"
 "perl-Text-ParseWords" = "3.31-511.el10 noarch 371701469ff48ff7c2fd9fa1903bdf1d449513352f8e8e26fec7c7f9f8f2585c perl-Text-ParseWords"
 "perl-Text-Tabs+Wrap" = "2024.001-511.el10 noarch f65456625bbdb4d7e02f8795ff00f2026f716382178d6a768f76dec7e6e638ca perl-Text-Tabs+Wrap"
+"perl-Text-Template" = "1.61-8.el10 noarch 6c777da05ff3a242770e64e19d09508de4eb157e33cd58f9f98c5c9ca6ecaa71 perl-Text-Template"
 "perl-Text-Unidecode" = "1.30-27.el10 noarch 8f76f780674c4194d22862c6623ae92319b567e4a3956e64791882dc5fdff9e4 perl-Text-Unidecode"
+"perl-Thread" = "3.05-515.el10_2 noarch 342387b69d0d36619df2041b925e664c5a207142020f6c17137a4ef5e7f9f184 perl"
 "perl-Thread-Queue" = "3.14-511.el10 noarch d797fbefb163376189a49252c6cb0f7a53f6a66d31c5fece7e6039fa36d6b703 perl-Thread-Queue"
+"perl-Thread-Semaphore" = "2.13-515.el10_2 noarch 2d138bc731d07a757d3301cd9d65f224ad3c2a96be63b1b60cd24e1c3ddfd0e5 perl"
 "perl-Tie" = "4.6-515.el10_2 noarch e7694d6af15a4e0a27f0f2619e94bf0671e47509e7b2fadd52f4f6e193ada11c perl"
+"perl-Tie-File" = "1.09-515.el10_2 noarch 8a33b58207a8349608b744f83eb4dc94995c8d4315559c15ba26bfd0793fac03 perl"
+"perl-Tie-Memoize" = "1.1-515.el10_2 noarch a59eb6b1ae8899f296df3fcf49cd61046571493289821a2c792002f2a31c4027 perl"
+"perl-Tie-RefHash" = "1.40-511.el10 noarch 7f6c20d84ee7b8ab89a05c23d3933a20671230751af20162b0cf55c53b1f0534 perl-Tie-RefHash"
+"perl-Time" = "1.04-515.el10_2 noarch 648dff6e0b21d2c42534adf498ff6f73ddc53f26c65c64ad56180a18d42fc119 perl"
 "perl-Time-HiRes" = "4:1.9777-511.el10 x86_64_v2 3455b85c9e797a4b5d52bca28472e18b989c80bf048fc6b155a6192633c5088d perl-Time-HiRes"
 "perl-Time-Local" = "2:1.350-511.el10 noarch 3a4cb41e150dc2f774c690fc8257b7f5064a3b5b1f4f40cb5438e1d125224347 perl-Time-Local"
 "perl-Time-Piece" = "1.3401-515.el10_2 x86_64_v2 8dab4bea11cf3dda9b14174092f0a6e3dd416d20f5c110d7483bf811b98fda9d perl"
@@ -2380,34 +2729,64 @@ version = 4
 "perl-Try-Tiny" = "0.31-12.el10 noarch 8ab071ef81c3f4815ec28d6572ac357f03176dd4b1bd32a70ed50de9d5bf3c9d perl-Try-Tiny"
 "perl-Types-Serialiser" = "1.01-14.el10 noarch 53df8a6210e8d02641bf1a2baf7e4e270ce112c2b1fe91c60e26212a66365583 perl-Types-Serialiser"
 "perl-URI" = "5.27-4.el10_3 noarch cd8a57fa43ea29a6919c642ac73c7c9646aa7f92161c4fe8c3ca71196381cbdf perl-URI"
+"perl-Unicode-Collate" = "1.31-511.el10 x86_64_v2 dec3b114e45353c211ded92e58352820055a6f9d0a537e40303e1a9f84ca5bca perl-Unicode-Collate"
 "perl-Unicode-EastAsianWidth" = "12.0-16.el10 noarch c60aa2d67915135bfdfadbc706f0c7b46910334614fadd8f2ed12cf45b83040d perl-Unicode-EastAsianWidth"
+"perl-Unicode-LineBreak" = "2019.001-24.el10 x86_64_v2 d163769391081b3d2857c63541f6800745f62a32449e1e8c4f802444bb53d99b perl-Unicode-LineBreak"
 "perl-Unicode-Normalize" = "1.32-511.el10 x86_64_v2 cab6a60b1d3d541f5f9390d37ca63e459078c5726e25d42fcd44cbb6885e5e06 perl-Unicode-Normalize"
+"perl-Unicode-UCD" = "0.78-515.el10_2 noarch 4307fa601ecd6edee189194d08a35b90113a9dc2e1e1c6a6a66195ec18e8d8ce perl"
+"perl-User-pwent" = "1.05-515.el10_2 noarch 116856c6ec904a94c4b9e26465c0f24d542f6ac279c1065c986de45686011ec0 perl"
 "perl-Variable-Magic" = "0.64-1.el10_0.alma_altarch x86_64_v2 8e1d49a8a653c10928e7ac06059701a9a93daf98c033d9fd328b67be6dfa34cd perl-Variable-Magic"
 "perl-XString" = "0.005-16.el10 x86_64_v2 fa61a09b038f78ee9448817ae3d52b94f61a9fdb107e7eda73c3b90ab9a7f4b8 perl-XString"
+"perl-autodie" = "2.37-512.el10 noarch eaef9a8864dab0bb3e507f4dad0bc90c3bd75037ce8262fd32a8642b578210e1 perl-autodie"
+"perl-autouse" = "1.11-515.el10_2 noarch c92493fe5c4a3219b4b5313325c3ff68fc3d174cbe86b442e42cb89e470aac60 perl"
 "perl-base" = "2.27-515.el10_2 noarch 9be41847f8862fdbf8b1e5c6e81cd416a80f62bffde4ab2cddf02837e9ce25ff perl"
+"perl-bignum" = "0.67-512.el10 noarch 93cc32a35c0b74c751bd1351dc9547f34cb5ac6d6b0fe78631b33bb29192a0e1 perl-bignum"
+"perl-blib" = "1.07-515.el10_2 noarch cc2a05ecd7afe0c7472aafc23a4ebe0fc7d88f744f8db7f22c533cb55779d38a perl"
 "perl-common-sense" = "3.7.5-20.el10 x86_64_v2 2ff023d19e2f0c859f7afaf77c9e9d65c1217659a18ae149325d4c4df078dae8 perl-common-sense"
 "perl-constant" = "1.33-512.el10 noarch 00221c59085f4a9ec4ebc5d547bcf5e3d9ec2ab3a057a0b351b4f0d029ecff74 perl-constant"
+"perl-debugger" = "1.60-515.el10_2 noarch fb02e587b5524c489f54e76bb0796c696e9a08765198c33a0f44aa81847457a2 perl"
+"perl-deprecate" = "0.04-515.el10_2 noarch c05f4aa40a78c4f09380639cbcbbbd486d773026ea9acccf16495fcdb03be30f perl"
 "perl-devel" = "4:5.40.2-515.el10_2 x86_64_v2 e78de70705bf80926aafd87b0e26a9022e23ad189e54d072c74b063ca609ca5b perl"
+"perl-diagnostics" = "1.40-515.el10_2 noarch c8f1dc682cb1f2bf17efbda24578b0e02926b13a3e818a6d145dd4265d6ece39 perl"
 "perl-doc" = "5.40.2-515.el10_2 noarch 6cad19426ac95604a5cd8d62f8a8ffb5a38b8e8d807a982102a412825683beb8 perl"
+"perl-encoding" = "4:3.00-511.el10 x86_64_v2 7ba5f0dd54ed6788920d9c445fb0c338aa91b5d652d6a82405d98a20728e88d2 perl-Encode"
+"perl-encoding-warnings" = "0.14-515.el10_2 noarch b8ecd57b3ebe7a0915a2932be16e7cefb2daa9d9c21ab1bc51e41bc4b14f252f perl"
+"perl-experimental" = "0.032-511.el10 noarch df3ccd55d1cdaf5ccd090abed5605e8579ebb0f572768badfd59f1837f3284d9 perl-experimental"
+"perl-fields" = "2.27-515.el10_2 noarch e70d012a4965534f70adb38c3bada5c20cbb42fc8ab2e8b685cba1d6ae51ac75 perl"
+"perl-filetest" = "1.03-515.el10_2 noarch 5ea84443d067654a9188b0fbdea88de0a413a87cca469418d8a7a2c81a63eb47 perl"
 "perl-if" = "0.61.000-515.el10_2 noarch d81719bd35a08f147b531c2c7251abb2fdd658f32d157ad322f18d5db317b398 perl"
+"perl-inc-latest" = "2:0.500-30.el10 noarch 82d28276df1122d6ea851410a69a8d2b3a197ff21f611421e075d5182be7e42b perl-inc-latest"
 "perl-interpreter" = "4:5.40.2-515.el10_2 x86_64_v2 f479d79b4bedfcbe3d012cc7255dc576903d810453ef07f17a91fd3d2001167b perl"
+"perl-less" = "0.03-515.el10_2 noarch aff27fa71a37ec8dd7133ac6cfe955671da4baaa92fd1ce496e7930d188a4556 perl"
 "perl-lib" = "0.65-515.el10_2 x86_64_v2 ff43e00ecf6de497ce1c11fc6262a23acc13224ce81f6e6f1a186ad6f526486b perl"
 "perl-libintl-perl" = "1.33-11.el10 x86_64_v2 23124e815921546becd5d50ef2a0fdee2ab4acc598ca32df6c4cae08c9390556 perl-libintl-perl"
 "perl-libnet" = "3.15-512.el10 noarch 1c7a64f05cf253c039ec909729408925c259d751fa764b47af823a4b5fac0ca1 perl-libnet"
+"perl-libnetcfg" = "4:5.40.2-515.el10_2 noarch b6dd427dc290c38944e15a0c841f529374558fd9cc21cdb584dd0c8fe7bf32f7 perl"
 "perl-libs" = "4:5.40.2-515.el10_2 x86_64_v2 fdb1c08b96b1de8fde1aa93806c25ce251c24cfe738a3771dd8831df3fda88ed perl"
+"perl-local-lib" = "2.000029-9.el10 noarch e69645d8c4e0b66033073578e788b58478e21260a6e3509e2ab8b06429b43d6c perl-local-lib"
 "perl-locale" = "1.12-515.el10_2 noarch c17fc22826e6adf2289f1e63d4d28f43d7938df26a23fabca9f891cd7a93313e perl"
+"perl-macros" = "4:5.40.2-515.el10_2 noarch fc7b48c861b581799e1c2bfb69697896fbacdd6dc84be691b3671b469cbd76bc perl"
+"perl-meta-notation" = "5.40.2-515.el10_2 noarch fe5a31ee08cb8e227798d7a83e589736648047ac72ce10ce68043d70bf3bd8f0 perl"
 "perl-mro" = "1.29-515.el10_2 x86_64_v2 59ec6abecbf2fa79f57f52dd7e82a6917f8fcc26ba85e9eef70dde612914da0d perl"
 "perl-namespace-autoclean" = "0.31-1.el10_0.alma_altarch noarch e9ee8a97474e840173f7e9ce56b84874fee5b5b3522328364d6737a790675259 perl-namespace-autoclean"
 "perl-namespace-clean" = "0.27-23.el10_0.alma_altarch noarch 28335e1341ae134cbc8545283eb711098b9fa6f5439697b6ea5ece30b47a50b2 perl-namespace-clean"
+"perl-open" = "1.13-515.el10_2 noarch ef32423ccb9fb8aadb65d75956ca93b17f2d48ad869a00265d5b18e074f9e67d perl"
 "perl-overload" = "1.37-515.el10_2 noarch d3c7074b151fa50dc7404bf110e451f8a9847525e8e29fd17009086ae4ebb2e4 perl"
 "perl-overloading" = "0.02-515.el10_2 noarch 7696783c9ba2e5642cd1a30e303621daf02bf97a44f97abb2711b7d17befd20b perl"
 "perl-parent" = "1:0.241-512.el10 noarch 48d35217133b3b82b86419803e6e0f4b62e5f7eedc987e3c52ade2c541c6b8a9 perl-parent"
+"perl-perlfaq" = "5.20240218-511.el10 noarch 6faef71d77d814ed09b4ff2478987a6c79d2da894214e7ddb190f82917844482 perl-perlfaq"
+"perl-ph" = "5.40.2-515.el10_2 x86_64_v2 6c63aeab4cd9a49240d6a64e98b17f3fe8dea7dbb15dd3c8f674046e778c7415 perl"
 "perl-podlators" = "1:5.01-511.el10 noarch 0a91f03c8a56457bb7d9a11eebc0a6cbe714d2ba3db9a5c7b38e8895d59934a0 perl-podlators"
+"perl-sigtrap" = "1.10-515.el10_2 noarch c4a150e1b3c392d2bb8602ece64c0a1216c248abcea67c2a9379cb46a1911ce8 perl"
+"perl-sort" = "2.05-515.el10_2 noarch f00ca350e4e5d6843b1ed839dabd26abfce7f303dffa9b76559b86b7160eef9c perl"
 "perl-srpm-macros" = "1-57.el10 noarch c36cdcd1cb756cfddedd26684ee17c6b160abb0b3fffe845457b3191a322d881 perl-srpm-macros"
+"perl-subs" = "1.04-515.el10_2 noarch a45bb41b5f9be010da79ffbb237a445e115026b6a66594ff029d7993071754f8 perl"
 "perl-threads" = "1:2.40-511.el10 x86_64_v2 a0b59829795f525f419da8d228cf2d93e091ee329a3d8bfb9f7cadf67c3d31f3 perl-threads"
 "perl-threads-shared" = "1.69-511.el10 x86_64_v2 bd632da68ce2a80728c6ac2d8c307198bb98191157712670be9a8857cabb1712 perl-threads-shared"
+"perl-utils" = "5.40.2-515.el10_2 noarch 9cf990e411b795dac07fb0e455ab88d72d70095974d3606451d554b1a89ed148 perl"
 "perl-vars" = "1.05-515.el10_2 noarch 93da3932faa665745d14ccf5a9ddd860f562d08fbe184619cd4a7b8b274fe012 perl"
 "perl-version" = "8:0.99.32-4.el10 x86_64_v2 997f8e8f5f7ed372da5849d1a66f3341fc66dc3c6a72affb086b2235820a0928 perl-version"
+"perl-vmsish" = "1.04-515.el10_2 noarch 114d1690b48e176ae300aa8758eb208c31d1b490b24d8ee9e87ba6f5d21cc209 perl"
 "perltidy" = "20240511-1.el10_0.alma_altarch noarch 7ab9e482156d591767aab1ea5ae33786ee548d234e0e9b557fcbb1613f71b669 perltidy"
 "pigz" = "2.8-7.el10 x86_64_v2 08cd9be54e1b85026ac255c1287a2ac1b6ef396aadd05adde968acb260fad001 pigz"
 "pixman" = "0.43.4-2.el10 x86_64_v2 dd8f71b80dd5f5d995fe3082ff82bf24b1e621f4613b2bccab949294a1d58a25 pixman"
@@ -2420,6 +2799,7 @@ version = 4
 "poppler-data" = "0.4.11-9.el10 noarch a6048df0dca87ed697faf114059df0b717c36d72dadeeab4870e68e1b60229ea poppler-data"
 "poppler-glib" = "24.02.0-10.el10 x86_64_v2 0cbc2608764f07da456b0642321d5361f177b28fe7fa941ea26f6be99fe62300 poppler"
 "popt" = "1.19-8.el10 x86_64_v2 778ac5db7f98f3168d2410e4d4c9cdd0541ec51166dbc66f0147843b9fde6643 popt"
+"popt-devel" = "1.19-8.el10 x86_64_v2 812bc231904453c84e4e988ca5b6ad1939f0a643ca9a7b1c3714edfb6bec1868 popt"
 "procps-ng" = "4.0.4-13.el10 x86_64_v2 8791d3baf2b55abe6272fc10c34ab89e5a04f8ffb6d52c190be00454f237aa15 procps-ng"
 "protobuf" = "3.19.6-15.el10_1 x86_64_v2 c835046b9266c2c2ad5e91d7f98386337de8ebfc07c8dc33a8cc8d737688fe58 protobuf"
 "protobuf-c" = "1.5.0-6.el10 x86_64_v2 a640b425640bf7ae1d2ddb42941157f25b6baded2029ea517dec01e5535457cb protobuf-c"
@@ -2439,6 +2819,7 @@ version = 4
 "python3-charset-normalizer" = "3.4.2-1.el10 noarch b84531608508ff1f8acc646e47aebace24ef8e463803a5623d684224603eb50c python-charset-normalizer"
 "python3-coverage" = "7.3.2-5.el10_0.alma_altarch x86_64_v2 141b0dbd12f9ea1f570566922859cd1c3cdbbbecb005b0ba46ecfa518ec75870 python-coverage"
 "python3-cryptography" = "49.0.0-1.el10 x86_64_v2 0058ea037fac198fe705d33b998beb24522e62b6e5e7b265baa0c491947efee2 python-cryptography"
+"python3-cython" = "3.0.9-8.el10 x86_64_v2 61960466bb2a985cd0119990ed70bce13295fec89322c7be7242187f271fe459 Cython"
 "python3-dateutil" = "1:2.9.0.post0-1.el10_0 noarch 413ef82c586930a630f04ecd4f19416b4e48a677db2ff3b3fe3ca35a0353b5e4 python-dateutil"
 "python3-dbus" = "1.3.2-8.el10 x86_64_v2 08b7bedeb61cbd8fadc25ecadaa14a4010daf84e20ad1a8216ca60d1490656bb dbus-python"
 "python3-defusedxml" = "0.7.1-17.el10_0.alma_altarch noarch ad2325889c3039479f6f7b603aa5df5cb3ef984f9ae09cfb0d2f66f2d47cb2d3 python-defusedxml"
@@ -2475,6 +2856,7 @@ version = 4
 "python3-pip-wheel" = "23.3.2-11.el10_2 noarch 38af4bb101b0f4c095687c2234ab5fc35f0656c5fda22767489e960bed454472 python-pip"
 "python3-platformdirs" = "4.2.2-2.el10_0.alma_altarch noarch 5709a7b99ffed2ee82a653a15dbf5b73ea4ad0a59728fcd06bd18577f107b345 python-platformdirs"
 "python3-ply" = "3.11-25.el10 noarch 61025082f63457b66205a4894e078296c117ab4d0878dcc3b8ab0bdc54cda23a python-ply"
+"python3-prettytable" = "3.6.0-10.el10 noarch 01e517e250ae095cc1669f33c262f96c909db4c90a4e5edf2ea4584251cfa221 python-prettytable"
 "python3-protobuf" = "3.19.6-15.el10_1 x86_64_v2 35733245df065a974ab212e48d199f2ba2105df649d179f98b9e719e1815ca42 protobuf"
 "python3-pyOpenSSL" = "26.3.0-1.el10_3.alma_altarch noarch bbbceaa1b9c7776d0d876eb5059fb38300aefd4c0f364f477aeac03189e20d65 pyOpenSSL"
 "python3-pycparser" = "2.20-16.el10 noarch f8f1d7d507602407a6b2fe002d833b3cd5fd8baf64f6ff3d12bfb7db4edb4fad python-pycparser"
@@ -2483,6 +2865,7 @@ version = 4
 "python3-pyparsing" = "3.1.1-7.el10 noarch bddd7ddda39e05a7ce9430b7407eaf7f832f9145aaa1380acfafb31b927fc904 pyparsing"
 "python3-pyudev" = "0.24.1-10.el10 noarch 8d90d8b87c4cbf1e45c7138e15167897ac0189610d1d8c32b08adcfb90d91301 python-pyudev"
 "python3-pyxdg" = "0.27-13.el10 noarch edbb6fdef77f8bff9d8166f431d1c88d453d12a6274a13d6fe2fe9435dfdf2a7 pyxdg"
+"python3-pyyaml" = "6.0.1-19.el10 x86_64_v2 05df6f2eee449fedc19c42582201b2e7bb918ebefebd727a298c2add000c499d PyYAML"
 "python3-referencing" = "0.31.1-6.el10 noarch cc0682bf02b5d92a2caa806af0bc7c16ce22ea1c1ba6402cc92abfb383bebd47 python-referencing"
 "python3-requests" = "2.32.4-1.el10_0 noarch 253070a37db5b8ff613e84511cdf80fb0d04910edb7bcfcec2c4b24125c1fa1a python-requests"
 "python3-rpds-py" = "0.17.1-6.el10 x86_64_v2 4325866c8a203fa3f441376ef94a5b9b09edc55664955c6fdf64275d3b849c72 python-rpds-py"
@@ -2500,6 +2883,7 @@ version = 4
 "python3-tomlkit" = "0.13.2-1.el10_0.alma_altarch noarch f7ed0bb703e69851530d052f6c490f756d9d6f62ce0a63feebec889b7816eeaf python-tomlkit"
 "python3-typing-extensions" = "4.9.0-6.el10 noarch b323e7e183cda698488c44cd91f8fafffc78a910bc313d2d0de1a6ea5e21e040 python-typing-extensions"
 "python3-urllib3" = "1.26.19-7.el10_3 noarch 38daf20df1a7175cd7178fe91f27173441e43fbbae407a4e9b074080739235a1 python-urllib3"
+"python3-wcwidth" = "0.2.13-1.el10 noarch d4f8d2382eb30e310f5a14e79c1a2e4d6133a9abf43c790572881bf9163fead2 python-wcwidth"
 "python3-wheel" = "1:0.41.2-5.el10_1.1 noarch 526834e9f1485bd54d081d53739d5af8b9041cb043cbac4c4a48f5dc15693afd python-wheel"
 "python3-wrapt" = "1.17.1-1.el10_0.alma_altarch x86_64_v2 98962abf13a61dcdcce17f153e338689e3115354470e7eb95778e3e2f93a042d python-wrapt"
 "python3-zstandard" = "0.23.0-2.el10_3.1 x86_64_v2 8f74e5a3623b62fe5cb2550624d9e0c83e627e785eea98cfedac1dac2662b40f python-zstandard"
@@ -2556,9 +2940,14 @@ version = 4
 "shared-mime-info" = "2.3-8.el10 x86_64_v2 8295f8ec223ac62f2dcc6065a5d6485bc0a2f3ce848611977659ebc9e314f43a shared-mime-info"
 "slang" = "2.3.3-8.el10 x86_64_v2 e8de2cd931ca3c41d2929ffcb095c78664d6a15efe455fd08653ea976707c023 slang"
 "smartmontools" = "1:7.4-9.el10 x86_64_v2 da01b6aed1f4e5a28c56b4771489936eb75f1e3f5e91bf9669ac2dd2468ddba9 smartmontools"
+"snappy" = "1.1.10-7.el10 x86_64_v2 a88a8903c5d10ad2ae33763362075228af3300ccc6cae9b1da9b5f0c0242250d snappy"
+"snappy-devel" = "1.1.10-7.el10 x86_64_v2 bb5269ce8af8113c5f6152ae732280332d291b8cf49cd5e3257f9a9ebe8ef4b8 snappy"
 "socat" = "1.7.4.4-9.el10 x86_64_v2 f8c88ea017544f0f438e26ebb8e936273df6bd856adb2ae879258b36590cfccf socat"
+"sombok" = "2.4.0-23.el10 x86_64_v2 2e61248e3f3e90bc080afb8221c85fa123181c6bd8e4bca09d73c3c08fd68330 sombok"
 "source-highlight" = "3.1.9-25.el10 x86_64_v2 97bc57330b336358c6ec8185dd420750a33aec797fd23d9df96ddf4d2b56b03a source-highlight"
 "speexdsp" = "1.2.1-8.el10 x86_64_v2 9328ebbdc61a4af196a386e32b6eed1ddbb2715819cc91a2c8a6586d9a0a30d5 speexdsp"
+"sqlite" = "3.46.1-7.el10_3 x86_64_v2 0cef14a38044a29b2b572979fa7a9d4d5fb8c37d1dadb72b5d64fec6b808b0fa sqlite"
+"sqlite-devel" = "3.46.1-7.el10_3 x86_64_v2 e464454b1cda7bf2d8f2623962443e985219943a0eadc291725b7d32ce5a74e5 sqlite"
 "sqlite-libs" = "3.46.1-7.el10_3 x86_64_v2 b39f03dd1b4a8ec93f19b98562eea532ce455718f5a70b1573f325822ff964db sqlite"
 "sssd-client" = "2.13.1-3.el10_3 x86_64_v2 a29b4105e36abcc2054234dde7fbc3947f12ea0960b1387598124ade10c00c17 sssd"
 "sssd-common" = "2.13.1-3.el10_3 x86_64_v2 22a62418a121ec26f989cc9994e6a8a41f60b05591e1a84ca2d85406f8b8e421 sssd"
@@ -2621,9 +3010,15 @@ version = 4
 "usbutils" = "018-1.el10 x86_64_v2 6219bb969754baf3291f068e154d2bd4b03683bf39e6411b0d25c2e6fa466b66 usbutils"
 "usermode" = "1.114-14.el10 x86_64_v2 41b0ef80e8b145fac74831f30665652275d193aac32eedec1d03ecfd7904ea7c usermode"
 "userspace-rcu" = "0.14.0-7.el10 x86_64_v2 69d599aa9782ebb739f38ef05fd0d2307ae3edbec3a1f6cdbacd1b4347f0e786 userspace-rcu"
+"userspace-rcu-devel" = "0.14.0-7.el10 x86_64_v2 544e7d0dfc80e8d681df296b54be7f4beae8fb380faa336be8d85bf04513b68c userspace-rcu"
 "utf8proc" = "2.7.0-9.el10 x86_64_v2 c2e2c52de8277a5ba7860c81bb927e2593ecc8f02600afdbf801cb78c4373896 utf8proc"
 "util-linux" = "2.40.2-24.el10_3.24 x86_64_v2 e38aa66aa06dabf38bf509c7e30c962dd522afa30d4b4893c065437a25948055 util-linux"
 "util-linux-core" = "2.40.2-24.el10_3.24 x86_64_v2 4bb26945e135108c0d633f4a4cdca51dbade54465c06364811b2581e978641b9 util-linux"
+"valgrind" = "1:3.27.1-2.el10_3 x86_64_v2 29cb368a9150b654a8a0722ee2301495ef7e4f3e049b852eecf2045794806437 valgrind"
+"valgrind-devel" = "1:3.27.1-2.el10_3 x86_64_v2 d828ab68fc3f7f343ed8521a24d13e609e765d55d7b430fde3ab66ab15192400 valgrind"
+"valgrind-docs" = "1:3.27.1-2.el10_3 x86_64_v2 94f89d18a0a488b27a55fb920fbec5bdb4ec348ed9ba201a7b00be67b05f75ef valgrind"
+"valgrind-gdb" = "1:3.27.1-2.el10_3 x86_64_v2 6e3129b9204f41145131f9c501176357f04b83cd5dd9024c3384f381c4907a5f valgrind"
+"valgrind-scripts" = "1:3.27.1-2.el10_3 x86_64_v2 b1061810a2e6a3ada97f9642159baaa834c94bf5f12df0da69962a4a8c6867ef valgrind"
 "vim-common" = "2:9.1.083-26.el10_3 x86_64_v2 f069eb5d552f4d711e31ac328da8ac9f62eb47ccd5b1a58345becdd7100b4d36 vim"
 "vim-data" = "2:9.1.083-26.el10_3 noarch f97d272a894b383205e3870926396437e1a6af1769c18a36ba91a234e1660acd vim"
 "vim-enhanced" = "2:9.1.083-26.el10_3 x86_64_v2 520cb6e03d8b5d7b6bfba0b4aa4911ba32e09e5722fb390ab4199f0998b2cc71 vim"
@@ -2634,8 +3029,10 @@ version = 4
 "which" = "2.21-44.el10_0 x86_64_v2 c52ab4496c78bfe50c977e2e0461849403dc145b9dd4aceb598027f477bebe9d which"
 "wireshark-cli" = "1:4.4.2-10.el10_3.8 x86_64_v2 d45078edb743ef76b07ad0dbb9eba982ab1ce68dda7c082f499f1ad94fa34fa1 wireshark"
 "xfsprogs" = "6.16.0-2.el10_3 x86_64_v2 0f744830c09ca750fabbe86d92b3190550c13371e07e8cdd55155ccd44492ad7 xfsprogs"
+"xfsprogs-devel" = "6.16.0-2.el10_3 x86_64_v2 989108e928035b96021093b1c95794dc84418771b9789c23d717fb622ba2ae31 xfsprogs"
 "xkeyboard-config" = "2.41-3.el10 noarch 314888f0735303e7173cbe8750947cd02b6c817f689001cde60f22887b665dff xkeyboard-config"
 "xml-common" = "0.6.3-65.el10 noarch 850cda3bbf605e45e08c33124c08b9f42eb5a3a5ce7f9947c2a124b383ebe30d sgml-common"
+"xmlstarlet" = "1.6.1-27.el10 x86_64_v2 365d2b8340a2a9bb0324a1f2f1306eac35fbf45a9fe863c3ad41ee3d5031b192 xmlstarlet"
 "xmlto" = "0.0.28-25.el10 x86_64_v2 8a9c29dc38826021eeff059e7fc537047053e7e71358d80f00a5295085a0eff0 xmlto"
 "xorriso" = "1.5.6-6.el10 x86_64_v2 8c6007c4612d4816d64db7ae9a8080fba65a4a0de4162181e9212e22fea110bf libisoburn"
 "xxd" = "2:9.1.083-26.el10_3 x86_64_v2 f13f1de7337af03fa1fdf464dd28df46d455ea19c3c6b6e8f246c5d745d0f32e vim"
@@ -3054,6 +3451,545 @@ version = 4
     "python3-rpm-generators",
     "python3-rpm-macros",
     "tzdata",
+]
+"ceph" = [
+    "CUnit",
+    "CUnit-devel",
+    "ImageMagick",
+    "ImageMagick-libs",
+    "LibRaw",
+    "adobe-mappings-cmap",
+    "adobe-mappings-cmap-deprecated",
+    "adobe-mappings-pdf",
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "attr",
+    "authselect",
+    "authselect-libs",
+    "autoconf",
+    "automake",
+    "avahi-libs",
+    "boost-random",
+    "boost-regex",
+    "brotli",
+    "brotli-devel",
+    "cairo",
+    "cairo-gobject",
+    "ccache",
+    "cmake",
+    "cmake-data",
+    "cmake-filesystem",
+    "cmake-rpm-macros",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-devel",
+    "cryptsetup-libs",
+    "cups-filesystem",
+    "cups-libs",
+    "cyrus-sasl-lib",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "dbus-libs",
+    "default-fonts-core-sans",
+    "device-mapper",
+    "device-mapper-devel",
+    "device-mapper-libs",
+    "emacs-filesystem",
+    "expat",
+    "expat-devel",
+    "fftw-libs-double",
+    "fmt",
+    "fmt-devel",
+    "fontconfig",
+    "fonts-filesystem",
+    "freetype",
+    "fribidi",
+    "fuse3-devel",
+    "fuse3-libs",
+    "gcc",
+    "gcc-c++",
+    "gcc-plugin-annobin",
+    "gd",
+    "gdb",
+    "gdb-headless",
+    "gdbm",
+    "gdbm-libs",
+    "gdk-pixbuf2",
+    "giflib",
+    "glib2",
+    "glib2-devel",
+    "glibc-devel",
+    "gnupg2",
+    "gnutls",
+    "google-droid-sans-fonts",
+    "google-noto-fonts-common",
+    "google-noto-sans-vf-fonts",
+    "gperf",
+    "gpgme",
+    "gpgmepp",
+    "graphite2",
+    "graphviz",
+    "groff-base",
+    "harfbuzz",
+    "highway",
+    "hiredis",
+    "ima-evm-utils",
+    "imath",
+    "infiniband-diags",
+    "inih",
+    "jasper-libs",
+    "jbig2dec-libs",
+    "jbigkit-libs",
+    "json-c-devel",
+    "jxl-pixbuf-loader",
+    "kernel-headers",
+    "keyutils",
+    "keyutils-libs-devel",
+    "kmod-libs",
+    "krb5-devel",
+    "lcms2",
+    "libICE",
+    "libSM",
+    "libX11",
+    "libX11-common",
+    "libXau",
+    "libXext",
+    "libXft",
+    "libXpm",
+    "libXrender",
+    "libXt",
+    "libaio",
+    "libaio-devel",
+    "libassuan",
+    "libatomic",
+    "libbabeltrace",
+    "libbabeltrace-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libbrotli",
+    "libcap-devel",
+    "libcap-ng-devel",
+    "libcbor",
+    "libcom_err-devel",
+    "libcurl-devel",
+    "libdatrie",
+    "libedit",
+    "libevent",
+    "libfdisk",
+    "libffi-devel",
+    "libfido2",
+    "libgcrypt",
+    "libgpg-error",
+    "libgs",
+    "libibumad",
+    "libibverbs",
+    "libicu",
+    "libicu-devel",
+    "libidn2-devel",
+    "libijs",
+    "libipt",
+    "libjpeg-turbo",
+    "libjxl",
+    "libkadm5",
+    "libksba",
+    "liblerc",
+    "liblqr-1",
+    "libmount-devel",
+    "libmpc",
+    "libnbd",
+    "libnbd-devel",
+    "libnghttp2-devel",
+    "libnl3",
+    "libnl3-cli",
+    "libnl3-devel",
+    "libpaper",
+    "libpng",
+    "libpsl",
+    "libpsl-devel",
+    "libpwquality",
+    "libraqm",
+    "librdmacm",
+    "librsvg2",
+    "libseccomp",
+    "libselinux-devel",
+    "libsemanage",
+    "libsepol-devel",
+    "libssh",
+    "libssh-config",
+    "libssh-devel",
+    "libstdc++-devel",
+    "libthai",
+    "libtiff",
+    "libtool",
+    "libtool-ltdl",
+    "liburing",
+    "liburing-devel",
+    "libuuid-devel",
+    "libuv",
+    "libverto-devel",
+    "libwebp",
+    "libwmf-lite",
+    "libxcb",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "libxml2-devel",
+    "libxslt",
+    "libyaml",
+    "libzip",
+    "lttng-ust",
+    "lttng-ust-devel",
+    "lua",
+    "lua-devel",
+    "lua-rpm-macros",
+    "lz4-devel",
+    "m4",
+    "make",
+    "mpdecimal",
+    "nasm",
+    "ncurses",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "ninja-build",
+    "npth",
+    "nspr",
+    "nspr-devel",
+    "nss",
+    "nss-devel",
+    "nss-softokn",
+    "nss-softokn-devel",
+    "nss-softokn-freebl",
+    "nss-softokn-freebl-devel",
+    "nss-sysinit",
+    "nss-util",
+    "nss-util-devel",
+    "numactl-devel",
+    "numactl-libs",
+    "open-sans-fonts",
+    "openexr-libs",
+    "openjpeg2",
+    "openldap",
+    "openssl-devel",
+    "pam",
+    "pango",
+    "pcre2-devel",
+    "pcre2-utf16",
+    "pcre2-utf32",
+    "perl",
+    "perl-Algorithm-Diff",
+    "perl-Archive-Tar",
+    "perl-Archive-Zip",
+    "perl-Attribute-Handlers",
+    "perl-AutoLoader",
+    "perl-AutoSplit",
+    "perl-B",
+    "perl-Benchmark",
+    "perl-CPAN",
+    "perl-CPAN-DistnameInfo",
+    "perl-CPAN-Meta",
+    "perl-CPAN-Meta-Requirements",
+    "perl-CPAN-Meta-YAML",
+    "perl-Carp",
+    "perl-Class-Struct",
+    "perl-Compress-Bzip2",
+    "perl-Compress-Raw-Bzip2",
+    "perl-Compress-Raw-Lzma",
+    "perl-Compress-Raw-Zlib",
+    "perl-Config-Extensions",
+    "perl-Config-Perl-V",
+    "perl-DBM_Filter",
+    "perl-Data-Dumper",
+    "perl-Data-OptList",
+    "perl-Data-Section",
+    "perl-Devel-PPPort",
+    "perl-Devel-Peek",
+    "perl-Devel-SelfStubber",
+    "perl-Devel-Size",
+    "perl-Digest",
+    "perl-Digest-MD5",
+    "perl-Digest-SHA",
+    "perl-DirHandle",
+    "perl-Dumpvalue",
+    "perl-DynaLoader",
+    "perl-Encode",
+    "perl-Encode-Locale",
+    "perl-Encode-devel",
+    "perl-English",
+    "perl-Env",
+    "perl-Errno",
+    "perl-Exporter",
+    "perl-ExtUtils-CBuilder",
+    "perl-ExtUtils-Command",
+    "perl-ExtUtils-Constant",
+    "perl-ExtUtils-Embed",
+    "perl-ExtUtils-Install",
+    "perl-ExtUtils-MM-Utils",
+    "perl-ExtUtils-MakeMaker",
+    "perl-ExtUtils-Manifest",
+    "perl-ExtUtils-Miniperl",
+    "perl-ExtUtils-ParseXS",
+    "perl-Fcntl",
+    "perl-File-Basename",
+    "perl-File-Compare",
+    "perl-File-Copy",
+    "perl-File-DosGlob",
+    "perl-File-Fetch",
+    "perl-File-Find",
+    "perl-File-HomeDir",
+    "perl-File-Path",
+    "perl-File-Temp",
+    "perl-File-Which",
+    "perl-File-stat",
+    "perl-FileCache",
+    "perl-FileHandle",
+    "perl-Filter",
+    "perl-Filter-Simple",
+    "perl-FindBin",
+    "perl-GDBM_File",
+    "perl-Getopt-Long",
+    "perl-Getopt-Std",
+    "perl-HTTP-Tiny",
+    "perl-Hash-Util",
+    "perl-Hash-Util-FieldHash",
+    "perl-I18N-Collate",
+    "perl-I18N-LangTags",
+    "perl-I18N-Langinfo",
+    "perl-IO",
+    "perl-IO-Compress",
+    "perl-IO-Compress-Lzma",
+    "perl-IO-Socket-IP",
+    "perl-IO-Socket-SSL",
+    "perl-IO-Zlib",
+    "perl-IPC-Cmd",
+    "perl-IPC-Open3",
+    "perl-IPC-SysV",
+    "perl-IPC-System-Simple",
+    "perl-JSON-PP",
+    "perl-Locale-Maketext",
+    "perl-Locale-Maketext-Simple",
+    "perl-MIME-Base64",
+    "perl-MIME-Charset",
+    "perl-MRO-Compat",
+    "perl-Math-BigInt",
+    "perl-Math-BigInt-FastCalc",
+    "perl-Math-Complex",
+    "perl-Memoize",
+    "perl-Module-Build",
+    "perl-Module-CoreList",
+    "perl-Module-CoreList-tools",
+    "perl-Module-Load",
+    "perl-Module-Load-Conditional",
+    "perl-Module-Loaded",
+    "perl-Module-Metadata",
+    "perl-Module-Pluggable",
+    "perl-Module-Runtime",
+    "perl-Module-Signature",
+    "perl-Mozilla-CA",
+    "perl-NDBM_File",
+    "perl-NEXT",
+    "perl-Net",
+    "perl-Net-Ping",
+    "perl-Net-SSLeay",
+    "perl-ODBM_File",
+    "perl-Opcode",
+    "perl-POSIX",
+    "perl-Package-Generator",
+    "perl-Params-Check",
+    "perl-Params-Util",
+    "perl-PathTools",
+    "perl-Perl-OSType",
+    "perl-PerlIO-via-QuotedPrint",
+    "perl-Pod-Checker",
+    "perl-Pod-Escapes",
+    "perl-Pod-Functions",
+    "perl-Pod-Html",
+    "perl-Pod-Perldoc",
+    "perl-Pod-Simple",
+    "perl-Pod-Usage",
+    "perl-Safe",
+    "perl-Scalar-List-Utils",
+    "perl-Search-Dict",
+    "perl-SelectSaver",
+    "perl-SelfLoader",
+    "perl-Socket",
+    "perl-Software-License",
+    "perl-Storable",
+    "perl-Sub-Exporter",
+    "perl-Sub-Install",
+    "perl-Symbol",
+    "perl-Sys-Hostname",
+    "perl-Sys-Syslog",
+    "perl-Term-ANSIColor",
+    "perl-Term-Cap",
+    "perl-Term-Complete",
+    "perl-Term-ReadLine",
+    "perl-Term-Size-Any",
+    "perl-Term-Size-Perl",
+    "perl-Term-Table",
+    "perl-TermReadKey",
+    "perl-Test",
+    "perl-Test-Harness",
+    "perl-Test-Simple",
+    "perl-Test2-Suite",
+    "perl-Text-Abbrev",
+    "perl-Text-Balanced",
+    "perl-Text-Diff",
+    "perl-Text-Glob",
+    "perl-Text-ParseWords",
+    "perl-Text-Tabs+Wrap",
+    "perl-Text-Template",
+    "perl-Thread",
+    "perl-Thread-Queue",
+    "perl-Thread-Semaphore",
+    "perl-Tie",
+    "perl-Tie-File",
+    "perl-Tie-Memoize",
+    "perl-Tie-RefHash",
+    "perl-Time",
+    "perl-Time-HiRes",
+    "perl-Time-Local",
+    "perl-Time-Piece",
+    "perl-URI",
+    "perl-Unicode-Collate",
+    "perl-Unicode-LineBreak",
+    "perl-Unicode-Normalize",
+    "perl-Unicode-UCD",
+    "perl-User-pwent",
+    "perl-autodie",
+    "perl-autouse",
+    "perl-base",
+    "perl-bignum",
+    "perl-blib",
+    "perl-constant",
+    "perl-debugger",
+    "perl-deprecate",
+    "perl-devel",
+    "perl-diagnostics",
+    "perl-doc",
+    "perl-encoding",
+    "perl-encoding-warnings",
+    "perl-experimental",
+    "perl-fields",
+    "perl-filetest",
+    "perl-if",
+    "perl-inc-latest",
+    "perl-interpreter",
+    "perl-less",
+    "perl-lib",
+    "perl-libnet",
+    "perl-libnetcfg",
+    "perl-libs",
+    "perl-local-lib",
+    "perl-locale",
+    "perl-macros",
+    "perl-meta-notation",
+    "perl-mro",
+    "perl-open",
+    "perl-overload",
+    "perl-overloading",
+    "perl-parent",
+    "perl-perlfaq",
+    "perl-ph",
+    "perl-podlators",
+    "perl-sigtrap",
+    "perl-sort",
+    "perl-subs",
+    "perl-threads",
+    "perl-threads-shared",
+    "perl-utils",
+    "perl-vars",
+    "perl-version",
+    "perl-vmsish",
+    "pixman",
+    "poppler",
+    "poppler-data",
+    "poppler-glib",
+    "popt-devel",
+    "procps-ng",
+    "publicsuffix-list",
+    "publicsuffix-list-dafsa",
+    "python-rpm-macros",
+    "python-unversioned-command",
+    "python3",
+    "python3-babel",
+    "python3-charset-normalizer",
+    "python3-cython",
+    "python3-devel",
+    "python3-docutils",
+    "python3-idna",
+    "python3-imagesize",
+    "python3-jinja2",
+    "python3-libs",
+    "python3-markupsafe",
+    "python3-packaging",
+    "python3-pip",
+    "python3-pip-wheel",
+    "python3-prettytable",
+    "python3-pygments",
+    "python3-pyparsing",
+    "python3-pyyaml",
+    "python3-requests",
+    "python3-rpm",
+    "python3-rpm-generators",
+    "python3-rpm-macros",
+    "python3-setuptools",
+    "python3-sphinx",
+    "python3-sphinx-theme-alabaster",
+    "python3-urllib3",
+    "python3-wcwidth",
+    "python3-wheel",
+    "rdma-core-devel",
+    "redhat-text-vf-fonts",
+    "rpm-plugin-syslog",
+    "rpm-sign-libs",
+    "rsvg-pixbuf-loader",
+    "shadow-utils",
+    "shared-mime-info",
+    "snappy",
+    "snappy-devel",
+    "sombok",
+    "source-highlight",
+    "sqlite",
+    "sqlite-devel",
+    "sudo",
+    "sysprof-capture-devel",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "systemtap-sdt-devel",
+    "systemtap-sdt-dtrace",
+    "tpm2-tss",
+    "tzdata",
+    "urw-base35-bookman-fonts",
+    "urw-base35-c059-fonts",
+    "urw-base35-d050000l-fonts",
+    "urw-base35-fonts",
+    "urw-base35-fonts-common",
+    "urw-base35-gothic-fonts",
+    "urw-base35-nimbus-mono-ps-fonts",
+    "urw-base35-nimbus-roman-fonts",
+    "urw-base35-nimbus-sans-fonts",
+    "urw-base35-p052-fonts",
+    "urw-base35-standard-symbols-ps-fonts",
+    "urw-base35-z003-fonts",
+    "userspace-rcu",
+    "userspace-rcu-devel",
+    "valgrind",
+    "valgrind-devel",
+    "valgrind-docs",
+    "valgrind-gdb",
+    "valgrind-scripts",
+    "vim-filesystem",
+    "xfsprogs",
+    "xfsprogs-devel",
+    "xkeyboard-config",
+    "xml-common",
+    "xmlstarlet",
+    "xxhash-libs",
+    "xz-devel",
+    "zlib-ng-compat-devel",
 ]
 "dev86" = [
     "annobin-docs",
@@ -7045,6 +7981,546 @@ version = 4
     "xxhash-libs",
     "zlib-ng-compat-devel",
 ]
+"ceph" = [
+    "CUnit",
+    "CUnit-devel",
+    "ImageMagick",
+    "ImageMagick-libs",
+    "LibRaw",
+    "adobe-mappings-cmap",
+    "adobe-mappings-cmap-deprecated",
+    "adobe-mappings-pdf",
+    "annobin-docs",
+    "annobin-plugin-gcc",
+    "attr",
+    "authselect",
+    "authselect-libs",
+    "autoconf",
+    "automake",
+    "avahi-libs",
+    "boost-random",
+    "boost-regex",
+    "brotli",
+    "brotli-devel",
+    "cairo",
+    "cairo-gobject",
+    "ccache",
+    "cmake",
+    "cmake-data",
+    "cmake-filesystem",
+    "cmake-rpm-macros",
+    "cpp",
+    "cracklib",
+    "cracklib-dicts",
+    "cryptsetup-devel",
+    "cryptsetup-libs",
+    "cups-filesystem",
+    "cups-libs",
+    "cyrus-sasl-lib",
+    "dbus",
+    "dbus-broker",
+    "dbus-common",
+    "dbus-libs",
+    "default-fonts-core-sans",
+    "device-mapper",
+    "device-mapper-devel",
+    "device-mapper-libs",
+    "emacs-filesystem",
+    "expat",
+    "expat-devel",
+    "fftw-libs-double",
+    "fmt",
+    "fmt-devel",
+    "fontconfig",
+    "fonts-filesystem",
+    "freetype",
+    "fribidi",
+    "fuse3-devel",
+    "fuse3-libs",
+    "gcc",
+    "gcc-c++",
+    "gcc-plugin-annobin",
+    "gd",
+    "gdb",
+    "gdb-headless",
+    "gdbm",
+    "gdbm-libs",
+    "gdk-pixbuf2",
+    "giflib",
+    "glib2",
+    "glib2-devel",
+    "glibc-devel",
+    "gnupg2",
+    "gnutls",
+    "google-droid-sans-fonts",
+    "google-noto-fonts-common",
+    "google-noto-sans-vf-fonts",
+    "gperf",
+    "gpgme",
+    "gpgmepp",
+    "graphite2",
+    "graphviz",
+    "groff-base",
+    "harfbuzz",
+    "highway",
+    "hiredis",
+    "ima-evm-utils",
+    "imath",
+    "infiniband-diags",
+    "inih",
+    "jasper-libs",
+    "jbig2dec-libs",
+    "jbigkit-libs",
+    "json-c-devel",
+    "jxl-pixbuf-loader",
+    "kernel-headers",
+    "keyutils",
+    "keyutils-libs-devel",
+    "kmod-libs",
+    "krb5-devel",
+    "lcms2",
+    "libICE",
+    "libSM",
+    "libX11",
+    "libX11-common",
+    "libXau",
+    "libXext",
+    "libXft",
+    "libXpm",
+    "libXrender",
+    "libXt",
+    "libaio",
+    "libaio-devel",
+    "libasan",
+    "libassuan",
+    "libatomic",
+    "libbabeltrace",
+    "libbabeltrace-devel",
+    "libblkid-devel",
+    "libbpf",
+    "libbrotli",
+    "libcap-devel",
+    "libcap-ng-devel",
+    "libcbor",
+    "libcom_err-devel",
+    "libcurl-devel",
+    "libdatrie",
+    "libedit",
+    "libevent",
+    "libfdisk",
+    "libffi-devel",
+    "libfido2",
+    "libgcrypt",
+    "libgpg-error",
+    "libgs",
+    "libibumad",
+    "libibverbs",
+    "libicu",
+    "libicu-devel",
+    "libidn2-devel",
+    "libijs",
+    "libjpeg-turbo",
+    "libjxl",
+    "libkadm5",
+    "libksba",
+    "liblerc",
+    "liblqr-1",
+    "libmount-devel",
+    "libmpc",
+    "libnbd",
+    "libnbd-devel",
+    "libnghttp2-devel",
+    "libnl3",
+    "libnl3-cli",
+    "libnl3-devel",
+    "libpaper",
+    "libpng",
+    "libpsl",
+    "libpsl-devel",
+    "libpwquality",
+    "libraqm",
+    "librdmacm",
+    "librsvg2",
+    "libseccomp",
+    "libselinux-devel",
+    "libsemanage",
+    "libsepol-devel",
+    "libssh",
+    "libssh-config",
+    "libssh-devel",
+    "libstdc++-devel",
+    "libthai",
+    "libtiff",
+    "libtool",
+    "libtool-ltdl",
+    "libubsan",
+    "liburing",
+    "liburing-devel",
+    "libuuid-devel",
+    "libuv",
+    "libverto-devel",
+    "libwebp",
+    "libwmf-lite",
+    "libxcb",
+    "libxcrypt-devel",
+    "libxkbcommon",
+    "libxml2-devel",
+    "libxslt",
+    "libyaml",
+    "libzip",
+    "lttng-ust",
+    "lttng-ust-devel",
+    "lua",
+    "lua-devel",
+    "lua-rpm-macros",
+    "lz4-devel",
+    "m4",
+    "make",
+    "mpdecimal",
+    "nasm",
+    "ncurses",
+    "ncurses-c++-libs",
+    "ncurses-devel",
+    "ninja-build",
+    "npth",
+    "nspr",
+    "nspr-devel",
+    "nss",
+    "nss-devel",
+    "nss-softokn",
+    "nss-softokn-devel",
+    "nss-softokn-freebl",
+    "nss-softokn-freebl-devel",
+    "nss-sysinit",
+    "nss-util",
+    "nss-util-devel",
+    "numactl-devel",
+    "numactl-libs",
+    "open-sans-fonts",
+    "openexr-libs",
+    "openjpeg2",
+    "openldap",
+    "openssl-devel",
+    "pam",
+    "pango",
+    "pcre2-devel",
+    "pcre2-utf16",
+    "pcre2-utf32",
+    "perl",
+    "perl-Algorithm-Diff",
+    "perl-Archive-Tar",
+    "perl-Archive-Zip",
+    "perl-Attribute-Handlers",
+    "perl-AutoLoader",
+    "perl-AutoSplit",
+    "perl-B",
+    "perl-Benchmark",
+    "perl-CPAN",
+    "perl-CPAN-DistnameInfo",
+    "perl-CPAN-Meta",
+    "perl-CPAN-Meta-Requirements",
+    "perl-CPAN-Meta-YAML",
+    "perl-Carp",
+    "perl-Class-Struct",
+    "perl-Compress-Bzip2",
+    "perl-Compress-Raw-Bzip2",
+    "perl-Compress-Raw-Lzma",
+    "perl-Compress-Raw-Zlib",
+    "perl-Config-Extensions",
+    "perl-Config-Perl-V",
+    "perl-DBM_Filter",
+    "perl-Data-Dumper",
+    "perl-Data-OptList",
+    "perl-Data-Section",
+    "perl-Devel-PPPort",
+    "perl-Devel-Peek",
+    "perl-Devel-SelfStubber",
+    "perl-Devel-Size",
+    "perl-Digest",
+    "perl-Digest-MD5",
+    "perl-Digest-SHA",
+    "perl-DirHandle",
+    "perl-Dumpvalue",
+    "perl-DynaLoader",
+    "perl-Encode",
+    "perl-Encode-Locale",
+    "perl-Encode-devel",
+    "perl-English",
+    "perl-Env",
+    "perl-Errno",
+    "perl-Exporter",
+    "perl-ExtUtils-CBuilder",
+    "perl-ExtUtils-Command",
+    "perl-ExtUtils-Constant",
+    "perl-ExtUtils-Embed",
+    "perl-ExtUtils-Install",
+    "perl-ExtUtils-MM-Utils",
+    "perl-ExtUtils-MakeMaker",
+    "perl-ExtUtils-Manifest",
+    "perl-ExtUtils-Miniperl",
+    "perl-ExtUtils-ParseXS",
+    "perl-Fcntl",
+    "perl-File-Basename",
+    "perl-File-Compare",
+    "perl-File-Copy",
+    "perl-File-DosGlob",
+    "perl-File-Fetch",
+    "perl-File-Find",
+    "perl-File-HomeDir",
+    "perl-File-Path",
+    "perl-File-Temp",
+    "perl-File-Which",
+    "perl-File-stat",
+    "perl-FileCache",
+    "perl-FileHandle",
+    "perl-Filter",
+    "perl-Filter-Simple",
+    "perl-FindBin",
+    "perl-GDBM_File",
+    "perl-Getopt-Long",
+    "perl-Getopt-Std",
+    "perl-HTTP-Tiny",
+    "perl-Hash-Util",
+    "perl-Hash-Util-FieldHash",
+    "perl-I18N-Collate",
+    "perl-I18N-LangTags",
+    "perl-I18N-Langinfo",
+    "perl-IO",
+    "perl-IO-Compress",
+    "perl-IO-Compress-Lzma",
+    "perl-IO-Socket-IP",
+    "perl-IO-Socket-SSL",
+    "perl-IO-Zlib",
+    "perl-IPC-Cmd",
+    "perl-IPC-Open3",
+    "perl-IPC-SysV",
+    "perl-IPC-System-Simple",
+    "perl-JSON-PP",
+    "perl-Locale-Maketext",
+    "perl-Locale-Maketext-Simple",
+    "perl-MIME-Base64",
+    "perl-MIME-Charset",
+    "perl-MRO-Compat",
+    "perl-Math-BigInt",
+    "perl-Math-BigInt-FastCalc",
+    "perl-Math-Complex",
+    "perl-Memoize",
+    "perl-Module-Build",
+    "perl-Module-CoreList",
+    "perl-Module-CoreList-tools",
+    "perl-Module-Load",
+    "perl-Module-Load-Conditional",
+    "perl-Module-Loaded",
+    "perl-Module-Metadata",
+    "perl-Module-Pluggable",
+    "perl-Module-Runtime",
+    "perl-Module-Signature",
+    "perl-Mozilla-CA",
+    "perl-NDBM_File",
+    "perl-NEXT",
+    "perl-Net",
+    "perl-Net-Ping",
+    "perl-Net-SSLeay",
+    "perl-ODBM_File",
+    "perl-Opcode",
+    "perl-POSIX",
+    "perl-Package-Generator",
+    "perl-Params-Check",
+    "perl-Params-Util",
+    "perl-PathTools",
+    "perl-Perl-OSType",
+    "perl-PerlIO-via-QuotedPrint",
+    "perl-Pod-Checker",
+    "perl-Pod-Escapes",
+    "perl-Pod-Functions",
+    "perl-Pod-Html",
+    "perl-Pod-Perldoc",
+    "perl-Pod-Simple",
+    "perl-Pod-Usage",
+    "perl-Safe",
+    "perl-Scalar-List-Utils",
+    "perl-Search-Dict",
+    "perl-SelectSaver",
+    "perl-SelfLoader",
+    "perl-Socket",
+    "perl-Software-License",
+    "perl-Storable",
+    "perl-Sub-Exporter",
+    "perl-Sub-Install",
+    "perl-Symbol",
+    "perl-Sys-Hostname",
+    "perl-Sys-Syslog",
+    "perl-Term-ANSIColor",
+    "perl-Term-Cap",
+    "perl-Term-Complete",
+    "perl-Term-ReadLine",
+    "perl-Term-Size-Any",
+    "perl-Term-Size-Perl",
+    "perl-Term-Table",
+    "perl-TermReadKey",
+    "perl-Test",
+    "perl-Test-Harness",
+    "perl-Test-Simple",
+    "perl-Test2-Suite",
+    "perl-Text-Abbrev",
+    "perl-Text-Balanced",
+    "perl-Text-Diff",
+    "perl-Text-Glob",
+    "perl-Text-ParseWords",
+    "perl-Text-Tabs+Wrap",
+    "perl-Text-Template",
+    "perl-Thread",
+    "perl-Thread-Queue",
+    "perl-Thread-Semaphore",
+    "perl-Tie",
+    "perl-Tie-File",
+    "perl-Tie-Memoize",
+    "perl-Tie-RefHash",
+    "perl-Time",
+    "perl-Time-HiRes",
+    "perl-Time-Local",
+    "perl-Time-Piece",
+    "perl-URI",
+    "perl-Unicode-Collate",
+    "perl-Unicode-LineBreak",
+    "perl-Unicode-Normalize",
+    "perl-Unicode-UCD",
+    "perl-User-pwent",
+    "perl-autodie",
+    "perl-autouse",
+    "perl-base",
+    "perl-bignum",
+    "perl-blib",
+    "perl-constant",
+    "perl-debugger",
+    "perl-deprecate",
+    "perl-devel",
+    "perl-diagnostics",
+    "perl-doc",
+    "perl-encoding",
+    "perl-encoding-warnings",
+    "perl-experimental",
+    "perl-fields",
+    "perl-filetest",
+    "perl-if",
+    "perl-inc-latest",
+    "perl-interpreter",
+    "perl-less",
+    "perl-lib",
+    "perl-libnet",
+    "perl-libnetcfg",
+    "perl-libs",
+    "perl-local-lib",
+    "perl-locale",
+    "perl-macros",
+    "perl-meta-notation",
+    "perl-mro",
+    "perl-open",
+    "perl-overload",
+    "perl-overloading",
+    "perl-parent",
+    "perl-perlfaq",
+    "perl-ph",
+    "perl-podlators",
+    "perl-sigtrap",
+    "perl-sort",
+    "perl-subs",
+    "perl-threads",
+    "perl-threads-shared",
+    "perl-utils",
+    "perl-vars",
+    "perl-version",
+    "perl-vmsish",
+    "pixman",
+    "poppler",
+    "poppler-data",
+    "poppler-glib",
+    "popt-devel",
+    "procps-ng",
+    "publicsuffix-list",
+    "publicsuffix-list-dafsa",
+    "python-rpm-macros",
+    "python-unversioned-command",
+    "python3",
+    "python3-babel",
+    "python3-charset-normalizer",
+    "python3-cython",
+    "python3-devel",
+    "python3-docutils",
+    "python3-idna",
+    "python3-imagesize",
+    "python3-jinja2",
+    "python3-libs",
+    "python3-markupsafe",
+    "python3-packaging",
+    "python3-pip",
+    "python3-pip-wheel",
+    "python3-prettytable",
+    "python3-pygments",
+    "python3-pyparsing",
+    "python3-pyyaml",
+    "python3-requests",
+    "python3-rpm",
+    "python3-rpm-generators",
+    "python3-rpm-macros",
+    "python3-setuptools",
+    "python3-sphinx",
+    "python3-sphinx-theme-alabaster",
+    "python3-urllib3",
+    "python3-wcwidth",
+    "python3-wheel",
+    "rdma-core-devel",
+    "redhat-text-vf-fonts",
+    "rpm-plugin-syslog",
+    "rpm-sign-libs",
+    "rsvg-pixbuf-loader",
+    "shadow-utils",
+    "shared-mime-info",
+    "snappy",
+    "snappy-devel",
+    "sombok",
+    "source-highlight",
+    "sqlite",
+    "sqlite-devel",
+    "sudo",
+    "sysprof-capture-devel",
+    "systemd",
+    "systemd-devel",
+    "systemd-pam",
+    "systemd-rpm-macros",
+    "systemtap-sdt-devel",
+    "systemtap-sdt-dtrace",
+    "tpm2-tss",
+    "tzdata",
+    "urw-base35-bookman-fonts",
+    "urw-base35-c059-fonts",
+    "urw-base35-d050000l-fonts",
+    "urw-base35-fonts",
+    "urw-base35-fonts-common",
+    "urw-base35-gothic-fonts",
+    "urw-base35-nimbus-mono-ps-fonts",
+    "urw-base35-nimbus-roman-fonts",
+    "urw-base35-nimbus-sans-fonts",
+    "urw-base35-p052-fonts",
+    "urw-base35-standard-symbols-ps-fonts",
+    "urw-base35-z003-fonts",
+    "userspace-rcu",
+    "userspace-rcu-devel",
+    "valgrind",
+    "valgrind-devel",
+    "valgrind-docs",
+    "valgrind-gdb",
+    "valgrind-scripts",
+    "vim-filesystem",
+    "xfsprogs",
+    "xfsprogs-devel",
+    "xkeyboard-config",
+    "xml-common",
+    "xmlstarlet",
+    "xxhash-libs",
+    "xz-devel",
+    "zlib-ng-compat-devel",
+]
 "dev86" = [
     "annobin-docs",
     "annobin-plugin-gcc",
@@ -10767,6 +12243,8 @@ version = 4
     "freetype",
     "fribidi",
     "fstrm",
+    "fuse-common",
+    "fuse3",
     "fuse3-libs",
     "gawk",
     "gcc",
@@ -10910,6 +12388,7 @@ version = 4
     "libmodulemd",
     "libmount",
     "libmpc",
+    "libnbd",
     "libnetapi",
     "libnetfilter_conntrack",
     "libnfnetlink",
@@ -10927,6 +12406,7 @@ version = 4
     "libpng",
     "libpsl",
     "libpwquality",
+    "librdmacm",
     "libref_array",
     "librepo",
     "libreswan",
@@ -10964,6 +12444,7 @@ version = 4
     "libubsan",
     "libunistring",
     "libunwind",
+    "liburing",
     "libusb1",
     "libutempter",
     "libuuid",
@@ -10990,6 +12471,7 @@ version = 4
     "lsof",
     "lsscsi",
     "ltrace",
+    "lttng-ust",
     "lua-libs",
     "lua-srpm-macros",
     "lz4-libs",
@@ -11153,10 +12635,12 @@ version = 4
     "python3-pcp",
     "python3-pip-wheel",
     "python3-ply",
+    "python3-prettytable",
     "python3-protobuf",
     "python3-pyOpenSSL",
     "python3-pycparser",
     "python3-pyudev",
+    "python3-pyyaml",
     "python3-requests",
     "python3-rpm",
     "python3-scapy",
@@ -11166,6 +12650,7 @@ version = 4
     "python3-systemd",
     "python3-typing-extensions",
     "python3-urllib3",
+    "python3-wcwidth",
     "python3-wrapt",
     "qt6-srpm-macros",
     "quota",
@@ -11385,6 +12870,8 @@ version = 4
     "freetype",
     "fribidi",
     "fstrm",
+    "fuse-common",
+    "fuse3",
     "fuse3-libs",
     "gawk",
     "gcc",
@@ -11526,6 +13013,7 @@ version = 4
     "libmodulemd",
     "libmount",
     "libmpc",
+    "libnbd",
     "libnetapi",
     "libnetfilter_conntrack",
     "libnfnetlink",
@@ -11543,6 +13031,7 @@ version = 4
     "libpng",
     "libpsl",
     "libpwquality",
+    "librdmacm",
     "libref_array",
     "librepo",
     "libreswan",
@@ -11579,6 +13068,7 @@ version = 4
     "libtracefs",
     "libunistring",
     "libunwind",
+    "liburing",
     "libusb1",
     "libutempter",
     "libuuid",
@@ -11605,6 +13095,7 @@ version = 4
     "lsof",
     "lsscsi",
     "ltrace",
+    "lttng-ust",
     "lua-libs",
     "lua-srpm-macros",
     "lz4-libs",
@@ -11771,10 +13262,12 @@ version = 4
     "python3-pcp",
     "python3-pip-wheel",
     "python3-ply",
+    "python3-prettytable",
     "python3-protobuf",
     "python3-pyOpenSSL",
     "python3-pycparser",
     "python3-pyudev",
+    "python3-pyyaml",
     "python3-requests",
     "python3-rpm",
     "python3-scapy",
@@ -11784,6 +13277,7 @@ version = 4
     "python3-systemd",
     "python3-typing-extensions",
     "python3-urllib3",
+    "python3-wcwidth",
     "python3-wrapt",
     "qt6-srpm-macros",
     "quota",
